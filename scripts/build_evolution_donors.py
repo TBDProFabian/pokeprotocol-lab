@@ -7,6 +7,7 @@ This script queries actual field team sheets through Champions Lab. It does not
 invent or silently generate moves. Validation remains in evolve.py.
 """
 from __future__ import annotations
+import argparse
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -60,14 +61,17 @@ def gather(query: str|None=None, limit: int=50)->list[dict]:
         raise RuntimeError("Champions Lab 'teams' query returned no teams collection")
     return teams
 
-def main():
+def main(argv=None):
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--seed',type=Path,default=SEED,help='Starting six used only to choose relevant registered donor species')
+    args=parser.parse_args(argv)
     if not USAGE.exists():
         raise RuntimeError("Missing latest-usage.json")
     usage=json.loads(USAGE.read_text(encoding="utf8"))
     recent=usage.get("usage",[])
     # Focus experimentation on real popular species, plus the active team's core.
     popular={x["species"] for x in recent[:50] if isinstance(x,dict) and x.get("species")}
-    baseline={p.species for p in parse_team(SEED.read_text(encoding="utf8"))}
+    baseline={p.species for p in parse_team(args.seed.read_text(encoding="utf8"))}
     permitted=popular|baseline|set(TARGET)
     raw=gather(None,120)
     print("Global donor teams:",len(raw),flush=True)
@@ -82,6 +86,7 @@ def main():
         raise RuntimeError("Field donor pool unexpectedly small")
     payload={
       "provenance":{"source":"pinned Champions Lab tournament field via teams CLI",
+                    "seed_species":sorted(baseline),
                     "created_at":datetime.now(timezone.utc).isoformat(),
                     "queries":["teams --limit 120"]+
                               [f"teams --species {s} --limit {35 if s not in baseline else 65}" for s in TARGET],

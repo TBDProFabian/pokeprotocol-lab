@@ -1,0 +1,123 @@
+name: Poképrotocol M-C Golisopod cold-start final exam
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scratch-mc-final.yml'
+      - 'scripts/evolve.py'
+      - 'scripts/build_evolution_donors.py'
+      - 'scripts/scratch_mc_benchmark.py'
+      - 'tests/test_scratch_mc.py'
+      - 'teams/scratch-mc-*.txt'
+  workflow_dispatch:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  tests:
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+       github.event.issue.user.login == github.repository_owner &&
+       startsWith(github.event.issue.title, 'POKEPROTOCOL SCRATCH MC'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline regression, cold-start provenance and real Mega telemetry
+        run: |
+          python -m py_compile scripts/evolve.py scripts/build_evolution_donors.py scripts/scratch_mc_benchmark.py
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          for seed in teams/scratch-mc-*.txt; do
+            python scripts/pre_md_audit.py --team "$seed" --field data/field-recent.json --audit data/pokeprotocol-refresh.json
+          done
+
+  build_and_battle:
+    needs: tests
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+       github.event.issue.user.login == github.repository_owner &&
+       startsWith(github.event.issue.title, 'POKEPROTOCOL SCRATCH MC'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned M-C Champions Lab simulator and calculator
+        run: |
+          git clone https://github.com/joshuamatalon/champions-lab.git champions-lab
+          git -C champions-lab checkout 09d59984631dd2a45fb21700970c65ee24cf7d0f
+          cd champions-lab
+          npm ci --no-audit --no-fund
+          git clone https://github.com/smogon/damage-calc.git vendor/damage-calc
+          git -C vendor/damage-calc checkout e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d
+          npm install --prefix vendor/damage-calc --ignore-scripts --no-audit --no-fund
+          npm run vendor
+          cd ..
+          test -s data/field-recent.json || exit 1
+          cp data/field-recent.json champions-lab/data/field.json
+      - name: Fixed weather-aware preview, complete validation of each starting six
+        run: |
+          python scripts/install_weather_preview.py --manifest reports/evolution/weather-preview-policy.json
+          for seed in teams/scratch-mc-*.txt; do
+            python scripts/pre_md_audit.py --team "$seed" --field data/field-recent.json --audit data/pokeprotocol-refresh.json
+            (cd champions-lab && node src/cli/lab.ts validate "../$seed") | python -c 'import json,sys; v=json.load(sys.stdin); assert v.get("ok") is True,v; print("Showdown M-C validation: PASS")'
+          done
+      - name: Harvest tournament donor sets independently of previous Poképrotocol team
+        run: python scripts/build_evolution_donors.py --seed teams/scratch-mc-a-semiroom.txt
+      - name: Evolve from THREE scratch teams, with an 80 percent ACTUAL Mega use floor
+        run: |
+          python scripts/evolve.py \
+            --team teams/scratch-mc-a-semiroom.txt \
+            --incumbent teams/scratch-mc-b-counterpunch.txt \
+            --incumbent teams/scratch-mc-c-electric-shield.txt \
+            --donors data/evolution-donors.json \
+            --generations 3 --population 8 --field-games 40 \
+            --promotion-games 160 --holdout-games 200 \
+            --seed golisopod-scratch-final-mc \
+            --require-weather-preview \
+            --only-mega-golisopod \
+            --exclude-species Salamence \
+            --minimum-mega-usage 0.80
+      - name: Freeze champion then fight previous roster and registered Sun winners
+        run: python scripts/scratch_mc_benchmark.py
+      - name: Upload full audit and Showdown winner
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scratch-mc-final-${{ github.run_id }}
+          path: |
+            reports/evolution/
+            reports/scratch-mc-final/
+            data/evolution-donors.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Post final exam result to triggering Issue
+        if: always() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -s reports/scratch-mc-final/summary.md ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file reports/scratch-mc-final/summary.md
+          elif [ -s reports/evolution/summary.md ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file reports/evolution/summary.md
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "Scratch M-C exam did not finish. See logs: $RUN_URL"
+          fi

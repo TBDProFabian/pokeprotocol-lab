@@ -210,6 +210,30 @@ def checked_rate(result: dict[str, Any], key: str, expected: int) -> dict[str, A
     return w
 
 
+
+def read_mega_usage(result: dict[str, Any], *, required: bool = False) -> dict[str, float | None]:
+    """Extract actual Golisopod mega activation, not just presence in selected four.
+
+    Fail closed when enforcing a floor: missing telemetry must never count as
+    0% or 100% by accident. This field is from Champions Lab simulated battles.
+    """
+    side = result.get("side", result.get("a", {}))
+    if not isinstance(side, dict):
+        side = {}
+    value = side.get("megaEvolvedIn")
+    matches = [x.get("brought") for x in side.get("bringRate", [])
+               if isinstance(x, dict) and x.get("species") == "Golisopod"]
+    bring = matches[0] if matches else None
+    def parse_percent(x: object, field: str) -> float | None:
+        if not isinstance(x, (float, int)) or isinstance(x, bool) or not 0 <= x <= 1:
+            if required:
+                raise RuntimeError("Missing/invalid simulator mega telemetry: " + field)
+            return None
+        return float(x)
+    return {"mega_evolved_in": parse_percent(value, "megaEvolvedIn"),
+            "golisopod_brought": parse_percent(bring, "bringRate[Golisopod]")}
+
+
 @dataclass
 class Individual:
     team: tuple[SetBlock, ...]
@@ -240,6 +264,7 @@ def run_experiment(args: argparse.Namespace) -> None:
                 "field_games": args.field_games, "evolved_games": args.evolved_games,
                 "holdout_games": args.holdout_games, "engine_commit": ENGINE_SHA,
                 "format": "gen9championsvgc2026regmc",
+                "minimum_mega_usage": getattr(args, "minimum_mega_usage", 0.0),
                 "status": "running", "tournament_source": str(args.donors),
                 "field_source": "data/field-recent.json (required; copied into engine by workflow)",
                 "note": "These are bot-versus-bot simulation rates, not real-player performance."}
@@ -384,12 +409,18 @@ def run_experiment(args: argparse.Namespace) -> None:
             r = run_cli("field", materialize(x.team), "--n", args.promotion_games,
                         "--player", "heuristic", "--seed", f"{args.seed}|PROMOTION-2026")
             w = checked_rate(r, "winRate", args.promotion_games)
+            stats = read_mega_usage(r, required=bool(getattr(args, "minimum_mega_usage", 0.0)))
             promotion.append({"id": x.id, "rate": w["rate"], "wins": w.get("wins"),
                               "losses": w.get("losses"), "ties": w.get("ties"),
                               "n": w["n"], "ci95": w.get("ci95"),
-                              "species": [p.species for p in x.team]})
+                              **stats, "species": [p.species for p in x.team]})
         promotion.sort(key=lambda d: (-d["rate"], d["id"]))
-        winner = shortlisted[promotion[0]["id"]]
+        threshold = getattr(args, "minimum_mega_usage", 0.0)
+        eligible_promotion = [row for row in promotion
+                              if threshold <= 0 or row["mega_evolved_in"] >= threshold]
+        if not eligible_promotion:
+            raise RuntimeError("No candidate reached the predeclared actual Mega Golisopod activation floor")
+        winner = shortlisted[eligible_promotion[0]["id"]]
         (OUT / "promotion.json").write_text(json.dumps(promotion, indent=2), encoding="utf-8")
         # Independent holdout seed. Winner is now frozen and cannot be changed
         # using any result from the holdout. Holdout comparisons are diagnostic.
@@ -398,9 +429,10 @@ def run_experiment(args: argparse.Namespace) -> None:
             r = run_cli("field", materialize(x.team), "--n", args.holdout_games,
                         "--player", "heuristic", "--seed", f"{args.seed}|HOLDOUT-2026")
             w = checked_rate(r, "winRate", args.holdout_games)
+            usage = read_mega_usage(r, required=bool(getattr(args, "minimum_mega_usage", 0.0)))
             validation.append({"id": x.id, "rate": w["rate"], "wins": w.get("wins"), "losses": w.get("losses"),
                                "ties": w.get("ties"), "n": w["n"], "ci95": w.get("ci95"),
-                               "species": [p.species for p in x.team]})
+                               **usage, "species": [p.species for p in x.team]})
         validation.sort(key=lambda d: d["rate"], reverse=True)
         winner_result = next(v for v in validation if v["id"] == winner.id)
         manifest["selected_team_strategy_advisories"] = synergy_warnings(winner.team)
@@ -468,6 +500,8 @@ def get_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--incumbent", type=Path, action="append", default=[], help="Previous legal champion to challenge baseline and seed search")
     p.add_argument("--require-weather-preview", action="store_true", help="Refuse running with uncorrected team-preview charging math")
     p.add_argument("--only-mega-golisopod", action="store_true", help="Reject candidates with any Mega Stone besides Golisopite")
+    p.add_argument("--minimum-mega-usage", type=float, default=0.0,
+                   help="Predeclared minimum actual Mega Golisopod activation rate in promotion battles")
     p.add_argument("--exclude-species", action="append", default=[], help="Species never eligible on any candidate, e.g. Salamence")
     p.add_argument("--generations", type=int, default=3, choices=range(1, 11))
     p.add_argument("--population", type=int, default=8, choices=range(2, 25))
@@ -476,7 +510,10 @@ def get_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--promotion-games", type=int, default=160, choices=range(40, 501))
     p.add_argument("--holdout-games", type=int, default=200, choices=range(40, 501))
     p.add_argument("--seed", default="golisopod-evolve-v1")
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if not 0 <= args.minimum_mega_usage <= 1:
+        p.error("--minimum-mega-usage must be between 0 and 1")
+    return args
 
 
 if __name__ == "__main__":
