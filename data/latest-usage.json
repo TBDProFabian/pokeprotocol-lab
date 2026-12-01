@@ -1,95 +1,95 @@
 {
- "field": "176 events",
+ "field": "169 events",
  "usage": [
   {
    "species": "Sneasler",
-   "share": 0.3663,
-   "weightedShare": 0.3694,
-   "teams": 2917,
+   "share": 0.3767,
+   "weightedShare": 0.3801,
+   "teams": 2765,
    "megaShare": 0,
-   "winRate": 0.5025,
-   "games": 15605
+   "winRate": 0.5038,
+   "games": 14862
   },
   {
    "species": "Rillaboom",
-   "share": 0.3564,
-   "weightedShare": 0.3567,
-   "teams": 2838,
+   "share": 0.3672,
+   "weightedShare": 0.3667,
+   "teams": 2695,
    "megaShare": 0,
-   "winRate": 0.4994,
-   "games": 14918
+   "winRate": 0.4981,
+   "games": 14213
   },
   {
    "species": "Incineroar",
-   "share": 0.2913,
-   "weightedShare": 0.2924,
-   "teams": 2320,
+   "share": 0.2988,
+   "weightedShare": 0.2999,
+   "teams": 2193,
    "megaShare": 0,
-   "winRate": 0.499,
-   "games": 12184
+   "winRate": 0.4989,
+   "games": 11583
   },
   {
    "species": "Kingambit",
-   "share": 0.2843,
-   "weightedShare": 0.2958,
-   "teams": 2264,
+   "share": 0.2986,
+   "weightedShare": 0.3101,
+   "teams": 2192,
    "megaShare": 0,
-   "winRate": 0.5248,
-   "games": 12378
+   "winRate": 0.5237,
+   "games": 12022
   },
   {
    "species": "Garchomp",
-   "share": 0.2843,
-   "weightedShare": 0.2831,
-   "teams": 2264,
-   "megaShare": 0.3472,
-   "winRate": 0.4939,
-   "games": 12023
+   "share": 0.2881,
+   "weightedShare": 0.2863,
+   "teams": 2115,
+   "megaShare": 0.3305,
+   "winRate": 0.494,
+   "games": 11304
   },
   {
    "species": "Raichu",
-   "share": 0.241,
-   "weightedShare": 0.2428,
-   "teams": 1919,
-   "megaShare": 0.9844,
-   "winRate": 0.5037,
-   "games": 10164
+   "share": 0.2437,
+   "weightedShare": 0.2463,
+   "teams": 1789,
+   "megaShare": 0.9832,
+   "winRate": 0.5054,
+   "games": 9526
   },
   {
    "species": "Charizard",
-   "share": 0.2213,
-   "weightedShare": 0.2257,
-   "teams": 1762,
-   "megaShare": 0.9983,
-   "winRate": 0.5132,
-   "games": 9516
+   "share": 0.2296,
+   "weightedShare": 0.2339,
+   "teams": 1685,
+   "megaShare": 0.9982,
+   "winRate": 0.5136,
+   "games": 9181
   },
   {
    "species": "Basculegion",
-   "share": 0.19,
-   "weightedShare": 0.1941,
-   "teams": 1513,
+   "share": 0.1988,
+   "weightedShare": 0.2027,
+   "teams": 1459,
    "megaShare": 0,
-   "winRate": 0.5131,
-   "games": 8207
-  },
-  {
-   "species": "Gholdengo",
-   "share": 0.1518,
-   "weightedShare": 0.1529,
-   "teams": 1209,
-   "megaShare": 0,
-   "winRate": 0.5022,
-   "games": 6510
+   "winRate": 0.5129,
+   "games": 7977
   },
   {
    "species": "Whimsicott",
-   "share": 0.1494,
-   "weightedShare": 0.1503,
-   "teams": 1190,
+   "share": 0.1563,
+   "weightedShare": 0.1572,
+   "teams": 1147,
    "megaShare": 0,
-   "winRate": 0.5003,
-   "games": 6267
+   "winRate": 0.5017,
+   "games": 6082
+  },
+  {
+   "species": "Gholdengo",
+   "share": 0.1548,
+   "weightedShare": 0.1558,
+   "teams": 1136,
+   "megaShare": 0,
+   "winRate": 0.5024,
+   "games": 6136
   }
  ]
 }

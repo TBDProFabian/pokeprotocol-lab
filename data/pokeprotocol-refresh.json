@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-11-28T19:27:15.350Z",
+  "startedAt": "2026-12-01T00:04:58.032Z",
   "source": "https://play.limitlesstcg.com/api",
   "format": "gen9championsvgc2026regmc",
   "recentDays": 35,
   "minPlayers": 24,
-  "baselineEvents": 344,
-  "baselineTeams": 10375,
+  "baselineEvents": 371,
+  "baselineTeams": 11704,
   "attemptedEvents": 160,
   "acceptedEvents": 159,
-  "acceptedTeams": 6983,
-  "rejectedTeams": 388,
+  "acceptedTeams": 6886,
+  "rejectedTeams": 389,
   "skippedEvents": [
     {
       "event": "6aee41fee99f3235a75e2751",
@@ -20,21 +20,77 @@
   "notes": [],
   "listedEvents": 800,
   "eligibleListed": 160,
-  "refreshedAt": "2026-11-28T19:32:34.324Z",
-  "latestTournamentDate": "2026-11-28",
+  "refreshedAt": "2026-12-01T00:10:17.163Z",
+  "latestTournamentDate": "2026-11-30",
   "allCounts": {
-    "teams": 11704,
-    "mcTeams": 9117,
+    "teams": 12061,
+    "mcTeams": 9474,
     "mbTeams": 2587,
-    "events": 371
+    "events": 381
   },
   "recentCounts": {
-    "teams": 7963,
-    "mcTeams": 7963,
+    "teams": 7340,
+    "mcTeams": 7340,
     "mbTeams": 0,
-    "events": 176
+    "events": 169
   },
   "newestEvents": [
+    {
+      "name": "Sketch Academy Sunday Regulation M-C Tournament",
+      "date": "2026-11-30",
+      "teams": 45,
+      "players": 53,
+      "url": "https://play.limitlesstcg.com/tournament/6af17730c931f53978d9707c/standings"
+    },
+    {
+      "name": "League Challenge -  Zatu Card Shop",
+      "date": "2026-11-29",
+      "teams": 27,
+      "players": 32,
+      "url": "https://play.limitlesstcg.com/tournament/6b0c814de0b5cca158bc04b0/standings"
+    },
+    {
+      "name": "⛩️Chadweezy95 VGC | Best Charizard User Tourney!⛩️",
+      "date": "2026-11-29",
+      "teams": 21,
+      "players": 24,
+      "url": "https://play.limitlesstcg.com/tournament/6b0a4d9ae0b5cca158bbf4aa/standings"
+    },
+    {
+      "name": "Xperience Play-Monthly Champions $500 Tournament#1",
+      "date": "2026-11-29",
+      "teams": 40,
+      "players": 43,
+      "url": "https://play.limitlesstcg.com/tournament/6ad589528a8383117e3eefe7/standings"
+    },
+    {
+      "name": "✨👑 King's Gambit #13 | Reg M-C 👑✨",
+      "date": "2026-11-29",
+      "teams": 33,
+      "players": 34,
+      "url": "https://play.limitlesstcg.com/tournament/6b05dd14ada8eea1c94d1d4a/standings"
+    },
+    {
+      "name": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+      "date": "2026-11-29",
+      "teams": 54,
+      "players": 60,
+      "url": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec/standings"
+    },
+    {
+      "name": "DMV Open #3",
+      "date": "2026-11-29",
+      "teams": 29,
+      "players": 30,
+      "url": "https://play.limitlesstcg.com/tournament/6afe63f72b9e244e6cee53a1/standings"
+    },
+    {
+      "name": "Thavorian Trials 14",
+      "date": "2026-11-28",
+      "teams": 28,
+      "players": 38,
+      "url": "https://play.limitlesstcg.com/tournament/6b04dc13ada8eea1c94d17af/standings"
+    },
     {
       "name": "ACE Cup S2: Revival Blessing! 1st place: HEATRAN",
       "date": "2026-11-28",
@@ -62,62 +118,6 @@
       "teams": 47,
       "players": 54,
       "url": "https://play.limitlesstcg.com/tournament/6af0ac12c931f53978d967ec/standings"
-    },
-    {
-      "name": "𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐂 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟕",
-      "date": "2026-11-26",
-      "teams": 49,
-      "players": 56,
-      "url": "https://play.limitlesstcg.com/tournament/6b061d1cada8eea1c94d2050/standings"
-    },
-    {
-      "name": "London Corviknights VGC Weekly Tour 23!",
-      "date": "2026-11-26",
-      "teams": 44,
-      "players": 49,
-      "url": "https://play.limitlesstcg.com/tournament/6ad74367115c12b73a5a83b3/standings"
-    },
-    {
-      "name": "Tenki's Cart Weekly #128 - Reg M-C",
-      "date": "2026-11-26",
-      "teams": 41,
-      "players": 52,
-      "url": "https://play.limitlesstcg.com/tournament/6b007216ada8eea1c94cebc1/standings"
-    },
-    {
-      "name": "Off Meta Fight Club #12",
-      "date": "2026-11-26",
-      "teams": 49,
-      "players": 58,
-      "url": "https://play.limitlesstcg.com/tournament/6affb0bd9c256f7bbd24067e/standings"
-    },
-    {
-      "name": "🍋Sitrus-Series🍋|Champions-MC|#84",
-      "date": "2026-11-25",
-      "teams": 78,
-      "players": 89,
-      "url": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07/standings"
-    },
-    {
-      "name": "Alpensee Tour (Reg M-C) #85",
-      "date": "2026-11-25",
-      "teams": 121,
-      "players": 128,
-      "url": "https://play.limitlesstcg.com/tournament/6ad8f15d115c12b73a5a907e/standings"
-    },
-    {
-      "name": "ValkrixVGC Rising Champions League #11",
-      "date": "2026-11-25",
-      "teams": 48,
-      "players": 53,
-      "url": "https://play.limitlesstcg.com/tournament/6af1f16be99f3235a75e4c96/standings"
-    },
-    {
-      "name": "HeroicTitan’s VGC Battle Arena",
-      "date": "2026-11-25",
-      "teams": 28,
-      "players": 31,
-      "url": "https://play.limitlesstcg.com/tournament/6b03b20ae0b5cca158bbb8d5/standings"
     }
   ]
 }
