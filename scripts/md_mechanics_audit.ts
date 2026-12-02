@@ -181,12 +181,15 @@ if(mode==='regression'){
   let invalidChoices=0,turncaps=0,games=0;
   const commander=field.teams.find(x=>x.id==='commander').sets;
   let commanderActivations=0;
+  const battleDetails=[];
   for(let i=0;i<12;i++){
     const swap=i%2===1,a=seeds[i%3],b=commander;
     const x=playBattle({p1:swap?b:a,p2:swap?a:b,players:[new HeuristicPlayer(dex,{seed:i}),new HeuristicPlayer(dex,{seed:i+12})],seed:'md-policy-'+i,keepLog:true});
-    games++;invalidChoices+=x.p1.stats.invalid+x.p2.stats.invalid;turncaps+=Number(x.endedBy==='turncap');commanderActivations+=Number(x.log?.some(l=>l.includes('-activate')&&l.includes('Commander')));
+    games++;invalidChoices+=x.p1.stats.invalid+x.p2.stats.invalid;turncaps+=Number(x.endedBy==='turncap');const activation=Boolean(x.log?.some(l=>l.includes('-activate')&&l.includes('Commander')));commanderActivations+=Number(activation);
+    battleDetails.push({seed:x.seed,commanderSide:swap?'p1':'p2',activation,endedBy:x.endedBy,turns:x.turns,p1:x.p1,p2:x.p2,log:(!activation||x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid>0)?x.log:undefined});
   }
   const passed=invalidChoices===0&&turncaps===0&&commanderActivations>=6;
-  save(mode,{passed,games,invalidChoices,turncaps,commanderActivations});
+  save(mode,{passed,games,invalidChoices,turncaps,commanderActivations,battleDetails});
+  console.log(JSON.stringify({passed,games,invalidChoices,turncaps,commanderActivations,battles:battleDetails.map(({log,...x})=>x)}));
   if(!passed)process.exitCode=1;
 }else throw Error('unknown probe mode');

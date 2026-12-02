@@ -57,6 +57,7 @@ jobs:
           cp data/md/dex.json champions-lab/data/dex.json
           rm -f champions-lab/data/field.json
           python scripts/install_weather_preview.py --manifest reports/md/weather-preview.json
+          python scripts/md_patch_policy.py champions-lab
           cp scripts/md_native_audit.ts champions-lab/scripts/md_native_audit.ts
           cp scripts/md_coevolve.ts champions-lab/scripts/md_coevolve.ts
           cp scripts/md_mechanics_audit.ts champions-lab/scripts/md_mechanics_audit.ts
@@ -97,7 +98,7 @@ jobs:
           (p/"policy-gate.json").write_text(json.dumps({"passed":ok,"scope":"sampled damage-roll agreement, not full policy certification","runs":[{"compared":x["compared"],"exactRate":x["exactRate"],"within1":x["within1"]} for x in a]},indent=2))
           if not ok: raise SystemExit("Damage oracle below gate; optimizer not run")
           PY
-          (cd champions-lab && node scripts/md_mechanics_audit.ts policy)
+          (cd champions-lab && LAB_LOG_INVALID=1 node scripts/md_mechanics_audit.ts policy)
           python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md battle
           python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
       - name: Gate 6 - two-generation synthetic coevolution pilot
