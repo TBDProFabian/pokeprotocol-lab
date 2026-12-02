@@ -1,0 +1,115 @@
+{
+  "regulation": "M-D",
+  "asOf": "2026-12-02",
+  "scope": "opening-day hypotheses, no observed M-D tournament data used as training labels",
+  "engineCertified": false,
+  "excludesSpecies": [
+    "Golisopod"
+  ],
+  "forcedMega": null,
+  "syntheticTestingWeights": [
+    {
+      "archetype": "carryover balance",
+      "weight": 0.2
+    },
+    {
+      "archetype": "choice offense",
+      "weight": 0.2
+    },
+    {
+      "archetype": "commander",
+      "weight": 0.15
+    },
+    {
+      "archetype": "assault vest balance",
+      "weight": 0.15
+    },
+    {
+      "archetype": "weather",
+      "weight": 0.15
+    },
+    {
+      "archetype": "fairy counter-meta",
+      "weight": 0.1
+    },
+    {
+      "archetype": "experimental",
+      "weight": 0.05
+    }
+  ],
+  "predictions": [
+    {
+      "metric": "Archaludon usage delta vs last M-C",
+      "threshold": "positive",
+      "rationale": "Assault Vest and Stamina"
+    },
+    {
+      "metric": "Rillaboom top 10 usage",
+      "threshold": true
+    },
+    {
+      "metric": "Sneasler top 10 usage",
+      "threshold": true
+    },
+    {
+      "metric": "Heatran total usage rank (any held item)",
+      "threshold": "top 20"
+    },
+    {
+      "metric": "Regidrago usage rank",
+      "threshold": "top 30"
+    },
+    {
+      "metric": "Dondozo usage vs top cut share",
+      "threshold": "top cut share <= usage share",
+      "rationale": "prevalent Haze, grass coverage, Mirror Herb and Unaware counterplay"
+    },
+    {
+      "metric": "Haze user usage",
+      "threshold": "positive change vs M-C among legal carryovers"
+    },
+    {
+      "metric": "AV, Choice Band or Choice Specs on a registered team",
+      "threshold": ">=50% of teams"
+    }
+  ],
+  "auditPlan": {
+    "windows": [
+      7,
+      14,
+      30
+    ],
+    "minimumTeams": 100,
+    "minimumEvents": 3,
+    "group": "species per registered team, variants combined; top-cut share separately",
+    "note": "Track official events and online tournaments separately; missing samples are unresolved, never zero. Preserve baseline and original predictions."
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "path": "teams/md-genesis-a.txt",
+      "archetype": "adaptive balance",
+      "mega": "Latias"
+    },
+    {
+      "id": "B",
+      "path": "teams/md-genesis-b.txt",
+      "archetype": "offensive balance",
+      "mega": "Garchomp Z"
+    },
+    {
+      "id": "C",
+      "path": "teams/md-genesis-c.txt",
+      "archetype": "anti-meta control",
+      "mega": "Meganium"
+    }
+  ],
+  "manualLeadCandidate": "A",
+  "selectionStatus": "human theorycraft prior, not engine-ranked",
+  "sources": [
+    "https://github.com/smogon/pokemon-showdown/tree/fa76963dc18f29769c412915476caec2864aff5a/data/mods/champions",
+    "https://www.pokemon-zone.com/champions/regulations/m-d/",
+    "https://pokesynergy.app/",
+    "https://metagross.net/"
+  ]
+}
