@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "regulation": "M-D",
+  "format": "gen9championsvgc2026regmd",
+  "release": "data/md/release-delta.json",
+  "dex": "data/md/dex.json",
+  "dexValidation": "data/md/dex-validation.json",
+  "seedField": "data/md/synthetic-seeds.json",
+  "engine": {
+    "lab": "09d59984631dd2a45fb21700970c65ee24cf7d0f",
+    "showdown": "fa76963dc18f29769c412915476caec2864aff5a",
+    "calc": "a47b552c30c132c692c57e848691ffebaf17639b"
+  },
+  "required": [
+    "database",
+    "compile",
+    "regression",
+    "changes",
+    "battle"
+  ],
+  "scope": "migration certification for synthetic pilot only; not real-world win-rate certification",
+  "requirements": {
+    "minimumExactRate": 0.99,
+    "minimumWithinOneRate": 0.995,
+    "minimumComparisonsPerSeed": 800,
+    "minimumPolicyGames": 12
+  },
+  "policy": "No historical field substitution; every release item, move, ability, and balance change requires an explicit behavior-test record before optimization. A data-only check is not behavior certification."
+}

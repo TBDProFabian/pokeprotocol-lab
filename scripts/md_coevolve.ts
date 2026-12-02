@@ -10,6 +10,8 @@ import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
 const root='../reports/md';
 const gate=JSON.parse(fs.readFileSync(root+'/policy-gate.json','utf8'));
 assert(gate.passed,'refuse ranking without policy gate');
+const certification=JSON.parse(fs.readFileSync(root+'/migration-certification.json','utf8'));
+assert(certification.passed && certification.format===FORMAT_ID,'refuse ranking without all migration gates');
 const data=JSON.parse(fs.readFileSync('../data/md/synthetic-seeds.json','utf8'));
 const fixed=data.teams.filter(t=>!t.holdout),holdout=data.teams.filter(t=>t.holdout);
 const genesis=['a','b','c'].map(id=>({id:'genesis-'+id,archetype:'candidate',sets:importTeam(fs.readFileSync('../teams/md-genesis-'+id+'.txt','utf8'))}));
