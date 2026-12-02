@@ -159,10 +159,17 @@ if(mode==='regression'){
     assert.equal(results[0],true);assert(calls.some(([n,d])=>n===c.accuracy.new&&d===100));
     if(c.flinchChance){
       assert.equal(m.secondary.chance,c.flinchChance.new);
-      const y=battle(set('Aerodactyl','Pressure','',['Rock Slide']),set('Snorlax','Immunity','',['Tackle']),filler(),set('Snorlax','Immunity','',['Tackle']));
-      const chances=[];y.b.randomChance=(n,d)=>{chances.push([n,d]);return true;};
-      y.b.choose('p1','move 1, move 1');y.b.choose('p2','move 1 1, move 1 1');
-      assert(chances.some(([n,d])=>n===20&&d===100),'20% secondary roll not exercised');assert(y.b.log.some(l=>l.includes('|cant|')&&l.includes('|flinch')),'no actual flinch');
+      // Showdown secondaries use random(100), not randomChance(20,100).
+      // Test both sides of the exact cutoff through complete battle turns.
+      for(const roll of [19,20]){
+        const y=battle(set('Aerodactyl','Pressure','',['Rock Slide']),set('Snorlax','Immunity','',['Tackle']),filler(),set('Snorlax','Immunity','',['Tackle']));
+        const rolls=[];const random=y.b.random.bind(y.b);
+        y.b.randomChance=(n,d)=>n===95&&d===100;
+        y.b.random=(...args)=>{if(args.length===1&&args[0]===100){rolls.push(roll);return roll;}return random(...args);};
+        y.b.choose('p1','move 1, move 1');y.b.choose('p2','move 1 1, move 1 1');
+        assert(rolls.length>=2,'secondary rolls not exercised for both targets');
+        assert.equal(y.b.log.filter(l=>l.includes('|cant|')&&l.includes('|flinch')).length,roll===19?2:0,'incorrect flinch boundary at '+roll);
+      }
     }
   });
 
