@@ -2,6 +2,14 @@
 
 A phone-friendly cloud runner for **Pokémon Champions Regulation M-C** simulations using the open-source [Champions Lab](https://github.com/joshuamatalon/champions-lab) simulator.
 
+## Regulation M-D (December 2, 2026)
+
+- [Launch data / source-pinned release delta](data/md/release-delta.json): all 24 new roster entries, four Mega species, separate Tatsugiri forms, eight new held items plus four Mega Stones, newly available moves and abilities, stat data, and balance changes. Raw learnset entries are not a substitute for validator-certified learnsets.
+- [Build Regulation M-D dex](.github/workflows/build-md-dex.yml): rebuilds the entire dex (including all previously legal Pokémon) using the pinned December 2 Showdown Champions mod and validates the output against the release delta. Publishes only passing exports under `data/md/`.
+- `data/md/dex-validation.json`, when present, attests to the dex export only. It does **not** certify the battle simulator, damage calculator, optimizer, or an M-D tournament field.
+- M-D tournament data must be imported separately, with an explicit M-D format and regulation boundary. The M-C archive and its simulation outcomes remain historical. Do not run M-D using the legacy M-C workflows.
+- Until the new simulator and M-D opponent pool pass their own checks, the full evolution engine is intentionally not promoted to M-D.
+
 ## How to run
 
 Go to **Actions → Poképrotocol cloud simulation → Run workflow**, or ask ChatGPT to open an Issue titled `POKEPROTOCOL RUN` containing `battles=50`, `mode=both`, `player=heuristic`, and `seed=first-test`.
