@@ -61,7 +61,103 @@ if(mode==='regression'){
   probe('ability:Toxic Boost',()=>{const x=battle(set('Zangoose','Toxic Boost'),filler());const before=damage(x,'Facade');x.a.setStatus('tox');assert(damage(x,'Facade')>before*3);});
   probe('move:Dragon Energy',()=>{const x=battle(set('Regidrago',"Dragon's Maw"),filler());const full=damage(x,'Dragon Energy');x.a.hp=Math.floor(x.a.maxhp/2);assert(damage(x,'Dragon Energy')<full);});
   probe('move:Crush Grip',()=>{const x=battle(set('Regigigas','Slow Start'),filler());const full=damage(x,'Crush Grip');x.d.hp=Math.floor(x.d.maxhp/2);assert(damage(x,'Crush Grip')<full);});
-  for(const c of delta.moveChanges)probe('move:'+c.name,()=>{const m=sd.moves.get(c.name);assert.equal(m.accuracy,c.accuracy.new);if(c.flinchChance)assert.equal(m.secondary.chance,c.flinchChance.new);},'data');
+  // Use Showdown's real move pipeline in controlled positions; force hits and
+  // secondary effects, but keep critical hits disabled for reproducible fixtures.
+  function use(x,name,attacker=x.a,target=x.d){
+    const m=x.b.dex.getActiveMove(name);m.willCrit=false;
+    x.b.forceRandomChance=true;
+    return x.b.actions.useMove(m,attacker,{target});
+  }
+  probe('item:Weakness Policy',()=>{
+    const x=battle(set('Snorlax','Immunity'),set('Latias','Levitate','Weakness Policy'));
+    use(x,'Ice Punch');assert.equal(x.d.item,'');assert.equal(x.d.boosts.atk,2);assert.equal(x.d.boosts.spa,2);
+  });
+  probe('item:Mirror Herb',()=>{
+    const x=battle(set('Snorlax','Immunity','Mirror Herb'),set('Latias','Levitate'));
+    use(x,'Calm Mind',x.d,x.d);assert.equal(x.a.item,'');assert.equal(x.a.boosts.spa,1);assert.equal(x.a.boosts.spd,1);
+  });
+  probe('ability:Battle Bond',()=>{
+    const x=battle(set('Greninja-Bond','Battle Bond'),filler());
+    x.d.hp=1;use(x,'Water Gun');x.b.faintMessages();
+    assert.equal(x.a.boosts.atk,1);assert.equal(x.a.boosts.spa,1);assert.equal(x.a.boosts.spe,1);
+    x.b.singleEvent('SourceAfterFaint',x.a.getAbility(),x.a.abilityState,x.d,x.a,x.b.dex.moves.get('Water Gun'),1);assert.equal(x.a.boosts.spa,1);
+  });
+  probe('ability:Color Change',()=>{
+    const x=battle(set('Snorlax','Immunity'),set('Kecleon','Color Change'));
+    use(x,'Water Gun');assert(x.d.hasType('Water'));
+  });
+  probe('ability:Costar',()=>{
+    const x=battle(set('Flamigo','Costar'),filler());
+    x.ally.boosts.atk=2;x.ally.boosts.def=1;
+    x.b.singleEvent('Start',x.a.getAbility(),x.a.abilityState,x.a);
+    assert.equal(x.a.boosts.atk,2);assert.equal(x.a.boosts.def,1);
+  });
+  probe('ability:Download',()=>{
+    const x=battle(set('Porygon-Z','Download'),set('Regirock','Clear Body'),filler(),set('Regirock','Clear Body'));
+    assert.equal(x.a.boosts.spa,1);
+  });
+  probe('ability:Slow Start',()=>{
+    const x=battle(set('Regigigas','Slow Start'),filler());
+    const slow=x.a.getStat('spe');assert.equal(slow,Math.floor(x.a.storedStats.spe/2));
+    x.a.activeTurns=1;
+    for(let i=0;i<5;i++)x.b.singleEvent('Residual',x.a.getAbility(),x.a.abilityState,x.a);
+    assert.equal(x.a.getStat('spe'),x.a.storedStats.spe);
+  });
+  probe('ability:Storm Drain',()=>{
+    const x=battle(set('Snorlax','Immunity'),set('Tatsugiri','Storm Drain'));
+    const hp=x.d.hp;use(x,'Water Gun');assert.equal(x.d.hp,hp);assert.equal(x.d.boosts.spa,1);
+  });
+  probe('ability:Water Compaction',()=>{
+    const x=battle(set('Snorlax','Immunity'),set('Heatran','Flash Fire','Heatranite'));
+    assert(x.b.actions.runMegaEvo(x.d));use(x,'Water Gun');assert.equal(x.d.boosts.def,2);
+  });
+  probe('ability:Water Veil',()=>{
+    const x=battle(set('Dondozo','Water Veil'),filler());x.a.setStatus('brn');assert.equal(x.a.status,'');
+  });
+  probe('ability:Flash Fire',()=>{
+    const x=battle(set('Snorlax','Immunity'),set('Heatran','Flash Fire','Heatranite'));
+    const hp=x.d.hp;use(x,'Ember');assert.equal(x.d.hp,hp);assert(x.d.volatiles.flashfire);
+    assert(x.b.actions.runMegaEvo(x.d));assert(x.d.volatiles.flashfire);assert.equal(x.d.ability,'watercompaction');
+  });
+  probe('ability:Stalwart',()=>{
+    const x=battle(set('Archaludon','Stalwart'),filler());
+    x.d.addVolatile('substitute');const hp=x.d.hp;use(x,'Dragon Pulse');assert(x.d.hp<hp);assert(x.d.volatiles.substitute);
+    const m=x.b.dex.getActiveMove('Dragon Pulse');assert.equal(x.b.getTarget(x.a,m,x.a.getLocOf(x.foe),x.d),x.d);
+  });
+  probe('move:Conversion',()=>{
+    const x=battle(set('Porygon-Z','Adaptability','',['Thunderbolt','Conversion']),filler());
+    use(x,'Conversion',x.a,x.a);assert(x.a.hasType('Electric'));
+  });
+  probe('move:Conversion 2',()=>{
+    const x=battle(set('Porygon-Z','Adaptability'),filler());
+    x.d.lastMoveUsed=x.b.dex.getActiveMove('Flamethrower');
+    use(x,'Conversion 2');assert(x.b.dex.getEffectiveness('Fire',x.a)<0 || !x.a.runImmunity('Fire'));
+  });
+  probe('move:Doodle',()=>{
+    const x=battle(set('Grafaiai','Prankster'),set('Latias','Levitate'));
+    use(x,'Doodle');assert.equal(x.a.ability,'levitate');assert.equal(x.ally.ability,'levitate');
+  });
+  for(const [name,species,stat] of [['Mist Ball','Latias','spa'],['Luster Purge','Latios','spd']])probe('move:'+name,()=>{
+    const x=battle(set(species,'Levitate'),filler());use(x,name);assert.equal(x.d.boosts[stat],-1);assert.equal(sd.moves.get(name).secondary.chance,50);
+  });
+  for(const [name,species,ability] of [['Magma Storm','Heatran','Flash Fire'],['Thunder Cage','Regieleki','Transistor']])probe('move:'+name,()=>{
+    const x=battle(set(species,ability),filler());const hp=x.d.hp;use(x,name);assert(x.d.hp<hp);assert(x.d.volatiles.partiallytrapped);
+  });
+  probe('move:Order Up',()=>{
+    for(const [species,stat] of [['Tatsugiri','atk'],['Tatsugiri-Droopy','def'],['Tatsugiri-Stretchy','spe']]){
+      const x=battle(set('Dondozo','Unaware'),filler(),set(species,'Commander'));
+      assert.equal(x.a.boosts[stat],2);use(x,'Order Up');assert.equal(x.a.boosts[stat],3);
+    }
+  });
+  for(const c of delta.moveChanges)probe('move:'+c.name,()=>{
+    const m=sd.moves.get(c.name);assert.equal(m.accuracy,c.accuracy.new);
+    const x=battle(set('Snorlax','Immunity'),filler());
+    const calls=[];x.b.randomChance=(n,d)=>{calls.push([n,d]);return true;};
+    const move=x.b.dex.getActiveMove(c.name);const results=x.b.actions.hitStepAccuracy([x.d],x.a,move);
+    assert.equal(results[0],true);assert(calls.some(([n,d])=>n===c.accuracy.new&&d===100));
+    if(c.flinchChance){assert.equal(m.secondary.chance,c.flinchChance.new);use(x,c.name);assert(x.d.volatiles.flinch);}
+  });
+
   const expected=[...new Set([...delta.items.map(x=>'item:'+x.name),...delta.newMoves.map(n=>'move:'+n),...delta.moveChanges.map(x=>'move:'+x.name),...delta.newAbilities.map(n=>'ability:'+n),...delta.abilityChanges.map(x=>'ability:'+x.name)])];
   for(const id of expected)if(!cases.some(x=>x.id===id))cases.push({id,kind:'behavior',status:'pending',reason:'explicit deterministic probe not implemented'});
   save(mode,{cases,coverage:cases.filter(x=>x.status==='passed'&&x.kind==='behavior').length,required:expected.length});

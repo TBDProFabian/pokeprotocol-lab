@@ -10,6 +10,12 @@ A phone-friendly cloud runner for **Pokémon Champions Regulation M-C** simulati
 - M-D tournament data must be imported separately, with an explicit M-D format and regulation boundary. The M-C archive and its simulation outcomes remain historical. Do not run M-D using the legacy M-C workflows.
 - Until the new simulator and M-D opponent pool pass their own checks, the full evolution engine is intentionally not promoted to M-D.
 
+## Regulation migration certification (all future releases)
+
+The [migration contract](data/md/migration-contract.json) and [gate verifier](scripts/migration_gate.py) separate the regulation-specific release delta and synthetic field from a reusable, fail-closed stage sequence. A new contract must name the new format, pins, data and test inputs. A new regulation also needs explicit behavior probes for every release item, move and ability.
+
+The [M-D pilot workflow](.github/workflows/md-synthetic-pilot.yml) performs: (1) database integrity, (2) compilation, (3) inherited mechanics regression/native smoke, (4) every new or changed mechanic tested explicitly, (5) independent calculator damage-roll agreement and autonomous policy tests, (6) evolutionary simulation only with a passing migration certificate. Stage receipts bind to the contract, database, source scripts and team inputs. Missing tests, invalid choices, stale receipts and insufficient calculator agreement block ranking. All artifacts, including failures, are retained. Passing this gate is limited to the tested scope, not proof of full game parity or real tournament performance.
+
 ## How to run
 
 Go to **Actions → Poképrotocol cloud simulation → Run workflow**, or ask ChatGPT to open an Issue titled `POKEPROTOCOL RUN` containing `battles=50`, `mode=both`, `player=heuristic`, and `seed=first-test`.

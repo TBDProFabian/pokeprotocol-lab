@@ -8,7 +8,7 @@ def load(p): return json.loads(Path(p).read_text())
 def need(condition,message):
     if not condition: raise ValueError(message)
 def fingerprint(contract):
-    paths=[contract[k] for k in ("release","dex","dexValidation","seedField")]
+    paths=[contract[k] for k in ("release","dex","dexValidation","seedField")]+contract.get("codeInputs",[])
     payload={"contract":contract,"inputs":{p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}}
     return hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
 def save(path,data):
