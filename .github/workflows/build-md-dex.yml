@@ -7,6 +7,7 @@ on:
       - '.github/workflows/build-md-dex.yml'
       - 'scripts/validate_md_dex.py'
       - 'data/md/release-delta.json'
+      - 'teams/md-genesis-*.txt'
 permissions:
   contents: write
 concurrency:
@@ -46,6 +47,33 @@ jobs:
           git -C vendor/damage-calc checkout e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d
           npm install --prefix vendor/damage-calc --ignore-scripts --no-audit --no-fund
           npm run vendor
+      - name: Validate Genesis candidates directly with Showdown M-D
+        run: |
+          mkdir -p data/md
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {createRequire} from 'node:module';
+          const require = createRequire(import.meta.url);
+          const {Teams, TeamValidator} = require('./champions-lab/vendor/pokemon-showdown/dist/sim');
+          const format = 'gen9championsvgc2026regmd';
+          const validator = TeamValidator.get(format);
+          const results = [];
+          for (const id of ['a','b','c']) {
+            const path = 'teams/md-genesis-' + id + '.txt';
+            const team = Teams.import(fs.readFileSync(path,'utf8'));
+            if (!team || team.length !== 6) throw Error(path + ': invalid paste');
+            const errors = validator.validateTeam(team) || [];
+            for (const mon of team) {
+              const sp = Object.values(mon.evs || {});
+              if (sp.reduce((a,b)=>a+b,0)!==66 || sp.some(x=>x<0||x>32)) errors.push('Invalid stat points: '+mon.species);
+              if (mon.species.toLowerCase().includes('golisopod')) errors.push('Excluded species');
+            }
+            results.push({path,legal:errors.length===0,errors});
+          }
+          fs.writeFileSync('data/md/genesis-legality.json', JSON.stringify({format,results},null,2)+'\n');
+          console.log(JSON.stringify(results,null,2));
+          if (results.some(x=>!x.legal)) process.exitCode=1;
+          JS
       - name: Regenerate full Showdown-validator dex
         run: |
           cd champions-lab
@@ -65,7 +93,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/md/dex.json data/md/dex-rejected.json data/md/dex-validation.json
+          git add data/md/dex.json data/md/dex-rejected.json data/md/dex-validation.json data/md/genesis-legality.json
           git diff --cached --quiet && exit 0
           git commit -m 'Publish validated Regulation M-D full dex'
           git pull --rebase origin main

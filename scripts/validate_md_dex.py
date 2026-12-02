@@ -26,7 +26,18 @@ duplicates = []
 for record in dex["species"]:
     ident_key = record["id"]
     if ident_key in unique:
-        require(unique[ident_key] == record, "conflicting duplicate species " + ident_key)
+        existing = unique[ident_key]
+        if existing != record:
+            # Showdown Greninjite explicitly maps both Greninja and Greninja-Bond
+            # to Greninja-Mega. Keep canonical Mega data; base records retain
+            # their own learnsets and eligibility. Never generalize to other IDs.
+            require(ident_key == "greninjamega", "conflicting duplicate species " + ident_key)
+            require({existing.get("baseId"), record.get("baseId")} == {"greninja", "greninjabond"}, "unexpected Greninja parent mapping")
+            require({k:v for k,v in existing.items() if k not in ("baseId","learnset")} ==
+                    {k:v for k,v in record.items() if k not in ("baseId","learnset")}, "conflicting Mega Greninja mechanics")
+            require(existing.get("megaStone") == "greninjite", "wrong Greninja stone")
+            canonical = existing if existing["baseId"] == "greninja" else record
+            unique[ident_key] = {**canonical, "baseIds": ["greninja", "greninjabond"]}
         duplicates.append(ident_key)
     else:
         unique[ident_key] = record
@@ -66,7 +77,7 @@ require(len(species) > 390 and len(items) > 160 and len(moves) > 500, "unexpecte
 report = {"status":"passed","scope":"full M-D dex export and release-delta checks only",
           "format":delta["format"],"showdownCommit":delta["sources"]["showdownCommit"],
           "counts":dex["meta"]["counts"],"spiritombPsychUp": "psychup" in species.get("spiritomb",{}).get("learnset",[]),
-          "simulationCertified":False,"observedFieldTeams":0,"exactAliasDuplicatesCollapsed":duplicates}
+          "simulationCertified":False,"observedFieldTeams":0,"canonicalAliasDuplicatesCollapsed":duplicates}
 (root / "dex.json").write_text(json.dumps(dex, separators=(",", ":")) + "\n")
 (root / "dex-validation.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
