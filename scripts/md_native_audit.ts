@@ -24,7 +24,6 @@ for(const t of all){
   const v=validateTeam(t.sets);assert(v.ok,t.id+': '+v.problems.join('; '));
   assert.equal(t.sets.length,6);
   for(const s of t.sets){
-    assert(!s.species.toLowerCase().includes('golisopod'));
     assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);
     assert.deepEqual(statPointProblems(s.evs),[]);
   }

@@ -37,6 +37,7 @@
     "tests/test_migration_gate.py",
     "teams/md-genesis-a.txt",
     "teams/md-genesis-b.txt",
-    "teams/md-genesis-c.txt"
+    "teams/md-genesis-c.txt",
+    "data/md/search-policy.json"
   ]
 }

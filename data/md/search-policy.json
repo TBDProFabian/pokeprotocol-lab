@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "regulation": "M-D",
+  "effectiveDate": "2026-12-02",
+  "supersedes": "day-one-forecast.json excludesSpecies field (retained as historical record)",
+  "excludedSpecies": [],
+  "forcedSpecies": [],
+  "forcedMega": null,
+  "eligibility": "All validator-legal registered species and forms, all legal held items and Mega evolution routes, including Golisopod and Golisopod-Mega. No special preference for prior M-C teams or new favorites.",
+  "searchOrder": [
+    "certify mechanics and battle policy",
+    "limited synthetic engineering pilot",
+    "generate full-roster candidate inventory and run unbiased search",
+    "evaluate against held-out and observed M-D data"
+  ],
+  "coverageRequirement": "Before calling a search unrestricted, report coverage of every legal registered species/form and Mega route, distinguishing eligibility from actually sampled candidates. Explain any missed variants; do not substitute seeded-pool outcomes for full-roster results.",
+  "historicalForecast": "Preserve original opening-day hypotheses without retroactive editing."
+}

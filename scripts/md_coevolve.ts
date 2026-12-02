@@ -24,10 +24,10 @@ const pool=[...fixed,...genesis].flatMap(t=>t.sets);
 const seen=new Set([...fixed,...genesis,...holdout].map(t=>signature(t.sets)));
 const isMega=s=>!!sd.items.get(s.item).megaStone;
 function legal(sets){
-  if(sets.length!==6||sets.some(s=>s.species.toLowerCase().includes('golisopod')))return false;
+  if(sets.length!==6)return false;
   if(new Set(sets.map(s=>sd.species.get(s.species).baseSpecies)).size!==6)return false;
   if(new Set(sets.map(s=>s.item)).size!==6)return false;
-  if(sets.filter(isMega).length>1)return false;
+  // Multiple distinct Mega Stones may be registered; the battle engine enforces one evolution per battle.
   if(sets.some(s=>s.moves.length!==4||Object.values(s.evs).reduce((a,b)=>a+b,0)!==66||Object.values(s.evs).some(v=>v<0||v>32)))return false;
   return validateTeam(sets).ok;
 }
@@ -108,4 +108,4 @@ const winner=finalists.find(t=>t.id===promotion[0].id);
 fs.writeFileSync(root+'/selected.json',JSON.stringify(winner,null,2));
 fs.writeFileSync(root+'/selected.txt',exportTeam(winner.sets));
 const test=await matches([winner],holdout,40,'holdout',false);
-fs.writeFileSync(root+'/pilot-summary.json',JSON.stringify({scope:'synthetic experimental pilot, not real-world win rate',format:FORMAT_ID,pins:PINS,battles,selected:winner.id,holdout:test,selection:promotion,records,limitations:['small sample','synthetic seed sets only','heuristic policy; Commander behavior requires separate certification','holdouts not tournament data']},null,2));
+fs.writeFileSync(root+'/pilot-summary.json',JSON.stringify({scope:'synthetic experimental pilot, not real-world win rate',format:FORMAT_ID,pins:PINS,battles,selected:winner.id,holdout:test,selection:promotion,records,limitations:['small sample','limited engineering pilot: synthetic seed sets only; not full-roster search','heuristic policy; Commander behavior requires separate certification','holdouts not tournament data']},null,2));

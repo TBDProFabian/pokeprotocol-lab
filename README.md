@@ -10,6 +10,10 @@ A phone-friendly cloud runner for **Pokémon Champions Regulation M-C** simulati
 - M-D tournament data must be imported separately, with an explicit M-D format and regulation boundary. The M-C archive and its simulation outcomes remain historical. Do not run M-D using the legacy M-C workflows.
 - Until the new simulator and M-D opponent pool pass their own checks, the full evolution engine is intentionally not promoted to M-D.
 
+## Unrestricted search policy (December 2, 2026)
+
+[Search policy](data/md/search-policy.json): every regulation-legal Pokémon, including Golisopod and its Mega, is eligible. No forced species or Mega. The initial seeded engineering pilot is not a full-roster search. Finish certification before evaluating unrestricted candidates, and measure roster and Mega-route coverage before calling a result unrestricted. The original opening-day forecast is preserved as a historical snapshot, not an active exclusion rule.
+
 ## Regulation migration certification (all future releases)
 
 The [migration contract](data/md/migration-contract.json) and [gate verifier](scripts/migration_gate.py) separate the regulation-specific release delta and synthetic field from a reusable, fail-closed stage sequence. A new contract must name the new format, pins, data and test inputs. A new regulation also needs explicit behavior probes for every release item, move and ability.
