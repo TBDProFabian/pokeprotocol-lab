@@ -19,6 +19,24 @@ def ident(name):
     return "".join(c for c in name.lower() if c.isascii() and c.isalnum())
 require(dex["meta"]["format"] == delta["format"], "wrong format")
 require(dex["meta"]["pins"]["showdown"]["commit"] == delta["sources"]["showdownCommit"], "wrong engine pin")
+# The exporter can emit identical canonical records for aliases. Only collapse exact
+# duplicates; any different definition for an ID remains a hard failure.
+unique = {}
+duplicates = []
+for record in dex["species"]:
+    ident_key = record["id"]
+    if ident_key in unique:
+        require(unique[ident_key] == record, "conflicting duplicate species " + ident_key)
+        duplicates.append(ident_key)
+    else:
+        unique[ident_key] = record
+dex["species"] = list(unique.values())
+dex["meta"]["counts"].update(
+    species=len(unique),
+    baseSpecies=sum(not x.get("isMega") and not x.get("battleOnly") for x in unique.values()),
+    megas=sum(bool(x.get("isMega")) for x in unique.values()),
+    battleOnly=sum(bool(x.get("battleOnly")) for x in unique.values()),
+)
 species, moves, items, abilities = [by_id(k) for k in ("species", "moves", "items", "abilities")]
 for entry in delta["species"]:
     require(entry["id"] in species, "missing species " + entry["id"])
@@ -48,6 +66,7 @@ require(len(species) > 390 and len(items) > 160 and len(moves) > 500, "unexpecte
 report = {"status":"passed","scope":"full M-D dex export and release-delta checks only",
           "format":delta["format"],"showdownCommit":delta["sources"]["showdownCommit"],
           "counts":dex["meta"]["counts"],"spiritombPsychUp": "psychup" in species.get("spiritomb",{}).get("learnset",[]),
-          "simulationCertified":False,"observedFieldTeams":0}
+          "simulationCertified":False,"observedFieldTeams":0,"exactAliasDuplicatesCollapsed":duplicates}
+(root / "dex.json").write_text(json.dumps(dex, separators=(",", ":")) + "\n")
 (root / "dex-validation.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
