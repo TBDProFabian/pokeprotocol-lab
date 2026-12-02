@@ -56,7 +56,7 @@ let battles=0;const records=[];
 async function matches(candidates,opponents,n,phase,weighted){
   const jobs=[],pairs=[];
   for(const a of candidates)for(const b of opponents){
-    if(a.id===b.id)continue;
+    if(!weighted && a.id===b.id)continue;
     const start=jobs.length;
     for(let i=0;i<n;i++){
       const swap=i%2===1;
@@ -86,13 +86,13 @@ async function matches(candidates,opponents,n,phase,weighted){
   records.push({phase,ranking});fs.writeFileSync(root+'/pilot-progress.json',JSON.stringify({battles,records},null,2));
   return ranking;
 }
-// All seven archetypes retained every generation; peer pressure supplements, never replaces, fixed tests.
+// All seven fixed archetypes retained every generation; mirror matches keep the training field identical.
 let population=[...genesis,...fixed];
 assert(population.every(t=>legal(t.sets)));
 let elites=[];
 for(let gen=0;gen<2;gen++){
   const fixedRank=await matches(population,fixed,8,'g'+gen+'-fixed',true);
-  // Fixed field comparisons skip self only for the original synthetic seeds: evaluate them using peer stage too.
+  // Peer matches omit self; every fixed-field evaluation includes all seven benchmark archetypes.
   const peers=await matches(population,population,4,'g'+gen+'-peers',false);
   const scores=fixedRank.map(x=>({id:x.id,score:.75*x.score+.25*peers.find(y=>y.id===x.id).score})).sort((a,b)=>b.score-a.score);
   elites=scores.slice(0,3).map(x=>population.find(t=>t.id===x.id));
