@@ -1,0 +1,20 @@
+{
+  "format": "gen9championsvgc2026regmd",
+  "results": [
+    {
+      "path": "teams/md-genesis-a.txt",
+      "legal": true,
+      "errors": []
+    },
+    {
+      "path": "teams/md-genesis-b.txt",
+      "legal": true,
+      "errors": []
+    },
+    {
+      "path": "teams/md-genesis-c.txt",
+      "legal": true,
+      "errors": []
+    }
+  ]
+}
