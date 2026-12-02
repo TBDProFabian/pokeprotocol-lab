@@ -50,6 +50,15 @@ edit("policy/heuristic.ts",[
         const net = ['atk','def','spa','spd','spe'].reduce((sum,k)=>sum+(target.view.boosts[k]||0),0);
         if (!target.view.volatiles.includes('substitute') && !target.types.includes('Steel')) v += Math.max(-0.4,Math.min(0.65,net*0.08))*pAct;
     }""")])
+# Resolve a stone against the actual registered form (including shared stones).
+edit("dex.ts",[
+("megaForStone(stone: string): DexSpecies | undefined {\n\t\treturn this.data.species.find(s => s.isMega && s.megaStone === toID(stone));","megaForStone(stone: string, registered?: string): DexSpecies | undefined {\n\t\tconst base = registered ? toID(registered) : '';\n\t\tconst item = this.getItem(stone);\n\t\tif (base && item?.megaStone) {\n\t\t\tconst route = Object.entries(item.megaStone).find(([name])=>toID(name)===base);\n\t\t\treturn route ? this.getSpecies(route[1]) : undefined;\n\t\t}\n\t\treturn this.data.species.find(s => s.isMega && s.megaStone === toID(stone));")])
+edit("policy/preview.ts",[
+("dex.megaForStone(set.item)","dex.megaForStone(set.item, set.species)"),
+("const megaCapable = !!mega && mega.baseId === base.id;","const megaCapable = !!mega;")])
+edit("policy/model.ts",[
+("dex.megaForStone(stone)","dex.megaForStone(stone, mv.species)"),
+("if (!base || mega.baseId !== base.id) return null;","if (!base) return null;")])
 out=Path("reports/md/policy-overlay.json")
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_text(json.dumps({"scope":"public Commander pairing/targeting and boost reset heuristics; no forced leads","files":manifest},indent=2)+"\n")

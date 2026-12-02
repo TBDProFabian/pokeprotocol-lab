@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "regulation": "M-D",
+  "discovery": {
+    "requiredSpecies": [],
+    "excludedSpecies": [],
+    "requiredMega": null,
+    "order": "Run after certification and engineering pilot. All legal registered forms and Mega routes receive coverage before ranking; all results experimental."
+  },
+  "directed": {
+    "queue": [
+      {
+        "id": "commander",
+        "requiredSpecies": [
+          "Dondozo",
+          "Tatsugiri"
+        ],
+        "requiredAbilities": {
+          "Tatsugiri": "Commander"
+        },
+        "status": "queued-not-run",
+        "note": "User requested future dedicated Commander build, not a Discovery prior. Other legal Tatsugiri forms should be tested in a later directed sweep."
+      }
+    ],
+    "isolation": "Separate run, reports, constraints and selection; never inject directed results into Discovery training without explicit policy revision."
+  }
+}

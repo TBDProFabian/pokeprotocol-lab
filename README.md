@@ -20,6 +20,12 @@ The [migration contract](data/md/migration-contract.json) and [gate verifier](sc
 
 The [M-D pilot workflow](.github/workflows/md-synthetic-pilot.yml) performs: (1) database integrity, (2) compilation, (3) inherited mechanics regression/native smoke, (4) every new or changed mechanic tested explicitly, (5) independent calculator damage-roll agreement and autonomous policy tests, (6) evolutionary simulation only with a passing migration certificate. Stage receipts bind to the contract, database, source scripts and team inputs. Missing tests, invalid choices, stale receipts and insufficient calculator agreement block ranking. All artifacts, including failures, are retained. Passing this gate is limited to the tested scope, not proof of full game parity or real tournament performance.
 
+## Discovery and Directed modes
+
+[Search policy](data/md/search-policy.json) · [Mode definitions](data/md/search-modes.json)
+
+Discovery has no forced or excluded species. After migration certification and the seeded engineering pilot, the full-roster inventory constructs validator-legal sets for each registered form and each Mega route/ability, checks calculator data coverage, then attempts one legal randomized six-Pokémon candidate per route against the fixed synthetic benchmark. This screen is a breadth-first exploration, not a definitive ranking of Pokémon or exhaustive moves/items/spreads. Missing coverage, invalid actions and turn caps block promotion. Directed runs use separate constraints/reports; the Commander build is queued but does not influence Discovery.
+
 ## How to run
 
 Go to **Actions → Poképrotocol cloud simulation → Run workflow**, or ask ChatGPT to open an Issue titled `POKEPROTOCOL RUN` containing `battles=50`, `mode=both`, `player=heuristic`, and `seed=first-test`.

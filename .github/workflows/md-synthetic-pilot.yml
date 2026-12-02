@@ -60,6 +60,7 @@ jobs:
           python scripts/md_patch_policy.py champions-lab
           cp scripts/md_native_audit.ts champions-lab/scripts/md_native_audit.ts
           cp scripts/md_coevolve.ts champions-lab/scripts/md_coevolve.ts
+          cp scripts/md_roster_search.ts champions-lab/scripts/md_roster_search.ts
           cp scripts/md_mechanics_audit.ts champions-lab/scripts/md_mechanics_audit.ts
       - name: Gate 2 - compile patched calculator before any battle
         run: |
@@ -103,6 +104,18 @@ jobs:
           python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
       - name: Gate 6 - two-generation synthetic coevolution pilot
         run: cd champions-lab && node scripts/md_coevolve.ts
+      - name: Report engineering pilot selection and holdout
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("reports/md")
+          d=json.loads((p/"pilot-summary.json").read_text())
+          print(json.dumps({k:d[k] for k in ("scope","battles","selected","holdout","limitations")},indent=2))
+          print((p/"selected.txt").read_text())
+          PY
+      - name: Discovery full-roster inventory and initial broad screen
+        run: cd champions-lab && LAB_LOG_INVALID=1 node scripts/md_roster_search.ts discovery
       - uses: actions/upload-artifact@v4
         if: always()
         with:
