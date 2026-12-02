@@ -77,16 +77,24 @@ for(const row of [...base.map(species=>({species,item:'',target:null})),...route
 save('inventory',{scope:'validator-legal generated sets, one per registered form/Mega route and ability; not exhaustive sets or items',registeredForms:base.length,megaRoutes:routes.length,battleOnlyForms:dex.data.species.filter(s=>s.battleOnly&&!s.isMega).map(s=>s.name),eligibleItems:dex.data.items.map(x=>x.name),sets:pool,coverage,missing});
 console.log(JSON.stringify({mode,registeredForms:base.length,megaRoutes:routes.length,generatedSets:pool.length,coveredRoutes:coverage.filter(x=>x.legalAbilities.length).length,missing}));
 assert.equal(missing.length,0,'inventory incomplete; do not rank a truncated roster');
-const gen=CALC.Generations.get(0),calcMissing=[];
+const gen=CALC.Generations.get(0),calcMissing=[],aliases=new Map();
+// Match the engine's existing name resolution, but only permit stat/type-equivalent aliases.
+function checkSpecies(name){
+  if(gen.species.get(toID(name)))return;
+  const alias=toID(name)==='aegislash'?'Aegislash-Shield':name.split('-')[0];
+  const actual=dex.getSpecies(name),mapped=gen.species.get(toID(alias));
+  if(!actual||!mapped||!actual.types.every(t=>mapped.types.includes(t))||actual.types.length!==mapped.types.length||!Object.entries(actual.baseStats).every(([k,v])=>mapped.baseStats[k]===v)){calcMissing.push('species:'+name);return;}
+  aliases.set(name,alias);
+}
 for(const x of pool){
   const s=x.set;
-  if(!gen.species.get(toID(s.species)))calcMissing.push('species:'+s.species);
-  if(x.target&&!gen.species.get(toID(x.target)))calcMissing.push('species:'+x.target);
+  checkSpecies(s.species);
+  if(x.target)checkSpecies(x.target);
   if(s.item&&!gen.items.get(toID(s.item)))calcMissing.push('item:'+s.item);
   if(!gen.abilities.get(toID(s.ability)))calcMissing.push('ability:'+s.ability);
   for(const m of s.moves)if(!gen.moves.get(toID(m)))calcMissing.push('move:'+m);
 }
-save('calculator-coverage',{missing:[...new Set(calcMissing)]});
+save('calculator-coverage',{missing:[...new Set(calcMissing)],verifiedStatTypeAliases:Object.fromEntries(aliases)});
 assert(!calcMissing.length,'unmodeled calculator inputs: '+[...new Set(calcMissing)].join(', '));
 const byId=new Map(coverage.map(x=>[x.id,pool.filter(p=>p.id===x.id)]));
 const allGroups=[...byId.values()];
