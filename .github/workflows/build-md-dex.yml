@@ -1,0 +1,72 @@
+name: Build Regulation M-D dex
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-md-dex.yml'
+      - 'scripts/validate_md_dex.py'
+      - 'data/md/release-delta.json'
+permissions:
+  contents: write
+concurrency:
+  group: build-md-dex
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated pinned dex exporter
+        run: |
+          git clone https://github.com/joshuamatalon/champions-lab.git champions-lab
+          git -C champions-lab checkout 09d59984631dd2a45fb21700970c65ee24cf7d0f
+          python - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path("data/md/release-delta.json").read_text())
+          p = pathlib.Path("champions-lab/src/engine/pins.ts")
+          s = p.read_text()
+          assert "524413e8415fe179781e9bbcc7c79a85543b3409" in s
+          assert "gen9championsvgc2026regmc" in s
+          s = s.replace("524413e8415fe179781e9bbcc7c79a85543b3409", d["sources"]["showdownCommit"])
+          s = s.replace("2026-09-10", "2026-12-02")
+          s = s.replace("gen9championsvgc2026regmc", d["format"]).replace("Reg M-C", "Reg M-D")
+          p.write_text(s)
+          PY
+          cd champions-lab
+          npm ci --no-audit --no-fund
+          git clone https://github.com/smogon/damage-calc.git vendor/damage-calc
+          git -C vendor/damage-calc checkout e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d
+          npm install --prefix vendor/damage-calc --ignore-scripts --no-audit --no-fund
+          npm run vendor
+      - name: Regenerate full Showdown-validator dex
+        run: |
+          cd champions-lab
+          node scripts/build-data.ts
+          cd ..
+          cp champions-lab/data/dex.json data/md/dex.json
+          cp champions-lab/data/dex-rejected.json data/md/dex-rejected.json
+          python scripts/validate_md_dex.py data/md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-dex-export
+          path: data/md/
+          if-no-files-found: error
+      - name: Publish validated dex only to main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/md/dex.json data/md/dex-rejected.json data/md/dex-validation.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish validated Regulation M-D full dex'
+          git pull --rebase origin main
+          git push origin HEAD:main
