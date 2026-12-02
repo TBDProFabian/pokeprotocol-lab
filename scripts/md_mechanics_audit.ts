@@ -16,7 +16,7 @@ const seeds=['a','b','c'].map(id=>importTeam(fs.readFileSync('../teams/md-genesi
 const cases=[];
 function probe(id,fn,kind='behavior'){
   try{fn();cases.push({id,kind,status:'passed'});}
-  catch(e){cases.push({id,kind,status:'failed',error:String(e)});}
+  catch(e){cases.push({id,kind,status:'failed',error:String(e)});console.error(id+': '+String(e?.stack||e));}
 }
 function save(name,value){fs.writeFileSync(out+name+'.json',JSON.stringify(value,null,2)+'\n');}
 function set(species,ability,item='',moves=['Protect']){
@@ -73,14 +73,16 @@ if(mode==='regression'){
     use(x,'Ice Punch');assert.equal(x.d.item,'');assert.equal(x.d.boosts.atk,2);assert.equal(x.d.boosts.spa,2);
   });
   probe('item:Mirror Herb',()=>{
-    const x=battle(set('Snorlax','Immunity','Mirror Herb'),set('Latias','Levitate'));
-    use(x,'Calm Mind',x.d,x.d);assert.equal(x.a.item,'');assert.equal(x.a.boosts.spa,1);assert.equal(x.a.boosts.spd,1);
+    const x=battle(set('Snorlax','Immunity','Mirror Herb'),set('Latias','Levitate','',['Calm Mind']));
+    x.b.choose('p1','move 1, move 1');x.b.choose('p2','move 1, move 1');assert.equal(x.a.item,'');assert.equal(x.a.boosts.spa,1);assert.equal(x.a.boosts.spd,1);
   });
   probe('ability:Battle Bond',()=>{
-    const x=battle(set('Greninja-Bond','Battle Bond'),filler());
-    x.d.hp=1;use(x,'Water Gun');x.b.faintMessages();
-    assert.equal(x.a.boosts.atk,1);assert.equal(x.a.boosts.spa,1);assert.equal(x.a.boosts.spe,1);
-    x.b.singleEvent('SourceAfterFaint',x.a.getAbility(),x.a.abilityState,x.d,x.a,x.b.dex.moves.get('Water Gun'),1);assert.equal(x.a.boosts.spa,1);
+    const x=battle(set('Greninja-Bond','Battle Bond','',['Water Gun']),set('Snorlax','Immunity','',['Tackle']));
+    x.d.hp=1;x.b.forceRandomChance=true;
+    x.b.choose('p1','move 1 1, move 1');x.b.choose('p2','move 1 1, move 1');
+    assert(x.d.fainted,'expected first KO');assert.equal(x.a.boosts.atk,1);assert.equal(x.a.boosts.spa,1);assert.equal(x.a.boosts.spe,1);assert.equal(x.a.bondTriggered,true);
+    // A second real faint event must not trigger again.
+    x.b.runEvent('SourceAfterFaint',x.d,x.a,x.b.dex.moves.get('Water Gun'),1);assert.equal(x.a.boosts.spa,1);
   });
   probe('ability:Color Change',()=>{
     const x=battle(set('Snorlax','Immunity'),set('Kecleon','Color Change'));
@@ -155,7 +157,13 @@ if(mode==='regression'){
     const calls=[];x.b.randomChance=(n,d)=>{calls.push([n,d]);return true;};
     const move=x.b.dex.getActiveMove(c.name);const results=x.b.actions.hitStepAccuracy([x.d],x.a,move);
     assert.equal(results[0],true);assert(calls.some(([n,d])=>n===c.accuracy.new&&d===100));
-    if(c.flinchChance){assert.equal(m.secondary.chance,c.flinchChance.new);use(x,c.name);assert(x.d.volatiles.flinch);}
+    if(c.flinchChance){
+      assert.equal(m.secondary.chance,c.flinchChance.new);
+      const y=battle(set('Aerodactyl','Pressure','',['Rock Slide']),set('Snorlax','Immunity','',['Tackle']),filler(),set('Snorlax','Immunity','',['Tackle']));
+      const chances=[];y.b.randomChance=(n,d)=>{chances.push([n,d]);return true;};
+      y.b.choose('p1','move 1, move 1');y.b.choose('p2','move 1 1, move 1 1');
+      assert(chances.some(([n,d])=>n===20&&d===100),'20% secondary roll not exercised');assert(y.b.log.some(l=>l.includes('|cant|')&&l.includes('|flinch')),'no actual flinch');
+    }
   });
 
   const expected=[...new Set([...delta.items.map(x=>'item:'+x.name),...delta.newMoves.map(n=>'move:'+n),...delta.moveChanges.map(x=>'move:'+x.name),...delta.newAbilities.map(n=>'ability:'+n),...delta.abilityChanges.map(x=>'ability:'+x.name)])];
