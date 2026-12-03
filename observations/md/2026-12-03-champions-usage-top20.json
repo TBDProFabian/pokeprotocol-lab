@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "regulation": "M-D",
+  "season": "M-9",
+  "format": "Double Battle",
+  "observedOn": "2026-12-03",
+  "source": "User-supplied Pokémon Champions in-game Pokémon ranking screenshots, Filters Off",
+  "seasonDisplay": "Dec. 01, 2026 – 19:59 Jan. 05, 2027",
+  "userRank": "Ultra Ball Tier | Rank 3",
+  "dataType": "ordinal usage ranking only",
+  "ranks": [
+    {
+      "rank": 1,
+      "species": "Rillaboom"
+    },
+    {
+      "rank": 2,
+      "species": "Heatran"
+    },
+    {
+      "rank": 3,
+      "species": "Whimsicott"
+    },
+    {
+      "rank": 4,
+      "species": "Sneasler"
+    },
+    {
+      "rank": 5,
+      "species": "Regidrago"
+    },
+    {
+      "rank": 6,
+      "species": "Regieleki"
+    },
+    {
+      "rank": 7,
+      "species": "Basculegion"
+    },
+    {
+      "rank": 8,
+      "species": "Raichu"
+    },
+    {
+      "rank": 9,
+      "species": "Charizard"
+    },
+    {
+      "rank": 10,
+      "species": "Garchomp"
+    },
+    {
+      "rank": 11,
+      "species": "Froslass"
+    },
+    {
+      "rank": 12,
+      "species": "Incineroar"
+    },
+    {
+      "rank": 13,
+      "species": "Primarina"
+    },
+    {
+      "rank": 14,
+      "species": "Farigiraf"
+    },
+    {
+      "rank": 15,
+      "species": "Indeedee"
+    },
+    {
+      "rank": 16,
+      "species": "Gholdengo"
+    },
+    {
+      "rank": 17,
+      "species": "Dondozo"
+    },
+    {
+      "rank": 18,
+      "species": "Salamence"
+    },
+    {
+      "rank": 19,
+      "species": "Kingambit"
+    },
+    {
+      "rank": 20,
+      "species": "Floette"
+    }
+  ],
+  "limitations": [
+    "No usage percentages, sample size, exact refresh time, form/mega breakdown, team compositions or win rates shown.",
+    "Early season snapshot; not tournament data.",
+    "Do not infer usage weights from ordinal positions or alter existing synthetic Discovery campaign."
+  ],
+  "userClarification": "Regigigas encounters were a casual observation, not a priority matchup; user does not recall losing to one. Regigigas is not visible in the supplied top 20; Regidrago is #5 and Regieleki is #6."
+}
