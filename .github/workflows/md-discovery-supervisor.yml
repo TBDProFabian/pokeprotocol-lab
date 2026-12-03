@@ -1,0 +1,67 @@
+name: M-D Discovery supervisor
+on:
+  workflow_run:
+    workflows: ["M-D synthetic metagame pilot"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/md-discovery-supervisor.yml'
+  schedule:
+    - cron: '41 * * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: md-discovery-supervisor
+  cancel-in-progress: false
+jobs:
+  advance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Dispatch next generation batch only from verified successful checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          workflow=md-synthetic-pilot.yml
+          gh run list --workflow "$workflow" --branch main --limit 30 --json databaseId,status,conclusion,createdAt > runs.json
+          python3 - <<'PY'
+          import json,os
+          runs=json.load(open('runs.json'))
+          if not runs or any(r['status']!='completed' for r in runs):
+              print('No eligible batch: an existing run is active or unavailable')
+          elif runs[0]['conclusion']!='success':
+              print('Latest batch did not succeed; inspect before retry')
+          else:
+              with open('run-id','w') as f: f.write(str(runs[0]['databaseId']))
+          PY
+          if [ ! -s run-id ]; then exit 0; fi
+          id=$(cat run-id)
+          # Fail closed if the completion receipt cannot be read.
+          gh run view "$id" --log > run.log
+          python3 - <<'PY'
+          import re,json
+          text=open('run.log').read()
+          matches=re.findall(r'\{"campaign":"v1","generation":\d+,"battles":\d+,"complete":(?:true|false)\}',text)
+          if not matches:
+              print('No verified evolution receipt; stop to avoid blindly restarting')
+          else:
+              d=json.loads(matches[-1])
+              g=d['generation']
+              if not d['complete'] and 0<g<12:
+                  print('Last successful generation',g)
+                  open('advance','w').write(str(g))
+              else: print('Campaign finished or invalid; no dispatch')
+          PY
+          if [ ! -s advance ]; then exit 0; fi
+          # Recheck to avoid a race with the original hourly schedule.
+          active=$(gh run list --workflow "$workflow" --branch main --limit 30 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" != 0 ]; then echo 'A batch is already active'; exit 0; fi
+          gh workflow run "$workflow" --ref main
+          echo "Dispatched a new run from the saved generation $(cat advance)"
