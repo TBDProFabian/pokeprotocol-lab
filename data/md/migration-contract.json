@@ -41,6 +41,7 @@
     "data/md/search-policy.json",
     "scripts/md_patch_policy.py",
     "scripts/md_roster_search.ts",
-    "data/md/search-modes.json"
+    "data/md/search-modes.json",
+    "scripts/evolution_md.ts"
   ]
 }
