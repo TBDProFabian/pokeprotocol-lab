@@ -34,9 +34,9 @@ const training=seeds.filter(t=>!t.holdout).map(t=>team(t.id,t.sets));
 const holdout=seeds.filter(t=>t.holdout).map(t=>team(t.id,t.sets));
 // Invented matchup compositions informed by observed ranks, not reported actual teams.
 const snow=seed('balance');snow[0]=fros;snow[3]=ninetales;
-const electric=seed('dragon-artillery');electric[5]=raichu;
+const electric=seed('dragon-artillery');electric[5]={...structuredClone(raichu),item:'Magnet'};
 const fairy=seed('fairy');fairy[0]=floette;
-const haze=seed('vest');haze[4]=milotic;
+const haze=seed('balance');haze[5]=milotic;
 training.push(team('snow-freeze-dry-haze',snow),team('dragon-lightning-rod',electric),team('floette-fairy',fairy),team('competitive-haze',haze));
 // Keep the three pre-existing holdout archetypes out of selection.
 const variants=[team('cactus-v1-control',structuredClone(original))];
