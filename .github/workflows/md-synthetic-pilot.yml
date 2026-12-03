@@ -1,11 +1,14 @@
 name: M-D synthetic metagame pilot
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '19 * * * *'
   push:
     branches: [main]
     paths:
       - '.github/workflows/md-synthetic-pilot.yml'
       - 'scripts/md_*'
+      - 'scripts/evolution_md.ts'
       - 'scripts/migration_gate.py'
       - 'tests/test_migration_gate.py'
       - 'data/md/migration-contract.json'
@@ -18,21 +21,44 @@ concurrency:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
       LAB_NO_FASTPATH: '1'
       LAB_WORKERS: '2'
     steps:
       - uses: actions/checkout@v4
+      - name: Restore latest compatible evolutionary checkpoint
+        id: resume
+        uses: actions/cache/restore@v4
+        with:
+          path: .md-evolution
+          key: md-evolve-v1-${{ hashFiles('scripts/**', 'data/md/**', 'teams/**', 'tests/**', '.github/workflows/md-synthetic-pilot.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            md-evolve-v1-${{ hashFiles('scripts/**', 'data/md/**', 'teams/**', 'tests/**', '.github/workflows/md-synthetic-pilot.yml') }}-
+      - name: Bound campaign to twelve generations
+        id: campaign
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path('.md-evolution/checkpoint.json')
+          generation=json.loads(p.read_text())['generation'] if p.exists() else 0
+          assert 0 <= generation <= 12
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write(f'active={str(generation<12).lower()}\n')
+          print('Resuming after generation',generation)
+          PY
       - uses: actions/setup-node@v4
+        if: steps.campaign.outputs.active == 'true'
         with:
           node-version: '24'
       - uses: actions/setup-python@v5
+        if: steps.campaign.outputs.active == 'true'
         with:
           python-version: '3.12'
       - name: Gate 1 - database integrity and migration contract
+        if: steps.campaign.outputs.active == 'true'
         run: python scripts/migration_gate.py verify data/md/migration-contract.json reports/md
       - name: Install pinned M-D engine and unmodified dependencies
+        if: steps.campaign.outputs.active == 'true'
         run: |
           mkdir -p reports/md
           test -s data/md/dex-validation.json
@@ -61,8 +87,10 @@ jobs:
           cp scripts/md_native_audit.ts champions-lab/scripts/md_native_audit.ts
           cp scripts/md_coevolve.ts champions-lab/scripts/md_coevolve.ts
           cp scripts/md_roster_search.ts champions-lab/scripts/md_roster_search.ts
+          cp scripts/evolution_md.ts champions-lab/scripts/evolution_md.ts
           cp scripts/md_mechanics_audit.ts champions-lab/scripts/md_mechanics_audit.ts
       - name: Gate 2 - compile patched calculator before any battle
+        if: steps.campaign.outputs.active == 'true'
         run: |
           python -m py_compile scripts/md_patch_calc.py scripts/migration_gate.py
           python -m unittest discover -s tests -p 'test_migration_gate.py'
@@ -71,16 +99,19 @@ jobs:
           (cd champions-lab/vendor/damage-calc/calc && npx tsc -p .)
           python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md compile
       - name: Gate 3 - inherited mechanics regression and roster smoke
+        if: steps.campaign.outputs.active == 'true'
         run: |
           (cd champions-lab && node scripts/md_native_audit.ts)
           (cd champions-lab && node scripts/md_mechanics_audit.ts regression)
           python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md regression
       - name: Gate 4 - new or changed mechanics inventory and behavior probes
+        if: steps.campaign.outputs.active == 'true'
         run: |
           (cd champions-lab && node scripts/md_mechanics_audit.ts changes)
           python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md changes
 
       - name: Gate 5 - calculator roll comparison and autonomous policy certification
+        if: steps.campaign.outputs.active == 'true'
         run: |
           cd champions-lab
           sed -i "s/t.reg === 'M-C'/t.reg === 'M-D'/" test/oracle-calc.ts
@@ -103,8 +134,10 @@ jobs:
           python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md battle
           python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
       - name: Gate 6 - two-generation synthetic coevolution pilot
+        if: steps.campaign.outputs.active == 'true'
         run: cd champions-lab && node scripts/md_coevolve.ts
       - name: Report engineering pilot selection and holdout
+        if: steps.campaign.outputs.active == 'true'
         run: |
           python - <<'PY'
           import json
@@ -115,12 +148,23 @@ jobs:
           print((p/"selected.txt").read_text())
           PY
       - name: Discovery full-roster inventory and initial broad screen
+        if: steps.campaign.outputs.active == 'true'
         run: cd champions-lab && LAB_LOG_INVALID=1 node scripts/md_roster_search.ts discovery
+      - name: Resume two generations of Discovery evolution
+        if: steps.campaign.outputs.active == 'true'
+        run: cd champions-lab && LAB_LOG_INVALID=1 node scripts/evolution_md.ts
+      - uses: actions/cache/save@v4
+        if: steps.campaign.outputs.active == 'true'
+        with:
+          path: .md-evolution
+          key: ${{ steps.resume.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.campaign.outputs.active == 'true'
         with:
           name: md-synthetic-pilot
           path: |
             reports/md/
+            .md-evolution/checkpoint.json
             champions-lab/.cache/failed-jobs/
+          include-hidden-files: true
           if-no-files-found: warn
