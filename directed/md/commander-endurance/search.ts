@@ -2,6 +2,10 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {PS} from '../src/engine/vendor.ts';
+import {loadDex} from '../src/engine/load.ts';
+import {playBattle} from '../src/engine/battle.ts';
+import {makePlayer} from '../src/engine/players.ts';
+import {hash32} from '../src/engine/stats.ts';
 import {importTeam,exportTeam,validateTeam,normalizeSet} from '../src/engine/sets.ts';
 import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
 import {runBattles} from '../src/engine/runner.ts';
@@ -110,6 +114,18 @@ async function assess(candidates,opponents,n,phase){
  }
  const results=await runBattles(jobs,{workers:2,onProgress:(done,count)=>{if(done===count||done%256===0)console.log(phase,done,count);}});
  assert.equal(results.length,jobs.length);assert(results.every(Boolean));
+ // Reproduce the exact capped job with the same seeds and players; only extend the safety cap.
+ const replayed=[]; const dex=loadDex();
+ for(let i=0;i<results.length;i++)if(results[i].endedBy==='turncap'){
+  const job=jobs[i],first=results[i];
+  const a=makePlayer(job.p1Player,dex,hash32(job.seed+'|p1'),undefined);
+  const b=makePlayer(job.p2Player,dex,hash32(job.seed+'|p2'),undefined);
+  const result=playBattle({p1:job.p1,p2:job.p2,players:[a.player,b.player],seed:job.seed,assume:[a.assume,b.assume],keepLog:true,maxTurns:180});
+  replayed.push({id:job.id,seed:job.seed,initial:first,extended:result});
+  results[i]={...result,id:job.id};
+ }
+ save(phase+'-cap-replays',replayed);
+ console.log(JSON.stringify({phase,cappedReplayed:replayed.length,unresolved:replayed.filter(r=>r.extended.endedBy==='turncap').length}));
  const rows=pairs.map(p=>{
   let wins=0,losses=0,ties=0,invalid=0,caps=0,coreBrought=0,mega=0;const brought=Array(6).fill(0),leads=Array(6).fill(0);
   for(let i=0;i<p.n;i++){const x=results[p.start+i],side=i%2?'p2':'p1',s=x[side];if(x.winner===side)wins++;else if(x.winner)losses++;else ties++;invalid+=x.p1.stats.invalid+x.p2.stats.invalid;caps+=Number(x.endedBy==='turncap');if(s.brought.includes(0)&&s.brought.includes(1))coreBrought++;if(s.stats.megaTurn!==null)mega++;for(const k of s.brought)brought[k]++;for(const k of s.leads)leads[k]++;}
