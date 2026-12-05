@@ -40,7 +40,7 @@ const snow=seed('balance');snow[0]=fros;snow[3]=ninetales;
 const electric=seed('dragon-artillery');electric[5]={...structuredClone(raichu),item:'Magnet'};
 const fairy=seed('fairy');fairy[0]=floette;
 const haze=seed('balance');haze[5]=milotic;
-training.push(team('snow-freeze-dry-haze',snow),team('dragon-lightning-rod',electric),team('floette-fairy',fairy),team('competitive-haze',haze));
+training.push(team('dragon-lightning-rod',electric),team('floette-fairy',fairy));
 
 const whi=build('Whimsicott','Focus Sash','Prankster','Timid',{hp:32,spa:2,spe:32},['Tailwind','Moonblast','Taunt','Encore']);
 const whiHerb={...structuredClone(whi),item:'Mental Herb'};
@@ -95,7 +95,15 @@ const natures=['Adamant','Modest','Jolly','Timid','Bold','Calm','Impish','Carefu
 const pairs=[];
 for (const d of full.filter(x=>species(x.set)==='Dondozo')) {
  for (const t of full.filter(x=>species(x.set)==='Tatsugiri')) {
-  pairs.push({id:[d.ability,t.set.species,t.ability,t.target?'stone':'ordinary'].join('|'),sets:[d.set,t.set]});
+  const dondozo=structuredClone(d.set);
+  const tatsugiri=structuredClone(t.set);
+  if(dondozo.item&&dondozo.item===tatsugiri.item){
+   const alternatives=['Leftovers','Sitrus Berry','Rocky Helmet','Mystic Water'];
+   const fallback=alternatives.find(item=>item!==tatsugiri.item&&dex.getItem(item));
+   assert(fallback,'no legal alternate item for overlapping core items');
+   dondozo.item=fallback;
+  }
+  pairs.push({id:[d.ability,t.set.species,t.ability,t.target?'stone':'ordinary'].join('|'),sets:[dondozo,tatsugiri]});
  }
 }
 assert.equal(pairs.length,36,'Incomplete Dondozo × Tatsugiri ability, form and Mega inventory');
@@ -179,23 +187,46 @@ function defense(teams,label){
  }));
 }
 let total=0;
-const modeChoice=(mode,index)=>{
- if(mode==='partners')return ['team 3456','team 5634','team 4356','team 6453'][index%4];
- return ['team 1234','team 3512','team 4612','team 2316'][index%4];
-};
-function direct(job,mode,index,keepLog){
+const leadPairs=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+function previewOrders(four){
+ return leadPairs.map(([a,b])=>[four[a],four[b],...four.filter((_,i)=>i!==a&&i!==b)]);
+}
+function scheduledFour(mode,opponentIndex){
+ if(mode==='partners')return [2,3,4,5];
+ const pair=leadPairs[opponentIndex%leadPairs.length];
+ return [0,1,2+pair[0],2+pair[1]];
+}
+function modeChoice(mode,opponentIndex,seedIndex){
+ const orders=previewOrders(scheduledFour(mode,opponentIndex));
+ return orders[(opponentIndex+seedIndex)%orders.length];
+}
+function canonicalSlots(slots){
+ return [...slots].sort((a,b)=>a-b).join(',');
+}
+function addOutcome(groups,key,winner,side){
+ const row=groups[key]??={games:0,wins:0,ties:0};
+ row.games++;
+ row.wins+=Number(winner===side);
+ row.ties+=Number(!winner);
+}
+function direct(job,keepLog){
  const a=makePlayer(job.p1Player,dex,hash32(job.seed+'|p1'),undefined);
  const b=makePlayer(job.p2Player,dex,hash32(job.seed+'|p2'),undefined);
- if(mode!=='open') (job.swap?b.player:a.player).preview=()=>modeChoice(mode,index);
+ if(job.order){
+  const choice='team '+job.order.map(slot=>slot+1).join('');
+  (job.swap?b.player:a.player).preview=()=>choice;
+ }
  return playBattle({p1:job.p1,p2:job.p2,players:[a.player,b.player],seed:job.seed,assume:[a.assume,b.assume],maxTurns:180,keepLog});
 }
 async function evaluate(teams,field,n,label,mode='open'){
  const jobs=[],pairs=[];
- for(const a of teams)for(const b of field){
+ for(const a of teams)for(const [opponentIndex,b] of field.entries()){
   const start=jobs.length;
   for(let i=0;i<n;i++){
    const swap=i%2===1;
-   jobs.push({id:jobs.length,swap,p1:swap?b.sets:a.sets,p2:swap?a.sets:b.sets,
+   const seedIndex=Math.floor(i/2);
+   const order=mode==='open'?null:modeChoice(mode,opponentIndex,seedIndex);
+   jobs.push({id:jobs.length,swap,order,p1:swap?b.sets:a.sets,p2:swap?a.sets:b.sets,
     p1Player:{type:'heuristic'},p2Player:{type:'heuristic'},
     seed:'commander-beta-1|'+label+'|'+b.id+'|'+Math.floor(i/2)});
   }
@@ -205,7 +236,7 @@ async function evaluate(teams,field,n,label,mode='open'){
   if(done===count||done%512===0)console.log(label,done,count);
  }}):jobs.map((job,i)=>{
   const sample=i%n<2&&n>=8;
-  const x=direct(job,mode,Math.floor((i%n)/2),sample);
+  const x=direct(job,sample);
   if(sample)save(label+'-sample-'+i,x);
   return x;
  });
@@ -213,22 +244,26 @@ async function evaluate(teams,field,n,label,mode='open'){
  const problems=[];
  const rows=pairs.map(pair=>{
   let wins=0,ties=0,core=0,mega=0;
-  const brought=Array(6).fill(0),leads=Array(6).fill(0);
+  const brought=Array(6).fill(0),leads=Array(6).fill(0),leadPairs={},bringFours={};
   for(let i=0;i<n;i++){
    const k=pair.start+i,job=jobs[k],side=job.swap?'p2':'p1';
    let x=results[k];
    assert(x,'missing simulated battle '+k);
-   if(mode==='open'&&x.endedBy==='turncap')x=direct(job,mode,0,true);
+   if(mode==='open'&&x.endedBy==='turncap')x=direct(job,true);
    const player=x[side],coreBrought=player.brought.includes(0)&&player.brought.includes(1);
    if(x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid||
       (mode==='partners'&&player.brought.some(s=>s<2))||
-      (mode==='core'&&!coreBrought))problems.push({job:job.id,seed:job.seed,result:x});
+      (mode==='core'&&!coreBrought)||
+      (job.order&&(canonicalSlots(player.leads)!==canonicalSlots(job.order.slice(0,2))||
+       canonicalSlots(player.brought)!==canonicalSlots(job.order))))problems.push({job:job.id,seed:job.seed,result:x});
+   addOutcome(leadPairs,canonicalSlots(player.leads),x.winner,side);
+   addOutcome(bringFours,canonicalSlots(player.brought),x.winner,side);
    wins+=Number(x.winner===side);ties+=Number(!x.winner);core+=Number(coreBrought);
    mega+=Number(player.stats.megaTurn!==null);
    for(const s of player.brought)brought[s]++;
    for(const s of player.leads)leads[s]++;
   }
-  return {id:pair.a,opponent:pair.b,wins,ties,n,core,mega,brought,leads,rate:(wins+.5*ties)/n};
+  return {id:pair.a,opponent:pair.b,wins,ties,n,core,mega,brought,leads,leadPairs,bringFours,rate:(wins+.5*ties)/n};
  });
  total+=jobs.length;
  save(label+'-rows',rows);
@@ -238,6 +273,38 @@ async function evaluate(teams,field,n,label,mode='open'){
   const rates=rows.filter(row=>row.id===t.id).map(row=>row.rate);
   return [t.id,{mean:rates.reduce((a,b)=>a+b,0)/rates.length,worst:Math.min(...rates)}];
  }));
+}
+// Hold the bring-four fixed and share the same seed and side schedule across all six leads.
+function compareLeads(teams,field){
+ const report=[];
+ const failures=[];
+ for(const a of teams)for(const [index,opponent] of field.entries())for(const mode of ['core','partners']){
+  const four=scheduledFour(mode,index);
+  const results=previewOrders(four).map(order=>{
+   const lead=canonicalSlots(order.slice(0,2));
+   const outcomes=[];
+   for(let i=0;i<8;i++){
+    const swap=i%2===1;
+    const job={swap,order,p1:swap?opponent.sets:a.sets,p2:swap?a.sets:opponent.sets,
+     p1Player:{type:'heuristic'},p2Player:{type:'heuristic'},
+     seed:'commander-beta-preview-v2|'+opponent.id+'|'+Math.floor(i/2)};
+    const x=direct(job,i<2),side=swap?'p2':'p1';
+    const player=x[side];
+    if(x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid||
+       canonicalSlots(player.leads)!==lead||canonicalSlots(player.brought)!==canonicalSlots(four)){
+     failures.push({team:a.id,opponent:opponent.id,mode,lead,job,result:x});
+    }
+    outcomes.push({seed:job.seed,side,result:x.winner===side?1:x.winner?0:.5});
+    if(i<2)save('lead-sample-'+a.id+'-'+opponent.id+'-'+mode+'-'+lead+'-'+i,x);
+   }
+   total+=outcomes.length;
+   return {lead,outcomes,rate:outcomes.reduce((sum,x)=>sum+x.result,0)/outcomes.length};
+  });
+  report.push({team:a.id,opponent:opponent.id,mode,four,results});
+ }
+ save('paired-lead-comparison',{scope:'Exploratory eight games per lead; fixed four, four paired seeds, and heuristic opponents.',report});
+ if(failures.length)save('paired-lead-failures',failures);
+ assert.equal(failures.length,0,'invalid paired-lead matchup');
 }
 const priorities=stress;
 function score(teams,normal,partner,penalties){
@@ -290,7 +357,7 @@ for(let generation=0;generation<3;generation++){
  const label='generation-'+generation;
  const trial=[...pop,...Array.from({length:18},(_,i)=>child(draw(pop),draw(pop),label+'-child-'+i))];
  const rank=score(trial,await evaluate(trial,training,8,label+'-open'),
-  await evaluate(trial,priorities,8,label+'-partners','partners'),defense(trial,label));
+  await evaluate(trial,priorities,12,label+'-partners','partners'),defense(trial,label));
  pop=retain(rank,trial,12);
  save(label,{rank,elites:pop});
  console.log(JSON.stringify({generation,leader:rank[0].id,total}));
@@ -301,6 +368,7 @@ const finalists=retain(ranking,pop,4);
 const shortlistIds=finalists.map(t=>t.id);
 save('shortlist',{status:'provisional',ranking,shortlistIds,finalists});
 for(const t of finalists)fs.writeFileSync(out+'/'+t.id+'.txt',exportTeam(t.sets));
+compareLeads(finalists,priorities);
 // Freeze the shortlist before the independent field. Neither evaluations nor regressions reorder it.
 for(const mode of ['open','core','partners'])await evaluate(finalists,locked,24,'locked-'+mode,mode);
 await evaluate(finalists,regression,12,'historical-opponents');
