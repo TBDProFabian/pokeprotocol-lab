@@ -89,7 +89,7 @@ assert.equal(statPointProblems(legalPoints).length,0);
 assert.equal(statPointProblems({...legalPoints,def:1}).length,0,'unused points are allowed');
 for(const bad of [-1,33,1.5,NaN,Infinity])assert(statPointProblems({...legalPoints,def:bad}).length,'accepted illegal stat point value '+bad);
 assert(statPointProblems({...legalPoints,def:3}).length,'accepted total above the cap');
-const batchSeeds=['debug-a','debug-b','debug-c'];
+const batchSeeds=['debug-a','debug-b','debug-c','debug-d','debug-e','debug-f'];
 const faults=[],unresolved=[],receipts=[];
 for(const batch of batchSeeds){
  const random=rng(hash32(batch)),receipt={batch,generated:0,battles:0,confirmedViolations:0,unresolved:0,

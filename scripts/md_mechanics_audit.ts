@@ -180,16 +180,26 @@ if(mode==='regression'){
 }else if(mode==='policy'){
   let invalidChoices=0,turncaps=0,games=0;
   const commander=field.teams.find(x=>x.id==='commander').sets;
-  let commanderActivations=0;
+  assert.equal(commander[0].species,'Dondozo');
+  assert.equal(commander[1].ability,'Commander');
+  let commanderActivations=0,forcedActivations=0;
   const battleDetails=[];
-  for(let i=0;i<12;i++){
+  for(let i=0;i<18;i++){
+    const forced=i>=12;
     const swap=i%2===1,a=seeds[i%3],b=commander;
-    const x=playBattle({p1:swap?b:a,p2:swap?a:b,players:[new HeuristicPlayer(dex,{seed:i}),new HeuristicPlayer(dex,{seed:i+12})],seed:'md-policy-'+i,keepLog:true});
-    games++;invalidChoices+=x.p1.stats.invalid+x.p2.stats.invalid;turncaps+=Number(x.endedBy==='turncap');const activation=Boolean(x.log?.some(l=>l.includes('-activate')&&l.includes('Commander')));commanderActivations+=Number(activation);
-    battleDetails.push({seed:x.seed,commanderSide:swap?'p1':'p2',activation,endedBy:x.endedBy,turns:x.turns,p1:x.p1,p2:x.p2,log:(!activation||x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid>0)?x.log:undefined});
+    const players=[new HeuristicPlayer(dex,{seed:i}),new HeuristicPlayer(dex,{seed:i+12})];
+    if(forced)players[swap?0:1].preview=()=> 'team 1234';
+    const x=playBattle({p1:swap?b:a,p2:swap?a:b,players,seed:'md-policy-'+i,keepLog:true});
+    games++;invalidChoices+=x.p1.stats.invalid+x.p2.stats.invalid;turncaps+=Number(x.endedBy==='turncap');
+    const commanderSide=swap?'p1':'p2';
+    const activation=Boolean(x.log?.some(l=>l.includes('-activate')&&l.includes('Commander')&&l.includes('|'+commanderSide)));
+    if(forced)forcedActivations+=Number(activation);
+    else commanderActivations+=Number(activation);
+    battleDetails.push({seed:x.seed,forced,commanderSide,activation,endedBy:x.endedBy,turns:x.turns,p1:x.p1,p2:x.p2,
+      log:((forced&&!activation)||x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid>0)?x.log:undefined});
   }
-  const passed=invalidChoices===0&&turncaps===0&&commanderActivations>=6;
-  save(mode,{passed,games,invalidChoices,turncaps,commanderActivations,battleDetails});
-  console.log(JSON.stringify({passed,games,invalidChoices,turncaps,commanderActivations,battles:battleDetails.map(({log,...x})=>x)}));
+  const passed=invalidChoices===0&&turncaps===0&&forcedActivations===6;
+  save(mode,{passed,games,invalidChoices,turncaps,commanderActivations,forcedActivations,battleDetails});
+  console.log(JSON.stringify({passed,games,invalidChoices,turncaps,commanderActivations,forcedActivations,battles:battleDetails.map(({log,...x})=>x)}));
   if(!passed)process.exitCode=1;
 }else throw Error('unknown probe mode');
