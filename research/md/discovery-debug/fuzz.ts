@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {loadDex} from '../src/engine/load.ts';
 import {hash32,rng} from '../src/engine/stats.ts';
-import {validateTeam,exportTeam,importTeam} from '../src/engine/sets.ts';
+import {validateTeam,exportTeam,importTeam,statPointProblems} from '../src/engine/sets.ts';
 import {playBattle} from '../src/engine/battle.ts';
+import {analyzePreview,unitOf} from '../src/engine/policy/preview.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {PS} from '../src/engine/vendor.ts';
 import {FORMAT_ID} from '../src/engine/pins.ts';
@@ -83,6 +84,11 @@ function simulate(ours,theirs,seed,swap,phase,index,keepLog){
   players:players.map(x=>x.player),assume:players.map(x=>x.assume),seed,maxTurns:180,keepLog});
  return {result,ourSide};
 }
+const legalPoints={hp:32,atk:32,def:2,spa:0,spd:0,spe:0};
+assert.equal(statPointProblems(legalPoints).length,0);
+assert.equal(statPointProblems({...legalPoints,def:1}).length,0,'unused points are allowed');
+for(const bad of [-1,33,1.5,NaN,Infinity])assert(statPointProblems({...legalPoints,def:bad}).length,'accepted illegal stat point value '+bad);
+assert(statPointProblems({...legalPoints,def:3}).length,'accepted total above the cap');
 const batchSeeds=['debug-a','debug-b','debug-c'];
 const faults=[],unresolved=[],receipts=[];
 for(const batch of batchSeeds){
@@ -97,6 +103,23 @@ for(const batch of batchSeeds){
    ours=sample(random,Math.floor(index/3),phase);
    theirs=index%2?synthetic[index%synthetic.length].sets:sample(random,index,'open');
    receipt.generated++;
+   if(phase==='secondary'){
+    const eligible=ours.map((set,i)=>sd.items.get(set.item).megaStone?i:-1).filter(i=>i>=0);
+    assert(eligible.length>=2,'secondary fixture needs two stone holders');
+    for(const i of eligible){
+     const base=unitOf(dex,ours[i],false), mega=unitOf(dex,ours[i],false,true);
+     assert.equal(id(base.species),baseForm(ours[i]),'base preview leaked Mega form');
+     assert.notEqual(id(mega.species),id(base.species));
+    }
+    if(index%8===2){
+     const oppTeam=theirs.map(set=>({...set,evs:Object.fromEntries(stats.map(stat=>[stat,0]))}));
+     const p=analyzePreview(dex,{myTeam:ours,oppTeam,side:'p1'},.4);
+     assert.equal(new Set(p.chosen).size,4);
+     assert(p.chosenMega===null||eligible.includes(p.chosenMega)&&p.chosen.includes(p.chosenMega));
+     assert.equal(p.myStrategy.length,15);
+     assert(Math.abs(p.myStrategy.reduce((sum,x)=>sum+x,0)-1)<1e-8);
+    }
+   }
    for(const set of [...ours,...theirs]){
     receipt.species.add(baseForm(set));receipt.abilities.add(set.ability);
     if(set.item)receipt.items.add(set.item);

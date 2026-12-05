@@ -10,7 +10,7 @@ def edit(path,replacements):
         if t.count(old)!=1:raise RuntimeError(f"{path}: expected unique anchor {old[:80]!r}")
         t=t.replace(old,new,1)
     p.write_text(t)
-    manifest[path]={"before":hashlib.sha256(s.encode()).hexdigest(),"after":hashlib.sha256(t.encode()).hexdigest()}
+    manifest[path]={"before":manifest.get(path,{}).get("before",hashlib.sha256(s.encode()).hexdigest()),"after":hashlib.sha256(t.encode()).hexdigest()}
 edit("policy/preview.ts",[
 ("export function roleScore(units: Unit[], vs: Unit[]): number {", """// Commander is a pair interaction, not a species preference. Estimate its payoff
 // only when both participants are brought, discounting visible counterplay.
@@ -59,6 +59,43 @@ edit("policy/preview.ts",[
 edit("policy/model.ts",[
 ("dex.megaForStone(stone)","dex.megaForStone(stone, mv.species)"),
 ("if (!base || mega.baseId !== base.id) return null;","if (!base) return null;")])
+
+# Shared preview is a game over legal (four, optional Mega) states on each side.
+# A stone holder's base profile remains available for every alternate route.
+edit("policy/preview.ts",[
+("export function unitOf(dex: Dex, set: PokemonSet, oppSide: boolean): Unit {", "export function unitOf(dex: Dex, set: PokemonSet, oppSide: boolean, evolve = false): Unit {"),
+("const battleSpecies = megaCapable ? mega!.name : base.name;", "const battleSpecies = evolve && megaCapable ? mega!.name : base.name;"),
+("const ability = toID(set.ability);", "const ability = toID(evolve && megaCapable ? Object.values(sp.abilities)[0] : set.ability);"),
+("const key = \x60${battleSpecies}", "const key = \x60${evolve ? 'mega' : 'base'}|${battleSpecies}"),
+("if (units.filter(u => u.megaCapable).length >= 2) s -= 0.02;", ""),
+("	chosen: number[];        // brought indices, leads first", "	chosen: number[];        // brought indices, leads first\n	chosenMega: number | null;"),
+("	const payoff = myBrings.map(b => theirBrings.map(c => bringValue(dex, b.map(i => mine[i]), c.map(j => theirs[j]), cache)));\n	const sol = solveMatrix(payoff, 300);\n	const bi = sample(sol.row, u);\n	const bring = myBrings[bi];", """	const myMegas = info.myTeam.map((set, i) => mine[i].megaCapable ? unitOf(dex, set, false, true) : null);
+	const theirMegas = info.oppTeam.map((set, i) => theirs[i].megaCapable ? unitOf(dex, set, true, true) : null);
+	function routes(brings: number[][], base: Unit[], megas: (Unit | null)[]) {
+		return brings.flatMap((bring, bringIndex) => [null, ...bring.filter(i => megas[i])].map(mega => ({
+			bring, bringIndex, mega, units: bring.map(i => i === mega ? megas[i]! : base[i]),
+		})));
+	}
+	const myRoutes = routes(myBrings, mine, myMegas);
+	const theirRoutes = routes(theirBrings, theirs, theirMegas);
+	const payoff = myRoutes.map(my => theirRoutes.map(opp => bringValue(dex, my.units, opp.units, cache)));
+	const sol = solveMatrix(payoff, 300);
+	const chosenRoute = myRoutes[sample(sol.row, u)];
+	const bring = chosenRoute.bring;
+	const myStrategy = myBrings.map(() => 0);
+	const oppStrategy = theirBrings.map(() => 0);
+	myRoutes.forEach((route, k) => { myStrategy[route.bringIndex] += sol.row[k]; });
+	theirRoutes.forEach((route, k) => { oppStrategy[route.bringIndex] += sol.col[k]; });"""),
+("	// Expected opposing six weighting for lead choice: their mons weighted by how often they appear in their strategy.\n	const oppWeight = new Array(m).fill(0);\n	theirBrings.forEach((c, k) => c.forEach(j => { oppWeight[j] += sol.col[k]; }));", ""),
+("		const a = mine[bring[x]], b = mine[bring[y]];", "		const a = chosenRoute.units[x], b = chosenRoute.units[y];"),
+("			theirs.forEach((t, j) => { off += oppWeight[j] * duel(dex, unit, t, cache); });", "			theirRoutes.forEach((route, k) => { if (sol.col[k] > 0) for (const t of route.units) off += sol.col[k] * duel(dex, unit, t, cache); });"),
+("myStrategy: sol.row, oppStrategy: sol.col, value: sol.value, chosen: [...leads, ...back], leadScores", "myStrategy, oppStrategy, value: sol.value, chosen: [...leads, ...back], chosenMega: chosenRoute.mega, leadScores"),
+("	// Two Mega-capable brought: only one evolves, the other plays in base form (scored as a small tax).\n", ""),
+])
+edit("sets.ts",[
+("		const v = evs[k] || 0;\n		total += v;", "		const v = evs[k] ?? 0;\n		if (!Number.isInteger(v)) { out.push(\x60${k} must have an integer number of Stat Points.\x60); continue; }\n		total += v;"),
+])
+
 out=Path("reports/md/policy-overlay.json")
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_text(json.dumps({"scope":"public Commander pairing/targeting and boost reset heuristics; no forced leads","files":manifest},indent=2)+"\n")
