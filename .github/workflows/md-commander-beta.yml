@@ -8,6 +8,7 @@ on:
       - 'directed/md/commander-beta/**'
       - 'research/md/discovery-debug/**'
       - 'scripts/md_patch_policy.py'
+      - 'data/md/discovery-mode.json'
 permissions:
   contents: read
 concurrency:
@@ -119,10 +120,11 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               print('debug='+str(mode=='debug').lower(),file=out)
           PY
+      - name: Check shared bring-four regressions
+        run: python -m unittest discover -s tests -p 'test_discovery_debug.py'
       - name: Regress shared and Commander mechanics with generated cases
         if: steps.scope.outputs.debug == 'true'
         run: |
-          python -m unittest discover -s tests -p 'test_discovery_debug.py'
           cp research/md/discovery-debug/fuzz.ts champions-lab/scripts/discovery_debug.ts
           cd champions-lab
           LAB_LOG_INVALID=1 node scripts/discovery_debug.ts
