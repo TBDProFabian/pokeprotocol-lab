@@ -1,0 +1,13 @@
+{
+  "mode": "debug",
+  "scope": "M-D Discovery and Commander",
+  "competitiveRuns": "paused",
+  "checks": [
+    "import-export",
+    "legality",
+    "move-specific bring-four exposure",
+    "preview",
+    "Mega Evolution",
+    "seeded battle replays"
+  ]
+}

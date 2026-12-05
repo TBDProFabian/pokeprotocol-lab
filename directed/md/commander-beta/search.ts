@@ -217,7 +217,12 @@ function defense(teams,label){
    const moveKeys=['Earth Power','Earthquake','High Horsepower','Stomping Tantrum','Freeze-Dry','Close Combat','Brave Bird'];
    const moves=moveKeys.reduce((sum,key)=>sum+(m.flaggedMoves[key]?risk(m.flaggedMoves[key]):0),0);
    const noCore=m.selections.find(s=>s.slots.join(',')==='2,3,4,5');
-   const noCoreRisk=Object.values(noCore?.risks??{}).reduce((sum,v)=>sum+risk(v),0);
+   const ordinaryRisk=Object.values(noCore?.risks??{}).reduce((sum,v)=>sum+risk(v),0);
+   const specificRisk=['Freeze-Dry','Flying Press'].reduce((sum,name)=>{
+    const entry=noCore?.moveRisks?.[name];
+    return sum+(entry?risk(entry):0);
+   },0);
+   const noCoreRisk=ordinaryRisk+specificRisk;
    return .08*Math.min(1,(moves+noCoreRisk)/14);
   });
   const sets=teamsById.get(t.id).sets;

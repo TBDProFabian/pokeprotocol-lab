@@ -45,7 +45,13 @@ def audit(dex, team, opponents):
         for inds in itertools.combinations(range(6),4):
             if mode is not None and mode not in inds: continue
             risks={typ:row([types[typ]['multipliers'][i] for i in inds]) for typ in chart}
-            subsets.append(dict(slots=list(inds),risks={k:v for k,v in risks.items() if v['flag']}))
+            move_risks={}
+            for name,entry in exposure.items():
+                result=row([entry['multipliers'][i] for i in inds])
+                if result['flag']:
+                    move_risks[name]={**result,'sources':entry['sources']}
+            subsets.append(dict(slots=list(inds),risks={k:v for k,v in risks.items() if v['flag']},
+                                moveRisks=move_risks))
         report.append(dict(mega=mode,profiles=p,types=types,flaggedMoves={k:v for k,v in exposure.items() if v['flag']},selections=subsets))
     return dict(id=team['id'],modes=report)
 def main():
