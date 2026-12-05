@@ -15,7 +15,23 @@ concurrency:
   group: md-discovery-debug
   cancel-in-progress: false
 jobs:
+  debug-scope:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.mode.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Discovery mode
+        id: mode
+        run: |
+          python3 - <<'PY'
+          import json,os
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('enabled='+str(json.load(open('data/md/discovery-mode.json'))['mode']=='debug').lower(),file=out)
+          PY
   debug:
+    needs: debug-scope
+    if: needs.debug-scope.outputs.enabled == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

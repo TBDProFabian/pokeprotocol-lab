@@ -1,0 +1,5 @@
+# Discovery campaign 03
+
+The latest completed Discovery campaign is the immutable [campaign 02 run](https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/47373793017). Campaign 03 retains legal teams from that checkpoint alongside distinct synthetic starting rosters. It rebuilds the legal inventory and rescores teams on the newly verified engine. The old battle scores and migration receipts do not qualify the new results. The older pilot, campaign and supervisor are preserved as historical workflows while campaign 03 is selected.
+
+Campaign 03 uses the declared synthetic archetype weights, preserves roster diversity, and freezes a six-roster synthetic holdout before selection. It reports holdout performance, the old holdout as regression, and the shared move-exposure audit. Finalists and exact Showdown exports are provisional until the [lab gates](../../shared/LAB_STANDARD.md) cover PokéSynergy and the leading available M-D roster. Switch Discovery mode to debug for the counterexample workflow, or dispatch that workflow directly for a separate check.

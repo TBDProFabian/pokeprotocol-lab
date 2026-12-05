@@ -1,7 +1,7 @@
 {
-  "mode": "debug",
+  "mode": "competitive",
   "scope": "M-D Discovery and Commander",
-  "competitiveRuns": "paused",
+  "competitiveRuns": "enabled",
   "checks": [
     "import-export",
     "legality",
@@ -9,5 +9,6 @@
     "preview",
     "Mega Evolution",
     "seeded battle replays"
-  ]
+  ],
+  "activeCampaign": "v3"
 }

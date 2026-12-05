@@ -31,10 +31,11 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib
           path=pathlib.Path('data/md/discovery-mode.json')
-          mode=json.loads(path.read_text())['mode'] if path.exists() else 'competitive'
+          settings=json.loads(path.read_text()) if path.exists() else {'mode':'competitive'}
+          mode=settings['mode']
           assert mode in ('competitive','debug'), mode
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
-              print('competitive='+str(mode=='competitive').lower(), file=output)
+              print('competitive='+str(mode=='competitive' and settings.get('activeCampaign','legacy')=='legacy').lower(), file=output)
           PY
   pilot:
     needs: discovery-mode
