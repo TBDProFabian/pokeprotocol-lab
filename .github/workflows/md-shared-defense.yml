@@ -1,0 +1,46 @@
+name: M-D shared defensive audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/md-shared-defense.yml'
+      - 'research/shared/coverage_audit.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-commander-endurance
+          run-id: 47363530039
+          github-token: ${{ github.token }}
+          path: ce-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-discovery-v2
+          run-id: 47373793017
+          github-token: ${{ github.token }}
+          path: discovery-input
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit archived CE and Discovery teams without simulating or changing them
+        run: |
+          python -m py_compile research/shared/coverage_audit.py
+          ce=$(find ce-input -name variants.json -print -quit)
+          field=$(find ce-input -name field.json -print -quit)
+          discovery=$(find discovery-input -name evolution-final.json -print -quit)
+          test -n "$ce" && test -n "$field" && test -n "$discovery"
+          python research/shared/coverage_audit.py --dex data/md/dex.json --teams "$ce" --field "$field" --output reports/shared/ce-defense.json
+          python research/shared/coverage_audit.py --dex data/md/dex.json --teams "$discovery" --field "$field" --output reports/shared/discovery-defense.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-shared-defense
+          path: reports/shared/
