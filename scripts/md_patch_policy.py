@@ -87,8 +87,9 @@ edit("policy/preview.ts",[
 	myRoutes.forEach((route, k) => { myStrategy[route.bringIndex] += sol.row[k]; });
 	theirRoutes.forEach((route, k) => { oppStrategy[route.bringIndex] += sol.col[k]; });"""),
 ("	// Expected opposing six weighting for lead choice: their mons weighted by how often they appear in their strategy.\n	const oppWeight = new Array(m).fill(0);\n	theirBrings.forEach((c, k) => c.forEach(j => { oppWeight[j] += sol.col[k]; }));", ""),
+("const leadScores: {pair: [number, number], score: number}[] = [];", "const leadWeather = theirRoutes.map(route => estimateWeather(dex, chosenRoute.units, route.units));\n\tconst leadScores: {pair: [number, number], score: number}[] = [];"),
 ("		const a = mine[bring[x]], b = mine[bring[y]];", "		const a = chosenRoute.units[x], b = chosenRoute.units[y];"),
-("			theirs.forEach((t, j) => { off += oppWeight[j] * duel(dex, unit, t, cache); });", "			theirRoutes.forEach((route, k) => { if (sol.col[k] > 0) for (const t of route.units) off += sol.col[k] * duel(dex, unit, t, cache); });"),
+("			theirs.forEach((t, j) => { off += oppWeight[j] * duel(dex, unit, t, cache, estimateWeather(dex, bring.map(i => mine[i]), theirs)); });", "			theirRoutes.forEach((route, k) => { if (sol.col[k] > 0) for (const t of route.units) off += sol.col[k] * duel(dex, unit, t, cache, leadWeather[k]); });"),
 ("myStrategy: sol.row, oppStrategy: sol.col, value: sol.value, chosen: [...leads, ...back], leadScores", "myStrategy, oppStrategy, value: sol.value, chosen: [...leads, ...back], chosenMega: chosenRoute.mega, leadScores"),
 ("	// Two Mega-capable brought: only one evolves, the other plays in base form (scored as a small tax).\n", ""),
 ])
