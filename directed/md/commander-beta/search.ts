@@ -173,6 +173,8 @@ const trialPartners=[
  [latias,from('balance',1),from('room',4),from('vest',5)],
  [gliscor,gholdengo,from('fairy',2),from('balance',2)],
  [sinistcha,from('rain',2),from('rain',0),from('vest',1)],
+ [star,incineroar,latias,from('balance',2)],
+ [from('balance',0),incineroar,gholdengo,from('balance',2)],
 ];
 const starterRejections=[];
 for(const [d,dondozo] of [enduranceDondozo,pressDondozo].entries()){
@@ -273,14 +275,13 @@ function visibleMatchups(ourSets,opponent){
  });
  return ourSets.map(set=>{
   const base=dex.getSpecies(set.species);
-  const active=dex.megaForStone(set.item,set.species)||base;
+  const mega=set.item?dex.megaForStone(set.item,set.species):null;
   const moves=set.moves.map(name=>dex.getMove(name)).filter(Boolean);
   const useful=new Set(set.moves);
-  return {
-   utility:(useful.has('Fake Out')||useful.has('Rage Powder')||useful.has('Follow Me')?.14:0)+
+  const utility=(useful.has('Fake Out')||useful.has('Rage Powder')||useful.has('Follow Me')?.14:0)+
     (useful.has('Tailwind')||useful.has('Icy Wind')||useful.has('Trick Room')?.12:0)+
-    (useful.has('Protect')||useful.has('Recover')||useful.has('Parting Shot')?.07:0),
-   foes:foes.map(foe=>{
+    (useful.has('Protect')||useful.has('Recover')||useful.has('Parting Shot')?.07:0);
+  const versus=active=>foes.map(foe=>{
     const attack=Math.max(0,...moves.filter(move=>move.category!=='Status').map(move=>{
      const support=move.name==='Fake Out'||move.name==='Icy Wind';
      const atk=move.category==='Physical'?active.baseStats.atk:active.baseStats.spa;
@@ -290,8 +291,8 @@ function visibleMatchups(ourSets,opponent){
     }));
     const pressure=Math.max(...foe.types.map(type=>multiplier(type,active)));
     return {attack,pressure,speed:active.baseStats.spe>=foe.baseStats.spe?.08:0};
-   }),
-  };
+  });
+  return {utility,base:versus(base),mega:mega?versus(mega):null};
  });
 }
 function selectPreview(team,opponent,coreBonus,mode){
@@ -304,26 +305,38 @@ function selectPreview(team,opponent,coreBonus,mode){
   const four=[a,b,c,d];
   if(mode==='adaptive-partners'&&a<2)continue;
   const core=containsCommander&&a===0&&b===1;
-  const coverage=matchups[0].foes.reduce((sum,_,f)=>{
-   const rows=four.map(slot=>matchups[slot].foes[f]);
-   const punish=Math.max(...rows.map(row=>row.attack));
-   const safe=rows.filter(row=>row.pressure<=1).length;
-   return sum+.26*punish+.10*safe-.14*Math.max(0,2-safe);
-  },0)/matchups[0].foes.length;
-  for(const order of previewOrders(four)){
-   const lead=order.slice(0,2);
-   const pressure=matchups[0].foes.reduce((sum,_,f)=>{
-    const rows=lead.map(slot=>matchups[slot].foes[f]);
-    return sum+Math.max(...rows.map(row=>row.attack+row.speed))-
-     .25*rows.reduce((p,row)=>p+Math.max(0,row.pressure-1),0);
-   },0)/matchups[0].foes.length;
-   const coreAdjustment=core?(antiSetup?-Math.abs(coreBonus):coreBonus):0;
-   const score=coverage+pressure+lead.reduce((sum,slot)=>sum+matchups[slot].utility,0)+coreAdjustment*(lead.includes(0)&&lead.includes(1)?1:.35);
-   if(!best||score>best.score)best={score,order};
+  const possibleMegas=[null,...four.filter(slot=>matchups[slot].mega)];
+  for(const megaSlot of possibleMegas){
+   const rowsAt=(slots,foe,activeMega)=>slots.map(slot=>{
+    const profile=matchups[slot];
+    return (slot===activeMega?profile.mega:profile.base)[foe];
+   });
+   const foeCount=matchups[0].base.length;
+   const coverage=matchups[0].base.reduce((sum,_,f)=>{
+    const rows=rowsAt(four,f,megaSlot);
+    const punish=Math.max(...rows.map(row=>row.attack));
+    const safe=rows.filter(row=>row.pressure<=1).length;
+    return sum+.26*punish+.10*safe-.14*Math.max(0,2-safe);
+   },0)/foeCount;
+   for(const order of previewOrders(four)){
+    const lead=order.slice(0,2);
+    const commanderLead=core&&lead.includes(0)&&lead.includes(1);
+    // A Commander opening uses base Tatsugiri even if it holds the stone.
+    const leadMega=commanderLead&&megaSlot===1?null:megaSlot;
+    const pressure=matchups[0].base.reduce((sum,_,f)=>{
+     const rows=rowsAt(lead,f,leadMega);
+     return sum+Math.max(...rows.map(row=>row.attack+row.speed))-
+      .25*rows.reduce((p,row)=>p+Math.max(0,row.pressure-1),0);
+    },0)/foeCount;
+    const coreAdjustment=core?(antiSetup?-Math.abs(coreBonus):coreBonus):0;
+    const score=coverage+pressure+lead.reduce((sum,slot)=>sum+matchups[slot].utility,0)+
+     coreAdjustment*(commanderLead?1:.35);
+    if(!best||score>best.score)best={score,order,megaSlot};
+   }
   }
  }
  assert(best,'no available preview order');
- return best.order;
+ return best;
 }
 
 async function evaluate(teams,field,n,label,mode='open',coreBonus=0,seedLabel=label){
@@ -335,12 +348,12 @@ async function evaluate(teams,field,n,label,mode='open',coreBonus=0,seedLabel=la
   for(let i=0;i<n;i++){
    const swap=i%2===1;
    const seedIndex=Math.floor(i/2);
-   const order=mode==='open'?null:preferred||modeChoice(mode,opponentIndex,seedIndex);
+   const order=mode==='open'?null:preferred?.order||modeChoice(mode,opponentIndex,seedIndex);
    jobs.push({id:jobs.length,swap,order,p1:swap?b.sets:a.sets,p2:swap?a.sets:b.sets,
     p1Player:{type:'heuristic'},p2Player:{type:'heuristic'},
     seed:'commander-beta-followup|'+seedLabel+'|'+b.id+'|'+Math.floor(i/2)});
   }
-  pairs.push({a:a.id,b:b.id,start});
+  pairs.push({a:a.id,b:b.id,start,plannedMega:preferred?.megaSlot??null});
  }
  const results=mode==='open'?await runBattles(jobs,{workers:2,onProgress:(done,count)=>{
   if(done===count||done%512===0)console.log(label,done,count);
@@ -374,7 +387,7 @@ async function evaluate(teams,field,n,label,mode='open',coreBonus=0,seedLabel=la
    for(const s of player.brought)brought[s]++;
    for(const s of player.leads)leads[s]++;
   }
-  return {id:pair.a,opponent:pair.b,wins,ties,n,core,mega,brought,leads,leadPairs,bringFours,paired,rate:(wins+.5*ties)/n};
+  return {id:pair.a,opponent:pair.b,wins,ties,n,core,mega,plannedMegaSlot:pair.plannedMega,brought,leads,leadPairs,bringFours,paired,rate:(wins+.5*ties)/n};
  });
  total+=jobs.length;
  save(label+'-rows',rows);
