@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/md-commander-beta.yml'
       - 'directed/md/commander-beta/**'
+      - 'research/md/discovery-debug/**'
+      - 'scripts/md_patch_policy.py'
 permissions:
   contents: read
 concurrency:
