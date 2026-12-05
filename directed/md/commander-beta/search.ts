@@ -63,12 +63,19 @@ const stress=[
 ];
 // Authored before screening. Only candidate generation and the training/stress fields enter selection.
 const from=(id,i)=>seed(id)[i];
-const locked=[
+const previousHoldout=[
  team('holdout-rain-staraptor',[star,from('rain',0),from('rain',1),from('rain',2),from('room',1),from('dragon-artillery',2)]),
  team('holdout-snow-eleki',[ninetales,fros,from('dragon-artillery',0),from('vest',5),from('fairy',3),from('fairy',5)]),
  team('holdout-regigigas-sun',[regi,gra,from('sun',0),from('sun',1),from('balance',4),from('vest',4)]),
  team('holdout-dondozo-fairy',[opposingDondozo,opposingDroopy,from('room',2),from('room',1),from('fairy',1),from('fairy',4)]),
  team('holdout-room-pressure',[from('room',0),from('room',3),from('room',1),from('dragon-artillery',4),from('balance',2),from('fairy',3)]),
+];
+const locked=[
+ team('locked2-staraptor-snow',[star,ninetales,from('rain',1),from('dragon-artillery',4),from('room',1),from('balance',1)]),
+ team('locked2-regi-rain',[regi,gra,from('rain',3),from('rain',2),from('dragon-artillery',2),from('balance',2)]),
+ team('locked2-room-floette',[floette,from('room',0),from('room',1),from('room',3),from('vest',4),from('dragon-artillery',4)]),
+ team('locked2-commander-sun',[opposingDondozo,opposingDroopy,from('sun',0),from('sun',2),from('fairy',1),from('balance',4)]),
+ team('locked2-sash-dragon',[from('dragon-artillery',0),from('sun',2),from('vest',0),from('balance',3),from('balance',2),from('rain',5)]),
 ];
 const dex=loadDex();
 const inventory=read('../reports/md/discovery-inventory.json');
@@ -146,16 +153,51 @@ for (const [id,group] of groups) {
  assert(ok,'missing partner route '+id);
  routeCoverage.push(id);
 }
+
+const enduranceDondozo=build('Dondozo','Leftovers','Unaware','Careful',{hp:32,atk:18,spd:16},['Wave Crash','Order Up','Ice Fang','Protect']);
+const pressDondozo=build('Dondozo','Sitrus Berry','Unaware','Impish',{hp:32,def:24,spd:10},['Wave Crash','Order Up','Body Press','Protect']);
+const endureTatsugiri=build('Tatsugiri-Droopy','Tatsugirinite','Commander','Timid',{hp:10,spa:24,spe:32},['Muddy Water','Draco Meteor','Icy Wind','Protect']);
+const scarfTatsugiri=build('Tatsugiri-Droopy','Choice Scarf','Commander','Timid',{hp:2,spa:32,spe:32},['Muddy Water','Draco Meteor','Icy Wind','Dragon Pulse']);
+const drainTatsugiri=build('Tatsugiri-Droopy','Focus Sash','Storm Drain','Timid',{hp:2,spa:32,spe:32},['Muddy Water','Draco Meteor','Icy Wind','Protect']);
+const latias=build('Latias','Mental Herb','Levitate','Timid',{hp:32,spa:12,spe:22},['Mist Ball','Tailwind','Heal Pulse','Recover']);
+const gliscor=build('Gliscor','Toxic Orb','Poison Heal','Careful',{hp:32,atk:19,spd:15},['Toxic','Knock Off','High Horsepower','Protect']);
+const sinistcha=build('Sinistcha','Rocky Helmet','Hospitality','Bold',{hp:32,def:24,spd:10},['Matcha Gotcha','Rage Powder','Life Dew','Protect']);
+const gholdengo=build('Gholdengo','Life Orb','Good as Gold','Timid',{hp:2,spa:32,spe:32},['Make It Rain','Shadow Ball','Nasty Plot','Protect']);
+const incineroar=build('Incineroar','Shuca Berry','Intimidate','Adamant',{hp:31,atk:15,def:10,spd:10},['Fake Out','Flare Blitz','Taunt','Parting Shot']);
+const trialPartners=[
+ [latias,incineroar,gholdengo,from('balance',2)],
+ [gliscor,incineroar,gholdengo,from('balance',2)],
+ [sinistcha,incineroar,gholdengo,from('rain',2)],
+ [latias,sinistcha,from('dragon-artillery',2),from('vest',1)],
+ [gliscor,from('balance',1),from('rain',2),from('vest',1)],
+ [latias,from('balance',1),from('room',4),from('vest',5)],
+ [gliscor,gholdengo,from('fairy',2),from('balance',2)],
+ [sinistcha,from('rain',2),from('rain',0),from('vest',1)],
+];
+const starterRejections=[];
+for(const [d,dondozo] of [enduranceDondozo,pressDondozo].entries()){
+ for(const [t,tatsu] of [endureTatsugiri,scarfTatsugiri,drainTatsugiri].entries()){
+  for(const [p,support] of trialPartners.entries()){
+   const sets=structuredClone([dondozo,tatsu,...support]);
+   if(!add('role-seed-'+d+'-'+t+'-'+p,sets,{source:'role-designed'}))starterRejections.push({
+    id:[d,t,p],items:sets.map(set=>set.item),validation:validateTeam(sets).problems});
+  }
+ }
+}
+const roleSeedCount=candidates.filter(t=>t.source==='role-designed').length;
+save('role-seeds',{accepted:roleSeedCount,rejected:starterRejections});
+assert(roleSeedCount>=12,'too few legal role-designed starting teams');
+
 const roster=t=>new Set(t.sets.map(species));
-for(const t of [...training,...regression,...stress,...locked]){
+for(const t of [...training,...regression,...stress,...previousHoldout,...locked]){
  check(t);
  const restrictedStatus=t.sets.filter(restricted).some(s=>s.moves.some(m=>sd.moves.get(m).category==='Status'));
  assert(!restrictedStatus,'restrictive item with status move: '+t.id);
 }
-for(const t of locked) for(const o of [...training,...regression,...stress,...locked.filter(x=>x!==t)]){
+for(const t of locked) for(const o of [...training,...regression,...stress,...previousHoldout,...locked.filter(x=>x!==t)]){
  assert([...roster(t)].filter(s=>roster(o).has(s)).length<=4,'holdout overlap '+t.id+' / '+o.id);
 }
-save('field',{training,stress,regression,locked,scope:'Synthetic; locked full rosters are excluded from scoring and mutation.'});
+save('field',{training,stress,regression,previousHoldout,locked,scope:'Synthetic; locked full rosters are excluded from scoring and mutation.'});
 save('inventory',{pairs:pairs.map(p=>p.id),routeCoverage,initialCandidates:candidates.length});
 save('screen-candidates',candidates);
 
@@ -218,17 +260,85 @@ function direct(job,keepLog){
  }
  return playBattle({p1:job.p1,p2:job.p2,players:[a.player,b.player],seed:job.seed,assume:[a.assume,b.assume],maxTurns:180,keepLog});
 }
-async function evaluate(teams,field,n,label,mode='open'){
+
+const typeChart=dex.data.typeChart;
+function multiplier(attack,target){
+ return target.types.reduce((product,type)=>product*(typeChart[attack]?.[type]??1),1);
+}
+function visibleMatchups(ourSets,opponent){
+ const foes=opponent.sets.map(set=>{
+  const base=dex.getSpecies(set.species);
+  // Species at preview is public. Avoid reading the opposing items, moves, abilities or spreads.
+  return {types:base.types,baseStats:base.baseStats};
+ });
+ return ourSets.map(set=>{
+  const base=dex.getSpecies(set.species);
+  const active=dex.megaForStone(set.item,set.species)||base;
+  const moves=set.moves.map(name=>dex.getMove(name)).filter(Boolean);
+  const useful=new Set(set.moves);
+  return {
+   utility:(useful.has('Fake Out')||useful.has('Rage Powder')||useful.has('Follow Me')?.14:0)+
+    (useful.has('Tailwind')||useful.has('Icy Wind')||useful.has('Trick Room')?.12:0)+
+    (useful.has('Protect')||useful.has('Recover')||useful.has('Parting Shot')?.07:0),
+   foes:foes.map(foe=>{
+    const attack=Math.max(0,...moves.filter(move=>move.category!=='Status').map(move=>{
+     const support=move.name==='Fake Out'||move.name==='Icy Wind';
+     const atk=move.category==='Physical'?active.baseStats.atk:active.baseStats.spa;
+     const def=move.category==='Physical'?foe.baseStats.def:foe.baseStats.spd;
+     return Math.min(2.6,multiplier(move.type,foe)*(move.basePower||45)/105*
+      (active.types.includes(move.type)?1.35:1)*Math.sqrt((atk+40)/(def+40))*(support?.65:1));
+    }));
+    const pressure=Math.max(...foe.types.map(type=>multiplier(type,active)));
+    return {attack,pressure,speed:active.baseStats.spe>=foe.baseStats.spe?.08:0};
+   }),
+  };
+ });
+}
+function selectPreview(team,opponent,coreBonus,mode){
+ const matchups=visibleMatchups(team.sets,opponent);
+ const opposingNames=new Set(opponent.sets.map(set=>species(set)));
+ const antiSetup=['Primarina','Milotic','Toxapex','Froslass','Ninetales'].some(name=>opposingNames.has(name));
+ const containsCommander=team.sets[1].ability==='Commander';
+ let best=null;
+ for(let a=0;a<3;a++)for(let b=a+1;b<4;b++)for(let c=b+1;c<5;c++)for(let d=c+1;d<6;d++){
+  const four=[a,b,c,d];
+  if(mode==='adaptive-partners'&&a<2)continue;
+  const core=containsCommander&&a===0&&b===1;
+  const coverage=matchups[0].foes.reduce((sum,_,f)=>{
+   const rows=four.map(slot=>matchups[slot].foes[f]);
+   const punish=Math.max(...rows.map(row=>row.attack));
+   const safe=rows.filter(row=>row.pressure<=1).length;
+   return sum+.26*punish+.10*safe-.14*Math.max(0,2-safe);
+  },0)/matchups[0].foes.length;
+  for(const order of previewOrders(four)){
+   const lead=order.slice(0,2);
+   const pressure=matchups[0].foes.reduce((sum,_,f)=>{
+    const rows=lead.map(slot=>matchups[slot].foes[f]);
+    return sum+Math.max(...rows.map(row=>row.attack+row.speed))-
+     .25*rows.reduce((p,row)=>p+Math.max(0,row.pressure-1),0);
+   },0)/matchups[0].foes.length;
+   const coreAdjustment=core?(antiSetup?-Math.abs(coreBonus):coreBonus):0;
+   const score=coverage+pressure+lead.reduce((sum,slot)=>sum+matchups[slot].utility,0)+coreAdjustment*(lead.includes(0)&&lead.includes(1)?1:.35);
+   if(!best||score>best.score)best={score,order};
+  }
+ }
+ assert(best,'no available preview order');
+ return best.order;
+}
+
+async function evaluate(teams,field,n,label,mode='open',coreBonus=0,seedLabel=label){
  const jobs=[],pairs=[];
  for(const a of teams)for(const [opponentIndex,b] of field.entries()){
   const start=jobs.length;
+  const adaptive=mode.startsWith('adaptive');
+  const preferred=adaptive?selectPreview(a,b,coreBonus,mode):null;
   for(let i=0;i<n;i++){
    const swap=i%2===1;
    const seedIndex=Math.floor(i/2);
-   const order=mode==='open'?null:modeChoice(mode,opponentIndex,seedIndex);
+   const order=mode==='open'?null:preferred||modeChoice(mode,opponentIndex,seedIndex);
    jobs.push({id:jobs.length,swap,order,p1:swap?b.sets:a.sets,p2:swap?a.sets:b.sets,
     p1Player:{type:'heuristic'},p2Player:{type:'heuristic'},
-    seed:'commander-beta-1|'+label+'|'+b.id+'|'+Math.floor(i/2)});
+    seed:'commander-beta-followup|'+seedLabel+'|'+b.id+'|'+Math.floor(i/2)});
   }
   pairs.push({a:a.id,b:b.id,start});
  }
@@ -244,7 +354,7 @@ async function evaluate(teams,field,n,label,mode='open'){
  const problems=[];
  const rows=pairs.map(pair=>{
   let wins=0,ties=0,core=0,mega=0;
-  const brought=Array(6).fill(0),leads=Array(6).fill(0),leadPairs={},bringFours={};
+  const brought=Array(6).fill(0),leads=Array(6).fill(0),leadPairs={},bringFours={},paired=[];
   for(let i=0;i<n;i++){
    const k=pair.start+i,job=jobs[k],side=job.swap?'p2':'p1';
    let x=results[k];
@@ -252,18 +362,19 @@ async function evaluate(teams,field,n,label,mode='open'){
    if(mode==='open'&&x.endedBy==='turncap')x=direct(job,true);
    const player=x[side],coreBrought=player.brought.includes(0)&&player.brought.includes(1);
    if(x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid||
-      (mode==='partners'&&player.brought.some(s=>s<2))||
+      ((mode==='partners'||mode==='adaptive-partners')&&player.brought.some(s=>s<2))||
       (mode==='core'&&!coreBrought)||
       (job.order&&(canonicalSlots(player.leads)!==canonicalSlots(job.order.slice(0,2))||
        canonicalSlots(player.brought)!==canonicalSlots(job.order))))problems.push({job:job.id,seed:job.seed,result:x});
    addOutcome(leadPairs,canonicalSlots(player.leads),x.winner,side);
    addOutcome(bringFours,canonicalSlots(player.brought),x.winner,side);
+   if(seedLabel==='paired-locked')paired.push({seed:job.seed,side,result:x.winner===side?1:x.winner?0:.5});
    wins+=Number(x.winner===side);ties+=Number(!x.winner);core+=Number(coreBrought);
    mega+=Number(player.stats.megaTurn!==null);
    for(const s of player.brought)brought[s]++;
    for(const s of player.leads)leads[s]++;
   }
-  return {id:pair.a,opponent:pair.b,wins,ties,n,core,mega,brought,leads,leadPairs,bringFours,rate:(wins+.5*ties)/n};
+  return {id:pair.a,opponent:pair.b,wins,ties,n,core,mega,brought,leads,leadPairs,bringFours,paired,rate:(wins+.5*ties)/n};
  });
  total+=jobs.length;
  save(label+'-rows',rows);
@@ -315,16 +426,26 @@ function score(teams,normal,partner,penalties){
  }).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
 }
 function retain(ranking,teams,limit){
- const chosen=new Set();
+ const chosen=new Set(),lineups=new Set();
  const lookup=new Map(teams.map(t=>[t.id,t]));
- for(const route of ['Commander','Storm Drain']){
-  for(const row of ranking.filter(r=>r.route===route).slice(0,Math.floor(limit/3)))chosen.add(row.id);
+ function choose(row){
+  const lineup=[...roster(lookup.get(row.id))].sort().join('|');
+  if(!lineups.has(lineup)){chosen.add(row.id);lineups.add(lineup);}
  }
- for(const row of ranking){if(chosen.size>=limit)break;chosen.add(row.id);}
+ for(const route of ['Commander','Storm Drain']){
+  let accepted=0;
+  for(const row of ranking.filter(r=>r.route===route)){
+   const already=chosen.size;
+   choose(row);
+   accepted+=chosen.size-already;
+   if(accepted>=Math.floor(limit/3))break;
+  }
+ }
+ for(const row of ranking){if(chosen.size>=limit)break;choose(row);}
  return [...chosen].map(id=>lookup.get(id));
 }
 const screened=score(candidates,
- await evaluate(candidates,training,2,'screen-open'),
+ await evaluate(candidates,training,2,'screen-adaptive','adaptive',0),
  await evaluate(candidates,priorities,2,'screen-partners','partners'),
  defense(candidates,'screen'));
 save('screen-ranking',screened);
@@ -356,23 +477,50 @@ function child(parent,other,id){
 for(let generation=0;generation<3;generation++){
  const label='generation-'+generation;
  const trial=[...pop,...Array.from({length:18},(_,i)=>child(draw(pop),draw(pop),label+'-child-'+i))];
- const rank=score(trial,await evaluate(trial,training,8,label+'-open'),
+ const rank=score(trial,await evaluate(trial,training,8,label+'-adaptive','adaptive',0),
   await evaluate(trial,priorities,12,label+'-partners','partners'),defense(trial,label));
  pop=retain(rank,trial,12);
  save(label,{rank,elites:pop});
  console.log(JSON.stringify({generation,leader:rank[0].id,total}));
 }
-const ranking=score(pop,await evaluate(pop,[...training,...stress],16,'final-selection-open'),
+const ranking=score(pop,await evaluate(pop,[...training,...stress],16,'final-selection-adaptive','adaptive',0),
  await evaluate(pop,priorities,16,'final-selection-partners','partners'),defense(pop,'final-selection'));
 const finalists=retain(ranking,pop,4);
 const shortlistIds=finalists.map(t=>t.id);
 save('shortlist',{status:'provisional',ranking,shortlistIds,finalists});
 for(const t of finalists)fs.writeFileSync(out+'/'+t.id+'.txt',exportTeam(t.sets));
+const profiles=[];
+for(const [index,bonus] of [-.24,0,.24].entries()){
+ const results=await evaluate(finalists,[...training,...stress],12,'calibration-'+index,'adaptive',bonus,'calibration');
+ const mean=[...results.values()].reduce((sum,row)=>sum+row.mean,0)/finalists.length;
+ profiles.push({bonus,mean});
+}
+profiles.sort((a,b)=>b.mean-a.mean||Math.abs(a.bonus)-Math.abs(b.bonus));
+const frozen=profiles[0];
+save('preview-calibration',{profiles,frozen,scope:'Development rosters only; the shortlist and preview coefficient are frozen before the holdout.'});
 compareLeads(finalists,priorities);
-// Freeze the shortlist before the independent field. Neither evaluations nor regressions reorder it.
-for(const mode of ['open','core','partners'])await evaluate(finalists,locked,24,'locked-'+mode,mode);
+// Fresh rosters are used once for the paired baseline comparison. The previous holdout is regression only.
+await evaluate(finalists,locked,24,'locked-open','open',0,'paired-locked');
+await evaluate(finalists,locked,24,'locked-adaptive','adaptive',frozen.bonus,'paired-locked');
+const adaptive=read(out+'/locked-adaptive-rows.json');
+const baseline=new Map(read(out+'/locked-open-rows.json').map(row=>[row.id+'|'+row.opponent,row]));
+save('paired-preview-comparison',adaptive.map(row=>{
+ const other=baseline.get(row.id+'|'+row.opponent);
+ assert.equal(row.paired.length,other.paired.length);
+ const deltas=row.paired.map((game,i)=>{
+  const control=other.paired[i];
+  assert.equal(game.seed,control.seed);
+  assert.equal(game.side,control.side);
+  return game.result-control.result;
+ });
+ return {id:row.id,opponent:row.opponent,baseline:other.rate,adaptive:row.rate,
+  improved:deltas.filter(v=>v>0).length,worsened:deltas.filter(v=>v<0).length,unchanged:deltas.filter(v=>v===0).length};
+}));
+await evaluate(finalists,locked,24,'locked-partners','partners');
+await evaluate(finalists,locked,24,'locked-adaptive-partners','adaptive-partners',frozen.bonus);
+await evaluate(finalists,previousHoldout,12,'previous-holdout-regression','adaptive',frozen.bonus);
 await evaluate(finalists,regression,12,'historical-opponents');
-save('summary',{status:'provisional',format:FORMAT_ID,pins:PINS,total,shortlistIds,ranking,
+save('summary',{status:'provisional',format:FORMAT_ID,pins:PINS,total,shortlistIds,ranking,frozen,roleSeedCount,
  gates:{lockedSyntheticField:'completed',liveMDRoster:'pending',pokeSynergy:'pending'},
- limitations:['Synthetic, heuristic-agent benchmark only.','Candidate inventory samples one set per legal ability and route; evolution is bounded.','Prior player reports and alpha candidates are excluded from seed generation and parent selection.']});
+ limitations:['Synthetic, heuristic-agent benchmark only.','Both generated and role-designed starting candidates; bounded evolution.','The adaptive policy uses opposing species and base stats only at preview. The locked field is synthetic.']});
 console.log(JSON.stringify({total,shortlistIds,status:'provisional'}));
