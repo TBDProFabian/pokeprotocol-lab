@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: md-commander-beta
+  group: md-commander-beta-verification
   cancel-in-progress: false
 jobs:
   cold-start:
