@@ -13,7 +13,26 @@ concurrency:
   group: md-discovery-v2
   cancel-in-progress: false
 jobs:
+  discovery-mode:
+    runs-on: ubuntu-latest
+    outputs:
+      competitive: ${{ steps.mode.outputs.competitive }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the Discovery mode
+        id: mode
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          path=pathlib.Path('data/md/discovery-mode.json')
+          mode=json.loads(path.read_text())['mode'] if path.exists() else 'competitive'
+          assert mode in ('competitive','debug'), mode
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              print('competitive='+str(mode=='competitive').lower(), file=output)
+          PY
   audit:
+    needs: discovery-mode
+    if: needs.discovery-mode.outputs.competitive == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
