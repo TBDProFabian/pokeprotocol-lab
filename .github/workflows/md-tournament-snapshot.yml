@@ -1,0 +1,47 @@
+name: M-D tournament standings snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [commander-beta]
+    paths: ['.github/workflows/md-tournament-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect published tournament records
+        shell: python
+        run: |
+          from pathlib import Path
+          import json, urllib.request, time
+          from datetime import datetime, timezone
+          out = Path('snapshot')
+          out.mkdir()
+          base = 'https://play.limitlesstcg.com/api/tournaments'
+          def fetch(url):
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(url, timeout=30) as response:
+                          return response.read()
+                  except OSError:
+                      if attempt == 2: raise
+                      time.sleep(2**attempt)
+          events = []
+          for page in range(1, 51):
+              rows = json.loads(fetch(f'{base}?game=VGC&limit=100&page={page}'))
+              events.extend(row for row in rows if row['date'] >= '2026-12-02')
+              if not rows or min(row['date'] for row in rows) < '2026-12-02': break
+          (out/'events.json').write_text(json.dumps(events))
+          for row in events:
+              folder = out/row['id']
+              folder.mkdir(exist_ok=True)
+              for name,url in [('details.html',f"https://play.limitlesstcg.com/tournament/{row['id']}/details"),('standings.json',f"{base}/{row['id']}/standings")]:
+                  try: (folder/name).write_bytes(fetch(url))
+                  except OSError as exc: print(row['id'], name, exc)
+          print('Events collected:',len(events))
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-tournament-snapshot
+          path: snapshot/
