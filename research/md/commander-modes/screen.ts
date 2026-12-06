@@ -105,7 +105,7 @@ function selectPreview(team,opponent,coreBonus,mode){
 
 
 const modes=['both-lead','both-back','both-split','solo-dondozo','solo-tatsu','partners'];
-const old=read('structural/summary.json').selected;
+const old=read('structural/reports/commander-structural/summary.json').selected;
 const copy=(id,mutate)=>{const t=structuredClone(candidate);t.id=id;mutate(t.sets);return t;};
 const candidates=[...beta.finalists,old,
  copy('beta-no-unassisted-electroshot',s=>{s[5].moves=s[5].moves.map(m=>m==='Electro Shot'?'Snarl':m);}),
