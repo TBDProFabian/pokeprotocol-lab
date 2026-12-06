@@ -132,6 +132,14 @@ jobs:
           python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
       - name: Generate legal roster inventory without modifying Discovery
         run: cd champions-lab && node scripts/commander_inventory.ts discovery
+      - name: Check role coherence and build the measured usage quarantine
+        run: |
+          node --test tests/discovery_usage.test.mjs
+          python research/shared/discovery_usage_source.py reports/discovery-usage/usage.json
+          cp research/shared/discovery_usage_gate.ts champions-lab/scripts/discovery_usage_gate.ts
+          cp research/md/discovery-debug/usage-audit.ts champions-lab/scripts/discovery_usage_audit.ts
+          cd champions-lab
+          node scripts/discovery_usage_audit.ts
       - name: Evolve the refreshed Discovery population
         run: |
           python -m unittest discover -s tests -p 'test_discovery_debug.py'
@@ -142,8 +150,10 @@ jobs:
         if: always()
         with:
           name: md-discovery-v3
+          retention-days: 7
           path: |
             reports/discovery-v3/
+            reports/discovery-usage/
             reports/md/regression.json
             reports/md/changes.json
             reports/md/policy.json

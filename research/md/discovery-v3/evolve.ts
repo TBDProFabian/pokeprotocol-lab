@@ -1,5 +1,6 @@
 // Discovery campaign 03. Rerank historical sets on the corrected engine, then evolve and validate.
 import fs from 'node:fs';
+import {assessSet} from './discovery_usage_gate.ts';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {PS} from '../src/engine/vendor.ts';
@@ -20,26 +21,37 @@ const priorField=read('../prior-discovery/reports/discovery-v2/field.json');
 const priorCert=read('../prior-discovery/reports/md/migration-certification.json');
 assert(priorCert.passed&&priorCert.format===FORMAT_ID&&prior.fingerprint===priorCert.fingerprint);
 assert(prior.campaign==='v2'&&prior.generation===12&&prior.population.length>=4);
-const inventory=read('../reports/md/discovery-inventory.json');
-assert.equal(inventory.missing.length,0);
+const usage=read('../reports/discovery-usage/usage.json');
+const admitted=read('../reports/discovery-usage/active.json');
+assert.equal(usage.threshold,admitted.threshold);
 const field=read('../data/md/synthetic-seeds.json'),fixed=field.teams;
 const dex=loadDex(), sd=PS.Dex.forFormat(FORMAT_ID);
-const pool=inventory.sets.map(x=>x.set).filter(s=>s.moves.length===4);
-assert(pool.length>500);
+const pool=admitted.active.map(x=>x.set);
+assert(new Set(pool.map(s=>sd.species.get(s.species).baseSpecies)).size>=6,'usage evidence admits fewer than six distinct species');
 const roster=t=>t.sets.map(s=>sd.species.get(s.species).baseSpecies).sort().join('/');
 function coherent(s){const item=sd.items.get(s.item).id, ms=s.moves.map(m=>sd.moves.get(m)), attacks=ms.filter(m=>m.category!=='Status');return !(item==='choicespecs'&&attacks.length&&attacks.every(m=>m.category==='Physical'))&&!(item==='choiceband'&&attacks.length&&attacks.every(m=>m.category==='Special'))&&!(['choiceband','choicespecs','choicescarf'].includes(item)&&ms.some(m=>m.id==='lastresort')&&!ms.some(m=>['trick','switcheroo'].includes(m.id)));}
 const signature=t=>JSON.stringify(t.sets.map(s=>[s.species,s.item,s.ability,s.nature,s.evs,[...s.moves].sort()]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
 const legal=sets=>sets.length===6&&new Set(sets.map(s=>sd.species.get(s.species).baseSpecies)).size===6&&new Set(sets.filter(s=>s.item).map(s=>s.item)).size===sets.filter(s=>s.item).length&&sets.every(s=>s.moves.length===4&&new Set(s.moves).size===4&&Object.values(s.evs).reduce((a,b)=>a+b,0)===66&&Object.values(s.evs).every(v=>Number.isInteger(v)&&v>=0&&v<=32)&&(!['assaultvest','choiceband','choicespecs','choicescarf'].includes(sd.items.get(s.item).id)||s.moves.every(m=>sd.moves.get(m).category!=='Status')))&&sets.every(coherent)&&validateTeam(sets).ok;
+const candidateLegal=sets=>legal(sets)&&sets.every(set=>assessSet(set,usage,move=>dex.getMove(move)).status==='active');
 const campaign='v3';
 let state=fs.existsSync(cp)?read(cp):{campaign,fingerprint:cert.fingerprint,generation:0,battles:0,population:[],history:[]};
 assert(state.campaign===campaign&&state.fingerprint===cert.fingerprint,'checkpoint input mismatch; reset deliberately');
 const maxGen=6;
 assert(Number.isInteger(state.generation)&&state.generation>=0&&state.generation<=maxGen);
 const save=(p,v)=>{fs.mkdirSync(p.slice(0,p.lastIndexOf('/')),{recursive:true});fs.writeFileSync(p+'.tmp',JSON.stringify(v,null,2)+'\n');fs.renameSync(p+'.tmp',p);};
-const archived=prior.population.filter(t=>legal(t.sets));
-assert(archived.length>=4,'archived population no longer legally reproducible');
-const starters=[...archived,...fixed.filter(t=>!t.holdout&&legal(t.sets))];
-assert(starters.length>=8);
+const archived=prior.population.filter(t=>candidateLegal(t.sets));
+const starters=[...archived,...fixed.filter(t=>!t.holdout&&candidateLegal(t.sets))];
+const starterRng=rng(hash32('discovery-measured-starters'));
+const starterSignatures=new Set(starters.map(signature));
+for(let attempt=0;attempt<3000&&starters.length<8;attempt++){
+ const sets=[];
+ for(let slot=0;slot<6;slot++)sets.push(pool[Math.floor(starterRng()*pool.length)]);
+ const candidate={id:'usage-seed-'+attempt,sets:structuredClone(sets)};
+ const id=signature(candidate);
+ if(starterSignatures.has(id)||!candidateLegal(candidate.sets))continue;
+ starters.push(candidate);starterSignatures.add(id);
+}
+assert(starters.length>=8,'too few legal usage-screened starters; inspect the quarantine findings');
 save(out+'/source.json',{sourceRun:47373793017,sourceCampaign:prior.campaign,sourceGeneration:prior.generation,
  oldFingerprint:prior.fingerprint,currentFingerprint:cert.fingerprint,starterCount:starters.length,
  scope:'Historical sets only; scores and checkpoints are recomputed under the new engine.'});
@@ -85,7 +97,7 @@ for(let count=0;count<maxGen&&state.generation<maxGen;count++){
  const g=state.generation;
  const r=rng(hash32('md-evolution|'+campaign+'|'+g)),draw=a=>a[Math.floor(r()*a.length)];
  let pop=g===0?starters.map((t,i)=>({id:'g0-seed-'+i,sets:t.sets})):structuredClone(state.population);
- assert(pop.length>=4&&pop.every(t=>legal(t.sets)));
+ assert(pop.length>=4&&pop.every(t=>candidateLegal(t.sets)));
  const seen=new Set(pop.map(signature));
  function child(i){
   for(let attempt=0;attempt<500;attempt++){
@@ -96,7 +108,7 @@ for(let count=0;count<maxGen&&state.generation<maxGen;count++){
    else if(roll<.82){const options=dex.data.items.filter(i=>i.megaStone&&Object.keys(i.megaStone).includes(s.species)).map(i=>i.name);s.item=draw([...items,...options]);t.mutation='item';}
    else if(roll<.94){const a=draw(Object.keys(s.evs).filter(k=>s.evs[k]>0));const b=draw(Object.keys(s.evs).filter(k=>k!==a&&s.evs[k]<32));if(!a||!b)continue;const delta=Math.min(4,s.evs[a],32-s.evs[b]);s.evs[a]-=delta;s.evs[b]+=delta;t.mutation='stat';}
    else{s.nature=draw(natures);t.mutation='nature';}
-   const key=signature(t);if(!seen.has(key)&&legal(t.sets)){seen.add(key);return t;}
+   const key=signature(t);if(!seen.has(key)&&candidateLegal(t.sets)){seen.add(key);return t;}
   }throw Error('no unique legal child');
  }
  const children=Array.from({length:12},(_,i)=>child(i));
