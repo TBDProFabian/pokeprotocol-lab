@@ -87,11 +87,20 @@ const species=s=>sd.species.get(s.species).baseSpecies;
 const core=s=>['Dondozo','Tatsugiri'].includes(species(s));
 const sig=t=>JSON.stringify(t.sets.map(s=>[s.species,s.ability,s.item,s.nature,s.evs,[...s.moves].sort()]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
 const restricted=s=>['assaultvest','choiceband','choicespecs','choicescarf'].includes(sd.items.get(s.item).id);
+function tradesUsedOffenseForUnused(set){
+ const nature=sd.natures.get(set.nature);
+ if(nature.name!=='Modest'&&nature.name!=='Adamant')return false;
+ const boostedCategory=nature.name==='Modest'?'Special':'Physical';
+ const ordinaryAttacks=set.moves.map(move=>sd.moves.get(move)).filter(move=>
+  move.category!=='Status'&&move.basePower>0&&!move.overrideOffensiveStat&&
+  !move.overrideOffensivePokemon&&!['bodypress','foulplay','shellsidearm'].includes(move.id));
+ return ordinaryAttacks.length>0&&ordinaryAttacks.every(move=>move.category!==boostedCategory);
+}
 function legal(sets){
  if(sets.length!==6||species(sets[0])!=='Dondozo'||species(sets[1])!=='Tatsugiri')return false;
  if(new Set(sets.map(species)).size!==6||new Set(sets.filter(s=>s.item).map(s=>s.item)).size!==sets.filter(s=>s.item).length)return false;
  if(sets.some(s=>s.moves.length!==4||new Set(s.moves).size!==4||Object.values(s.evs).reduce((a,b)=>a+b,0)!==66||Object.values(s.evs).some(v=>v<0||v>32)||restricted(s)&&s.moves.some(m=>sd.moves.get(m).category==='Status')))return false;
- return validateTeam(sets).ok;
+ return !sets.some(tradesUsedOffenseForUnused)&&validateTeam(sets).ok;
 }
 const full=inventory.sets.filter(x=>x.set.moves.length===4&&Object.values(x.set.evs).reduce((a,b)=>a+b,0)===66&&(!restricted(x.set)||x.set.moves.every(m=>sd.moves.get(m).category!=='Status')));
 const partners=full.filter(x=>!core(x.set));
