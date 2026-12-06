@@ -5,7 +5,7 @@ import math
 import pathlib
 import sys
 
-from meta_adapter import ATTR, get, ident
+from .meta_adapter import ATTR, get, ident
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATEGORIES = {'move': 'move', 'moves': 'move', 'ability': 'ability', 'abilities': 'ability',
@@ -27,14 +27,17 @@ def extract(rows):
             facts[group][name] = value
     return facts
 
+def usage_bucket(percent, cutoff):
+    return 'low' if percent < cutoff else 'active'
+
 def main(output):
     source = json.loads((ROOT/'data/md/discovery-usage-seed.json').read_text())
     config = json.loads((ROOT/'data/md/discovery-mode.json').read_text())['usageQuarantine']
-    threshold = config['maxPercentInclusive']
+    threshold = config['belowPercent']
     assert 0 < threshold < 100
     assert source['regulation'] == config['regulation'] and source['format'] == config['format']
     species = {ident(key): value for key, value in source['speciesPercent'].items()}
-    selected = sorted((sid for sid, value in species.items() if value > threshold), key=lambda sid: (-species[sid], sid))[:LIMIT]
+    selected = sorted((sid for sid, value in species.items() if usage_bucket(value, threshold) == 'active'), key=lambda sid: (-species[sid], sid))[:LIMIT]
     sets = dict(source['setFallback'])
     failures = {}
     for sid in selected:
@@ -55,14 +58,14 @@ def main(output):
     for sid, entry in sets.items():
         cuts[sid] = {
             'source':entry['source'],
-            **{group: {name: 'low' if pct <= threshold else 'active' for name, pct in facts.items()}
+            **{group: {name: usage_bucket(pct, threshold) for name, pct in facts.items()}
                for group, facts in entry['facts'].items()}
         }
     result = dict(regulation=source['regulation'], format=source['format'], season=source['season'],
-                  threshold=threshold, speciesSource=source['speciesSource'], setAttribution=ATTR,
+                  threshold=threshold, comparison='below', speciesSource=source['speciesSource'], setAttribution=ATTR,
                   retrievedUtc=dt.datetime.now(dt.timezone.utc).isoformat(), attemptedForms=selected,
                   unavailableForms=failures,
-                  species={key:'low' if value <= threshold else 'active' for key,value in species.items()},
+                  species={key:usage_bucket(value, threshold) for key,value in species.items()},
                   sets=cuts)
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,indent=2)+'\n')

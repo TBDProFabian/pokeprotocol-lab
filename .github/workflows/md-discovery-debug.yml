@@ -131,7 +131,8 @@ jobs:
       - name: Check role coherence and build the measured usage quarantine
         run: |
           node --test tests/discovery_usage.test.mjs
-          python research/shared/discovery_usage_source.py reports/discovery-usage/usage.json
+          python -m unittest discover -s tests -p 'test_discovery_usage_source.py'
+          python -m research.shared.discovery_usage_source reports/discovery-usage/usage.json
           cp research/shared/discovery_usage_gate.ts champions-lab/scripts/discovery_usage_gate.ts
           cp research/md/discovery-debug/usage-audit.ts champions-lab/scripts/discovery_usage_audit.ts
           cd champions-lab

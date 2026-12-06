@@ -9,7 +9,7 @@ const dex=loadDex();
 const root='../reports/discovery-usage';
 const usage=read(root+'/usage.json');
 const config=read('../data/md/discovery-mode.json').usageQuarantine;
-assert(usage.regulation===config.regulation&&usage.format===config.format&&usage.threshold===config.maxPercentInclusive);
+assert(usage.regulation===config.regulation&&usage.format===config.format&&usage.threshold===config.belowPercent&&usage.comparison==='below');
 const inventory=read('../reports/md/discovery-inventory.json');
 const assess=set=>assessSet(set,usage,move=>dex.getMove(move));
 const fingerprint=set=>JSON.stringify([set.species,set.item,set.nature,set.ability,[...set.moves].sort(),set.evs]);
@@ -44,7 +44,7 @@ for(const row of inventory.sets){
 const counts={};
 for(const decision of quarantine)counts[decision.status]=(counts[decision.status]??0)+1;
 const species=new Set(active.map(row=>key(row.set.species)));
-const output={threshold:usage.threshold,marketSource:usage.speciesSource,setAttribution:usage.setAttribution,
+const output={threshold:usage.threshold,comparison:usage.comparison,marketSource:usage.speciesSource,setAttribution:usage.setAttribution,
  rawInventory:inventory.sets.length,eligibleSets:active.length,eligibleForms:species.size,quarantine:counts,
  notes:'Usage status is measured per form; set components use within-form denominators. Joint set frequency is unknown unless measured separately.'};
 fs.writeFileSync(root+'/active.json',JSON.stringify({threshold:usage.threshold,active},null,2)+'\n');

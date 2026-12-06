@@ -15,11 +15,11 @@
   ],
   "activeCampaign": "v3",
   "usageQuarantine": {
-    "maxPercentInclusive": 3,
     "regulation": "M-D",
     "format": "doubles",
     "speciesDenominator": "all registered teams in the same sample",
     "setDenominator": "observed sets of the same species or registered form",
-    "unknown": "isolate until measured"
+    "unknown": "isolate until measured",
+    "belowPercent": 1
   }
 }
