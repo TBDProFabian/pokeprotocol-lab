@@ -114,7 +114,7 @@ for(let g=0;g<4;g++){
  const children=[];for(let i=0;i<18;i++){let accepted=false;for(let j=0;j<500&&!accepted;j++){const p=draw(pop),q=draw(pop),sets=structuredClone(p.sets),slot=Math.floor(r()*6),d=r()<.25?{set:draw(q.sets)}:draw(donors);sets[slot]=structuredClone(d.set);const child={id:'g'+g+'-child-'+i,sets,parent:p.id,changedSlot:slot,donor:setKey(d.set)};if(add(child)){children.push(child);accepted=true;}}}
  const trial=[...pop,...children];ranking=await evalTeams(trial,sampleField('g'+g,2),'g'+g);pop=elite(ranking,trial,12);save('generation-'+g,{ranking,elites:pop,children});console.log(JSON.stringify({generation:g+1,leader:ranking[0].id,total}));
 }
-const finalCandidates=elite(ranking,pop,Math.min(6,pop.length));assert(finalCandidates.length);
+const finalCandidates=pop.slice(0,6);assert(finalCandidates.length);
 const development=await evalTeams([...finalCandidates,control],train,'full-development');
 const selected=finalCandidates.find(t=>t.id===development.find(x=>x.id!==control.id).id);
 const final=await evalTeams([selected,control],hold,'event-holdout');
