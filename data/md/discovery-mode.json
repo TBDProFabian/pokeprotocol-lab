@@ -1,7 +1,7 @@
 {
-  "mode": "debug",
+  "mode": "competitive",
   "scope": "M-D Discovery",
-  "competitiveRuns": "paused",
+  "competitiveRuns": "active",
   "checks": [
     "import-export",
     "legality",
