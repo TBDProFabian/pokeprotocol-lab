@@ -1,0 +1,5 @@
+# Commander partner role audit
+
+The original campaign scored team outcomes under free preview and the four partners forced together. Its targeted Commander comparisons tested all leads within one chosen four per opponent, leaving partner substitutions under-tested. This audit uses exact sets from [run 47572195128](https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/47572195128), which remains the record of the earlier campaign.
+
+For each Commander finalist, test all 15 bring-fours and all six lead pairs within each four across the six stress fixtures and five previously seen comparison teams. Compare swaps only when both runs share the other three Pokémon, the lead pair, seed and side. Also compare the exact Gliscor team's Modest Rillaboom with an otherwise identical Adamant Rillaboom, wherever it is brought. Keep move and ability event counts with representative games. Matchups and seeds are fixed and results are exploratory. Use them to choose prospective support changes and test those on fresh teams before promotion.
