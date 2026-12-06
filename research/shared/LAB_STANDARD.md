@@ -21,3 +21,6 @@ PokéSynergy is the conceptual headquarters of the lab, not an actual affiliatio
 ## Temporary Discovery scope
 
 The active scope is declared in [Discovery mode](../../data/md/discovery-mode.json). During debug mode, Discovery generates reproducible findings and validates shared fixes in Commander engagement before competitive selection resumes. See the [debugging workflow notes](../md/discovery-debug/README.md).
+
+## Commander Endurance hard constraint (December 6, 2026)
+Every CE candidate eligible for selection must register Dondozo and one Tatsugiri with the ability Commander. Tatsugiri's form, Mega status, item, moves, nature and stat points are open; Dondozo's ability (Unaware, Oblivious or Water Veil), set and all four partners are open. Preserve endurance as the research objective. No forced battle lead, bring-four or Mega activation. Storm Drain Tatsugiri may be an opponent or historical diagnostic control, never an eligible CE candidate. Discovery remains unrestricted. Validate the hard constraint before candidate scoring and promotion, not merely in prose.
