@@ -1,0 +1,12 @@
+# December 6 Work-to-lab handoff — pending execution
+User's latest instructions from the Champions teams Work conversation, 2026-12-06 20:51 UTC. This is a durable handoff, not a claim of completed implementation.
+
+Reference completed two-leg tournament run: https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/47677789889 (251,500 completed battle records, 500 entrants, summary job 146183675122). Work reported Commander 373/1000 wins and 962/1000 Dondozo + Tatsugiri leads, Discovery 340/1000 wins; verify exact summary artifact before using these numbers for promotion.
+
+## Shared lab instructions
+- Audit repeated Commander leads: trace the actual preview policy, roster order, tie-breaking, score components, and opponent-dependent logic. Determine whether the leads are genuinely justified or indicate a policy flaw. Compare alternative legal previews with paired seeds against the same opponents, without leaking hidden opponent spreads. Preserve the control. Do not force artificial diversity merely to increase diversity.
+- Establish how often Commander has actually changed builds and how often it was reevaluated between runs. Separate fixed-team benchmark repetitions from genuine generation/selection/optimization steps; provide versioned build hashes, reevaluation records and objective reasons for accepted/rejected changes.
+- Discovery: expand source pool to the top half of every reported M-D tournament, not just top 16. Preserve provenance, exact available builds or clearly label inferred common legal sets. Use that expanded pool as the basis for the next Team Chimera; keep unrestricted research and the existing 1% measured-usage policy as documented, unless validated evidence warrants a change. Retain prior two-leg results. Deduplicate by team composition/build with transparent weights; no accidental double counting. Do not use tournament outcomes as unseen validation after training on them.
+- Both experiments share the same PokéSynergy-first lab infrastructure, structural and matchup diagnostics, and no developer outreach. Keep existing historical results intact; no added paid compute without approval.
+
+Status at handoff: previous tournament workflow verified completed. Latest investigation and expanded-pool experiment are NOT yet verified launched. Next operator should inspect existing branch/workflow and any in-progress work before creating duplicate jobs. Record actual run IDs and evidence after implementation.
