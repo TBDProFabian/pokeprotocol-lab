@@ -124,11 +124,12 @@ const builds=[control,
  clone(control,'bodypress-impish',s=>dondozo(s,'Unaware',{def:24,spd:10},'Impish',['Order Up','Body Press','Wave Crash','Protect'])),
  clone(control,'bodypress-no-order',s=>dondozo(s,'Unaware',{def:24,spd:10},'Impish',['Stomping Tantrum','Body Press','Wave Crash','Protect'])),
  clone(control,'bodypress-icefang',s=>dondozo(s,'Unaware',{def:24,spd:10},'Impish',['Ice Fang','Body Press','Wave Crash','Protect'])),
+ clone(control,'liquidation-curse',s=>dondozo(s,'Unaware',{def:2,spd:32},'Careful',['Curse','Body Press','Liquidation','Protect'])),
  clone(control,'curse-orderup',s=>dondozo(s,'Water Veil',{def:2,spd:32},'Careful',['Curse','Order Up','Wave Crash','Protect'])),
  clone(control,'resttalk-waterveil',s=>dondozo(s,'Water Veil',{def:2,spd:32},'Careful',['Rest','Sleep Talk','Body Press','Wave Crash']))
 ];
 const reg=chimera.sets.findIndex(s=>s.species==='Regieleki');assert(reg>=0&&chimera.sets[reg].moves.includes('Rising Voltage'));
-const discovery=[chimera,...['Hyper Beam','Ancient Power','Thunder','Swift'].filter(m=>sd.species.get('Regieleki').exists&&dex.getSpecies('Regieleki').learnset.includes(m.toLowerCase().replace(/[^a-z]/g,''))).map(move=>clone(chimera,'eleki-'+move.toLowerCase().replaceAll(' ','-'),s=>{s[reg].moves=s[reg].moves.map(m=>m==='Rising Voltage'?move:m);}))];
+const discovery=[chimera,...['Hyper Beam','Ancient Power','Thunder','Swift'].map(move=>clone(chimera,'eleki-'+move.toLowerCase().replaceAll(' ','-'),s=>{s[reg].moves=s[reg].moves.map(m=>m==='Rising Voltage'?move:m);}))];
 // In this engine learnset keys are normalized IDs. Always verify against the actual validator.
 const legalDiscovery=discovery.filter(t=>validateTeam(t.sets).ok);
 assert(legalDiscovery.length>=2,'no legal Regieleki alternatives');
