@@ -6,9 +6,9 @@ on:
         description: 'Exact full registered Chimera version name from arena account card'
         required: true
         type: string
-        default: 'Zhu Li Chimera'
+        default: 'ZhuLChimera'
       paused:
-        description: "Zhu Li Chimera is paused on vgc.bot and OTS is its only enabled ladder"
+        description: "ZhuLChimera is paused on vgc.bot and OTS is its only enabled ladder"
         required: true
         type: boolean
         default: false
