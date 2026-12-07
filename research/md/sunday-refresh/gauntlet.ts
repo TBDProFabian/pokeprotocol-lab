@@ -144,7 +144,7 @@ function selectPreview(team,opponent,coreBonus,mode){
 
 
 
-const modes=['both-lead','both-back','both-split','solo-dondozo','solo-tatsu','partners'];
+
 
 const raw=read('reports/md-sunday/raw-entrants.json'),prior=read('reports/md-previous/raw-entrants.json');
 function signature(t){return JSON.stringify(t.roster.map(p=>[p.id,p.item??'',p.ability??'',p.nature??'', [...(p.attacks??[])].sort()]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));}
