@@ -23,7 +23,9 @@ ws.addEventListener('message',event=>{
   }else if(fields[1]==='popup'&&/paused/i.test(line)&&/owner/i.test(line)){
    paused=true;
   }else if(fields[1]==='nametaken'){
-   finish(false,'Arena refused login; check bot name and token');
+   const reason=fields.slice(3).join('|').toLowerCase();
+   const category=/too many|rate limit|try again/.test(reason)?'rate limited':/belongs to|another (bot|name)|token is for|token.*different/.test(reason)?'token belongs to a different bot':/token|password|invalid|wrong/.test(reason)?'name or token invalid':'unspecified rejection';
+   finish(false,'Arena refused login: '+category+' (server text suppressed to protect secrets)');
   }else if(fields[1]==='request'||line.startsWith('>battle-')){
    finish(false,'Unexpected battle traffic: pause bot on arena account immediately');
   }
