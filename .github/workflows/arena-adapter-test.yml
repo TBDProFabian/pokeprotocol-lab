@@ -2,7 +2,7 @@ name: VGC Arena offline adapter certification pilot
 on:
   push:
     branches: [main]
-    paths: ['arena/state-adapter.ts','arena/test-adapter.ts','.github/workflows/arena-adapter-test.yml']
+    paths: ['arena/state-adapter.ts','arena/test-adapter.ts','arena/test-full-protocol.ts','arena/commander-control.txt','.github/workflows/arena-adapter-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -99,3 +99,14 @@ jobs:
           cp arena/test-adapter.ts champions-lab/scripts/arena_test_adapter.ts
           cd champions-lab
           node scripts/arena_test_adapter.ts
+      - name: Full native battle public-protocol pilot
+        run: |
+          cp arena/test-full-protocol.ts champions-lab/scripts/arena_test_full_protocol.ts
+          cd champions-lab
+          node scripts/arena_test_full_protocol.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena-full-protocol-receipt
+          path: reports/arena/
+          if-no-files-found: warn
