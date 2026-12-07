@@ -5,9 +5,9 @@ Two separate bot identities, sharing the pinned Poképrotocol battle policy and 
 | Bot | Role | Repository Actions secret |
 | --- | --- | --- |
 | Zhu Li | Directed research (Commander, Samurai, or current approved experiment) | ARENA_BOT_TOKEN |
-| Chimera | Discovery's selected competitive candidate | ARENA_CHIMERA_TOKEN |
+| Zhu Li Chimera | Discovery's selected competitive candidate | ARENA_CHIMERA_TOKEN |
 
-Register each as its own bot, rather than a version of the other, to keep identities and ratings distinct. Enable OTS only initially. Keep both paused while authentication, native team packing, live-state adapter and replay tests are developed. Never commit tokens or include them in logs.
+Register Chimera as a version of the Zhu Li bot family; each version has its own token, ratings, ladders and battle records. Use the exact full registered name. Enable OTS only initially. Keep both paused while authentication, native team packing, live-state adapter and replay tests are developed. Never commit tokens or include them in logs.
 
 The first Zhu Li upload probe uses Ancient Power Chimera as a transport test fixture; it is not an assignment of the Discovery roster to the directed bot. Do not treat a successful upload or login as a validated battle agent.
 
