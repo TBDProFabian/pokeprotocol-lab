@@ -36,7 +36,7 @@ export class Room {
   const [,tag,...a]=line.split('|');
   if(unsupported.has(tag)){this.issues.add(tag);return;}
   if(tag==='showteam'){
-   const sheet=unpackTeam(a[1]);assert.equal(sheet.length,6);
+   const sheet=unpackTeam(a.slice(1).join('|'));assert.equal(sheet.length,6);
    this.sheets.set(a[0],sheet.map(s=>({...s,evs:{...zero}})));return;
   }
   if(tag==='request'){this.pending=a[0]&&a[0]!=='null'?JSON.parse(a.join('|')):null;return;}
