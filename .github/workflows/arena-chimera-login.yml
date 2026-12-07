@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       paused:
-        description: "Chimera is paused on vgc.bot and OTS is its only enabled ladder"
+        description: "Zhu Li Chimera is paused on vgc.bot and OTS is its only enabled ladder"
         required: true
         type: boolean
         default: false
@@ -25,7 +25,7 @@ jobs:
       - run: node --check arena/paused-login.mjs
       - name: Authenticate Chimera while paused (no team or battle)
         env:
-          ARENA_BOT_NAME: Chimera
+          ARENA_BOT_NAME: Zhu Li Chimera
           ARENA_BOT_TOKEN: ${{ secrets.ARENA_CHIMERA_TOKEN }}
           ARENA_PAUSED_CONFIRMATION: 'true'
         run: node arena/paused-login.mjs
