@@ -153,7 +153,8 @@ function selectPreview(team,opponent,coreBonus,mode){
 
 
 
-const qualityRejects={};
+const qualityRejects={},dependencyFlags={};
+function compatibleItem(set,name){const item=sd.items.get(name);const entry=dex.data.items.find(i=>i.id===item.id);if(!entry?.megaStone)return true;return Object.keys(entry.megaStone).some(holder=>sd.species.get(holder).id===sd.species.get(set.species).id);}
 function coherence(sets){
  const problems=[];
  const terrain={
@@ -172,6 +173,8 @@ function coherence(sets){
  }
  for(const s of sets){
   const item=key(s.item),moves=s.moves.map(key);
+  if(!compatibleItem(s,s.item))problems.push('Mega Stone does not match its holder');
+  if(moves.includes('risingvoltage')&&!['electricterrain','electricsurge','hadronengine'].some(t=>triggers.has(t)))dependencyFlags['Rising Voltage without allied Electric Terrain']=(dependencyFlags['Rising Voltage without allied Electric Terrain']||0)+1;
   if(item==='assaultvest'&&s.moves.some(m=>sd.moves.get(m).category==='Status'))problems.push('assault vest status move');
   if(['choicescarf','choiceband','choicespecs'].includes(item)&&moves.includes('protect')&&!moves.some(m=>['trick','switcheroo'].includes(m)))
    problems.push('choice-lock Protect without item removal plan');
@@ -221,7 +224,7 @@ function mutation(sets,phase){
   const options=directed?dex.getSpecies(s.species).learnset.map(m=>dex.getMove(m)?.name).filter(Boolean):same.flatMap(d=>d.moves);
   const available=[...new Set(options)].filter(m=>!s.moves.includes(m));if(!available.length)return null;s.moves[Math.floor(rr()*4)]=draw(available);
  }else if(op==='item'){
-  const options=directed?itemNames:same.map(d=>d.item);if(!options.length)return null;s.item=draw(options);
+  const options=(directed?itemNames:same.map(d=>d.item)).filter(i=>compatibleItem(s,i));if(!options.length)return null;s.item=draw(options);
  }else if(op==='ability'){
   const options=Object.values(dex.getSpecies(s.species).abilities);if(directed&&slot===1)s.ability='Commander';else s.ability=draw(options);
  }else if(op==='nature'){
@@ -322,6 +325,6 @@ assert(selected);
 const compare=[selected,control].filter((t,i,a)=>a.findIndex(x=>x.id===t.id)===i);
 const final=evaluate(compare,hold,'reserved-new-events',choose);
 const named=evaluate(compare,[wolfe],'named-wolfe-regression',choose,12);
-save('summary',{status:'provisional',experiment:directed?'CE':'Discovery',total,selected,controlHash:identity(control),development:dev.rank,final:final.rank,named:named.rank,policies,qualityRejects,source:{train:train.length,reserved:hold.length,trainEvents:[...new Set(train.map(t=>t.event))],reservedEvents:[...new Set(hold.map(t=>t.event))]},limitations:['New-event split reserved within this campaign, not globally blind; previous Sunday workflows may use these events.','Heuristic simulated play, modeled stat points where unpublished.','CE mode choices calibrated on development only; bring rates diagnostic, not a forced quota.','Finalist requires external PokéSynergy and prospective validation.']});
+save('summary',{status:'provisional',experiment:directed?'CE':'Discovery',total,selected,controlHash:identity(control),development:dev.rank,final:final.rank,named:named.rank,policies,qualityRejects,dependencyFlags,source:{train:train.length,reserved:hold.length,trainEvents:[...new Set(train.map(t=>t.event))],reservedEvents:[...new Set(hold.map(t=>t.event))]},limitations:['New-event split reserved within this campaign, not globally blind; previous Sunday workflows may use these events.','Heuristic simulated play, modeled stat points where unpublished.','CE mode choices calibrated on development only; bring rates diagnostic, not a forced quota.','Finalist requires external PokéSynergy and prospective validation.']});
 fs.writeFileSync(out+'selected.txt',exportTeam(selected.sets));
-console.log(JSON.stringify({total,selected,development:dev.rank,final:final.rank,named:named.rank,policies,qualityRejects}));
+console.log(JSON.stringify({total,selected,development:dev.rank,final:final.rank,named:named.rank,policies,qualityRejects,dependencyFlags}));
