@@ -115,7 +115,22 @@ export class Room {
    assert(opponents.length>=1&&opponents.length<=4,'Missing or ambiguous opponent state');
    const view:any={turn:this.turn,side:sid,gameType:'doubles',request:req,field:{...this.field},me:{id:sid,mons:own,preview:this.ownTeam,unrevealed:0,aliveCount:own.filter((m:any)=>!m.fainted).length,megaUsed:own.some((m:any)=>m.isMega),conditions:this.conditions[sid]},opp:{id:foe,mons:opponents,preview:sheet,unrevealed:4-opponents.length,aliveCount:4-opponents.filter(m=>m.fainted).length,megaUsed:opponents.some(m=>m.isMega),conditions:this.conditions[foe]}};
    choice=this.player.choose(view);
-   assert(jointActions(view).some(a=>encodeJoint(a)===choice),'Policy choice outside enumerated legal choices');
+   // Native forced-switch rules permit one pass when two slots need replacements but only
+   // one living bench Pokemon remains. The generic joint enumerator omits that combination.
+   if(req.forceSwitch&&!req.side.pokemon.some((p:any)=>p.reviving)){
+    const slots=req.forceSwitch,parts=choice.split(',').map(s=>s.trim());
+    const bench=new Set<number>(req.side.pokemon.flatMap((p:any,i:number)=>!p.active&&!p.condition.endsWith(' fnt')?[i+1]:[]));
+    assert(parts.length===slots.length,'Forced-switch slot count mismatch');
+    const used=new Set<number>();
+    for(let i=0;i<slots.length;i++){
+     const part=parts[i];if(part==='pass')continue;
+     const match=/^switch ([1-6])$/.exec(part);
+     assert(slots[i]&&match,'Invalid forced-switch action');
+     const target=Number(match[1]);assert(bench.has(target)&&!used.has(target),'Invalid or duplicate replacement');
+     used.add(target);
+    }
+    assert.equal(used.size,Math.min(slots.filter(Boolean).length,bench.size),'Wrong number of mandatory replacements');
+   }else assert(jointActions(view).some(a=>encodeJoint(a)===choice),'Policy choice outside enumerated legal choices');
   }
   this.answered.add(req.rqid);
   return this.room+'|/choose '+choice+'|'+req.rqid;
