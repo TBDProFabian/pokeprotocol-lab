@@ -1,0 +1,31 @@
+name: VGC Arena paused login probe
+on:
+  workflow_dispatch:
+    inputs:
+      paused:
+        description: "I have paused Zhu Li on vgc.bot and enabled only OTS"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: arena-zhu-li
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: ${{ inputs.paused }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check arena/paused-login.mjs
+      - name: Authenticate while paused (no team or battle)
+        env:
+          ARENA_BOT_NAME: Zhu Li
+          ARENA_BOT_TOKEN: ${{ secrets.ARENA_BOT_TOKEN }}
+          ARENA_PAUSED_CONFIRMATION: 'true'
+        run: node arena/paused-login.mjs
