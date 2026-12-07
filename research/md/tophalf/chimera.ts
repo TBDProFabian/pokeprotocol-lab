@@ -78,9 +78,37 @@ for(const t of train)for(const [slot,s] of t.sets.entries()){
 }
 const donors=[...donorMap.values()];assert(new Set(donors.map(d=>species(d.set))).size>=6,'insufficient tournament-derived measured active species; refresh usage evidence rather than bypass gate');
 const r=rng(hash32('chimera-tophalf-v1')),draw=a=>a[Math.floor(r()*a.length)];
+// Keep published opponents intact. Quarantine competitive candidate combinations
+// that rely on an unverified item/activation assumption. Do not ban the donor species.
+const qualityRejects={};
+function coherence(sets){
+ const problems=[];
+ const terrain={
+  electricseed:['electricterrain','electricsurge','hadronengine'],
+  grassyseed:['grassyterrain','grassysurge'],
+  psychicseed:['psychicterrain','psychicsurge'],
+  mistyseed:['mistyterrain','mistysurge']
+ };
+ const key=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const triggers=new Set();
+ for(const s of sets){
+  triggers.add(key(s.ability));
+  for(const m of s.moves)triggers.add(key(m));
+  const mega=s.item?dex.megaForStone(s.item,s.species):null;
+  if(mega)for(const a of Object.values(mega.abilities))triggers.add(key(a));
+ }
+ for(const s of sets){
+  const item=key(s.item),moves=s.moves.map(key);
+  if(['choicescarf','choiceband','choicespecs'].includes(item)&&moves.includes('protect')&&!moves.some(m=>['trick','switcheroo'].includes(m)))
+   problems.push('choice-lock Protect without item removal plan');
+  if(terrain[item]&&!terrain[item].some(t=>triggers.has(t)))
+   problems.push('terrain seed without own setter; opponent-dependent activation requires separate evidence');
+ }
+ return problems;
+}
 const seen=new Set(),all=[],control={id:'previous-chimera-control',sets:discovery};
 function add(t){
- if(!legal(t.sets)||!t.sets.every(active)||seen.has(sig(t)))return false;seen.add(sig(t));all.push(t);return true;
+ if(!legal(t.sets)||!t.sets.every(active)||seen.has(sig(t)))return false;const problems=coherence(t.sets);if(problems.length){for(const p of problems)qualityRejects[p]=(qualityRejects[p]||0)+1;return false;}seen.add(sig(t));all.push(t);return true;
 }
 for(const t of train)add({...t,id:'entrant-'+t.id,origin:'published top-half roster with reported inference'});
 for(let i=0;i<36;i++){
@@ -118,5 +146,5 @@ const finalCandidates=pop.slice(0,6);assert(finalCandidates.length);
 const development=await evalTeams([...finalCandidates,control],train,'full-development');
 const selected=finalCandidates.find(t=>t.id===development.find(x=>x.id!==control.id).id);
 const final=await evalTeams([selected,control],hold,'event-holdout');
-save('summary',{status:'provisional',total,published:entrants.length,validated:clean.length,training:train.length,holdout:hold.length,heldEvents:[...heldEvents],selected,development,final,limitations:['Reconstructed SP where unavailable; incomplete published rosters excluded.','No independent actual human play. Existing heuristic preview requires separate audit.','PokéSynergy interactive finalist audit pending.','Staged screening, not a full expanded all-pairs league.']});
-fs.writeFileSync(out+'selected.txt',exportTeam(selected.sets));console.log(JSON.stringify({total,selected:selected.id,sets:selected.sets,development,final}));
+save('summary',{status:'provisional',total,published:entrants.length,validated:clean.length,training:train.length,holdout:hold.length,heldEvents:[...heldEvents],selected,development,final,qualityRejects,limitations:['Reconstructed SP where unavailable; incomplete published rosters excluded.','No independent actual human play. Existing heuristic preview requires separate audit.','PokéSynergy interactive finalist audit pending.','Staged screening, not a full expanded all-pairs league.']});
+fs.writeFileSync(out+'selected.txt',exportTeam(selected.sets));console.log(JSON.stringify({total,selected:selected.id,sets:selected.sets,development,final,qualityRejects}));
