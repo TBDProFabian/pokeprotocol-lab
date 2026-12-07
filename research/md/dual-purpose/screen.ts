@@ -101,7 +101,7 @@ function selectPreview(team,opponent,coreBonus,mode){
 
 const modes=['both-lead','both-back','both-split','solo-dondozo','solo-tatsu','partners'];
 
-const out='../reports/dual-purpose';fs.mkdirSync(out,{recursive:true});
+const out='../reports/dual-purpose/';fs.mkdirSync(out,{recursive:true});
 const field=read('prior-field/validated.json');
 const ce=read('commander/candidates.json').candidates;
 const control=ce.find(t=>t.id==='original-stall-bodypress-unaware');
