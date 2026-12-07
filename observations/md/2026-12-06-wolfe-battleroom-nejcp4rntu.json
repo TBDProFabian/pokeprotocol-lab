@@ -1,0 +1,204 @@
+{
+  "id": "wolfe-battleroom-nejcp4rntu",
+  "format": "M-D",
+  "category": "showcased tournament team; separate named benchmark, not an additional ranked tournament entrant",
+  "source": "User screenshots of TheBattleRoom team breakdown, 2026-12-06",
+  "teamId": "NEJCP4RNTU",
+  "videos": [
+    "https://www.youtube.com/watch?v=yOC5YgLJTt0",
+    "https://www.youtube.com/watch?v=d1JMY6rIOYk"
+  ],
+  "notes": [
+    "Basculegion speed allocation obscured by webcam, inferred 32 from the other 34 points and displayed Speed 143. All other points transcribed. Default IVs assumed; Champions stat points, not main-series EVs.",
+    "Regieleki Rash from special attack up, special defense down indicators.",
+    "Do not treat video showcase as independent additional entrant or assume full tournament match results."
+  ],
+  "sets": [
+    {
+      "species": "Ninetales-Alola",
+      "name": "Ninetales-Alola",
+      "item": "Light Clay",
+      "ability": "Snow Warning",
+      "nature": "Timid",
+      "evs": {
+        "hp": 32,
+        "atk": 0,
+        "def": 1,
+        "spa": 1,
+        "spd": 0,
+        "spe": 32
+      },
+      "moves": [
+        "Blizzard",
+        "Encore",
+        "Aurora Veil",
+        "Protect"
+      ],
+      "gender": "F",
+      "level": 50,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    {
+      "species": "Heatran",
+      "name": "Heatran",
+      "item": "Heatranite",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "evs": {
+        "hp": 32,
+        "atk": 0,
+        "def": 23,
+        "spa": 5,
+        "spd": 1,
+        "spe": 5
+      },
+      "moves": [
+        "Heat Wave",
+        "Earth Power",
+        "Magma Storm",
+        "Protect"
+      ],
+      "gender": "F",
+      "level": 50,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    {
+      "species": "Garchomp",
+      "name": "Garchomp",
+      "item": "Garchompite Z",
+      "ability": "Rough Skin",
+      "nature": "Modest",
+      "evs": {
+        "hp": 2,
+        "atk": 0,
+        "def": 0,
+        "spa": 32,
+        "spd": 0,
+        "spe": 32
+      },
+      "moves": [
+        "Draco Meteor",
+        "Earth Power",
+        "Power Gem",
+        "Protect"
+      ],
+      "gender": "F",
+      "level": 50,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    {
+      "species": "Regieleki",
+      "name": "Regieleki",
+      "item": "Life Orb",
+      "ability": "Transistor",
+      "nature": "Rash",
+      "evs": {
+        "hp": 2,
+        "atk": 0,
+        "def": 0,
+        "spa": 32,
+        "spd": 0,
+        "spe": 32
+      },
+      "moves": [
+        "Thunderbolt",
+        "Volt Switch",
+        "Wild Charge",
+        "Protect"
+      ],
+      "gender": "",
+      "level": 50,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    {
+      "species": "Rillaboom",
+      "name": "Rillaboom",
+      "item": "Assault Vest",
+      "ability": "Grassy Surge",
+      "nature": "Adamant",
+      "evs": {
+        "hp": 32,
+        "atk": 5,
+        "def": 3,
+        "spa": 0,
+        "spd": 18,
+        "spe": 8
+      },
+      "moves": [
+        "Fake Out",
+        "Wood Hammer",
+        "Grassy Glide",
+        "U-turn"
+      ],
+      "gender": "M",
+      "level": 50,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    },
+    {
+      "species": "Basculegion",
+      "name": "Basculegion",
+      "item": "Choice Scarf",
+      "ability": "Adaptability",
+      "nature": "Jolly",
+      "evs": {
+        "hp": 0,
+        "atk": 21,
+        "def": 13,
+        "spa": 0,
+        "spd": 0,
+        "spe": 32
+      },
+      "moves": [
+        "Wave Crash",
+        "Last Respects",
+        "Aqua Jet",
+        "Flip Turn"
+      ],
+      "gender": "M",
+      "level": 50,
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      }
+    }
+  ]
+}
