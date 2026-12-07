@@ -199,6 +199,7 @@ const core=s=>['Dondozo','Tatsugiri'].includes(species(s));
 const coreOK=s=>!directed||(species(s[0])==='Dondozo'&&species(s[1])==='Tatsugiri'&&s[1].ability==='Commander'&&s.slice(2).every(x=>!core(x)));
 const seen=new Set(),all=[];
 const identity=t=>createHash('sha256').update(sig(t)).digest('hex');
+const structure=t=>JSON.stringify(t.sets.map(s=>[s.species,s.ability,s.item,[...s.moves].sort()]));
 function accept(t){
  if(!legal(t.sets)||!coreOK(t.sets)||!t.sets.every(active)||seen.has(sig(t)))return false;
  const errors=coherence(t.sets);if(errors.length){for(const e of errors)qualityRejects[e]=(qualityRejects[e]||0)+1;return false;}
@@ -206,7 +207,7 @@ function accept(t){
 }
 for(const t of seedTeams)accept(structuredClone(t));
 if(!directed)for(const t of train)accept({...t,id:'entrant-'+t.id});
-const natureNames=dex.data.natures.map(n=>n.name);
+const natureNames=dex.data.natures.map(n=>n.name).filter(Boolean);
 const itemNames=dex.data.items.map(i=>i.name).filter(Boolean);
 function mutation(sets,phase){
  const slot=Math.floor(rr()*6),s=sets[slot],same=donors.filter(d=>species(d)===species(s));
@@ -244,6 +245,7 @@ function children(parents,phase,count,label){
    const n=phase==='roster'?1+Math.floor(rr()*3):1;
    for(let j=0;j<n;j++){const m=mutation(sets,phase);if(m)changes.push(m);}
    const child={id:label+'-child-'+i,parent:parent.id,parentHash:identity(parent),sets,changes};
+   if(phase==='stats')assert(structure(child)===structure(parent),'stat phase changed frozen structure');
    if(changes.length&&accept(child)){result.push(child);break;}
   }
  }
@@ -316,6 +318,7 @@ if(directed)for(const t of [...finalists,control]){
 const choose=(t,f)=>directed?[policies[t.id][profile(f)]]:['open'];
 const dev=evaluate([...finalists,control].filter((t,i,a)=>a.findIndex(x=>x.id===t.id)===i),train,'full-development',choose);
 const selected=finalists.find(t=>t.id===dev.rank.find(x=>finalists.some(t=>t.id===x.id)).id);
+assert(selected);
 const compare=[selected,control].filter((t,i,a)=>a.findIndex(x=>x.id===t.id)===i);
 const final=evaluate(compare,hold,'reserved-new-events',choose);
 const named=evaluate(compare,[wolfe],'named-wolfe-regression',choose,12);
