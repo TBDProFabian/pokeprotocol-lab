@@ -1,0 +1,137 @@
+// Offline protocol adapter, deliberately not a live client.
+// Only own request data and public battle messages are inputs.
+import assert from 'node:assert/strict';
+import {PS} from '../src/engine/vendor.ts';
+import {FORMAT_ID} from '../src/engine/pins.ts';
+import {unpackTeam} from '../src/engine/sets.ts';
+import {jointActions,encodeJoint} from '../src/engine/policy/actions.ts';
+const id=(x:any)=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const spec=(s:string)=>s.split(',')[0].trim();
+const sideOf=(s:string)=>s.slice(0,2);
+const pos=(s:string)=>s[2]==='a'?0:s[2]==='b'?1:-1;
+const nick=(s:string)=>s.slice(s.indexOf(':')+1).trim();
+const zero={hp:0,atk:0,def:0,spa:0,spd:0,spe:0};
+const boosts=()=>({atk:0,def:0,spa:0,spd:0,spe:0,accuracy:0,evasion:0});
+const dex=()=>PS.Dex.forFormat(FORMAT_ID);
+const protect=new Set(['protect','detect','spikyshield','banefulbunker','kingsshield','obstruct','burningbulwark','silktrap']);
+const transient=new Set(['protect','detect','flinch','helpinghand','followme','ragepowder','wideguard','quickguard','endure']);
+const unsupported=new Set(['replace','-transform','-sethp','-copyboost','-swapboost','-invertboost','-clearpositiveboost','-clearnegativeboost','-swapsideconditions','swap']);
+const effect=(s:string)=>id(String(s||'').replace(/^(move|ability|item):\s*/i,''));
+function hp(s:string){const [value,status='']=s.split(' ');const [a,b]=value.split('/').map(Number);return {hp:a,maxhp:b||undefined,hpPct:status==='fnt'||a===0?0:b?Math.ceil(a/b*100):a,status:status==='fnt'?'':status,fainted:status==='fnt'||a===0};}
+function mon(key:string,sp:string,set:any,slot:number){
+ const d=dex().species.get(sp);assert(d.exists,'Unknown species '+sp);
+ return {key,slot,species:d.name,baseSpecies:d.baseSpecies||d.name,set,evsKnown:false,types:[...d.types],hpPct:100,status:'',boosts:boosts(),volatiles:[] as string[],item:id(set.item),ability:id(set.ability),fainted:false,active:false,position:-1,activeTurns:0,moveActions:0,lastMove:'',protectStreak:0,isMega:!!d.isMega,canMega:false,moves:set.moves.map((m:string)=>({id:id(m),pp:-1,maxpp:-1,disabled:false,target:''}))};
+}
+export class Room {
+ ownSide=''; turn=0; ended=false; seen=new Map<string,any>(); sheets=new Map<string,any[]>();
+ conditions:Record<string,Record<string,number>>={p1:{},p2:{}};
+ field={weather:'',weatherTurns:0,terrain:'',terrainTurns:0,trickRoom:0,gravity:0};
+ issues=new Set<string>(); answered=new Set<number>(); pending:any=null;
+ constructor(public room:string,public ownTeam:any[],public assume:any,public player:any){}
+ private get(ref:string){return this.seen.get(sideOf(ref)+':'+nick(ref));}
+ private applyHp(m:any,s:string){if(!m)return;const h=hp(s);m.hpPct=h.hpPct;m.status=h.status;m.fainted=h.fainted;}
+ ingest(line:string){
+  if(!line.startsWith('|'))return;
+  const [,tag,...a]=line.split('|');
+  if(unsupported.has(tag)){this.issues.add(tag);return;}
+  if(tag==='showteam'){
+   const sheet=unpackTeam(a[1]);assert.equal(sheet.length,6);
+   this.sheets.set(a[0],sheet.map(s=>({...s,evs:{...zero}})));return;
+  }
+  if(tag==='request'){this.pending=a[0]&&a[0]!=='null'?JSON.parse(a.join('|')):null;return;}
+  if(tag==='win'||tag==='tie'){this.ended=true;this.pending=null;return;}
+  if(tag==='error'){this.issues.add('server-error');return;}
+  if(tag==='turn'){
+   const t=Number(a[0]),delta=Math.max(0,t-this.turn);this.turn=t;
+   for(const c of Object.values(this.conditions))for(const k of Object.keys(c))if(c[k]>0)c[k]=Math.max(0,c[k]-delta);
+   for(const k of ['weatherTurns','terrainTurns','trickRoom','gravity'] as const)this.field[k]=Math.max(0,this.field[k]-delta);
+   for(const m of this.seen.values()){if(m.active)m.activeTurns+=delta;m.volatiles=m.volatiles.filter((v:string)=>!transient.has(v));}
+   return;
+  }
+  if(tag==='switch'||tag==='drag'){
+   const sid=sideOf(a[0]),p=pos(a[0]),key=sid+':'+nick(a[0]),sp=spec(a[1]);
+   assert(p>=0,'Bad active position');
+   for(const m of this.seen.values())if(m.key.startsWith(sid+':')&&m.position===p){m.active=false;m.position=-1;m.boosts=boosts();m.volatiles=[];}
+   let m=this.seen.get(key);
+   if(!m){
+    const sheet=this.sheets.get(sid);assert(sheet,'Missing sheet for switch');
+    const set=sheet.find(s=>id(s.name||s.species)===id(nick(a[0])))||sheet.find(s=>id(s.species)===id(sp));
+    assert(set,'Switch cannot be matched to OTS');
+    m=mon(key,sp,set,[...this.seen.values()].filter(x=>x.key.startsWith(sid+':')).length);
+    this.seen.set(key,m);
+   }
+   m.active=true;m.position=p;m.activeTurns=0;m.moveActions=0;m.lastMove='';m.protectStreak=0;this.applyHp(m,a[2]);return;
+  }
+  const m=this.get(a[0]||'');
+  if(tag==='-damage'||tag==='-heal'||tag==='-status'||tag==='-curestatus'||tag==='faint'){
+   if(m){if(tag==='-damage'||tag==='-heal')this.applyHp(m,a[1]);else if(tag==='-status')m.status=a[1];else if(tag==='-curestatus')m.status='';else{m.fainted=true;m.hpPct=0;}}return;
+  }
+  if(tag==='move'&&m){m.moveActions++;m.lastMove=id(a[1]);if(!protect.has(m.lastMove))m.protectStreak=0;return;}
+  if(tag==='-boost'||tag==='-unboost'||tag==='-setboost'){if(m){const k=a[1],v=Number(a[2]);m.boosts[k]=tag==='-setboost'?v:Math.max(-6,Math.min(6,(m.boosts[k]||0)+(tag==='-boost'?v:-v)));}return;}
+  if(tag==='-clearboost'&&m){m.boosts=boosts();return;}
+  if(tag==='-clearallboost'){for(const x of this.seen.values())x.boosts=boosts();return;}
+  if(tag==='-ability'&&m){m.ability=effect(a[1]);return;}
+  if(tag==='-item'&&m){m.item=effect(a[1]);return;}
+  if(tag==='-enditem'&&m){m.item='';return;}
+  if((tag==='detailschange'||tag==='-formechange')&&m){
+   const d=dex().species.get(spec(a[1]));assert(d.exists);
+   m.species=d.name;m.types=[...d.types];m.isMega=!!d.isMega;
+   if(d.isMega){m.ability=id(d.abilities[0]);m.item='';}return;
+  }
+  if(tag==='-start'||tag==='-end'||tag==='-singleturn'){
+   if(m){const v=effect(a[1]);if(v==='typechange'||v==='typeadd'){this.issues.add(v);return;}
+    m.volatiles=m.volatiles.filter((x:string)=>x!==v);if(tag!=='-end')m.volatiles.push(v);
+    if(tag==='-singleturn'&&protect.has(v))m.protectStreak++;
+   }return;
+  }
+  if(tag==='-sidestart'||tag==='-sideend'){const sid=sideOf(a[0]),k=effect(a[1]);if(this.conditions[sid]){if(tag==='-sideend')delete this.conditions[sid][k];else this.conditions[sid][k]=k==='tailwind'?4:['reflect','lightscreen','auroraveil'].includes(k)?5:0;}return;}
+  if(tag==='-weather'){if(a.includes('[upkeep]'))return;this.field.weather=id(a[0])==='none'?'':id(a[0]);this.field.weatherTurns=this.field.weather?5:0;return;}
+  if(tag==='-fieldstart'||tag==='-fieldend'){
+   const k=effect(a[0]),v=tag==='-fieldend'?0:5;
+   if(k==='trickroom')this.field.trickRoom=v;else if(k==='gravity')this.field.gravity=v;else if(k.endsWith('terrain')){this.field.terrain=v?k:'';this.field.terrainTurns=v;}
+   return;
+  }
+ }
+ decide(){
+  const req=this.pending;if(!req||req.wait||this.ended||this.answered.has(req.rqid))return null;
+  assert(Number.isInteger(req.rqid),'Missing request ID');assert(!this.issues.size,'Unsupported transition: '+[...this.issues].join(','));
+  const sid=req.side.id;assert(['p1','p2'].includes(sid));this.ownSide=sid;
+  const foe=sid==='p1'?'p2':'p1',sheet=this.sheets.get(foe);assert(sheet?.length===6,'Complete OTS required');
+  let choice:string;
+  if(req.teamPreview){choice=this.player.preview({side:sid,myTeam:this.ownTeam,oppTeam:sheet});assert(/^team [1-6]{4}$/.test(choice)&&new Set(choice.slice(5)).size===4);}
+  else {
+   const own=req.side.pokemon.map((p:any,i:number)=>{
+    const s=this.ownTeam.find(s=>id(s.name||s.species)===id(nick(p.ident)))||this.ownTeam.find(s=>id(s.species)===id(spec(p.details)));
+    assert(s,'Own request not matched to team');
+    const old=this.get(p.ident),m=mon(sid+':'+nick(p.ident),spec(p.details),s,i);
+    const h=hp(p.condition),position=p.active?i:-1;
+    assert(!p.active||position<2,'Active order differs from native request');
+    if(p.active&&!h.fainted)assert(old?.active&&old.position===position,'Active position not confirmed');
+    const a=p.active?req.active?.[position]:null;
+    return {...m,...old,slot:i,set:s,evsKnown:true,...h,stats:{hp:h.maxhp||old?.maxhp,...p.stats},item:id(p.item),ability:id(p.ability||p.baseAbility||s.ability),active:p.active,position,canMega:!!a?.canMegaEvo,moves:a?.moves||m.moves};
+   });
+   const opponents=[...this.seen.values()].filter(m=>m.key.startsWith(foe+':')).map(m=>({...m,set:{...m.set,evs:this.assume?this.assume(m.set.species,m.set):{...zero}},evsKnown:false}));
+   assert(opponents.length>=1&&opponents.length<=4,'Missing or ambiguous opponent state');
+   const view:any={turn:this.turn,side:sid,gameType:'doubles',request:req,field:{...this.field},me:{id:sid,mons:own,preview:this.ownTeam,unrevealed:0,aliveCount:own.filter((m:any)=>!m.fainted).length,megaUsed:own.some((m:any)=>m.isMega),conditions:this.conditions[sid]},opp:{id:foe,mons:opponents,preview:sheet,unrevealed:4-opponents.length,aliveCount:4-opponents.filter(m=>m.fainted).length,megaUsed:opponents.some(m=>m.isMega),conditions:this.conditions[foe]}};
+   choice=this.player.choose(view);
+   assert(jointActions(view).some(a=>encodeJoint(a)===choice),'Policy choice outside enumerated legal choices');
+  }
+  this.answered.add(req.rqid);
+  return this.room+'|/choose '+choice+'|'+req.rqid;
+ }
+}
+export class Router {
+ rooms=new Map<string,Room>();
+ constructor(public make:(room:string)=>Room){}
+ feed(frame:string){
+  const lines=frame.split('\n');const header=lines.shift()||'';
+  if(!/^>battle-gen9championsvgc2026regmdots-[\w-]+$/.test(header))return [];
+  const name=header.slice(1);
+  if(lines.includes('|init|battle')||!this.rooms.has(name))this.rooms.set(name,this.make(name));
+  const room=this.rooms.get(name)!;
+  for(const line of lines)room.ingest(line);
+  const result=room.decide();
+  if(room.ended)this.rooms.delete(name);
+  return result?[result]:[];
+ }
+}
