@@ -27,7 +27,8 @@ export class Room {
  conditions:Record<string,Record<string,number>>={p1:{},p2:{}};
  field={weather:'',weatherTurns:0,terrain:'',terrainTurns:0,trickRoom:0,gravity:0};
  issues=new Set<string>(); answered=new Set<number>(); pending:any=null;
- constructor(public room:string,public ownTeam:any[],public assume:any,public player:any){}
+ room:string; ownTeam:any[]; assume:any; player:any;
+ constructor(room:string,ownTeam:any[],assume:any,player:any){this.room=room;this.ownTeam=ownTeam;this.assume=assume;this.player=player;}
  private get(ref:string){return this.seen.get(sideOf(ref)+':'+nick(ref));}
  private applyHp(m:any,s:string){if(!m)return;const h=hp(s);m.hpPct=h.hpPct;m.status=h.status;m.fainted=h.fainted;}
  ingest(line:string){
@@ -122,7 +123,8 @@ export class Room {
 }
 export class Router {
  rooms=new Map<string,Room>();
- constructor(public make:(room:string)=>Room){}
+ make:(room:string)=>Room;
+ constructor(make:(room:string)=>Room){this.make=make;}
  feed(frame:string){
   const lines=frame.split('\n');const header=lines.shift()||'';
   if(!/^>battle-gen9championsvgc2026regmdots-[\w-]+$/.test(header))return [];
