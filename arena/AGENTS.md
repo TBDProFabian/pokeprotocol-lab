@@ -5,7 +5,7 @@ Two separate bot identities, sharing the pinned Poképrotocol battle policy and 
 | Bot | Role | Repository Actions secret |
 | --- | --- | --- |
 | Zhu Li | Directed research (Commander, Samurai, or current approved experiment) | ARENA_BOT_TOKEN |
-| ZhuLChimera | Discovery's selected competitive candidate | ARENA_CHIMERA_TOKEN |
+| Zhu Li ZhuLChimera | Discovery's selected competitive candidate | ARENA_CHIMERA_TOKEN |
 
 Register Chimera as a version of the Zhu Li bot family; each version has its own token, ratings, ladders and battle records. Use the exact full registered name. Enable OTS only initially. Keep both paused while authentication, native team packing, live-state adapter and replay tests are developed. Never commit tokens or include them in logs.
 
