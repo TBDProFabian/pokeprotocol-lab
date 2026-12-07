@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {importTeam,packTeam,unpackTeam,validateTeam} from '../src/engine/sets.ts';
+import {loadDex} from '../src/engine/load.ts';
+import {makePlayer} from '../src/engine/players.ts';
+const team=importTeam(fs.readFileSync('../arena/chimera-control.txt','utf8'));
+assert.equal(team.length,6);
+const check=validateTeam(team);assert(check.ok,JSON.stringify(check.problems));
+for(const s of team){assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);assert(s.evs&&Object.values(s.evs).every(v=>v>=0&&v<=32));}
+const packed=packTeam(team);assert(!/[\r\n]/.test(packed));
+assert.equal(packTeam(unpackTeam(packed)),packed,'round trip failed');
+const {player}=makePlayer({type:'heuristic'},loadDex(),42);
+const zero={hp:0,atk:0,def:0,spa:0,spd:0,spe:0};
+const choice=player.preview({side:'p1',myTeam:team,oppTeam:team.map(s=>({...s,evs:{...zero}}))});
+assert(/^team [1-6]{4}$/.test(choice)&&new Set(choice.slice(5)).size===4,'preview invalid');
+fs.mkdirSync('../arena-ready',{recursive:true});
+fs.writeFileSync('../arena-ready/team.packed',packed);
+const receipt={format:'gen9championsvgc2026regmdots',roster:team.map(s=>s.species),sha256:createHash('sha256').update(packed).digest('hex'),nativeValidation:'pass',packedRoundTrip:'pass',offlineMirrorPreview:choice,scope:'offline preview smoke only; not live decision adapter or team promotion'};
+fs.writeFileSync('../arena-ready/receipt.json',JSON.stringify(receipt,null,2));
+console.log(JSON.stringify(receipt));
