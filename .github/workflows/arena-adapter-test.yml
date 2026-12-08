@@ -2,7 +2,7 @@ name: VGC Arena offline adapter certification pilot
 on:
   push:
     branches: [main]
-    paths: ['arena/state-adapter.ts','arena/test-adapter.ts','arena/test-full-protocol.ts','arena/commander-control.txt','.github/workflows/arena-adapter-test.yml']
+    paths: ['arena/state-adapter.ts','arena/test-adapter.ts','arena/live-client.ts','arena/test-live-client.ts','arena/test-full-protocol.ts','arena/commander-control.txt','.github/workflows/arena-adapter-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -104,6 +104,12 @@ jobs:
           cp arena/test-full-protocol.ts champions-lab/scripts/arena_test_full_protocol.ts
           cd champions-lab
           node scripts/arena_test_full_protocol.ts
+      - name: Live client mock transport contract
+        run: |
+          cp arena/live-client.ts champions-lab/scripts/arena_live_client.ts
+          cp arena/test-live-client.ts champions-lab/scripts/arena_test_live_client.ts
+          cd champions-lab
+          node scripts/arena_test_live_client.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
