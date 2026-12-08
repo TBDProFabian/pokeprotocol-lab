@@ -4,7 +4,9 @@ import {createHash} from 'node:crypto';
 import {importTeam,packTeam,unpackTeam,validateTeam} from '../src/engine/sets.ts';
 import {loadDex} from '../src/engine/load.ts';
 import {makePlayer} from '../src/engine/players.ts';
-const team=importTeam(fs.readFileSync('../arena/chimera-control.txt','utf8'));
+const fixture=process.env.ARENA_TEAM_FIXTURE||'chimera-control';
+assert(['chimera-control','commander-control'].includes(fixture));
+const team=importTeam(fs.readFileSync('../arena/'+fixture+'.txt','utf8'));
 assert.equal(team.length,6);
 const check=validateTeam(team);assert(check.ok,JSON.stringify(check.problems));
 for(const s of team){assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);assert(s.evs&&Object.values(s.evs).every(v=>v>=0&&v<=32));}
