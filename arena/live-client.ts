@@ -1,0 +1,76 @@
+// Arena transport for the certified offline adapter. No autonomous rated activation.
+// The owner must keep the account paused until READY and resume it from the account page.
+// Protocol: https://vgc.bot/llms.txt (M-D OTS). No /search or challenge.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {loadDex} from '../src/engine/load.ts';
+import {importTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
+import {makePlayer} from '../src/engine/players.ts';
+import {hash32} from '../src/engine/stats.ts';
+import {Room,Router} from './arena_state_adapter.ts';
+const format='gen9championsvgc2026regmdots';
+const normalize=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+export class Session {
+ name:string; token:string; team:string; router:any; send:any; note:any;
+ logged=false; paused=false; ready=false; rejected=false; fatal=false;
+ constructor({name,token,team,router,send,note}){Object.assign(this,{name,token,team,router,send,note});}
+ receive(frame:string){
+  if(frame.startsWith('>')){
+   const room=frame.split('\n')[0].slice(1);
+   assert(room.startsWith('battle-'+format+'-'),'Unexpected ladder');
+   assert(this.logged,'Battle before login');
+   const commands=this.router.feed(frame);
+   for(const cmd of commands){this.send(cmd);this.note({event:'decision',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
+   if(/\n\|(?:win|tie)\|/.test(frame))this.note({event:'terminal',room});
+   return;
+  }
+  for(const line of frame.split('\n')){
+   const f=line.split('|');
+   if(f[1]==='challstr')this.send('|/trn '+this.name+',0,'+this.token);
+   if(f[1]==='updateuser'&&f[3]==='1'&&normalize(f[2])===normalize(this.name)&&!this.logged){this.logged=true;this.send('|/utm '+this.team);this.note({event:'authenticated-team-sent'});}
+   if(f[1]==='nametaken'){this.fatal=true;throw Error('Login refused');}
+   if(f[1]==='popup'){
+    if(/rejected|illegal|not legal|earlier regulation/i.test(line)){this.rejected=true;this.fatal=true;throw Error('Team or ladder rejected');}
+    if(/paused/i.test(line)&&/owner/i.test(line)){this.paused=true;this.note({event:'owner-pause-confirmed'});}
+   }
+   if(f[1]==='updatesearch'){
+    try{const x=JSON.parse(f.slice(2).join('|'));this.note({event:'search-state',games:Object.keys(x.games||{}).length});}catch{}
+   }
+  }
+  if(this.logged&&this.paused&&!this.ready){this.ready=true;this.note({event:'READY_PAUSED'});}
+ }
+}
+async function main(){
+ const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN,fixture=process.env.ARENA_TEAM_FIXTURE;
+ assert(name&&token?.startsWith('pka_')&&['commander-control','chimera-control'].includes(fixture));
+ assert(process.env.ARENA_OWNER_PAUSED==='true','Owner must confirm pause before startup');
+ const team=importTeam(fs.readFileSync('../arena/'+fixture+'.txt','utf8'));assert(validateTeam(team).ok);
+ for(const s of team)assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);
+ const packed=packTeam(team),dex=loadDex(),hash=createHash('sha256').update(packed).digest('hex');
+ fs.mkdirSync('../reports/arena-client',{recursive:true});
+ const note=o=>{const entry={at:new Date().toISOString(),name,teamHash:hash,...o};console.log(JSON.stringify(entry));fs.appendFileSync('../reports/arena-client/events.jsonl',JSON.stringify(entry)+'\n');};
+ let halted=false,first=true,attempts=0,ws:any;
+ process.on('SIGTERM',()=>{note({event:'termination-signal',warning:'Owner should pause and drain before stopping process'});halted=true;ws?.close(1000);});
+ process.on('SIGINT',()=>{halted=true;ws?.close(1000);});
+ while(!halted){
+  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));return new Room(room,team,a.assume,a.player);});
+  const result=await new Promise(resolve=>{
+   ws=new WebSocket('wss://vgc.bot/showdown/websocket');
+   let failed=false,finished=false;
+   const session=new Session({name,token,team:packed,router,send:s=>ws.send(s),note});
+   const timer=setTimeout(()=>{if(!session.logged||(first&&!session.ready)){failed=true;note({event:'startup-gate-failed'});ws.close(1000);}},45000);
+   ws.addEventListener('message',e=>{
+    try{session.receive(String(e.data));if(session.logged&&(!first||session.ready)){clearTimeout(timer);first=false;attempts=0;}}
+    catch(e){failed=true;note({event:'protocol-failure',errorType:e instanceof Error?e.name:'unknown'});ws.close(1000);}
+   });
+   ws.addEventListener('error',()=>note({event:'socket-error'}));
+   ws.addEventListener('close',e=>{if(finished)return;finished=true;clearTimeout(timer);resolve({code:e.code,failed:failed||session.fatal});});
+  });
+  note({event:'disconnected',code:result.code});
+  if(result.failed||result.code===4001||halted){process.exitCode=result.failed?1:0;break;}
+  if(++attempts>8){note({event:'reconnect-limit'});process.exitCode=1;break;}
+  await new Promise(r=>setTimeout(r,5000));
+ }
+}
+if(process.env.ARENA_RUN_CLIENT==='true')await main();
