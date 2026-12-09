@@ -15,16 +15,28 @@ const normalize=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 export class Session {
  name:string; token:string; team:string; router:any; send:any; note:any;
  logged=false; paused=false; ready=false; rejected=false; fatal=false;
- constructor({name,token,team,router,send,note}){Object.assign(this,{name,token,team,router,send,note});}
+ private drainOnly:boolean;
+ private drainRoom:string|null;
+ private activeRoom:string|null=null;
+ private terminalRooms=new Set<string>();
+ constructor({name,token,team,router,send,note,drainOnly=false,drainRoom=null}){
+  Object.assign(this,{name,token,team,router,send,note});
+  this.drainOnly=drainOnly;this.drainRoom=drainRoom;
+ }
  receive(frame:string){
   if(frame.startsWith('>')){
    const room=frame.split('\n')[0].slice(1);
    assert(room.startsWith('battle-'+format+'-'),'Unexpected ladder');
-   assert(this.ready,'Battle before confirmed owner pause');
+   assert(this.logged&&(this.drainOnly?room===this.drainRoom:this.ready),'Battle before confirmed authorization');
+   if(this.terminalRooms.has(room))return;
+   assert(!this.activeRoom||this.activeRoom===room,'Another Arena battle is active');
+   this.activeRoom=room;
    this.paused=false;
    const commands=this.router.feed(frame);
    for(const cmd of commands){this.send(cmd);this.note({event:'decision',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
-   if(/\n\|(?:win|tie)\|/.test(frame))this.note({event:'terminal',room});
+   if(/\n\|(?:win|tie)(?:\||\n|$)/.test(frame)){
+    this.terminalRooms.add(room);this.activeRoom=null;this.note({event:'terminal',room});
+   }
    return;
   }
   const pause=ownerPause(frame);
@@ -42,7 +54,7 @@ export class Session {
     try{const x=JSON.parse(f.slice(2).join('|'));this.note({event:'search-state',games:Object.keys(x.games||{}).length});}catch{}
    }
   }
-  if(this.logged&&this.paused&&!this.ready){this.send('|/utm '+this.team);this.ready=true;this.note({event:'team-upload-requested'});}
+  if(!this.drainOnly&&this.logged&&this.paused&&!this.ready){this.send('|/utm '+this.team);this.ready=true;this.note({event:'team-upload-requested'});}
  }
 }
 async function main(){

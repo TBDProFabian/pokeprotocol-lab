@@ -1,5 +1,5 @@
 """Fire/Sun acceptance gate validates exact registered opponent and user preference."""
-import sys,unittest
+import json,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import final_sun_guard as g
@@ -22,6 +22,15 @@ class FinalSunGuardTests(unittest.TestCase):
             self.assertEqual(source["placing"],1)
             self.assertEqual(len(source["species"]),6)
             self.assertIn("Charizard",source["species"])
+    def test_archived_sources_remain_pinned(self):
+        fixture=json.loads((g.ROOT/"data/mc/fixtures/final-sun-guard.json").read_bytes())
+        self.assertEqual(fixture["source"],{
+            "revision":"c53f3dae930510cdb666477166e93561638abc7a",
+            "path":"data/field-recent.json",
+        })
+        self.assertEqual({team["id"] for team in fixture["teams"]},{ident for _,ident in g.SUN_IDS})
+        self.assertTrue(all(team["reg"]=="M-C" and len(team["sets"])==6 for team in fixture["teams"]))
+
     def test_mega_usage_threshold_predeclared(self):
         self.assertEqual(g.NFIELD,180)
         self.assertEqual(g.NHOLDOUT,320)

@@ -3,6 +3,7 @@
 import argparse, hashlib, json, sys, uuid
 from subprocess import SubprocessError
 from migration_compile import compile_calculator, verify_installed
+from migration_results import RESULTS, check_stage, checked_cases, run_stage
 from pathlib import Path
 from datetime import datetime, timezone
 STAGES=("database","compile","regression","changes","battle")
@@ -21,12 +22,7 @@ def expected_cases(delta):
         ["move:"+n for n in delta["newMoves"]]+["move:"+x["name"] for x in delta["moveChanges"]]+
         ["ability:"+n for n in delta["newAbilities"]]+["ability:"+x["name"] for x in delta["abilityChanges"]]))
 def verify_coverage(delta,report):
-    cases=report["cases"]
-    ids=[x["id"] for x in cases]
-    need(len(ids)==len(set(ids)),"duplicate mechanics test IDs")
-    passed={x["id"] for x in cases if x.get("status")=="passed" and x.get("kind")=="behavior"}
-    missing=set(expected_cases(delta))-passed
-    need(not missing,"missing successful behavior probes: "+", ".join(sorted(missing)))
+    checked_cases(expected_cases(delta),report)
 def compile_receipt(contract,out):
     require_prior(contract,out,"compile")
     destination=out/"gate-compile.json"
@@ -43,27 +39,34 @@ def require_prior(contract,out,stage):
         d=load(out/("gate-"+key+".json"))
         need(d["passed"] and d["fingerprint"]==fingerprint(contract) and d["stage"]==key
              and d["runId"]==load(out/"gate-database.json")["runId"],"stale or failed "+key)
+        if key in RESULTS:
+            need(d["priorReceipts"]==prior_hashes(out,key),"prior receipts changed: "+key)
+            verify_results(contract,out,key,d)
+def prior_hashes(out,stage):
+    return {key:hashlib.sha256((out/("gate-"+key+".json")).read_bytes()).hexdigest()
+            for key in STAGES[:STAGES.index(stage)]}
+def result_hashes(contract,out,stage):
+    return check_stage(contract,out,stage,expected_cases(load(contract["release"])))
+def verify_results(contract,out,stage,record):
+    need(record["results"]==result_hashes(contract,out,stage),"result hashes changed: "+stage)
 def receipt(contract,out,stage):
-    need(stage not in ("database","compile"),"use verify or compile to execute the stage")
+    raise ValueError("use verify or compile or run to execute the stage")
+def execute(contract,out,stage):
+    need(stage in RESULTS,"run requires a battle evidence stage")
     require_prior(contract,out,stage)
     run_id=load(out/"gate-database.json")["runId"]
-    if stage=="regression":
-        d=load(out/"regression.json")
-        need(d["passed"] and len(d["cases"])>=4,"regression probes failed or missing")
-        n=load(out/"native-smoke.json")
-        need(n["format"]==contract["format"] and n["commanderActivation"] and n["endedBy"]=="win","native smoke failed")
-    if stage=="changes":
-        d=load(out/"changes.json")
-        verify_coverage(load(contract["release"]),d)
-    if stage=="battle":
-        d=load(out/"policy-gate.json")
-        r=contract["requirements"]
-        need(d["passed"] and len(d["runs"])>=2,"damage oracle failed")
-        for x in d["runs"]:
-            need(x["compared"]>=r["minimumComparisonsPerSeed"] and x["exactRate"]>=r["minimumExactRate"] and x["within1"]/x["compared"]>=r["minimumWithinOneRate"],"damage oracle below configured floor")
-        p=load(out/"policy.json")
-        need(p["passed"] and p["games"]>=r["minimumPolicyGames"] and p["invalidChoices"]==0 and p["turncaps"]==0,"autonomous policy failed")
-    save(out/("gate-"+stage+".json"),{"stage":stage,"passed":True,"fingerprint":fingerprint(contract),"format":contract["format"],"at":datetime.now(timezone.utc).isoformat(),"runId":run_id})
+    destination=out/("gate-"+stage+".json")
+    destination.unlink(missing_ok=True)
+    (out/"migration-certification.json").unlink(missing_ok=True)
+    inputs=fingerprint(contract)
+    prior=prior_hashes(out,stage)
+    run_stage(contract,out,stage)
+    require_prior(contract,out,stage)
+    need(inputs==fingerprint(contract) and prior==prior_hashes(out,stage),"stage inputs changed during execution")
+    results=result_hashes(contract,out,stage)
+    need(run_id==load(out/"gate-database.json")["runId"],"database receipt changed during execution")
+    save(destination,{"stage":stage,"passed":True,"fingerprint":fingerprint(contract),
+        "format":contract["format"],"at":datetime.now(timezone.utc).isoformat(),"runId":run_id,"priorReceipts":prior,"results":results})
 def verify(contract,out):
     (out/"migration-certification.json").unlink(missing_ok=True)
     (out/"gate-database.json").unlink(missing_ok=True)
@@ -88,13 +91,19 @@ def promote(contract,out):
     claimed=load(out/"gate-compile.json")["evidence"]
     reproduced=compile_calculator(contract,install=False)
     need(reproduced==claimed and verify_installed(reproduced["outputs"]),"compile evidence mismatch")
+    require_prior(contract,out,"battle")
+    battle=load(out/"gate-battle.json")
+    need(battle["priorReceipts"]==prior_hashes(out,"battle"),"prior receipts changed: battle")
+    verify_results(contract,out,"battle",battle)
     save(destination,{"passed":True,"format":contract["format"],"fingerprint":fingerprint(contract),"stages":list(STAGES),"scope":contract["scope"],
-        "runId":run_id,"compileReceiptSha256":hashlib.sha256((out/"gate-compile.json").read_bytes()).hexdigest()})
+        "runId":run_id,"resultReceipts":{stage:hashlib.sha256((out/("gate-"+stage+".json")).read_bytes()).hexdigest() for stage in RESULTS},
+        "compileReceiptSha256":hashlib.sha256((out/"gate-compile.json").read_bytes()).hexdigest()})
 def main():
-    p=argparse.ArgumentParser();p.add_argument("action",choices=["verify","compile","receipt","promote"]);p.add_argument("contract",type=Path);p.add_argument("out",type=Path);p.add_argument("stage",nargs="?",choices=STAGES)
+    p=argparse.ArgumentParser();p.add_argument("action",choices=["verify","compile","run","receipt","promote"]);p.add_argument("contract",type=Path);p.add_argument("out",type=Path);p.add_argument("stage",nargs="?",choices=STAGES)
     a=p.parse_args();c=load(a.contract)
     if a.action=="verify":verify(c,a.out)
     elif a.action=="compile":compile_receipt(c,a.out)
+    elif a.action=="run":execute(c,a.out,a.stage)
     elif a.action=="promote":promote(c,a.out)
     else:need(a.stage is not None,"stage required");receipt(c,a.out,a.stage)
 if __name__=="__main__":

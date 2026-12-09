@@ -4,6 +4,8 @@ from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from migration_gate import compile_receipt, expected_cases, promote, receipt, require_prior, save, verify_coverage
+from migration_results import check_actions, checked_cases, oracle_summary
+
 class GateTests(unittest.TestCase):
     def setUp(self):
         self.delta={"items":[{"name":"Choice Band"}],"newMoves":["Crush Grip"],"moveChanges":[{"name":"Rock Slide"}],"newAbilities":["Toxic Boost"],"abilityChanges":[{"name":"Toxic Boost"}]}
@@ -19,6 +21,25 @@ class GateTests(unittest.TestCase):
         rows=[{"id":i,"status":"passed","kind":"behavior"} for i in expected_cases(self.delta)]
         rows[0]["status"]="failed"
         with self.assertRaises(ValueError):verify_coverage(self.delta,{"cases":rows})
+    def test_substituted_and_extra_case_ids_are_rejected(self):
+        row={"status":"passed","kind":"behavior"}
+        for ids in (["invented"],["legacy:accepted","invented"]):
+            with self.subTest(ids=ids), self.assertRaisesRegex(ValueError,"case IDs"):
+                checked_cases(["legacy:accepted"],{"cases":[dict(row,id=i) for i in ids]})
+
+    def test_native_rejections_cannot_hide_behind_zero_fallbacks(self):
+        check_actions({"attempts":5,"rejected":0,"defaults":1})
+        with self.assertRaisesRegex(ValueError,"invalid native"):
+            check_actions({"attempts":5,"rejected":1,"defaults":0})
+
+    def test_repeated_oracle_seed_is_rejected(self):
+        with TemporaryDirectory() as directory:
+            out=Path(directory)
+            for tag in ("a","b"):
+                save(out/f"oracle-{tag}.json",{"seed":"md-oracle-a"})
+            with self.assertRaisesRegex(ValueError,"repeated oracle seeds"):
+                oracle_summary({},out)
+
 class CompileEvidenceTests(unittest.TestCase):
     def setUp(self):
         scratch=TemporaryDirectory()

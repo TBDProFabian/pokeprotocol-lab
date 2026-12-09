@@ -1,0 +1,19 @@
+Validation source revision: f38e71ab951793650957596b764f81a92cf6e396
+Ran 79 tests in 0.313s
+OK
+ℹ pass 2
+{"pass":true,"scope":"offline one-room admission, pause, reconnect drain, terminal dedupe and monotonic budgets"}
+MIGRATION BLOCKED: use verify or compile or run to execute the stage
+MIGRATION BLOCKED: mechanics case IDs do not match the contract
+MIGRATION BLOCKED: native smoke failed
+MIGRATION BLOCKED: invalid native choice telemetry
+MIGRATION BLOCKED: wrong or repeated oracle seeds
+MIGRATION BLOCKED: invalid native choice telemetry
+MIGRATION BLOCKED: result hashes changed: changes
+native-actions {"attempts": 32, "defaults": 1, "rejected": 0}
+policy-actions {"attempts": 362, "defaults": 0, "rejected": 0}
+migration-certification {"compileReceiptSha256": "7f0cfe03f58113c04f7cfa16b4549607a2a24b5ca853ac004faba7bf6378b5c7", "fingerprint": "ece4f5ca21be98264975614f140a35e67e09f2fc5c175c448c6a3bbf6429a793", "format": "gen9championsvgc2026regmd", "passed": true, "resultReceipts": {"battle": "11d7709dece1bdb6a0e74edc8d2d5f2163bc262678db91b990e0deec2ef0c925", "changes": "664694d3b4c1582d3b45bc7887e77ac340c4cdfec4ea0e53600dbc76d5932089", "regression": "41f8a823da33c9149b83b0c939c2fe6c942675631992861d1f50276d4e870240"}, "runId": "c194adf52fb04fa1b1bed7cae248dca9", "scope": "migration certification for synthetic pilot only; not real-world win-rate certification", "stages": ["database", "compile", "regression", "changes", "battle"]}
+md-oracle-a 800 exact of 800
+md-oracle-b 800 exact of 800
+regression 6 cases passed
+changes 42 cases passed

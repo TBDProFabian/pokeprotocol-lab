@@ -1,0 +1,8 @@
+# Persistent evolutionary infrastructure — A06, A07, A10, A11
+
+- **A06** Keep the measured 1% competitive filter at its existing boundary. Preserve measured-active, measured-low and unknown separately. Design a separately budgeted legal exploration track that can investigate rare and unmeasured variants without putting those variants into competitive selection by default. Keep training, development and untouched observed tournament splits attributable and deduplicated.
+- **A07** Require Dondozo and Tatsugiri for directed pair research. Keep Commander-only eligibility for the explicitly Commander-focused experiment. Alternative legal abilities remain eligible for separate directed experiments. Record parent/child hashes, incumbent, objective and paired acceptance evidence separately by experiment; historical controls remain eligible as comparisons.
+- **A10** Separate composition identity from executable roster ordering, distinguish legality from role heuristics, and regression-test Choice utility sets and ordered-team effects.
+- **A11** Persist content-addressed inputs, decisions and checkpoints that survive artifact expiry. Keep training, finalization and promotion as resumable states. Detect stale usage/field manifests and resume without double counting.
+
+Checkpoint work can proceed alongside admissions and identity tests. Require valid battle outcomes from the fidelity package and independently evaluated promotion criteria from the competitive package. Test interrupted finalization, measured versus unknown boundary cases, idempotent replay and no promotion from training alone.
