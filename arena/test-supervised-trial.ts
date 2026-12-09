@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {TrialGuard} from './arena_supervised_trial.ts';
+const g=new TrialGuard();g.begin();g.logged=true;g.pendingTeam='packed';
+assert(!g.authorizeTeam());assert.throws(()=>g.observe('>battle-gen9championsvgc2026regmdots-1\n|init|battle'));
+g.observe('|popup|Your owner has paused this bot');assert(g.authorizeTeam());g.uploaded();
+g.observe('|updatesearch|{"games":{}}');assert(!g.drained());
+const room='>battle-gen9championsvgc2026regmdots-1';
+g.observe(room+'\n|init|battle');g.observe(room+'\n|win|test');assert(!g.drained());
+g.observe('|updatesearch|{"games":{}}');assert(!g.drained());
+g.observe('|popup|Your owner has paused this bot');assert(g.drained());
+g.begin();g.logged=true;g.pendingTeam='packed';assert(g.authorizeTeam());
+g.observe(room+'\n|init|battle');assert(!g.drained());
+assert.throws(()=>g.observe('>battle-other-1\n|init|battle'));
+console.log(JSON.stringify({pass:true,scope:'supervised startup and drain guard mock; not actual rated match or runtime certification'}));
