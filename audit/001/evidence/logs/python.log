@@ -1,0 +1,37 @@
+..............gen 1/2 1/4 ec41a794f7fc81ec field=40.0% score=40.0%
+gen 1/2 2/4 9cd1048c603d7f0e field=80.0% score=80.0%
+gen 1/2 3/4 e630e268e19955a7 field=80.0% score=80.0%
+gen 1/2 4/4 c79a0e7d4eec1b6e field=80.0% score=80.0%
+gen 2/2 1/4 9cd1048c603d7f0e field=80.0% score=80.0%
+gen 2/2 2/4 e630e268e19955a7 field=80.0% score=80.0%
+gen 2/2 3/4 799dde48f0f2c00c field=80.0% score=80.0%
+gen 2/2 4/4 92a1053e36934563 field=80.0% score=80.0%
+...{"status": "completed", "winner": "ec41a794f7fc81ec", "holdout_rate": 0.1, "baseline_rate": 0.1}
+gen 1/2 1/4 ec41a794f7fc81ec field=50.0% score=50.0%
+gen 1/2 2/4 cea267e72848b0ea field=50.0% score=50.0%
+gen 1/2 3/4 32f61c497b731e7f field=50.0% score=50.0%
+gen 1/2 4/4 c0465063bcb65620 field=50.0% score=50.0%
+gen 2/2 1/4 ec41a794f7fc81ec field=50.0% score=50.0%
+gen 2/2 2/4 cea267e72848b0ea field=50.0% score=50.0%
+gen 2/2 3/4 4471becfa30f9613 field=50.0% score=50.0%
+gen 2/2 4/4 c0465063bcb65620 field=50.0% score=50.0%
+......E.............................................
+======================================================================
+ERROR: test_complete_real_sun_tournament_sheet_sources (test_final_sun_guard.FinalSunGuardTests.test_complete_real_sun_tournament_sheet_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/pokeprotocol-audit.wTxy4t/tests/test_final_sun_guard.py", line 18, in test_complete_real_sun_tournament_sheet_sources
+    opponents,provenance=g.opponents()
+                         ^^^^^^^^^^^^^
+  File "/workspace/pokeprotocol-audit.wTxy4t/scripts/final_sun_guard.py", line 51, in opponents
+    path,row=team_from_ots(pool,ident,"registered-sun-"+str(i+1)+".txt")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pokeprotocol-audit.wTxy4t/scripts/final_sun_guard.py", line 40, in team_from_ots
+    raise RuntimeError("Missing full OTS "+ident)
+RuntimeError: Missing full OTS 6adf3a9180a8f79408d1e7e8:1ov1znt
+
+----------------------------------------------------------------------
+Ran 69 tests in 0.734s
+
+FAILED (errors=1)
+{"status": "completed", "winner": "4471becfa30f9613", "holdout_rate": 0.5, "baseline_rate": 0.5}

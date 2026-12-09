@@ -1,0 +1,4 @@
+{"visibleParallelism":4,"cpuQuota":"400000 100000"}
+{"workers":1,"battles":40,"seconds":4.88405932,"battlesPerSecond":8.189908717161117,"capped":0,"invalid":0}
+{"workers":2,"battles":40,"seconds":4.021628122999999,"battlesPerSecond":9.946220480018264,"capped":0,"invalid":0}
+{"workers":4,"battles":40,"seconds":4.460292044000002,"battlesPerSecond":8.968022632914389,"capped":0,"invalid":0}

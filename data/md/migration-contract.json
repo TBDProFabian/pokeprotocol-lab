@@ -28,6 +28,7 @@
   "policy": "No historical field substitution; every release item, move, ability, and balance change requires an explicit behavior-test record before optimization. A data-only check is not behavior certification.",
   "codeInputs": [
     "scripts/migration_gate.py",
+    "scripts/migration_compile.py",
     "scripts/md_patch_calc.py",
     "scripts/md_native_audit.ts",
     "scripts/md_mechanics_audit.ts",

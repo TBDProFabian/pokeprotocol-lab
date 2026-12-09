@@ -9,31 +9,42 @@ import {makePlayer} from '../src/engine/players.ts';
 import {hash32} from '../src/engine/stats.ts';
 import {Room,Router} from './arena_state_adapter.ts';
 import {Session} from './arena_live_client.ts';
+import {ownerPause,searchIsEmpty} from './owner-state.mjs';
 const FORMAT='battle-gen9championsvgc2026regmdots-';
 // Adapter-independent guard, also exercised by the offline contract test.
 export class TrialGuard {
- first=true; seenBattle=false; terminalCount=0; paused=false; empty=false; ready=false;
- rooms=new Set<string>(); pendingTeam=''; sent=false; logged=false;
- begin(){this.paused=false;this.empty=false;this.ready=false;this.pendingTeam='';this.sent=false;this.logged=false;this.rooms.clear();}
+ first=true; seenBattle=false; empty=false; ready=false;
+ rooms=new Set<string>(); terminals=new Set<string>(); pendingTeam=''; sent=false; logged=false;
+ private pauseAt:number|null=null;
+ constructor(clock=()=>performance.now()){this.clock=clock;}
+ private readonly clock:()=>number;
+ get terminalCount(){return this.terminals.size;}
+ get paused(){return this.pauseAt!==null&&this.clock()-this.pauseAt<45000;}
+ begin(){this.pauseAt=null;this.empty=false;this.ready=false;this.pendingTeam='';this.sent=false;this.logged=false;}
  observe(frame:string){
   const room=frame.split('\n')[0];
   if(room.startsWith('>battle-')){
-   assert(room.startsWith('>'+FORMAT),'Unexpected ladder');
-   assert(!this.first,'Battle before confirmed initial owner pause');
-   this.paused=false;this.empty=false;this.seenBattle=true;this.rooms.add(room.slice(1));
-   if(/(?:^|\n)\|(?:win|tie)(?:\||\n|$)/.test(frame)){this.rooms.delete(room.slice(1));this.terminalCount++;}
-   return;
+   const id=room.slice(1);
+   assert(id.startsWith(FORMAT),'Unexpected ladder');
+   assert(this.ready,'Battle before this connection confirmed owner pause and sent team');
+   if(this.terminals.has(id))return false;
+   this.pauseAt=null;this.empty=false;this.seenBattle=true;
+   if(/(?:^|\n)\|(?:win|tie)(?:\||\n|$)/.test(frame)){this.rooms.delete(id);this.terminals.add(id);}
+   else this.rooms.add(id);
+   return true;
   }
-  for(const line of frame.split('\n')){
-   if(line.startsWith('|popup|')&&/owner/i.test(line)&&/paused/i.test(line))this.paused=true;
-   if(line.startsWith('|updatesearch|')){
-    const s=JSON.parse(line.slice('|updatesearch|'.length));
-    this.empty=Object.keys(s.games||{}).length===0;
-   }
-  }
+  if(room.startsWith('>')||!this.logged)return;
+  const pause=ownerPause(frame);
+  if(pause!==undefined){this.pauseAt=pause?this.clock():null;this.empty=false;}
+  const lines=frame.split('\n');
+  if(lines.some(line=>line.startsWith('|updatesearch|')))this.empty=false;
+  const lastPopup=lines.findLastIndex(line=>line.startsWith('|popup|'));
+  const search=lines.flatMap((line,index)=>line.startsWith('|updatesearch|')
+   ? [{index,empty:searchIsEmpty(line)}] : []);
+  if(search.length)this.empty=search.every(state=>state.index>lastPopup&&state.empty);
  }
- authorizeTeam(){return this.logged&&!!this.pendingTeam&&!this.sent&&(!this.first||this.paused);}
- uploaded(){this.sent=true;this.pendingTeam='';this.ready=true;this.first=false;}
+ authorizeTeam(){return this.logged&&!!this.pendingTeam&&!this.sent&&this.paused;}
+ uploaded(){assert(this.authorizeTeam());this.sent=true;this.pendingTeam='';this.ready=true;this.first=false;}
  drained(){return this.seenBattle&&this.terminalCount>0&&this.paused&&this.empty&&this.rooms.size===0;}
 }
 async function main(){
@@ -75,10 +86,17 @@ async function main(){
      // Protocol frames may carry multiple room blocks. Process each in order.
      const blocks=frame.split(/\n(?=>[^\n]+\n)/);
      for(const block of blocks){
-      guard.observe(block);
+      if(block.startsWith('>battle-')&&!guard.observe(block))continue;
       if(block.startsWith('>')&&!block.startsWith('>battle-'))continue;
       if(block.startsWith('|popup|')&&/reject|illegal|invalid|not legal/i.test(block))throw Error('Server rejected team');
+      const wasLogged=session.logged;
       session.receive(block);guard.logged=session.logged;
+      if(!block.startsWith('>')){
+       // Ignore any popup preceding authentication, including bundled frames.
+       const lines=block.split('\n');
+       const authenticated=wasLogged?lines:lines.slice(lines.findLastIndex(line=>line.startsWith('|updateuser|'))+1);
+       if(wasLogged||guard.logged)guard.observe(authenticated.join('\n'));
+      }
       if(guard.authorizeTeam()){
        ws.send(guard.pendingTeam);guard.uploaded();clearTimeout(startup);readyAt=Date.now();
        note({event:attempt===1?'SUPERVISED_READY_PAUSED':'RECONNECTED_TEAM_SENT',instruction:attempt===1?'Owner may resume ONLY while supervising this trial; pause after first battle begins and allow whole set to drain':'Do not resume again while draining'});

@@ -45,7 +45,7 @@ def team_from_ots(sources,ident,dest):
     p.write_text(stringify(tuple(sets)),encoding="utf8")
     return p,row
 def opponents():
-    j=json.loads((ROOT/"data/field-recent.json").read_text(encoding="utf8"))
+    j=json.loads((ROOT/"data/mc/fixtures/final-sun-guard.json").read_text(encoding="utf8"))
     pool=j["teams"];ans={};provenance={}
     for i,(name,ident) in enumerate(SUN_IDS):
         path,row=team_from_ots(pool,ident,"registered-sun-"+str(i+1)+".txt")

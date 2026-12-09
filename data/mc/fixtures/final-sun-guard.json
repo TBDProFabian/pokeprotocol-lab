@@ -1,0 +1,322 @@
+{
+  "source": {
+    "revision": "c53f3dae930510cdb666477166e93561638abc7a",
+    "path": "data/field-recent.json"
+  },
+  "teams": [
+    {
+      "id": "6af1e82ce99f3235a75e4c32:hn9l6x",
+      "anon": true,
+      "reg": "M-C",
+      "event": "ValkrixVGC Rising Champions League #07",
+      "eventId": "6af1e82ce99f3235a75e4c32",
+      "date": "2026-11-18",
+      "players": 35,
+      "placing": 1,
+      "record": {
+        "wins": 7,
+        "losses": 1,
+        "ties": 0
+      },
+      "weight": 0.8,
+      "top": true,
+      "sets": [
+        {
+          "species": "Torkoal",
+          "name": "",
+          "item": "Charcoal",
+          "ability": "Drought",
+          "moves": [
+            "Protect",
+            "Earth Power",
+            "Eruption",
+            "Weather Ball"
+          ],
+          "nature": "Quiet",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 2,
+            "spe": 0
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Charizard",
+          "name": "",
+          "item": "Charizardite Y",
+          "ability": "Solar Power",
+          "moves": [
+            "Protect",
+            "Weather Ball",
+            "Heat Wave",
+            "Solar Beam"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Venusaur",
+          "name": "",
+          "item": "Wide Lens",
+          "ability": "Chlorophyll",
+          "moves": [
+            "Protect",
+            "Earth Power",
+            "Sludge Bomb",
+            "Sleep Powder"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Indeedee-F",
+          "name": "",
+          "item": "Rocky Helmet",
+          "ability": "Psychic Surge",
+          "moves": [
+            "Trick Room",
+            "Follow Me",
+            "Helping Hand",
+            "Psychic"
+          ],
+          "nature": "Relaxed",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Gardevoir",
+          "name": "",
+          "item": "Gardevoirite",
+          "ability": "Trace",
+          "moves": [
+            "Protect",
+            "Hyper Voice",
+            "Expanding Force",
+            "Trick Room"
+          ],
+          "nature": "Quiet",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 2,
+            "spe": 0
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Incineroar",
+          "name": "",
+          "item": "Life Orb",
+          "ability": "Intimidate",
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Darkest Lariat",
+            "Close Combat"
+          ],
+          "nature": "Brave",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "gender": "",
+          "level": 50
+        }
+      ]
+    },
+    {
+      "id": "6adf3a9180a8f79408d1e7e8:1ov1znt",
+      "anon": true,
+      "reg": "M-C",
+      "event": "Intimidators Champions Challenge #52 REG M-C",
+      "eventId": "6adf3a9180a8f79408d1e7e8",
+      "date": "2026-10-26",
+      "players": 55,
+      "placing": 1,
+      "record": {
+        "wins": 9,
+        "losses": 0,
+        "ties": 0
+      },
+      "weight": 0.9091,
+      "top": true,
+      "sets": [
+        {
+          "species": "Venusaur",
+          "name": "",
+          "item": "Life Orb",
+          "ability": "Chlorophyll",
+          "moves": [
+            "Leaf Storm",
+            "Sludge Bomb",
+            "Earth Power",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Incineroar",
+          "name": "",
+          "item": "Sitrus Berry",
+          "ability": "Intimidate",
+          "moves": [
+            "Flare Blitz",
+            "Throat Chop",
+            "Parting Shot",
+            "Fake Out"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 20,
+            "spa": 0,
+            "spd": 12,
+            "spe": 2
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Aegislash",
+          "name": "",
+          "item": "Focus Sash",
+          "ability": "Stance Change",
+          "moves": [
+            "Poltergeist",
+            "Close Combat",
+            "Shadow Sneak",
+            "Wide Guard"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 24,
+            "atk": 30,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 12
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Sylveon",
+          "name": "",
+          "item": "Fairy Feather",
+          "ability": "Pixilate",
+          "moves": [
+            "Hyper Voice",
+            "Quick Attack",
+            "Yawn",
+            "Detect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 21,
+            "atk": 0,
+            "def": 25,
+            "spa": 13,
+            "spd": 0,
+            "spe": 7
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Charizard",
+          "name": "",
+          "item": "Charizardite Y",
+          "ability": "Blaze",
+          "moves": [
+            "Heat Wave",
+            "Weather Ball",
+            "Ancient Power",
+            "Protect"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Garchomp",
+          "name": "",
+          "item": "Choice Scarf",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stomping Tantrum",
+            "Rock Slide",
+            "Dragon Claw"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        }
+      ]
+    }
+  ]
+}

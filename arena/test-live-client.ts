@@ -6,9 +6,10 @@ const router={feed(frame){calls++;return frame.includes('|request|')?['battle-ge
 const s=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,send:x=>sent.push(x),note:x=>events.push(x)});
 s.receive('|challstr|1|challenge');assert.equal(sent[0],'|/trn test,0,fake-test-token');
 s.receive('|updateuser| Guest|0|1|{}');assert.equal(sent.length,1);
-s.receive('|updateuser| test|1|1|{}');assert.equal(sent[1],'|/utm fake-team');
+s.receive('|updateuser| test|1|1|{}');assert.equal(sent.length,1);
 assert.equal(s.ready,false);
-s.receive('|popup|Your owner has paused this bot');assert(s.ready);
+s.receive('|popup|Your owner has unpaused this bot');assert(!s.ready);
+s.receive('|popup|Your owner has paused this bot');assert(s.ready);assert.equal(sent[1],'|/utm fake-team');
 const room='>battle-gen9championsvgc2026regmdots-1';
 s.receive(room+'\n|init|battle');s.receive(room+'\n|request|{"rqid":7}');
 assert.equal(calls,2);assert.equal(sent.at(-1),'battle-gen9championsvgc2026regmdots-1|/choose team 1234|7');

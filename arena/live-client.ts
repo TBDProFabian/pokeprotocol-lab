@@ -8,6 +8,7 @@ import {loadDex} from '../src/engine/load.ts';
 import {importTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {hash32} from '../src/engine/stats.ts';
+import {ownerPause} from './owner-state.mjs';
 import {Room,Router} from './arena_state_adapter.ts';
 const format='gen9championsvgc2026regmdots';
 const normalize=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -19,26 +20,29 @@ export class Session {
   if(frame.startsWith('>')){
    const room=frame.split('\n')[0].slice(1);
    assert(room.startsWith('battle-'+format+'-'),'Unexpected ladder');
-   assert(this.logged,'Battle before login');
+   assert(this.ready,'Battle before confirmed owner pause');
+   this.paused=false;
    const commands=this.router.feed(frame);
    for(const cmd of commands){this.send(cmd);this.note({event:'decision',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
    if(/\n\|(?:win|tie)\|/.test(frame))this.note({event:'terminal',room});
    return;
   }
-  for(const line of frame.split('\n')){
+  const pause=ownerPause(frame);
+  const lines=frame.split('\n');
+  for(const line of lines){
    const f=line.split('|');
    if(f[1]==='challstr')this.send('|/trn '+this.name+',0,'+this.token);
-   if(f[1]==='updateuser'&&f[3]==='1'&&normalize(f[2])===normalize(this.name)&&!this.logged){this.logged=true;this.send('|/utm '+this.team);this.note({event:'authenticated-team-sent'});}
+   if(f[1]==='updateuser'&&f[3]==='1'&&normalize(f[2])===normalize(this.name)&&!this.logged){this.logged=true;}
    if(f[1]==='nametaken'){this.fatal=true;throw Error('Login refused');}
    if(f[1]==='popup'){
     if(/rejected|illegal|not legal|earlier regulation/i.test(line)){this.rejected=true;this.fatal=true;throw Error('Team or ladder rejected');}
-    if(/paused/i.test(line)&&/owner/i.test(line)){this.paused=true;this.note({event:'owner-pause-confirmed'});}
+    if(this.logged){this.paused=pause===true;if(this.paused)this.note({event:'owner-pause-confirmed'});}
    }
    if(f[1]==='updatesearch'){
     try{const x=JSON.parse(f.slice(2).join('|'));this.note({event:'search-state',games:Object.keys(x.games||{}).length});}catch{}
    }
   }
-  if(this.logged&&this.paused&&!this.ready){this.ready=true;this.note({event:'READY_PAUSED'});}
+  if(this.logged&&this.paused&&!this.ready){this.send('|/utm '+this.team);this.ready=true;this.note({event:'team-upload-requested'});}
  }
 }
 async function main(){
@@ -50,7 +54,7 @@ async function main(){
  const packed=packTeam(team),dex=loadDex(),hash=createHash('sha256').update(packed).digest('hex');
  fs.mkdirSync('../reports/arena-client',{recursive:true});
  const note=o=>{const entry={at:new Date().toISOString(),name,teamHash:hash,...o};console.log(JSON.stringify(entry));fs.appendFileSync('../reports/arena-client/events.jsonl',JSON.stringify(entry)+'\n');};
- let halted=false,first=true,attempts=0,ws:any;
+ let halted=false,attempts=0,ws:any;
  process.on('SIGTERM',()=>{note({event:'termination-signal',warning:'Owner should pause and drain before stopping process'});halted=true;ws?.close(1000);});
  process.on('SIGINT',()=>{halted=true;ws?.close(1000);});
  while(!halted){
@@ -59,9 +63,9 @@ async function main(){
    ws=new WebSocket('wss://vgc.bot/showdown/websocket');
    let failed=false,finished=false;
    const session=new Session({name,token,team:packed,router,send:s=>ws.send(s),note});
-   const timer=setTimeout(()=>{if(!session.logged||(first&&!session.ready)){failed=true;note({event:'startup-gate-failed'});ws.close(1000);}},45000);
+   const timer=setTimeout(()=>{if(!session.logged||!session.ready){failed=true;note({event:'startup-gate-failed'});ws.close(1000);}},45000);
    ws.addEventListener('message',e=>{
-    try{session.receive(String(e.data));if(session.logged&&(!first||session.ready)){clearTimeout(timer);first=false;attempts=0;}}
+    try{session.receive(String(e.data));if(session.logged&&session.ready){clearTimeout(timer);}}
     catch(e){failed=true;note({event:'protocol-failure',errorType:e instanceof Error?e.name:'unknown'});ws.close(1000);}
    });
    ws.addEventListener('error',()=>note({event:'socket-error'}));

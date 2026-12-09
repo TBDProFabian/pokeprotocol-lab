@@ -1,0 +1,7 @@
+{"key":"duplicateSpecies","ok":false,"problems":["You are limited to one of each Pokemon by Species Clause.","(You have more than one Latias)"],"statPointProblems":[]}
+{"key":"duplicateItem","ok":false,"problems":["You are limited to 1 of each item by Item Clause.","(You have more than 1 Latiasite)"],"statPointProblems":[]}
+{"key":"illegalMove","ok":false,"problems":["Latias's move Splash does not exist in Gen 9.","Latias can't learn Splash."],"statPointProblems":[]}
+{"key":"wrongAbility","ok":false,"problems":["Latias can't have Wonder Guard."],"statPointProblems":[]}
+{"key":"oversizedStat","ok":false,"problems":["Latias has more than 32 Stat Points in HP.","Latias has 75 total Stat Points, which is more than this format's limit of 66."],"statPointProblems":["hp has 33 Stat Points (0 to 32).","75 Stat Points used, the limit is 66."]}
+{"key":"fiveMembers","ok":false,"problems":["You must bring at least 6 Pokémon (your team has 5)."],"statPointProblems":[]}
+{"key":"noStats","ok":true,"problems":[],"statPointProblems":[]}

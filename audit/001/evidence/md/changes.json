@@ -1,0 +1,216 @@
+{
+  "cases": [
+    {
+      "id": "item:Choice Band",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Choice Specs",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Assault Vest",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Adrenaline Orb",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Flame Orb",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Toxic Orb",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Heatranite",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Latiasite",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Latiosite",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Tatsugirinite",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Commander",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Special Order",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Dragon's Maw",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Transistor",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Toxic Boost",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Dragon Energy",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Crush Grip",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Weakness Policy",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "item:Mirror Herb",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Battle Bond",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Color Change",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Costar",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Download",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Slow Start",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Storm Drain",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Water Compaction",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Water Veil",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Flash Fire",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "ability:Stalwart",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Conversion",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Conversion 2",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Doodle",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Mist Ball",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Luster Purge",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Magma Storm",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Thunder Cage",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Order Up",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Rock Slide",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Screech",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Metal Sound",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Steel Wing",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "move:Frost Breath",
+      "kind": "behavior",
+      "status": "passed"
+    }
+  ],
+  "coverage": 42,
+  "required": 42
+}

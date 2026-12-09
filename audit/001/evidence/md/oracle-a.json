@@ -1,0 +1,26 @@
+{
+ "oracle": "I2 calc vs simulator getDamage",
+ "knownBad": false,
+ "engine": {
+  "showdown": "fa76963dc18f29769c412915476caec2864aff5a",
+  "calc": "a47b552c30c132c692c57e848691ffebaf17639b"
+ },
+ "seed": "md-oracle-a",
+ "compared": 800,
+ "exact": 800,
+ "exactRate": 1,
+ "megaCompared": 185,
+ "megaExact": 185,
+ "multiHitCompared": 0,
+ "multiHitExact": 0,
+ "within1": 800,
+ "conditionalSuccessAssumed": 8,
+ "skipped": {},
+ "sec": 5.8,
+ "byMove": [],
+ "byAttackerAbility": [],
+ "byDefenderAbility": [],
+ "byAttackerItem": [],
+ "byDefenderItem": [],
+ "mismatches": []
+}
