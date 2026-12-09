@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "regulation": "M-D",
   "format": "gen9championsvgc2026regmd",
   "release": "data/md/release-delta.json",
@@ -29,6 +29,8 @@
   "codeInputs": [
     "scripts/migration_gate.py",
     "scripts/migration_compile.py",
+    "scripts/migration_results.py",
+    "scripts/md_choice_audit.ts",
     "scripts/md_patch_calc.py",
     "scripts/md_native_audit.ts",
     "scripts/md_mechanics_audit.ts",
@@ -44,5 +46,13 @@
     "scripts/md_roster_search.ts",
     "data/md/search-modes.json",
     "scripts/evolution_md.ts"
+  ],
+  "regressionCaseIds": [
+    "legacy:level-50-stats",
+    "legacy:levitate",
+    "legacy:fairy-dragon-immunity",
+    "legacy:intimidate",
+    "legacy:grassy-surge",
+    "legacy:competitive"
   ]
 }

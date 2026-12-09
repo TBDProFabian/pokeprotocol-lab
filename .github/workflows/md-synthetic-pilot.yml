@@ -120,37 +120,16 @@ jobs:
       - name: Gate 3 - inherited mechanics regression and roster smoke
         if: steps.campaign.outputs.active == 'true'
         run: |
-          (cd champions-lab && node scripts/md_native_audit.ts)
-          (cd champions-lab && node scripts/md_mechanics_audit.ts regression)
-          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md regression
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md regression
       - name: Gate 4 - new or changed mechanics inventory and behavior probes
         if: steps.campaign.outputs.active == 'true'
         run: |
-          (cd champions-lab && node scripts/md_mechanics_audit.ts changes)
-          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md changes
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md changes
 
       - name: Gate 5 - calculator roll comparison and autonomous policy certification
         if: steps.campaign.outputs.active == 'true'
         run: |
-          cd champions-lab
-          sed -i "s/t.reg === 'M-C'/t.reg === 'M-D'/" test/oracle-calc.ts
-          node test/oracle-calc.ts --n 800 --seed md-oracle-a
-          cp test/runs/oracle-calc.json ../reports/md/oracle-a.json
-          node test/oracle-calc.ts --n 800 --seed md-oracle-b
-          cp test/runs/oracle-calc.json ../reports/md/oracle-b.json
-          rm data/field.json
-          cd ..
-          python - <<'PY'
-          import json,pathlib
-          p=pathlib.Path("reports/md")
-          a=[json.loads((p/f"oracle-{x}.json").read_text()) for x in "ab"]
-          # A deliberately conservative gate. No silently accepted unknown damage cases.
-          ok=all(x["compared"]>=800 and x["exactRate"]>=.99 and x["within1"]/x["compared"]>=.995 for x in a)
-          (p/"policy-gate.json").write_text(json.dumps({"passed":ok,"scope":"sampled damage-roll agreement, not full policy certification","runs":[{"compared":x["compared"],"exactRate":x["exactRate"],"within1":x["within1"]} for x in a]},indent=2))
-          if not ok: raise SystemExit("Damage oracle below gate; optimizer not run")
-          PY
-          (cd champions-lab && LAB_LOG_INVALID=1 node scripts/md_mechanics_audit.ts policy)
-          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
           python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
       - name: Gate 6 - two-generation synthetic coevolution pilot
         if: steps.campaign.outputs.active == 'true'
