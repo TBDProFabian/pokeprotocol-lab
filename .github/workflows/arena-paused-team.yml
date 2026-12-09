@@ -87,6 +87,13 @@ jobs:
           name: arena-prepared-team
           path: arena-ready/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-migration-evidence
+          path: reports/md/
+          retention-days: 7
+          if-no-files-found: ignore
   upload:
     needs: prepare
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.paused }}

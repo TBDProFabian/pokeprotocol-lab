@@ -116,5 +116,6 @@ jobs:
           name: arena-integrated-paused-soak
           path: |
             reports/arena/
+            reports/md/
             reports/arena-soak/
           if-no-files-found: warn

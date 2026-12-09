@@ -93,5 +93,7 @@ jobs:
         if: always()
         with:
           name: arena-full-protocol-receipt
-          path: reports/arena/
+          path: |
+            reports/arena/
+            reports/md/
           if-no-files-found: warn

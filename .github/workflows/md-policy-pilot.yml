@@ -80,5 +80,7 @@ jobs:
         if: always()
         with:
           name: md-policy-pilot-results
-          path: reports/policy-pilot/
+          path: |
+            reports/policy-pilot/
+            reports/md/
           if-no-files-found: warn

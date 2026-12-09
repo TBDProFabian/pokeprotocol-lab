@@ -135,5 +135,6 @@ jobs:
           name: arena-supervised-trial-receipt
           path: |
             reports/arena/
+            reports/md/
             reports/arena-trial/
           if-no-files-found: warn
