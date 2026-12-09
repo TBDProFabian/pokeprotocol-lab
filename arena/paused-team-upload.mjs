@@ -1,3 +1,4 @@
+import {ownerPause} from './owner-state.mjs';
 // Manual, owner-paused upload only. Does not play battles.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -24,7 +25,7 @@ ws.addEventListener('message',event=>{
   if(f[1]==='updateuser'&&f[3]==='1'&&norm(f[2])===norm(name))logged=true;
   if(f[1]==='nametaken'){finish(false,'Arena refused login');return;}
   if(f[1]==='popup'){
-   if(/paused/i.test(line)&&/owner/i.test(line))paused=true;
+   paused=logged&&ownerPause(String(event.data))===true;
    if(/reject|illegal|invalid|not legal/i.test(line)){finish(false,'Arena reported a rejection; inspect account team status');return;}
   }
  }

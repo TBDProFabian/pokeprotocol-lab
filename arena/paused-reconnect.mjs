@@ -1,3 +1,4 @@
+import {ownerPause} from './owner-state.mjs';
 // Bounded arena preflight: owner pause verified, exact team uploaded, disconnect/relogin.
 // No matchmaking, challenge, or battle commands. Never log server text or tokens.
 import fs from 'node:fs';
@@ -32,7 +33,7 @@ async function attempt(number){
     if(f[1]==='updateuser'&&f[3]==='1'&&norm(f[2])===norm(name))logged=true;
     if(f[1]==='nametaken'){finish(false,'Authentication rejected');return;}
     if(f[1]==='popup'){
-     if(/paused/i.test(line)&&/owner/i.test(line))paused=true;
+     paused=logged&&ownerPause(String(ev.data))===true;
      if(/reject|illegal|invalid|not legal|earlier regulation/i.test(line)){finish(false,'Server rejected team or ladder');return;}
     }
    }

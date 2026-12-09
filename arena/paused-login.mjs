@@ -1,3 +1,4 @@
+import {ownerPause} from './owner-state.mjs';
 // Paused first-login probe only. Never a battle player.
 import assert from 'node:assert/strict';
 const name=process.env.ARENA_BOT_NAME||'Zhu Li';
@@ -20,8 +21,8 @@ ws.addEventListener('message',event=>{
    ws.send('|/trn '+name+',0,'+token);
   }else if(fields[1]==='updateuser'&&fields[3]==='1'&&normalize(fields[2])===normalize(name)){
    loggedIn=true;
-  }else if(fields[1]==='popup'&&/paused/i.test(line)&&/owner/i.test(line)){
-   paused=true;
+  }else if(fields[1]==='popup'){
+   paused=loggedIn&&ownerPause(String(event.data))===true;
   }else if(fields[1]==='nametaken'){
    const reason=fields.slice(3).join('|').toLowerCase();
    const category=/too many|rate limit|try again/.test(reason)?'rate limited':/belongs to|another (bot|name)|token is for|token.*different/.test(reason)?'token belongs to a different bot':/token|password|invalid|wrong/.test(reason)?'name or token invalid':'unspecified rejection';

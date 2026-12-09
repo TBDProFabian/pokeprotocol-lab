@@ -70,8 +70,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_migration_gate.py'
           python -m unittest discover -s tests -p 'test_weather_preview.py'
           python scripts/md_patch_calc.py champions-lab/vendor/damage-calc
-          (cd champions-lab/vendor/damage-calc/calc && npx tsc -p .)
-          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md compile
+          python scripts/migration_gate.py compile data/md/migration-contract.json reports/md
       - name: Gate 3 - inherited mechanics regression and roster smoke
         run: |
           (cd champions-lab && node scripts/md_native_audit.ts)
@@ -118,6 +117,7 @@ jobs:
       - name: Live client mock transport contract
         run: |
           cp arena/live-client.ts champions-lab/scripts/arena_live_client.ts
+          cp arena/owner-state.mjs champions-lab/scripts/owner-state.mjs
           cp arena/test-live-client.ts champions-lab/scripts/arena_test_live_client.ts
           cd champions-lab
           node scripts/arena_test_live_client.ts

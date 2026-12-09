@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "format": "gen9championsvgc2026regmd",
+  "fingerprint": "f17bf8ae2ee81f7d027ce7ce01716b030bbe33154335cd74c915722662018afe",
+  "stages": [
+    "database",
+    "compile",
+    "regression",
+    "changes",
+    "battle"
+  ],
+  "scope": "migration certification for synthetic pilot only; not real-world win-rate certification"
+}

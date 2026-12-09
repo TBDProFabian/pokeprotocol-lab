@@ -1,0 +1,282 @@
+{
+  "scope": "32 paired development games, shallow score gaps (not outcome regret), five reweighted opponent distributions (not five independently sampled replies); no deeper native continuation or promotion",
+  "games": 32,
+  "results": [
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|0",
+      "side": "p1",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|0",
+      "side": "p1",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|0",
+      "side": "p2",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|0",
+      "side": "p2",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|1",
+      "side": "p1",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|1",
+      "side": "p1",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|1",
+      "side": "p2",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|1",
+      "side": "p2",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|2",
+      "side": "p1",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|2",
+      "side": "p1",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|2",
+      "side": "p2",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|2",
+      "side": "p2",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|3",
+      "side": "p1",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|3",
+      "side": "p1",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|3",
+      "side": "p2",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "commander",
+      "foe": "chimera",
+      "seed": "policy-v1|commander|3",
+      "side": "p2",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|0",
+      "side": "p1",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|0",
+      "side": "p1",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|0",
+      "side": "p2",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|0",
+      "side": "p2",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|1",
+      "side": "p1",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|1",
+      "side": "p1",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|1",
+      "side": "p2",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|1",
+      "side": "p2",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|2",
+      "side": "p1",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|2",
+      "side": "p1",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|2",
+      "side": "p2",
+      "variant": "control",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|2",
+      "side": "p2",
+      "variant": "robust",
+      "win": 1
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|3",
+      "side": "p1",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|3",
+      "side": "p1",
+      "variant": "robust",
+      "win": 0
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|3",
+      "side": "p2",
+      "variant": "control",
+      "win": 0
+    },
+    {
+      "roster": "chimera",
+      "foe": "commander",
+      "seed": "policy-v1|chimera|3",
+      "side": "p2",
+      "variant": "robust",
+      "win": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "variant": "control",
+      "games": 16,
+      "wins": 7,
+      "turns": 110,
+      "meanShallowGap": 0.008723133117811555,
+      "changed": 0,
+      "maxMs": 33.08913599999994
+    },
+    {
+      "variant": "robust",
+      "games": 16,
+      "wins": 7,
+      "turns": 130,
+      "meanShallowGap": 0.011307539395970026,
+      "changed": 27,
+      "maxMs": 10.814491999999973
+    }
+  ]
+}

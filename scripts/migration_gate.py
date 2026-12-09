@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Regulation-neutral migration gate receipts. Bind each receipt to inputs; fail closed."""
-import argparse, hashlib, json, sys
+import argparse, hashlib, json, sys, uuid
+from subprocess import SubprocessError
+from migration_compile import compile_calculator, verify_installed
 from pathlib import Path
 from datetime import datetime, timezone
 STAGES=("database","compile","regression","changes","battle")
@@ -25,12 +27,26 @@ def verify_coverage(delta,report):
     passed={x["id"] for x in cases if x.get("status")=="passed" and x.get("kind")=="behavior"}
     missing=set(expected_cases(delta))-passed
     need(not missing,"missing successful behavior probes: "+", ".join(sorted(missing)))
+def compile_receipt(contract,out):
+    require_prior(contract,out,"compile")
+    destination=out/"gate-compile.json"
+    destination.unlink(missing_ok=True)
+    run_id=load(out/"gate-database.json")["runId"]
+    evidence=compile_calculator(contract,install=True)
+    need(run_id==load(out/"gate-database.json")["runId"],"database receipt changed during compilation")
+    save(destination,{"stage":"compile","passed":True,"format":contract["format"],
+        "fingerprint":fingerprint(contract),"runId":run_id,
+        "evidence":evidence})
+
 def require_prior(contract,out,stage):
     for key in STAGES[:STAGES.index(stage)]:
         d=load(out/("gate-"+key+".json"))
-        need(d["passed"] and d["fingerprint"]==fingerprint(contract) and d["stage"]==key,"stale or failed "+key)
+        need(d["passed"] and d["fingerprint"]==fingerprint(contract) and d["stage"]==key
+             and d["runId"]==load(out/"gate-database.json")["runId"],"stale or failed "+key)
 def receipt(contract,out,stage):
+    need(stage not in ("database","compile"),"use verify or compile to execute the stage")
     require_prior(contract,out,stage)
+    run_id=load(out/"gate-database.json")["runId"]
     if stage=="regression":
         d=load(out/"regression.json")
         need(d["passed"] and len(d["cases"])>=4,"regression probes failed or missing")
@@ -47,8 +63,10 @@ def receipt(contract,out,stage):
             need(x["compared"]>=r["minimumComparisonsPerSeed"] and x["exactRate"]>=r["minimumExactRate"] and x["within1"]/x["compared"]>=r["minimumWithinOneRate"],"damage oracle below configured floor")
         p=load(out/"policy.json")
         need(p["passed"] and p["games"]>=r["minimumPolicyGames"] and p["invalidChoices"]==0 and p["turncaps"]==0,"autonomous policy failed")
-    save(out/("gate-"+stage+".json"),{"stage":stage,"passed":True,"fingerprint":fingerprint(contract),"format":contract["format"],"at":datetime.now(timezone.utc).isoformat()})
+    save(out/("gate-"+stage+".json"),{"stage":stage,"passed":True,"fingerprint":fingerprint(contract),"format":contract["format"],"at":datetime.now(timezone.utc).isoformat(),"runId":run_id})
 def verify(contract,out):
+    (out/"migration-certification.json").unlink(missing_ok=True)
+    (out/"gate-database.json").unlink(missing_ok=True)
     need(tuple(contract["required"])==STAGES,"invalid stage sequence")
     delta=load(contract["release"]);dex=load(contract["dex"]);v=load(contract["dexValidation"]);field=load(contract["seedField"])
     need(v["status"]=="passed" and delta["format"]==dex["meta"]["format"]==v["format"]==field["format"]==contract["format"],"format mismatch")
@@ -58,18 +76,27 @@ def verify(contract,out):
         need(len(ids)==len(set(ids)),"duplicate "+key)
     need(field["observed"] is False,"synthetic field mislabeled")
     need(any(x["holdout"] for x in field["teams"]) and any(not x["holdout"] for x in field["teams"]),"holdout missing")
-    receipt(contract,out,"database")
+    save(out/"gate-database.json",{"stage":"database","passed":True,
+        "fingerprint":fingerprint(contract),"format":contract["format"],"runId":uuid.uuid4().hex})
 def promote(contract,out):
+    destination=out/"migration-certification.json"
+    destination.unlink(missing_ok=True)
+    run_id=load(out/"gate-database.json")["runId"]
     for stage in STAGES:
         d=load(out/("gate-"+stage+".json"))
-        need(d["stage"]==stage and d["passed"] and d["fingerprint"]==fingerprint(contract),"not certified: "+stage)
-    save(out/"migration-certification.json",{"passed":True,"format":contract["format"],"fingerprint":fingerprint(contract),"stages":list(STAGES),"scope":contract["scope"]})
+        need(d["stage"]==stage and d["passed"] and d["fingerprint"]==fingerprint(contract) and d["runId"]==run_id,"not certified: "+stage)
+    claimed=load(out/"gate-compile.json")["evidence"]
+    reproduced=compile_calculator(contract,install=False)
+    need(reproduced==claimed and verify_installed(reproduced["outputs"]),"compile evidence mismatch")
+    save(destination,{"passed":True,"format":contract["format"],"fingerprint":fingerprint(contract),"stages":list(STAGES),"scope":contract["scope"],
+        "runId":run_id,"compileReceiptSha256":hashlib.sha256((out/"gate-compile.json").read_bytes()).hexdigest()})
 def main():
-    p=argparse.ArgumentParser();p.add_argument("action",choices=["verify","receipt","promote"]);p.add_argument("contract",type=Path);p.add_argument("out",type=Path);p.add_argument("stage",nargs="?",choices=STAGES)
+    p=argparse.ArgumentParser();p.add_argument("action",choices=["verify","compile","receipt","promote"]);p.add_argument("contract",type=Path);p.add_argument("out",type=Path);p.add_argument("stage",nargs="?",choices=STAGES)
     a=p.parse_args();c=load(a.contract)
     if a.action=="verify":verify(c,a.out)
+    elif a.action=="compile":compile_receipt(c,a.out)
     elif a.action=="promote":promote(c,a.out)
     else:need(a.stage is not None,"stage required");receipt(c,a.out,a.stage)
 if __name__=="__main__":
     try:main()
-    except (ValueError,KeyError,FileNotFoundError) as e:sys.exit("MIGRATION BLOCKED: "+str(e))
+    except (ValueError,KeyError,OSError,SubprocessError) as e:sys.exit("MIGRATION BLOCKED: "+str(e))

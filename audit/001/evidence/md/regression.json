@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "id": "legacy:level-50-stats",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "legacy:levitate",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "legacy:fairy-dragon-immunity",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "legacy:intimidate",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "legacy:grassy-surge",
+      "kind": "behavior",
+      "status": "passed"
+    },
+    {
+      "id": "legacy:competitive",
+      "kind": "behavior",
+      "status": "passed"
+    }
+  ]
+}

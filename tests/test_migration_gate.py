@@ -1,7 +1,9 @@
 import unittest,sys
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from migration_gate import expected_cases,verify_coverage
+from migration_gate import compile_receipt, expected_cases, promote, receipt, require_prior, save, verify_coverage
 class GateTests(unittest.TestCase):
     def setUp(self):
         self.delta={"items":[{"name":"Choice Band"}],"newMoves":["Crush Grip"],"moveChanges":[{"name":"Rock Slide"}],"newAbilities":["Toxic Boost"],"abilityChanges":[{"name":"Toxic Boost"}]}
@@ -17,4 +19,54 @@ class GateTests(unittest.TestCase):
         rows=[{"id":i,"status":"passed","kind":"behavior"} for i in expected_cases(self.delta)]
         rows[0]["status"]="failed"
         with self.assertRaises(ValueError):verify_coverage(self.delta,{"cases":rows})
+class CompileEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        scratch=TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.out=Path(scratch.name)
+        self.contract={"format":"test","scope":"test"}
+        fp=patch("migration_gate.fingerprint",return_value="current")
+        fp.start()
+        self.addCleanup(fp.stop)
+        for stage in ("database","compile","regression","changes","battle"):
+            save(self.out/f"gate-{stage}.json",self.stage(stage))
+
+    def stage(self,stage,**fields):
+        return dict(stage=stage,passed=True,fingerprint="current",runId="run",**fields)
+
+    def test_receipt_shortcut_rejected(self):
+        with self.assertRaisesRegex(ValueError,"use verify or compile"):
+            receipt(self.contract,self.out,"compile")
+
+    def test_failed_compiler_removes_prior_compile_receipt(self):
+        with patch("migration_gate.compile_calculator",side_effect=ValueError("compiler exit 1")):
+            with self.assertRaisesRegex(ValueError,"compiler exit 1"):
+                compile_receipt(self.contract,self.out)
+        self.assertFalse((self.out/"gate-compile.json").exists())
+
+    def test_stale_run_rejected(self):
+        stale=self.stage("compile")
+        stale["runId"]="earlier"
+        save(self.out/"gate-compile.json",stale)
+        with self.assertRaisesRegex(ValueError,"stale or failed compile"):
+            require_prior(self.contract,self.out,"regression")
+
+    def test_incomplete_receipt_rejected(self):
+        with self.assertRaises(KeyError):
+            promote(self.contract,self.out)
+
+    def test_fabricated_receipt_rejected(self):
+        save(self.out/"gate-compile.json",self.stage("compile",evidence={"exitStatus":0}))
+        with patch("migration_gate.compile_calculator",return_value={"exitStatus":0,"outputs":{"index.js":"compiled"}}):
+            with self.assertRaisesRegex(ValueError,"compile evidence mismatch"):
+                promote(self.contract,self.out)
+        self.assertFalse((self.out/"migration-certification.json").exists())
+
+    def test_changed_installed_output_rejected(self):
+        evidence={"exitStatus":0,"outputs":{"index.js":"compiled"}}
+        save(self.out/"gate-compile.json",self.stage("compile",evidence=evidence))
+        with patch("migration_gate.compile_calculator",return_value=evidence), patch("migration_gate.verify_installed",return_value=False):
+            with self.assertRaisesRegex(ValueError,"compile evidence mismatch"):
+                promote(self.contract,self.out)
+
 if __name__=="__main__":unittest.main()

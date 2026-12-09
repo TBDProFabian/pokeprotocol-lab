@@ -1,0 +1,3 @@
+unpaused text authorizes initial upload: true
+reconnect authorizes upload without current pause: true
+same terminal room counted twice: 2

@@ -1,0 +1,1234 @@
+{
+  "passed": true,
+  "games": 18,
+  "invalidChoices": 0,
+  "turncaps": 0,
+  "commanderActivations": 9,
+  "forcedActivations": 6,
+  "battleDetails": [
+    {
+      "seed": "md-policy-0",
+      "forced": false,
+      "commanderSide": "p2",
+      "activation": false,
+      "endedBy": "win",
+      "turns": 8,
+      "p1": {
+        "brought": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          2
+        ],
+        "left": 3,
+        "hpLeft": 1.7286167397946386,
+        "stats": {
+          "actions": 16,
+          "moves": 15,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 1,
+          "fakeOutChances": 2,
+          "spreadMoves": 0,
+          "attackingMoves": 13,
+          "statusMoves": 2,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          4,
+          1,
+          5
+        ],
+        "leads": [
+          0,
+          4
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 14,
+          "moves": 14,
+          "switches": 0,
+          "protects": 4,
+          "fakeOuts": 1,
+          "fakeOutChances": 1,
+          "spreadMoves": 1,
+          "attackingMoves": 10,
+          "statusMoves": 4,
+          "megaTurn": 4,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-1",
+      "forced": false,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 7,
+      "p1": {
+        "brought": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 14,
+          "moves": 11,
+          "switches": 0,
+          "protects": 2,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 1,
+          "attackingMoves": 8,
+          "statusMoves": 3,
+          "megaTurn": 5,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          3,
+          4,
+          0,
+          5
+        ],
+        "leads": [
+          3,
+          4
+        ],
+        "left": 3,
+        "hpLeft": 1.625396997746953,
+        "stats": {
+          "actions": 14,
+          "moves": 13,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 2,
+          "attackingMoves": 11,
+          "statusMoves": 2,
+          "megaTurn": 3,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-2",
+      "forced": false,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 5,
+      "p1": {
+        "brought": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          3
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 9,
+          "moves": 8,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 2,
+          "attackingMoves": 7,
+          "statusMoves": 1,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 2,
+        "hpLeft": 1.3043478260869565,
+        "stats": {
+          "actions": 10,
+          "moves": 9,
+          "switches": 0,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 2,
+          "attackingMoves": 9,
+          "statusMoves": 0,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-3",
+      "forced": false,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 12,
+      "p1": {
+        "brought": [
+          0,
+          4,
+          1,
+          5
+        ],
+        "leads": [
+          0,
+          4
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 23,
+          "moves": 17,
+          "switches": 0,
+          "protects": 5,
+          "fakeOuts": 1,
+          "fakeOutChances": 1,
+          "spreadMoves": 2,
+          "attackingMoves": 12,
+          "statusMoves": 5,
+          "megaTurn": 4,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          2
+        ],
+        "left": 2,
+        "hpLeft": 1.2125862202588544,
+        "stats": {
+          "actions": 24,
+          "moves": 21,
+          "switches": 3,
+          "protects": 1,
+          "fakeOuts": 2,
+          "fakeOutChances": 3,
+          "spreadMoves": 4,
+          "attackingMoves": 19,
+          "statusMoves": 2,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-4",
+      "forced": false,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 10,
+      "p1": {
+        "brought": [
+          3,
+          4,
+          0,
+          5
+        ],
+        "leads": [
+          3,
+          4
+        ],
+        "left": 1,
+        "hpLeft": 0.6737967914438503,
+        "stats": {
+          "actions": 17,
+          "moves": 16,
+          "switches": 1,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 3,
+          "attackingMoves": 15,
+          "statusMoves": 1,
+          "megaTurn": 7,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 18,
+          "moves": 13,
+          "switches": 2,
+          "protects": 3,
+          "fakeOuts": 1,
+          "fakeOutChances": 2,
+          "spreadMoves": 3,
+          "attackingMoves": 10,
+          "statusMoves": 3,
+          "megaTurn": 6,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-5",
+      "forced": false,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 4,
+      "p1": {
+        "brought": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 7,
+          "moves": 6,
+          "switches": 0,
+          "protects": 2,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 1,
+          "attackingMoves": 4,
+          "statusMoves": 2,
+          "megaTurn": 2,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          3
+        ],
+        "left": 3,
+        "hpLeft": 2.4742268041237114,
+        "stats": {
+          "actions": 8,
+          "moves": 8,
+          "switches": 0,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 3,
+          "attackingMoves": 8,
+          "statusMoves": 0,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-6",
+      "forced": false,
+      "commanderSide": "p2",
+      "activation": false,
+      "endedBy": "win",
+      "turns": 6,
+      "p1": {
+        "brought": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          2
+        ],
+        "left": 3,
+        "hpLeft": 2.2265831041034514,
+        "stats": {
+          "actions": 12,
+          "moves": 10,
+          "switches": 2,
+          "protects": 2,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 0,
+          "attackingMoves": 8,
+          "statusMoves": 2,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          4,
+          1,
+          5
+        ],
+        "leads": [
+          0,
+          4
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 9,
+          "moves": 9,
+          "switches": 0,
+          "protects": 1,
+          "fakeOuts": 1,
+          "fakeOutChances": 1,
+          "spreadMoves": 0,
+          "attackingMoves": 8,
+          "statusMoves": 1,
+          "megaTurn": 3,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-7",
+      "forced": false,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 12,
+      "p1": {
+        "brought": [
+          3,
+          4,
+          0,
+          1
+        ],
+        "leads": [
+          3,
+          4
+        ],
+        "left": 1,
+        "hpLeft": 0.09405940594059406,
+        "stats": {
+          "actions": 24,
+          "moves": 20,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 2,
+          "fakeOutChances": 5,
+          "spreadMoves": 0,
+          "attackingMoves": 18,
+          "statusMoves": 2,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          1,
+          3,
+          0,
+          4
+        ],
+        "leads": [
+          1,
+          3
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 24,
+          "moves": 22,
+          "switches": 2,
+          "protects": 5,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 0,
+          "attackingMoves": 15,
+          "statusMoves": 7,
+          "megaTurn": 6,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 1,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-8",
+      "forced": false,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 4,
+      "p1": {
+        "brought": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          3
+        ],
+        "left": 4,
+        "hpLeft": 1.487568272317195,
+        "stats": {
+          "actions": 8,
+          "moves": 7,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 1,
+          "attackingMoves": 6,
+          "statusMoves": 1,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 7,
+          "moves": 6,
+          "switches": 0,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 2,
+          "attackingMoves": 5,
+          "statusMoves": 1,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-9",
+      "forced": false,
+      "commanderSide": "p1",
+      "activation": false,
+      "endedBy": "win",
+      "turns": 6,
+      "p1": {
+        "brought": [
+          0,
+          4,
+          1,
+          5
+        ],
+        "leads": [
+          0,
+          4
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 11,
+          "moves": 10,
+          "switches": 1,
+          "protects": 2,
+          "fakeOuts": 0,
+          "fakeOutChances": 2,
+          "spreadMoves": 0,
+          "attackingMoves": 8,
+          "statusMoves": 2,
+          "megaTurn": 2,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          2
+        ],
+        "left": 2,
+        "hpLeft": 1.5736040609137056,
+        "stats": {
+          "actions": 12,
+          "moves": 11,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 2,
+          "spreadMoves": 0,
+          "attackingMoves": 10,
+          "statusMoves": 1,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-10",
+      "forced": false,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 10,
+      "p1": {
+        "brought": [
+          3,
+          4,
+          0,
+          5
+        ],
+        "leads": [
+          3,
+          4
+        ],
+        "left": 1,
+        "hpLeft": 0.32085561497326204,
+        "stats": {
+          "actions": 18,
+          "moves": 17,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 4,
+          "attackingMoves": 15,
+          "statusMoves": 2,
+          "megaTurn": 7,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 19,
+          "moves": 14,
+          "switches": 2,
+          "protects": 1,
+          "fakeOuts": 2,
+          "fakeOutChances": 2,
+          "spreadMoves": 4,
+          "attackingMoves": 13,
+          "statusMoves": 1,
+          "megaTurn": 6,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-11",
+      "forced": false,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 3,
+      "p1": {
+        "brought": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 6,
+          "moves": 5,
+          "switches": 0,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 2,
+          "attackingMoves": 5,
+          "statusMoves": 0,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          3
+        ],
+        "left": 2,
+        "hpLeft": 1.3854748603351954,
+        "stats": {
+          "actions": 6,
+          "moves": 6,
+          "switches": 0,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 2,
+          "attackingMoves": 6,
+          "statusMoves": 0,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-12",
+      "forced": true,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 7,
+      "p1": {
+        "brought": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          2
+        ],
+        "left": 3,
+        "hpLeft": 2.2257118814300063,
+        "stats": {
+          "actions": 14,
+          "moves": 13,
+          "switches": 1,
+          "protects": 0,
+          "fakeOuts": 1,
+          "fakeOutChances": 1,
+          "spreadMoves": 1,
+          "attackingMoves": 11,
+          "statusMoves": 2,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 1,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 14,
+          "moves": 9,
+          "switches": 0,
+          "protects": 2,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 1,
+          "attackingMoves": 7,
+          "statusMoves": 2,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-13",
+      "forced": true,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 8,
+      "p1": {
+        "brought": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 14,
+          "moves": 11,
+          "switches": 0,
+          "protects": 2,
+          "fakeOuts": 1,
+          "fakeOutChances": 1,
+          "spreadMoves": 2,
+          "attackingMoves": 8,
+          "statusMoves": 3,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          3,
+          4,
+          0,
+          5
+        ],
+        "leads": [
+          3,
+          4
+        ],
+        "left": 3,
+        "hpLeft": 1.2877181424210387,
+        "stats": {
+          "actions": 16,
+          "moves": 14,
+          "switches": 2,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 1,
+          "attackingMoves": 13,
+          "statusMoves": 1,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-14",
+      "forced": true,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 6,
+      "p1": {
+        "brought": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          3
+        ],
+        "left": 2,
+        "hpLeft": 1.7452229299363058,
+        "stats": {
+          "actions": 12,
+          "moves": 11,
+          "switches": 1,
+          "protects": 2,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 1,
+          "attackingMoves": 9,
+          "statusMoves": 2,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 10,
+          "moves": 9,
+          "switches": 0,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 3,
+          "attackingMoves": 9,
+          "statusMoves": 0,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 2,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-15",
+      "forced": true,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 8,
+      "p1": {
+        "brought": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 15,
+          "moves": 10,
+          "switches": 0,
+          "protects": 3,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 1,
+          "attackingMoves": 7,
+          "statusMoves": 3,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "leads": [
+          0,
+          2
+        ],
+        "left": 3,
+        "hpLeft": 2.8502673796791442,
+        "stats": {
+          "actions": 16,
+          "moves": 15,
+          "switches": 1,
+          "protects": 1,
+          "fakeOuts": 1,
+          "fakeOutChances": 1,
+          "spreadMoves": 0,
+          "attackingMoves": 12,
+          "statusMoves": 3,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 1,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-16",
+      "forced": true,
+      "commanderSide": "p2",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 7,
+      "p1": {
+        "brought": [
+          3,
+          4,
+          0,
+          5
+        ],
+        "leads": [
+          3,
+          4
+        ],
+        "left": 2,
+        "hpLeft": 0.16650831998697033,
+        "stats": {
+          "actions": 14,
+          "moves": 14,
+          "switches": 0,
+          "protects": 3,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 0,
+          "attackingMoves": 10,
+          "statusMoves": 4,
+          "megaTurn": 3,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 13,
+          "moves": 10,
+          "switches": 0,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 1,
+          "attackingMoves": 9,
+          "statusMoves": 1,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 0,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    },
+    {
+      "seed": "md-policy-17",
+      "forced": true,
+      "commanderSide": "p1",
+      "activation": true,
+      "endedBy": "win",
+      "turns": 4,
+      "p1": {
+        "brought": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "leads": [
+          0,
+          1
+        ],
+        "left": 0,
+        "hpLeft": 0,
+        "stats": {
+          "actions": 8,
+          "moves": 7,
+          "switches": 0,
+          "protects": 1,
+          "fakeOuts": 0,
+          "fakeOutChances": 1,
+          "spreadMoves": 2,
+          "attackingMoves": 6,
+          "statusMoves": 1,
+          "megaTurn": null,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      },
+      "p2": {
+        "brought": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "leads": [
+          0,
+          3
+        ],
+        "left": 1,
+        "hpLeft": 0.7835051546391752,
+        "stats": {
+          "actions": 8,
+          "moves": 8,
+          "switches": 0,
+          "protects": 0,
+          "fakeOuts": 0,
+          "fakeOutChances": 0,
+          "spreadMoves": 2,
+          "attackingMoves": 8,
+          "statusMoves": 0,
+          "megaTurn": 1,
+          "invalid": 0,
+          "speedControl": 1,
+          "tailwindTurn1": 0,
+          "trickRoomTurn1": 0
+        }
+      }
+    }
+  ]
+}
