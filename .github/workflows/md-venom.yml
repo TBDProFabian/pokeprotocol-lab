@@ -1,0 +1,139 @@
+name: M-D Commander Venom core screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [commander-beta]
+    paths:
+      - '.github/workflows/md-venom.yml'
+      - 'research/md/venom/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: md-venom
+  cancel-in-progress: false
+jobs:
+  tournament:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SHARDS: 4
+      SHARD: ${{ matrix.shard }}
+      LAB_NO_FASTPATH: '1'
+      LAB_WORKERS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-sunday-gauntlet-results
+          run-id: 47764368656
+          github-token: ${{ github.token }}
+          path: prior-field
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gate 1 - database integrity and migration contract
+        run: python scripts/migration_gate.py verify data/md/migration-contract.json reports/md
+      - name: Install pinned M-D engine and unmodified dependencies
+        run: |
+          mkdir -p reports/md
+          test -s data/md/dex-validation.json
+          git clone https://github.com/joshuamatalon/champions-lab.git champions-lab
+          git -C champions-lab checkout 09d59984631dd2a45fb21700970c65ee24cf7d0f
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          d=json.loads(Path("data/md/dex-validation.json").read_text())
+          assert d["status"]=="passed"
+          p=Path("champions-lab/src/engine/pins.ts")
+          s=p.read_text().replace("524413e8415fe179781e9bbcc7c79a85543b3409",d["showdownCommit"]).replace("2026-09-10","2026-12-02").replace("gen9championsvgc2026regmc",d["format"]).replace("Reg M-C","Reg M-D").replace("e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d","a47b552c30c132c692c57e848691ffebaf17639b").replace("2026-09-11","2026-11-29")
+          p.write_text(s)
+          PY
+          cd champions-lab
+          npm ci --no-audit --no-fund
+          git clone https://github.com/smogon/damage-calc.git vendor/damage-calc
+          git -C vendor/damage-calc checkout a47b552c30c132c692c57e848691ffebaf17639b
+          npm install --prefix vendor/damage-calc --ignore-scripts --no-audit --no-fund
+          npm run vendor
+          cd ..
+          cp data/md/dex.json champions-lab/data/dex.json
+          rm -f champions-lab/data/field.json
+          python scripts/install_weather_preview.py --manifest reports/md/weather-preview.json
+          python scripts/md_patch_policy.py champions-lab
+          cp scripts/md_native_audit.ts champions-lab/scripts/md_native_audit.ts
+          cp scripts/md_coevolve.ts champions-lab/scripts/md_coevolve.ts
+          cp scripts/md_roster_search.ts champions-lab/scripts/md_roster_search.ts
+          cp scripts/md_mechanics_audit.ts champions-lab/scripts/md_mechanics_audit.ts
+      - name: Gate 2 - compile patched calculator before any battle
+        run: |
+          python -m py_compile scripts/md_patch_calc.py scripts/migration_gate.py
+          python -m unittest discover -s tests -p 'test_migration_gate.py'
+          python -m unittest discover -s tests -p 'test_weather_preview.py'
+          python scripts/md_patch_calc.py champions-lab/vendor/damage-calc
+          (cd champions-lab/vendor/damage-calc/calc && npx tsc -p .)
+          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md compile
+      - name: Gate 3 - inherited mechanics regression and roster smoke
+        run: |
+          (cd champions-lab && node scripts/md_native_audit.ts)
+          (cd champions-lab && node scripts/md_mechanics_audit.ts regression)
+          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md regression
+      - name: Gate 4 - new or changed mechanics inventory and behavior probes
+        run: |
+          (cd champions-lab && node scripts/md_mechanics_audit.ts changes)
+          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md changes
+
+      - name: Gate 5 - calculator roll comparison and policy regression probes
+        run: |
+          cd champions-lab
+          sed -i "s/t.reg === 'M-C'/t.reg === 'M-D'/" test/oracle-calc.ts
+          node test/oracle-calc.ts --n 800 --seed md-oracle-a
+          cp test/runs/oracle-calc.json ../reports/md/oracle-a.json
+          node test/oracle-calc.ts --n 800 --seed md-oracle-b
+          cp test/runs/oracle-calc.json ../reports/md/oracle-b.json
+          rm data/field.json
+          cd ..
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("reports/md")
+          a=[json.loads((p/f"oracle-{x}.json").read_text()) for x in "ab"]
+          # A deliberately conservative gate. No silently accepted unknown damage cases.
+          ok=all(x["compared"]>=800 and x["exactRate"]>=.99 and x["within1"]/x["compared"]>=.995 for x in a)
+          (p/"policy-gate.json").write_text(json.dumps({"passed":ok,"scope":"sampled damage-roll agreement, not full policy certification","runs":[{"compared":x["compared"],"exactRate":x["exactRate"],"within1":x["within1"]} for x in a]},indent=2))
+          if not ok: raise SystemExit("Damage oracle below gate; optimizer not run")
+          PY
+          (cd champions-lab && LAB_LOG_INVALID=1 node scripts/md_mechanics_audit.ts policy)
+          python scripts/migration_gate.py receipt data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Compare Venom reference and variations
+        run: |
+          cp research/md/venom/screen.ts champions-lab/scripts/venom.ts
+          cd champions-lab
+          node scripts/venom.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-venom-${{ matrix.shard }}
+          path: reports/venom/
+          if-no-files-found: error
+  summarize:
+    needs: tournament
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: md-venom-*
+          path: results
+          merge-multiple: true
+      - run: python research/md/venom/summarize.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md-venom-results
+          path: results/
