@@ -1,0 +1,57 @@
+# Persistent M-D research
+
+This offline entry point keeps separate journals for `discovery-competitive`, `discovery-exploration`, `directed-commander`, and `directed-alternative`. Existing Discovery, Cactus, Venom, and Chimera controls and workflows are unchanged. [Overnight evidence](overnight-evidence.json) records completed run metadata, recorded observations and artifact retrieval status. The results include an alternative-ability Storm Drain observation. The evidence does not change Commander eligibility or designate a replacement for Venom. Downloaded selected builds and exact reports are still needed for reproducible comparisons.
+
+## Stage a verified engine
+
+Use an isolated Champions Lab directory prepared and certified for M-D by the current offline migration workflow. From the Poképrotocol repository root with `ENGINE` set to the staged Champions Lab directory:
+
+```sh
+cp research/md/persistent-evolution/{core.mjs,campaign.mjs,tournament-source.mjs,import-tournaments.ts,run-campaign.ts} "$ENGINE/scripts/"
+cp research/shared/discovery_usage_gate.ts "$ENGINE/scripts/"
+```
+
+## Collect the top half
+
+Use the [archived Limitless snapshot](https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/47677374100) where possible. Convert an extracted snapshot with:
+
+```sh
+python3 research/md/persistent-evolution/limitless_archive.py /path/to/snapshot /path/to/normalized.json \
+  --source https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/47677374100 --as-of 2026-12-09
+```
+
+Alternatively use the public Limitless standings JSON with `--limitless` in place of the normalized file. Select the exclusive dates for training, development, and intake before scoring.
+
+```sh
+cd "$ENGINE"
+node scripts/import-tournaments.ts /path/to/normalized.json /path/to/new-field.json 2026-12-09 2026-12-05 2026-12-07
+```
+
+A normalized snapshot contains `source`, `asOf`, and `events` with `event` metadata and `standings` rows. The intake requires corroborated M-D Champions format and completion from status or full published placement coverage. It excludes the December Las Vegas Regional, which used M-C, even if a listing says M-D. It selects every published row through `ceil(participants / 2)`, reports missing positions and unusable sheets, and never pads with lower placements. Full six-slot sheets get native pinned legality and exact 66-point budget checks. Missing Stat Points use the pinned deterministic format prior with inferred slots identified. Missing species, ability, nature, item or moves are reported rather than estimated. Exact provided values stay exact. Raw archive file hashes and anonymous sheet digests remain attributable. Equal-weight build deduplication retains source occurrences and excludes compositions repeated across chronological splits.
+
+Direct discovery only sees format metadata in the VGC listing. Events whose regulation is available only in details need the archive adapter or another attributable normalized snapshot. The archive adapter marks missing details and mixed regulations as excluded. HTTP 403 blocked the public listing and the archive download in this environment. There is no verified observed M-D field or top-half coverage claim from this work. The importer rejects empty intake and does not substitute M-C or synthetic rows.
+
+## Run and review a campaign
+
+Use a new durable directory per track and campaign, outside expiring workflow artifacts. Config sets `track`, `generations`, `populationSize`, `repeats`, per-step battle `limits` for each split, `initial` with the incumbent first, and legal mutation `pool`. For discovery from tournaments, `initial: "training"` and `pool: "training"` derive both inputs solely from validated top-half training sheets. Place controls first explicitly for controlled comparisons. Competitive Discovery uses the existing measured 1% gate; unmeasured evidence remains distinct from below-threshold observations. Exploration receives its own budget and journals and tests legal teams outside competitive admission. A directed experimental team must include Dondozo and a Tatsugiri form. The Commander experiment requires Commander; the separate alternative experiment allows other native-legal abilities. Choice utility goes through native legality and measured usage/role checks rather than a blanket “Choice means no status moves” rule.
+
+```sh
+cd "$ENGINE"
+node scripts/run-campaign.ts /path/to/config.json /path/to/new-field.json /path/to/measured-usage.json \
+  /path/to/migration-certification.json /persistent/pokeprotocol/md-discovery-001
+```
+
+Pass `-` for usage on directed tracks. Each invocation advances one complete step. Mutation, seeds, executable ordering and evidence hashes are deterministic. An interrupted step adds no record. A complete step uses an atomic no-replace append. The journal copies the frozen field, usage and evaluator provenance into hashed blobs rather than depending on action artifact expiry. Independent writers cannot both commit the same step. Move/roster order is retained in executable identity, while unordered build and species composition IDs support deduplication. Training advances the population; development selects a challenger. Synthetic holdouts run only as diagnostic comparisons. Observed holdouts remain unread by this campaign evaluator once the pair is frozen for independent assessment.
+
+No incumbent changes without a manual decision. Pass an optional decision JSON as the last argument. It must specify `disposition` (`reject` or `promote`), `reviewId`, `reviewer`, and `rationale`. Promotion additionally needs `diagnostics` citing attributable external analysis and the competitive package's `evaluation` report matching the observed field hash and exact frozen executable IDs, including a successful A/A and an eligible independent holdout. Rejection needs a reason and retains the incumbent. Each decision preserves the full incumbent build and cannot be replaced in place. A successor config may embed the complete sealed record as `priorDecision` and must then start with its exact incumbent on the same track. Reviewers should retain the full prior journal and comparator study and results. This local ledger assumes trusted inputs and reviewers, provides no external attestation, and never writes to production controls or Arena state.
+
+## Offline acceptance
+
+```sh
+node --test tests/persistent_evolution.test.mjs tests/discovery_usage.test.mjs
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_limitless_archive.py'
+```
+
+The Node suite checks top-half positions beyond 16, chronology and deduplication, wrong regulation, candidate identity, distinct tracks, requested budgets, missed/tampered inputs, atomic append, interruption and terminal evidence, and explicit decision provenance. The archive suite tests file hashes, provenance, Las Vegas exclusion despite misleading labels, and non-replacement. For a native smoke, generate local fixtures with `node research/md/persistent-evolution/smoke-fixture.mjs data/md/synthetic-seeds.json /path/to/new-fixture-dir`. Import the resulting snapshot and advance `config.json`, `directed-commander.json`, and `directed-alternative.json` through one training step, freezing, review and an idempotent fourth invocation. Expected field splits are 4/2/2 and the placement-21 control is omitted. The supplied synthetic usage input cannot generate evidence for a competitive promotion.
+
+Current limitations are observed intake access, serial offline execution, a simple single-slot mutation proposal, a single pinned heuristic, and independent observed evaluation and external diagnostics pending. Legacy workflows continue on their existing data and schedules.
