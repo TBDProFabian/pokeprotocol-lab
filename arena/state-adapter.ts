@@ -60,7 +60,7 @@ export class Room {
    visible:[...this.seen.values()].map(m=>({side:sideOf(m.key),species:m.species,position:m.position,
     active:m.active,fainted:m.fainted,item:m.item||null,hpPct:m.hpPct,status:m.status||null})),
    unhandledTags:[...this.unhandledTags].sort(),unsupportedEffects:[...this.issues].sort(),
-   choiceSubmission:this.answered.has(this.pending?.rqid)?'submitted-locally':'none',
+   choiceSubmission:this.answered.has(this.pending?.rqid)?'queued-locally':'none',
    serverAcknowledgement:'unknown',
   };
  }

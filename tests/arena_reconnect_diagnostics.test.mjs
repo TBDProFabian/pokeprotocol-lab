@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,existsSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {pausedAttempt} from '../arena/paused-reconnect.mjs';
 
 const identity='trainer-fixture';
@@ -93,4 +98,19 @@ test('state contradiction during grace prevents a successful receipt',async()=>{
  const run=fixture();run.socket.open();
  for(const frame of [challenge,auth,pause,'|popup|Your owner has unpaused this bot'])run.socket.message(frame);
  assert.equal((await run.promise).reason,'owner-pause-lost');
+});
+
+test('CLI writes the sanitized diagnostic when prepared inputs are unavailable',()=>{
+ const temp=mkdtempSync(join(tmpdir(),'arena-offline-test-'));
+ try{
+  const script=fileURLToPath(new URL('../arena/paused-reconnect.mjs',import.meta.url));
+  // Empty credentials fail input validation before any WebSocket can be constructed.
+  const result=spawnSync(process.execPath,[script],{env:{...process.env,ARENA_READY_DIR:temp,
+   ARENA_BOT_NAME:'',ARENA_BOT_TOKEN:''}});
+  assert.equal(result.status,1);
+  assert.deepEqual(JSON.parse(readFileSync(join(temp,'preflight-diagnostic.json'),'utf8')),{
+   schema:'pokeprotocol.arena-preflight.v1',status:'failed',reason:'invalid-prepared-input',attempts:[],
+  });
+  assert.equal(existsSync(join(temp,'preflight.json')),false);
+ }finally{rmSync(temp,{recursive:true,force:true});}
 });

@@ -26,7 +26,7 @@ const opening=['|init|battle','|showteam|p1|'+sheet,'|showteam|p2|'+sheet];
 assert.equal(send(name,...opening).length,0);
 const [pick]=send(name,request(preview,1));
 assert(pick.startsWith(name+'|/choose team ')&&pick.endsWith('|1'));
-assert.equal(router.rooms.get(name)!.publicDecision().choiceSubmission,'submitted-locally');
+assert.equal(router.rooms.get(name)!.publicDecision().choiceSubmission,'queued-locally');
 assert.equal(router.rooms.get(name)!.publicDecision().serverAcknowledgement,'unknown');
 const selection=pick.split('|')[1].slice('/choose '.length);
 assert.equal(send(name,request(preview,1)).length,0,'Duplicate request sent');

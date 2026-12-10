@@ -26,7 +26,7 @@ No independently captured retail evidence is available for these strata. The eva
 
 ## Reproduce and verify
 
-- Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests` and `node --test tests/*.test.mjs`. Results were 84 Python and 10 Node passes.
+- Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests` and `node --test tests/*.test.mjs`. Results were 84 Python and 11 Node passes.
 - With the pinned M-D engine staged, run the migration stages through `.github/workflows/arena-adapter-test.yml` locally. The synthetic certification passed with six inherited cases, 42 changed cases, 18 policy games, and all 1,600 oracle comparisons exact. The native smoke observed 32 attempts, one deliberate default and zero rejects. Policy observed 362 attempts, zero defaults and zero rejects.
 - Copy `scripts/test_fidelity_battle.ts` into the staged engine's `scripts/` after migration regression installs the overlay, then run `node scripts/test_fidelity_battle.ts` inside the engine. The three fault-injection checks for rejected-preview fallback, turn cap and no progress passed.
 - Reproduce the adapter and full-protocol pilots using their copy and run commands in the existing workflow. The offline native protocol pilot completed 12 games, 155 decisions, 24 forced switches, eight Mega events and eight Commander events.
