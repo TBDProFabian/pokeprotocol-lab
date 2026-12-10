@@ -62,3 +62,13 @@ export async function collectTournaments(asOf, getRows=fetchRows) {
   }
   return {source: LIMITLESS, asOf, events};
 }
+
+export function observedProvenance(snapshot,eventIds,direct=false) {
+  if (direct) return snapshot.source===LIMITLESS;
+  const source=/^https:\/\/github\.com\/TBDProFabian\/pokeprotocol-lab\/actions\/runs\/[1-9]\d*$/;
+  if (!source.test(snapshot.source)) return false;
+  const files=snapshot.archiveEvidence?.files;
+  const valid=file=>typeof files?.[file]==='string'&&/^[0-9a-f]{64}$/.test(files[file]);
+  return valid('events.json')&&eventIds.length>0&&eventIds.every(id=>
+    valid(id+'/details.html')&&valid(id+'/standings.json'));
+}

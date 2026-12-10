@@ -6,7 +6,7 @@ import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
 import {normalizeSet,statPointProblems,validateTeam} from '../src/engine/sets.ts';
 import {ruleSpread} from '../src/engine/priors.ts';
 import {FORMAT,digest,buildId,executableId,compositionId,splitTournamentRows} from './core.mjs';
-import {collectTournaments,completionEvidence,mdEvent,topHalf,LIMITLESS} from './tournament-source.mjs';
+import {collectTournaments,completionEvidence,mdEvent,observedProvenance,topHalf,LIMITLESS} from './tournament-source.mjs';
 
 const [input,output,asOf,trainingBefore,developmentBefore] = process.argv.slice(2);
 const date = value => /^\d{4}-\d\d-\d\d$/.test(value) && new Date(value).toISOString().slice(0,10) === value;
@@ -82,7 +82,7 @@ assert(rows.length,'No validated top-half M-D teams; refusing to publish an empt
 const result = {schemaVersion:1,format:FORMAT,regulation:'M-D',source:snapshot.source,asOf,
   engine:PINS,trainingBefore,developmentBefore,
   sourceDigest:digest(snapshot),
-  observed:snapshot.source===LIMITLESS||Boolean(snapshot.archiveEvidence&&snapshot.source.startsWith('https://')),
+  observed:observedProvenance(snapshot,ledger.map(event=>event.eventId),input==='--limitless'),
   containsInferredSpreads:rows.some(row=>row.statPoints==='inferred'),archiveEvidence:snapshot.archiveEvidence??null,events:ledger,rejected,...splitTournamentRows(rows,trainingBefore,developmentBefore)};
 fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({output,splits:Object.fromEntries(Object.entries(result.splits).map(([key,teams])=>[key,teams.length])),rejected:rejected.length}));

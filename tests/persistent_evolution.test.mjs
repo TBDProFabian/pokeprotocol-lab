@@ -6,7 +6,7 @@ import path from 'node:path';
 import {buildId,classifyTrack,compositionId,digest,executableId,FORMAT,openJournal,splitTournamentRows}
   from '../research/md/persistent-evolution/core.mjs';
 import {advanceCampaign} from '../research/md/persistent-evolution/campaign.mjs';
-import {mdEvent,topHalf,collectTournaments,completionEvidence} from '../research/md/persistent-evolution/tournament-source.mjs';
+import {mdEvent,topHalf,collectTournaments,completionEvidence,observedProvenance,LIMITLESS} from '../research/md/persistent-evolution/tournament-source.mjs';
 import {assessSet} from '../research/shared/discovery_usage_gate.ts';
 
 const baseSpecies=set=>set.species.split('-')[0];
@@ -199,4 +199,16 @@ test('a manual decision records promotion or rejection against the exact frozen 
       {...successor,initial:[...successor.initial].reverse()},observed,qualified),/same-track incumbent/);
     await assert.rejects(advanceCampaign(run,config,observed,qualified,{...decision,rationale:'changed'}),/already reviewed/);
   }
+});
+
+test('arbitrary offline snapshots and incomplete archive manifests cannot claim observed intake',()=>{
+  const hash='a'.repeat(64);
+  const files={'events.json':hash,'event-a/details.html':hash,'event-a/standings.json':hash};
+  const snapshot={source:'https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/47677374100',
+    archiveEvidence:{files}};
+  assert(observedProvenance(snapshot,['event-a']));
+  assert(!observedProvenance(snapshot,['event-a','event-b']));
+  assert(!observedProvenance({...snapshot,source:'https://example.org/snapshot'},['event-a']));
+  assert(!observedProvenance({...snapshot,source:LIMITLESS},['event-a']));
+  assert(observedProvenance({...snapshot,source:LIMITLESS},['event-a'],true));
 });
