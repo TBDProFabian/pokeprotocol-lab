@@ -10,7 +10,7 @@ No human replay corpus was available in this environment. Regressions use synthe
 
 ## Promotion study
 
-`paired.py` preregisters the opponent field, policy hashes, common seeds, side swaps, event count, minimum practical effect and p95 latency bound. Every comparison requires a complete paired control/candidate/A-A grid with valid terminal results and zero invalid actions. The interval resamples event and seed blocks. The independent holdout ledger rejects reuse of a covered event. Review eligibility requires observed holdout evidence rather than training or synthetic results.
+`paired.py` preregisters the opponent field, policy hashes, common seeds, side swaps, event count, minimum practical effect and p95 latency bound. Every comparison requires a complete paired control/candidate/A-A grid with valid terminal results and zero invalid actions. The interval resamples event and seed blocks. The independent holdout ledger rejects reuse of a covered event. Review eligibility requires observed holdout evidence rather than training or synthetic results. A team promotion study can preregister the evolution journal's control and candidate executable IDs via `executables`. Every job must carry the matching executable ID. The review report exposes the verified pair for the manual evolution decision.
 
 The bounded native experiment compares the existing heuristic with a public-information tie-break candidate restricted to legal lead pairs inside the same bring-four. It checks hidden spread invariance and that submitted preview choices were accepted and match the native battle roster. Actual Commander activation is reported separately. No artificial diversity target is applied.
 

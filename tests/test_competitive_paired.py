@@ -68,3 +68,15 @@ class PairedTests(unittest.TestCase):
             field["splits"]["holdout"][0][key] = value
             with self.subTest(key=key), self.assertRaisesRegex(ValueError,"leaks|overlap"):
                 freeze(field,self.config)
+
+    def test_frozen_team_executables_bind_every_variant(self):
+        self.config["executables"] = {"control": "e"*64, "candidate": "f"*64}
+        self.study = freeze(self.field, self.config)
+        rows = self.rows()
+        for row in rows:
+            name = "candidate" if row["variant"] == "candidate" else "control"
+            row["executable"] = self.config["executables"][name]
+        self.assertEqual(evaluate(self.study, rows)["executables"], self.config["executables"])
+        rows[0]["executable"] = "c"*64
+        with self.assertRaisesRegex(ValueError, "executable identity mismatch"):
+            evaluate(self.study, rows)

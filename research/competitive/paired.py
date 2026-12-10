@@ -44,13 +44,19 @@ def freeze(field, config):
     require(0 < thresholds["minimum_delta"] <= 1 and type(thresholds["minimum_events"]) is int
             and thresholds["minimum_events"] >= 2 and 0 < thresholds["max_p95_ms"] < math.inf,
             "invalid acceptance criteria")
-    return {
+    study = {
         "schema": "pokeprotocol.paired-study.v1", "format": FORMAT, "split": split,
         "field_sha256": digest(field), "field_kind": "observed" if declared_observed else "synthetic",
         "opponents": {r["id"]: r["eventId"] for r in field["splits"][split]},
         "seeds": seeds, "sides": list(SIDES), "policy_sha256": policies,
         "thresholds": thresholds, "metric": "paired_candidate_minus_control",
     }
+    if "executables" in config:
+        executables = config["executables"]
+        require(set(executables) == {"control", "candidate"}
+                and all(is_hash(v) for v in executables.values()), "invalid frozen executable IDs")
+        study["executables"] = dict(executables)
+    return study
 
 
 def is_hash(value):
@@ -89,6 +95,9 @@ def evaluate(study, rows):
         require(row["study_sha256"] == digest(study) and row["event"] == study["opponents"][row["opponent"]],
                 "field or preregistration mismatch")
         require(row["policy_sha256"] == study["policy_sha256"][row["variant"]], "policy identity mismatch")
+        if "executables" in study:
+            executable = "control" if row["variant"] == "aa" else row["variant"]
+            require(row.get("executable") == study["executables"][executable], "executable identity mismatch")
         require(row["terminal"] in {"win", "tie"}
                 and type(row["outcome"]) in (int, float)
                 and row["outcome"] in ({.5} if row["terminal"] == "tie" else {0, 1})
@@ -114,13 +123,16 @@ def evaluate(study, rows):
     qualified = (study["split"] == "holdout" and study["field_kind"] == "observed"
                  and len(groups) >= threshold["minimum_events"] and interval[0] >= threshold["minimum_delta"]
                  and p95 <= threshold["max_p95_ms"])
-    return {
+    report = {
         "study_sha256": digest(study), "field_sha256": study["field_sha256"],
         "field_kind": study["field_kind"], "split": study["split"],
         "results_sha256": digest(sorted(rows, key=lambda r: tuple(r[k] for k in ("opponent", "seed", "side", "variant")))),
         "paired_effect": effect, "clustered_95_interval": interval, "events": len(groups), "jobs": len(rows),
         "candidate_p95_ms": p95, "aa_passed": True, "eligible_for_review": qualified,
     }
+    if "executables" in study:
+        report["executables"] = dict(study["executables"])
+    return report
 
 
 def main():
