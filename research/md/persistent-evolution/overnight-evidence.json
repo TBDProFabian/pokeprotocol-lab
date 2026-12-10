@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "indexedAt": "2026-12-10T12:08:50.673324+00:00",
+  "records": [
+    {
+      "runId": 48435254304,
+      "track": "discovery",
+      "workflow": "M-D Discovery campaign 03",
+      "url": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/48435254304",
+      "headSha": "b09424367a9a947653676d585426818970637626",
+      "conclusion": "success",
+      "ownerReportedBattles": 16320,
+      "artifact": {
+        "id": 16350017492,
+        "name": "md-discovery-v3",
+        "size_in_bytes": 362898,
+        "expired": false,
+        "expires_at": "2026-12-17T00:14:07Z"
+      },
+      "archiveDownload": "HTTP 403 from the selected environment; contents and hashes unverified",
+      "ownerReportedGenerations": 6
+    },
+    {
+      "runId": 48435254175,
+      "track": "directed-alternative-ability",
+      "workflow": "M-D Dondozo Tatsugiri open evolution",
+      "url": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/48435254175",
+      "headSha": "b09424367a9a947653676d585426818970637626",
+      "conclusion": "success",
+      "ownerReportedBattles": 31634,
+      "artifact": {
+        "id": 16351106596,
+        "name": "md-commander-open",
+        "size_in_bytes": 363759,
+        "expired": false,
+        "expires_at": "2027-03-09T23:57:07Z"
+      },
+      "archiveDownload": "HTTP 403 from the selected environment; contents and hashes unverified",
+      "ownerReportedGenerations": 4,
+      "ownerReportedOutcome": {
+        "selectedTatsugiriAbility": "Storm Drain",
+        "reportedRegressionScorePercent": 48.33,
+        "historicalCactusRegressionScorePercent": 36.33,
+        "promotion": "none; alternative-ability research"
+      }
+    },
+    {
+      "runId": 48435254242,
+      "track": "directed-structural",
+      "workflow": "M-D Commander structural repair",
+      "url": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/48435254242",
+      "headSha": "b09424367a9a947653676d585426818970637626",
+      "conclusion": "success",
+      "ownerReportedBattles": 16920,
+      "artifact": {
+        "id": 16348544926,
+        "name": "md-commander-structural",
+        "size_in_bytes": 386583,
+        "expired": false,
+        "expires_at": "2027-03-09T23:57:07Z"
+      },
+      "archiveDownload": "HTTP 403 from the selected environment; contents and hashes unverified"
+    },
+    {
+      "runId": 48435254290,
+      "track": "directed-endurance",
+      "workflow": "M-D Commander endurance comparison",
+      "url": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/48435254290",
+      "headSha": "b09424367a9a947653676d585426818970637626",
+      "conclusion": "success",
+      "ownerReportedBattles": 11760,
+      "artifact": {
+        "id": 16349368045,
+        "name": "md-commander-endurance",
+        "size_in_bytes": 57693,
+        "expired": false,
+        "expires_at": "2027-03-09T23:57:07Z"
+      },
+      "archiveDownload": "HTTP 403 from the selected environment; contents and hashes unverified"
+    },
+    {
+      "runId": 48435254272,
+      "track": "directed-ladder-benchmark",
+      "workflow": "M-D Commander ladder validation",
+      "url": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/48435254272",
+      "headSha": "b09424367a9a947653676d585426818970637626",
+      "conclusion": "success",
+      "ownerReportedBattles": 11520,
+      "artifact": {
+        "id": 16349362535,
+        "name": "md-commander-ladder",
+        "size_in_bytes": 50555,
+        "expired": false,
+        "expires_at": "2027-03-09T23:57:07Z"
+      },
+      "archiveDownload": "HTTP 403 from the selected environment; contents and hashes unverified"
+    },
+    {
+      "runId": 48435254227,
+      "track": "directed-gauntlet",
+      "workflow": "M-D Commander directed gauntlet",
+      "url": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/48435254227",
+      "headSha": "b09424367a9a947653676d585426818970637626",
+      "conclusion": "success",
+      "ownerReportedBattles": 3560,
+      "artifact": {
+        "id": 16350395036,
+        "name": "md-commander-gauntlet",
+        "size_in_bytes": 34454,
+        "expired": false,
+        "expires_at": "2027-03-09T23:57:07Z"
+      },
+      "archiveDownload": "HTTP 403 from the selected environment; contents and hashes unverified"
+    }
+  ],
+  "scope": "GitHub metadata verified; outcomes and counts attributed to the owner"
+}
