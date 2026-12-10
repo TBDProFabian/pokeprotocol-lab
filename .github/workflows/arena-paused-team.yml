@@ -27,56 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Gate 1 - database integrity and migration contract
-        run: python scripts/migration_gate.py verify data/md/migration-contract.json reports/md
-      - name: Install pinned M-D engine and unmodified dependencies
-        run: |
-          mkdir -p reports/md
-          test -s data/md/dex-validation.json
-          git clone https://github.com/joshuamatalon/champions-lab.git champions-lab
-          git -C champions-lab checkout 09d59984631dd2a45fb21700970c65ee24cf7d0f
-          python - <<'PY'
-          from pathlib import Path
-          import json
-          d=json.loads(Path("data/md/dex-validation.json").read_text())
-          assert d["status"]=="passed"
-          p=Path("champions-lab/src/engine/pins.ts")
-          s=p.read_text().replace("524413e8415fe179781e9bbcc7c79a85543b3409",d["showdownCommit"]).replace("2026-09-10","2026-12-02").replace("gen9championsvgc2026regmc",d["format"]).replace("Reg M-C","Reg M-D").replace("e7fd7e59f3eef7ea42fba3c8b83261cb4a14109d","a47b552c30c132c692c57e848691ffebaf17639b").replace("2026-09-11","2026-11-29")
-          p.write_text(s)
-          PY
-          cd champions-lab
-          npm ci --no-audit --no-fund
-          git clone https://github.com/smogon/damage-calc.git vendor/damage-calc
-          git -C vendor/damage-calc checkout a47b552c30c132c692c57e848691ffebaf17639b
-          npm install --prefix vendor/damage-calc --ignore-scripts --no-audit --no-fund
-          npm run vendor
-          cd ..
-          cp data/md/dex.json champions-lab/data/dex.json
-          rm -f champions-lab/data/field.json
-          python scripts/install_weather_preview.py --manifest reports/md/weather-preview.json
-          python scripts/md_patch_policy.py champions-lab
-          cp scripts/md_native_audit.ts champions-lab/scripts/md_native_audit.ts
-          cp scripts/md_coevolve.ts champions-lab/scripts/md_coevolve.ts
-          cp scripts/md_roster_search.ts champions-lab/scripts/md_roster_search.ts
-          cp scripts/md_mechanics_audit.ts champions-lab/scripts/md_mechanics_audit.ts
-      - name: Gate 2 - compile patched calculator before any battle
-        run: |
-          python -m py_compile scripts/md_patch_calc.py scripts/migration_gate.py
-          python -m unittest discover -s tests -p 'test_migration_gate.py'
-          python -m unittest discover -s tests -p 'test_weather_preview.py'
-          python scripts/md_patch_calc.py champions-lab/vendor/damage-calc
-          python scripts/migration_gate.py compile data/md/migration-contract.json reports/md
-      - name: Gate 3 - inherited mechanics regression and roster smoke
-        run: |
-          python scripts/migration_gate.py run data/md/migration-contract.json reports/md regression
-      - name: Gate 4 - new or changed mechanics inventory and behavior probes
-        run: |
-          python scripts/migration_gate.py run data/md/migration-contract.json reports/md changes
-
-      - name: Gate 5 - calculator roll comparison and policy regression probes
-        run: |
-          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
-          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Certify pinned M-D engine offline
+        uses: ./.github/actions/md-offline
       - name: Native team validation and offline preview smoke
         run: |
           cp arena/prepare-team.ts champions-lab/scripts/arena_prepare.ts
