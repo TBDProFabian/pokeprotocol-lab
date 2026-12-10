@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import {PS} from '../src/engine/vendor.ts';
 
 const mode=process.argv[2];
+const evidenceEnv=process.env.POKEPROTOCOL_BATTLE_EVIDENCE;
+process.env.POKEPROTOCOL_BATTLE_EVIDENCE='1';
 const choose=PS.Battle.prototype.choose;
 const counts={attempts:0,rejected:0,defaults:0};
 PS.Battle.prototype.choose=function(side,choice){
@@ -20,5 +22,7 @@ try {
  }else throw Error('Unknown choice audit');
 } finally {
  PS.Battle.prototype.choose=choose;
+ if(evidenceEnv===undefined)delete process.env.POKEPROTOCOL_BATTLE_EVIDENCE;
+ else process.env.POKEPROTOCOL_BATTLE_EVIDENCE=evidenceEnv;
  fs.writeFileSync('../reports/md/'+mode+'-actions.json',JSON.stringify(counts)+'\n');
 }

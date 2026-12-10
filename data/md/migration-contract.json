@@ -30,6 +30,8 @@
     "scripts/migration_gate.py",
     "scripts/migration_compile.py",
     "scripts/migration_results.py",
+    "scripts/fidelity_overlay.py",
+    "scripts/fidelity_manifest.py",
     "scripts/md_choice_audit.ts",
     "scripts/md_patch_calc.py",
     "scripts/md_native_audit.ts",

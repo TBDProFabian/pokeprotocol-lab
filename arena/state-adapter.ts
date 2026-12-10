@@ -22,19 +22,54 @@ function mon(key:string,sp:string,set:any,slot:number){
  const d=dex().species.get(sp);assert(d.exists,'Unknown species '+sp);
  return {key,slot,species:d.name,baseSpecies:d.baseSpecies||d.name,set,evsKnown:false,types:[...d.types],hpPct:100,status:'',boosts:boosts(),volatiles:[] as string[],item:id(set.item),ability:id(set.ability),fainted:false,active:false,position:-1,activeTurns:0,moveActions:0,lastMove:'',protectStreak:0,isMega:!!d.isMega,canMega:false,moves:set.moves.map((m:string)=>({id:id(m),pp:-1,maxpp:-1,disabled:false,target:''}))};
 }
+export const PUBLIC_DECISION_SCHEMA='pokeprotocol.public-decision.v1';
+const weatherExtender:Record<string,string>={raindance:'damprock',sunnyday:'heatrock',sandstorm:'smoothrock',snow:'icyrock',snowscape:'icyrock',hail:'icyrock'};
+const screens=new Set(['reflect','lightscreen','auroraveil']);
+type EffectWindow={start:number,min:number,max:number|null};
+
 export class Room {
  ownSide=''; turn=0; ended=false; seen=new Map<string,any>(); sheets=new Map<string,any[]>();
  conditions:Record<string,Record<string,number>>={p1:{},p2:{}};
  field={weather:'',weatherTurns:0,terrain:'',terrainTurns:0,trickRoom:0,gravity:0};
+ private durationWindows=new Map<string,EffectWindow>();
+ private unhandledTags=new Set<string>();
  issues=new Set<string>(); answered=new Set<number>(); pending:any=null;
  room:string; ownTeam:any[]; assume:any; player:any;
  constructor(room:string,ownTeam:any[],assume:any,player:any){this.room=room;this.ownTeam=ownTeam;this.assume=assume;this.player=player;}
  private get(ref:string){return this.seen.get(sideOf(ref)+':'+nick(ref));}
+ private setWindow(key:string,min:number,max:number|null){
+  this.durationWindows.set(key,{start:Math.max(1,this.turn),min,max});
+ }
+ private weatherWindow(weather:string,args:string[]){
+  const extender=weatherExtender[weather];
+  if(!extender){this.setWindow('field:weather',0,null);return;}
+  const source=args.find(arg=>arg.startsWith('[of] '));
+  const mon=source?this.get(source.slice(5)):null;
+  if(mon){const duration=mon.item===extender?8:5;this.setWindow('field:weather',duration,duration);}
+  else this.setWindow('field:weather',5,8);
+ }
+ publicDecision(){
+  const durations=Object.fromEntries([...this.durationWindows].map(([effect,window])=>{
+   const elapsed=Math.max(0,this.turn-window.start);
+   return [effect,{min:Math.max(0,window.min-elapsed),max:window.max===null?null:Math.max(0,window.max-elapsed)}];
+  }));
+  return {
+   schema:PUBLIC_DECISION_SCHEMA,turn:this.turn,requestId:this.pending?.rqid??null,
+   field:{weather:this.field.weather||null,terrain:this.field.terrain||null},durations,
+   // Only protocol-visible identity and public state, with exact stats and bench state omitted.
+   visible:[...this.seen.values()].map(m=>({side:sideOf(m.key),species:m.species,position:m.position,
+    active:m.active,fainted:m.fainted,item:m.item||null,hpPct:m.hpPct,status:m.status||null})),
+   unhandledTags:[...this.unhandledTags].sort(),unsupportedEffects:[...this.issues].sort(),
+   choiceSubmission:this.answered.has(this.pending?.rqid)?'queued-locally':'none',
+   serverAcknowledgement:'unknown',
+  };
+ }
+
  private applyHp(m:any,s:string){if(!m)return;const h=hp(s);m.hpPct=h.hpPct;m.status=h.status;m.fainted=h.fainted;}
  ingest(line:string){
   if(!line.startsWith('|'))return;
   const [,tag,...a]=line.split('|');
-  if(unsupported.has(tag)){this.issues.add(tag);return;}
+  if(unsupported.has(tag)){this.issues.add(tag);this.unhandledTags.add(tag);return;}
   if(tag==='showteam'){
    const sheet=unpackTeam(a.slice(1).join('|'));assert.equal(sheet.length,6);
    this.sheets.set(a[0],sheet.map(s=>({...s,evs:{...zero}})));return;
@@ -85,13 +120,38 @@ export class Room {
     if(tag==='-singleturn'&&protect.has(v))m.protectStreak++;
    }return;
   }
-  if(tag==='-sidestart'||tag==='-sideend'){const sid=sideOf(a[0]),k=effect(a[1]);if(this.conditions[sid]){if(tag==='-sideend')delete this.conditions[sid][k];else this.conditions[sid][k]=k==='tailwind'?4:['reflect','lightscreen','auroraveil'].includes(k)?5:0;}return;}
-  if(tag==='-weather'){if(a.includes('[upkeep]'))return;this.field.weather=id(a[0])==='none'?'':id(a[0]);this.field.weatherTurns=this.field.weather?5:0;return;}
+  if(tag==='-sidestart'||tag==='-sideend'){
+   const sid=sideOf(a[0]),k=effect(a[1]),key=sid+':'+k;
+   if(this.conditions[sid]){
+    if(tag==='-sideend'){delete this.conditions[sid][k];this.durationWindows.delete(key);}
+    else {
+     this.conditions[sid][k]=k==='tailwind'?4:screens.has(k)?5:0;
+     if(k==='tailwind')this.setWindow(key,4,4);
+     else if(screens.has(k))this.setWindow(key,5,8);
+     else this.setWindow(key,0,null);
+    }
+   }
+   return;
+  }
+  if(tag==='-weather'){
+   if(a.includes('[upkeep]'))return;
+   this.field.weather=id(a[0])==='none'?'':id(a[0]);
+   this.field.weatherTurns=this.field.weather?5:0;
+   if(this.field.weather)this.weatherWindow(this.field.weather,a);
+   else this.durationWindows.delete('field:weather');
+   return;
+  }
   if(tag==='-fieldstart'||tag==='-fieldend'){
    const k=effect(a[0]),v=tag==='-fieldend'?0:5;
    if(k==='trickroom')this.field.trickRoom=v;else if(k==='gravity')this.field.gravity=v;else if(k.endsWith('terrain')){this.field.terrain=v?k:'';this.field.terrainTurns=v;}
+   const key=k.endsWith('terrain')?'field:terrain':'field:'+k;
+   if(!v)this.durationWindows.delete(key);
+   else if(k==='trickroom'||k==='gravity')this.setWindow(key,5,5);
+   else if(k.endsWith('terrain'))this.setWindow(key,5,8);
+   else this.setWindow(key,0,null);
    return;
   }
+  if(tag.startsWith('-'))this.unhandledTags.add(tag);
  }
  decide(){
   const req=this.pending;if(!req||req.wait||this.ended||this.answered.has(req.rqid))return null;

@@ -36,7 +36,7 @@ class CommanderSmoke extends RandomPlayer {
 const b=playBattle({p1:commander.sets,p2:opp.sets,players:[new CommanderSmoke(12),new RandomPlayer(24)],seed:'md-commander-native',keepLog:true});
 const logs=b.log||[];
 const activation=logs.some(s=>s.includes('Commander')&&s.includes('-activate'));
-save('native-smoke.json',{format:FORMAT_ID,engine:PINS.showdown.commit,validatedTeams:all.length,commanderActivation:activation,endedBy:b.endedBy,turns:b.turns,invalid:b.p1.stats.invalid+b.p2.stats.invalid,log:logs});
+save('native-smoke.json',{format:FORMAT_ID,engine:PINS.showdown.commit,validatedTeams:all.length,commanderActivation:activation,endedBy:b.endedBy,turns:b.turns,invalid:b.p1.stats.invalid+b.p2.stats.invalid,evidence:b.evidence,log:logs});
 assert(activation,'Commander not activated in controlled lead smoke');
 assert.equal(b.endedBy,'win','native battle failed to finish');
 const gen=CALC.Generations.get(0), missing=[];

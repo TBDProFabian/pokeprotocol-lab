@@ -195,11 +195,11 @@ if(mode==='regression'){
     const activation=Boolean(x.log?.some(l=>l.includes('-activate')&&l.includes('Commander')&&l.includes('|'+commanderSide)));
     if(forced)forcedActivations+=Number(activation);
     else commanderActivations+=Number(activation);
-    battleDetails.push({seed:x.seed,forced,commanderSide,activation,endedBy:x.endedBy,turns:x.turns,p1:x.p1,p2:x.p2,
+    battleDetails.push({seed:x.seed,forced,commanderSide,activation,endedBy:x.endedBy,turns:x.turns,p1:x.p1,p2:x.p2,evidence:x.evidence,
       log:((forced&&!activation)||x.endedBy==='turncap'||x.p1.stats.invalid+x.p2.stats.invalid>0)?x.log:undefined});
   }
   const passed=invalidChoices===0&&turncaps===0&&forcedActivations===6;
   save(mode,{passed,games,invalidChoices,turncaps,commanderActivations,forcedActivations,battleDetails});
-  console.log(JSON.stringify({passed,games,invalidChoices,turncaps,commanderActivations,forcedActivations,battles:battleDetails.map(({log,...x})=>x)}));
+  console.log(JSON.stringify({passed,games,invalidChoices,turncaps,commanderActivations,forcedActivations,battles:battleDetails.map(({log,evidence,...x})=>x)}));
   if(!passed)process.exitCode=1;
 }else throw Error('unknown probe mode');

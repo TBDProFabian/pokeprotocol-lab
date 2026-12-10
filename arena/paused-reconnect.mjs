@@ -1,49 +1,110 @@
+// Owner-paused preflight only. Diagnostics deliberately exclude frames and identities.
 import {ownerPause} from './owner-state.mjs';
-// Bounded arena preflight: owner pause verified, exact team uploaded, disconnect/relogin.
-// No matchmaking, challenge, or battle commands. Never log server text or tokens.
 import fs from 'node:fs';
-import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN;
-assert(name&&token?.startsWith('pka_'),'Missing bot identity or token');
-const path=process.env.ARENA_READY_DIR||'arena-ready';
-const receipt=JSON.parse(fs.readFileSync(path+'/receipt.json','utf8'));
-const team=fs.readFileSync(path+'/team.packed','utf8');
-assert(receipt.nativeValidation==='pass'&&receipt.packedRoundTrip==='pass'&&receipt.format==='gen9championsvgc2026regmdots');
-assert.equal(createHash('sha256').update(team).digest('hex'),receipt.sha256);
-const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function attempt(number){
- return new Promise((resolve,reject)=>{
-  const ws=new WebSocket('wss://vgc.bot/showdown/websocket');
-  let logged=false,paused=false,uploaded=false,done=false,grace;
-  const timer=setTimeout(()=>finish(false,'Handshake timed out'),45000);
-  function finish(ok,reason){
-   if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);
-   if(ok)resolve({attempt:number,authenticated:logged,pauseConfirmed:paused,teamSent:uploaded,observation:'no rejection observed'});
-   else reject(new Error(reason));
-   try{ws.close(1000,'paused preflight complete')}catch{}
+import {pathToFileURL} from 'node:url';
+
+const url='wss://vgc.bot/showdown/websocket';
+const normalize=value=>String(value).toLowerCase().replace(/[^a-z0-9]/g,'');
+
+export function pausedAttempt({number,name,token,team,
+ connect=()=>new WebSocket(url),clock=()=>performance.now(),schedule=setTimeout,cancel=clearTimeout,
+ deadlineMs=45000,graceMs=12000}){
+ return new Promise(resolve=>{
+  const start=clock(),stages=[];
+  let ws,deadline,grace,done=false,open=false,challenge=false,logged=false,paused=false,uploaded=false;
+  let waitingFor='socket-open';
+  function record(stage,classification){
+   if(stages.some(entry=>entry.stage===stage&&entry.classification===classification))return;
+   stages.push({stage,elapsedMs:Math.max(0,Math.round(clock()-start)),...(classification?{classification}:{})});
   }
-  ws.addEventListener('message',ev=>{
+  function finish(reason){
+   if(done)return;done=true;
+   cancel(deadline);cancel(grace);
+   resolve({attempt:number,ok:reason==='observed-grace',reason,waitingFor,
+    elapsedMs:Math.max(0,Math.round(clock()-start)),stages,
+    authenticated:logged,pauseConfirmed:paused,teamSent:uploaded,serverAcknowledgement:'unknown'});
+   try{ws?.close(1000,'paused preflight complete');}catch{}
+  }
+  record('connecting');
+  try{ws=connect();}catch{finish('connection-error');return;}
+  deadline=schedule(()=>finish('deadline'),deadlineMs);
+  ws.addEventListener('open',()=>{
    if(done)return;
-   for(const line of String(ev.data).split('\n')){
-    const f=line.split('|');
-    if(line.startsWith('>battle-')||f[1]==='request'){finish(false,'Unexpected battle traffic: owner pause not effective');return;}
-    if(f[1]==='challstr')ws.send('|/trn '+name+',0,'+token);
-    if(f[1]==='updateuser'&&f[3]==='1'&&norm(f[2])===norm(name))logged=true;
-    if(f[1]==='nametaken'){finish(false,'Authentication rejected');return;}
-    if(f[1]==='popup'){
-     paused=logged&&ownerPause(String(ev.data))===true;
-     if(/reject|illegal|invalid|not legal|earlier regulation/i.test(line)){finish(false,'Server rejected team or ladder');return;}
-    }
-   }
-   if(logged&&paused&&!uploaded){uploaded=true;ws.send('|/utm '+team);grace=setTimeout(()=>finish(true),12000);}
+   open=true;waitingFor='challenge';record('socket-open');
   });
-  ws.addEventListener('error',()=>finish(false,'Socket error'));
-  ws.addEventListener('close',ev=>{if(!done)finish(false,ev.code===4001?'Duplicate login: stop rather than reconnect':'Unexpected socket close '+ev.code);});
+  ws.addEventListener('message',event=>{
+   if(done)return;
+   const frame=String(event.data);
+   const pause=ownerPause(frame);
+   try{
+    for(const line of frame.split('\n')){
+     const parts=line.split('|');
+     const tag=parts[1];
+     if(line.startsWith('>battle-')||tag==='request'){finish('unexpected-battle-traffic');return;}
+     if(tag==='challstr'&&open&&!challenge){
+      challenge=true;waitingFor='authentication';record('challenge-received');
+      ws.send('|/trn '+name+',0,'+token);
+     }
+     if(tag==='updateuser'&&parts[3]==='1'&&normalize(parts[2])===normalize(name)){
+      if(!challenge){record('authentication-ignored','before-challenge');continue;}
+      if(!logged){logged=true;waitingFor='owner-pause';record('authentication-accepted');}
+     }
+     if(tag==='nametaken'){finish('authentication-rejected');return;}
+     if(tag==='popup'){
+      if(/reject|illegal|invalid|not legal|earlier regulation/i.test(line)){finish('team-or-ladder-rejected');return;}
+      paused=logged&&pause===true;
+      record('owner-pause',!logged?'before-authentication':paused?'exact':'unrecognized-or-contradictory');
+      if(uploaded&&!paused){finish('owner-pause-lost');return;}
+     }
+    }
+    if(logged&&paused&&!uploaded){
+     ws.send('|/utm '+team);
+     uploaded=true;waitingFor='grace';record('upload-transmitted');
+     grace=schedule(()=>{
+      waitingFor='complete';record('grace-complete');finish('observed-grace');
+     },graceMs);
+    }
+   }catch{finish('transport-send-error');}
+  });
+  ws.addEventListener('error',()=>finish('socket-error'));
+  ws.addEventListener('close',event=>finish(event.code===4001?'duplicate-login':'socket-closed'));
  });
 }
-const attempts=[];
-attempts.push(await attempt(1));await sleep(5000);attempts.push(await attempt(2));
-const result={name,sha256:receipt.sha256,format:receipt.format,attempts,scope:'paused real-server authentication, team send and deliberate reconnect; no explicit server team acceptance or match completion'};
-console.log(JSON.stringify(result));fs.writeFileSync(path+'/preflight.json',JSON.stringify(result,null,2));
+
+async function main(){
+ const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN;
+ const path=process.env.ARENA_READY_DIR||'arena-ready';
+ const diagnostic={schema:'pokeprotocol.arena-preflight.v1',status:'failed',reason:'invalid-prepared-input',attempts:[]};
+ try{
+  if(!name||!token?.startsWith('pka_'))throw new Error();
+  const receipt=JSON.parse(fs.readFileSync(path+'/receipt.json','utf8'));
+  const team=fs.readFileSync(path+'/team.packed','utf8');
+  if(receipt.nativeValidation!=='pass'||receipt.packedRoundTrip!=='pass'
+     ||receipt.format!=='gen9championsvgc2026regmdots'
+     ||createHash('sha256').update(team).digest('hex')!==receipt.sha256)throw new Error();
+  for(let number=1;number<=2;number++){
+   const result=await pausedAttempt({number,name,token,team});
+   diagnostic.attempts.push(result);
+   diagnostic.reason=result.reason;
+   if(!result.ok)return;
+   if(number===1)await new Promise(resolve=>setTimeout(resolve,5000));
+  }
+  const summary={name,sha256:receipt.sha256,format:receipt.format,attempts:diagnostic.attempts.map(attempt=>({
+   attempt:attempt.attempt,authenticated:attempt.authenticated,pauseConfirmed:attempt.pauseConfirmed,
+   teamSent:attempt.teamSent,observation:'no rejection observed',
+  })),scope:'paused real-server preflight; no explicit server acknowledgement or match completion'};
+  fs.writeFileSync(path+'/preflight.json',JSON.stringify(summary,null,2)+'\n');
+  diagnostic.status='passed';
+ }catch{
+  if(diagnostic.attempts.length)diagnostic.reason='receipt-write-error';
+ }finally{
+  // CI has an existing prepared directory. Capture failure evidence even when preparation was absent.
+  fs.mkdirSync(path,{recursive:true});
+  fs.writeFileSync(path+'/preflight-diagnostic.json',JSON.stringify(diagnostic,null,2)+'\n');
+  console.log(JSON.stringify(diagnostic));
+  if(diagnostic.status!=='passed')process.exitCode=1;
+ }
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();

@@ -95,6 +95,7 @@ jobs:
           if-no-files-found: ignore
   preflight:
     needs: prepare
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -126,5 +127,7 @@ jobs:
         if: always()
         with:
           name: arena-reconnect-${{ matrix.fixture }}
-          path: arena-ready/preflight.json
+          path: |
+            arena-ready/preflight.json
+            arena-ready/preflight-diagnostic.json
           if-no-files-found: warn
