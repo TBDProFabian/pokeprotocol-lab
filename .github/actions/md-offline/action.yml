@@ -1,0 +1,30 @@
+name: Certify pinned M-D engine offline
+description: Prepare the pinned engine, run the existing migration gates and write local evidence.
+runs:
+  using: composite
+  steps:
+    - name: Verify database and migration contract
+      shell: bash
+      run: python scripts/migration_gate.py verify data/md/migration-contract.json reports/md
+    - name: Build the pinned engine
+      shell: bash
+      run: python scripts/md_offline_setup.py
+    - name: Verify and compile the calculator overlay
+      shell: bash
+      run: |
+        python -m py_compile scripts/md_patch_calc.py scripts/migration_gate.py
+        python -m unittest discover -s tests -p 'test_migration_gate.py'
+        python -m unittest discover -s tests -p 'test_weather_preview.py'
+        python -m unittest discover -s tests -p 'test_md_offline_setup.py'
+        python scripts/md_patch_calc.py champions-lab/vendor/damage-calc
+        python scripts/migration_gate.py compile data/md/migration-contract.json reports/md
+    - name: Run native regression and behavior evidence
+      shell: bash
+      run: |
+        python scripts/migration_gate.py run data/md/migration-contract.json reports/md regression
+        python scripts/migration_gate.py run data/md/migration-contract.json reports/md changes
+    - name: Run oracle and policy evidence and certify
+      shell: bash
+      run: |
+        python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+        python scripts/migration_gate.py promote data/md/migration-contract.json reports/md

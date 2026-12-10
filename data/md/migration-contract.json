@@ -45,7 +45,9 @@
     "scripts/md_patch_policy.py",
     "scripts/md_roster_search.ts",
     "data/md/search-modes.json",
-    "scripts/evolution_md.ts"
+    "scripts/evolution_md.ts",
+    "scripts/md_offline_setup.py",
+    ".github/actions/md-offline/action.yml"
   ],
   "regressionCaseIds": [
     "legacy:level-50-stats",
