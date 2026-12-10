@@ -1,0 +1,31 @@
+{
+  "field_kind": "synthetic",
+  "field_sha256": "429a2b28fbe2a71ffc2d7d9f7040f834e2bee5dea546d53ffa3c4237e381847d",
+  "format": "gen9championsvgc2026regmd",
+  "metric": "paired_candidate_minus_control",
+  "opponents": {
+    "choice-holdout": "synthetic-choice-holdout",
+    "room": "synthetic-room",
+    "sun": "synthetic-sun"
+  },
+  "policy_sha256": {
+    "aa": "dc2060e9101b0cfc5eb878fd93dc8bc2f75b302b56343fe8247cafe08deaf8e4",
+    "candidate": "5d0d62b198d1704d1318e28660c6280c3f32906b41174334e6e0c99fc429e09b",
+    "control": "dc2060e9101b0cfc5eb878fd93dc8bc2f75b302b56343fe8247cafe08deaf8e4"
+  },
+  "schema": "pokeprotocol.paired-study.v1",
+  "seeds": [
+    "s0",
+    "s1"
+  ],
+  "sides": [
+    "p1",
+    "p2"
+  ],
+  "split": "development",
+  "thresholds": {
+    "max_p95_ms": 100,
+    "minimum_delta": 0.03,
+    "minimum_events": 8
+  }
+}
