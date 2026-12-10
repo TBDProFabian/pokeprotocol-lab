@@ -1,0 +1,14 @@
+{
+  "schema": "pokeprotocol.retail-panel.v1",
+  "format": "gen9championsvgc2026regmd",
+  "strata": {
+    "multihit-fixed-count": {"kind": "exact", "minimum": 3},
+    "spread-modifier": {"kind": "exact", "minimum": 3},
+    "commander-activation": {"kind": "exact", "minimum": 3},
+    "mega-stat-interaction": {"kind": "exact", "minimum": 3},
+    "terminal-tie": {"kind": "exact", "minimum": 3},
+    "damage-roll": {"kind": "distribution", "minimum": 2048, "tolerance": 0.15, "bins": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]},
+    "stochastic-effect": {"kind": "distribution", "minimum": 1024, "tolerance": 0.1, "bins": [false, true]}
+  },
+  "confidence": 0.95
+}

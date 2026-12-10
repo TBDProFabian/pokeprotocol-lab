@@ -33,7 +33,7 @@ export class Session {
    this.activeRoom=room;
    this.paused=false;
    const commands=this.router.feed(frame);
-   for(const cmd of commands){this.send(cmd);this.note({event:'decision',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
+   for(const cmd of commands){this.send(cmd);this.note({event:'decision',submission:'sent-locally',serverAcknowledgement:'unknown',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
    if(/\n\|(?:win|tie)(?:\||\n|$)/.test(frame)){
     this.terminalRooms.add(room);this.activeRoom=null;this.note({event:'terminal',room});
    }
@@ -54,7 +54,7 @@ export class Session {
     try{const x=JSON.parse(f.slice(2).join('|'));this.note({event:'search-state',games:Object.keys(x.games||{}).length});}catch{}
    }
   }
-  if(!this.drainOnly&&this.logged&&this.paused&&!this.ready){this.send('|/utm '+this.team);this.ready=true;this.note({event:'team-upload-requested'});}
+  if(!this.drainOnly&&this.logged&&this.paused&&!this.ready){this.send('|/utm '+this.team);this.ready=true;this.note({event:'team-upload-requested',serverAcknowledgement:'unknown'});}
  }
 }
 async function main(){

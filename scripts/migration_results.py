@@ -5,11 +5,14 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from fidelity_manifest import battle_manifest
+from fidelity_overlay import install as install_fidelity_overlay
+
 ENGINE = Path("champions-lab")
 REPORTS = Path("reports/md")
 SEEDS = ("md-oracle-a", "md-oracle-b")
 RESULTS = {
-    "regression": ("native-smoke.json", "native-actions.json", "regression.json", "calc-coverage.json", "oracle-field.json"),
+    "regression": ("native-smoke.json", "native-actions.json", "battle-manifest.json", "regression.json", "calc-coverage.json", "oracle-field.json"),
     "changes": ("changes.json",),
     "battle": ("oracle-a.json", "oracle-b.json", "policy.json", "policy-actions.json", "policy-gate.json"),
 }
@@ -40,6 +43,26 @@ def check_actions(report):
             "invalid native choice telemetry")
 
 
+def check_battle_evidence(battles, report):
+    totals = dict.fromkeys(("attempts", "rejected", "defaults"), 0)
+    for battle in battles:
+        evidence = battle["evidence"]
+        require(evidence["schema"] == "pokeprotocol.native-choices.v1"
+                and evidence["selectionVerified"] is True
+                and evidence["termination"] == battle["endedBy"]
+                and evidence["termination"] in ("win", "tie"), "unverified native selection or termination")
+        events = evidence["events"]
+        require(events and all(event["accepted"] is True and event["recovered"] is False
+                               and event["kind"] in ("accepted", "default") for event in events),
+                "native choice rejected, recovered or used a fallback")
+        require({event["side"] for event in events if event["request"] == "preview"} == {"p1", "p2"},
+                "missing native preview choices")
+        totals["attempts"] += len(events)
+        totals["rejected"] += sum(not event["accepted"] for event in events)
+        totals["defaults"] += sum(event["choice"] == "default" for event in events)
+    require(all(report[key] == value for key, value in totals.items()), "aggregate and event telemetry mismatch")
+
+
 def oracle_summary(contract, out):
     runs = [load(out/name) for name in RESULTS["battle"][:2]]
     require(tuple(x["seed"] for x in runs) == SEEDS, "wrong or repeated oracle seeds")
@@ -61,6 +84,7 @@ def oracle_summary(contract, out):
 
 def check_stage(contract, out, stage, changes):
     if stage == "regression":
+        require(load(out/"battle-manifest.json") == battle_manifest(contract, ENGINE), "battle manifest changed")
         data = load(out/"regression.json")
         require(data["passed"] is True, "inherited regression failed")
         checked_cases(contract["regressionCaseIds"], data)
@@ -68,7 +92,9 @@ def check_stage(contract, out, stage, changes):
         require(smoke["format"] == contract["format"] and smoke["engine"] == contract["engine"]["showdown"]
                 and smoke["commanderActivation"] is True and smoke["endedBy"] == "win"
                 and type(smoke["invalid"]) is int and smoke["invalid"] == 0, "native smoke failed")
-        check_actions(load(out/"native-actions.json"))
+        actions = load(out/"native-actions.json")
+        check_actions(actions)
+        check_battle_evidence([smoke], actions)
         require(load(out/"calc-coverage.json")["missing"] == [], "calculator coverage is incomplete")
         field = load(out/"oracle-field.json")
         require(field["meta"]["synthetic"] is True and bool(field["teams"])
@@ -89,7 +115,9 @@ def check_stage(contract, out, stage, changes):
                         and all(type(b[side]["stats"]["invalid"]) is int and b[side]["stats"]["invalid"] == 0
                                 for side in ("p1", "p2")) for b in battles)
                 and policy["invalidChoices"] == 0 and policy["turncaps"] == 0, "autonomous policy failed")
-        check_actions(load(out/"policy-actions.json"))
+        actions = load(out/"policy-actions.json")
+        check_actions(actions)
+        check_battle_evidence(battles, actions)
     return {name: hashlib.sha256((out/name).read_bytes()).hexdigest() for name in RESULTS[stage]}
 
 
@@ -101,9 +129,11 @@ def run_stage(contract, out, stage):
     def node(*args):
         subprocess.run(["node", *args], cwd=ENGINE, check=True)
 
+    install_fidelity_overlay(ENGINE)
     for script in ("md_choice_audit.ts", "md_native_audit.ts", "md_mechanics_audit.ts"):
         shutil.copyfile(Path("scripts")/script, ENGINE/"scripts"/script)
     if stage == "regression":
+        (out/"battle-manifest.json").write_text(json.dumps(battle_manifest(contract, ENGINE), sort_keys=True, indent=2)+"\n")
         node("scripts/md_choice_audit.ts", "native")
         node("scripts/md_mechanics_audit.ts", "regression")
         shutil.copyfile(ENGINE/"data/field.json", out/"oracle-field.json")

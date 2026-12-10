@@ -26,6 +26,8 @@ const opening=['|init|battle','|showteam|p1|'+sheet,'|showteam|p2|'+sheet];
 assert.equal(send(name,...opening).length,0);
 const [pick]=send(name,request(preview,1));
 assert(pick.startsWith(name+'|/choose team ')&&pick.endsWith('|1'));
+assert.equal(router.rooms.get(name)!.publicDecision().choiceSubmission,'submitted-locally');
+assert.equal(router.rooms.get(name)!.publicDecision().serverAcknowledgement,'unknown');
 const selection=pick.split('|')[1].slice('/choose '.length);
 assert.equal(send(name,request(preview,1)).length,0,'Duplicate request sent');
 assert.equal(send(other,...opening,request(preview,1)).length,1,'Independent room missing');
@@ -55,6 +57,25 @@ assert.equal(foe.boosts.atk,2);assert.equal(foe.status,'brn');assert.equal(m.fie
 send(name,'|turn|2');assert.equal(m.field.trickRoom,4);assert.equal(m.conditions.p2.tailwind,3);
 assert.deepEqual(m.sheets.get('p2')![0].evs,zero);
 assert.equal(m.seen.size,4,'Unrevealed bench leaked');
+const publicState=m.publicDecision();
+const native=buildView(battle,'p1');
+assert.deepEqual(publicState.visible.filter(mon=>mon.side==='p2').map(mon=>mon.species).sort(),
+ native.opp.mons.filter(mon=>mon.active).map(mon=>mon.species).sort());
+assert.deepEqual(publicState.durations['field:weather'],{min:4,max:7});
+assert.deepEqual(publicState.durations['field:trickroom'],{min:4,max:4});
+const own=[...m.seen.values()].find(x=>x.key.startsWith('p1:'))!;
+const ownRef='p1'+String.fromCharCode(97+own.position)+': '+own.key.slice(3);
+send(name,'|-item|'+ref+'|Damp Rock','|-item|'+ownRef+'|Choice Scarf',
+ '|-weather|RainDance|[from] ability: Drizzle|[of] '+ref);
+assert.deepEqual(m.publicDecision().durations['field:weather'],{min:8,max:8});
+assert.equal(m.publicDecision().visible.find(mon=>mon.side==='p2'&&mon.position===foe.position)!.item,'damprock');
+send(name,'|-enditem|'+ref+'|Damp Rock','|-weather|RainDance|[upkeep]');
+assert.deepEqual(m.publicDecision().durations['field:weather'],{min:8,max:8},'losing the item after setup cannot shorten weather');
+send(name,'|-weather|none','|-mystery-state|'+ref);
+assert.equal(m.publicDecision().durations['field:weather'],undefined);
+assert(m.publicDecision().unhandledTags.includes('-mystery-state'));
+assert.equal(send(other,...opening,request(preview,1)).length,1,'reconnect rebuild permits a pending request once');
+assert.equal(send(other,request(preview,1)).length,0,'reconnect request retry duplicated');
 send(name,'|-transform|'+ref+'|p1a: whatever');
 assert.throws(()=>send(name,request(req,3)),/Unsupported transition/);
 send(other,'|win|ours');assert(!router.rooms.has(other));

@@ -2,6 +2,7 @@
 """Regulation-neutral migration gate receipts. Bind each receipt to inputs; fail closed."""
 import argparse, hashlib, json, sys, uuid
 from subprocess import SubprocessError
+from fidelity_manifest import dex_manifest, file_digest
 from migration_compile import compile_calculator, verify_installed
 from migration_results import RESULTS, check_stage, checked_cases, run_stage
 from pathlib import Path
@@ -79,7 +80,9 @@ def verify(contract,out):
         need(len(ids)==len(set(ids)),"duplicate "+key)
     need(field["observed"] is False,"synthetic field mislabeled")
     need(any(x["holdout"] for x in field["teams"]) and any(not x["holdout"] for x in field["teams"]),"holdout missing")
-    save(out/"gate-database.json",{"stage":"database","passed":True,
+    manifest=out/"dex-manifest.json"
+    save(manifest,dex_manifest(dex))
+    save(out/"gate-database.json",{"dexManifestSha256":file_digest(manifest),"stage":"database","passed":True,
         "fingerprint":fingerprint(contract),"format":contract["format"],"runId":uuid.uuid4().hex})
 def promote(contract,out):
     destination=out/"migration-certification.json"
@@ -91,12 +94,17 @@ def promote(contract,out):
     claimed=load(out/"gate-compile.json")["evidence"]
     reproduced=compile_calculator(contract,install=False)
     need(reproduced==claimed and verify_installed(reproduced["outputs"]),"compile evidence mismatch")
+    database=load(out/"gate-database.json")
+    manifest=out/"dex-manifest.json"
+    need(database["dexManifestSha256"]==file_digest(manifest) and load(manifest)==dex_manifest(load(contract["dex"])),
+         "dex manifest changed")
     require_prior(contract,out,"battle")
     battle=load(out/"gate-battle.json")
     need(battle["priorReceipts"]==prior_hashes(out,"battle"),"prior receipts changed: battle")
     verify_results(contract,out,"battle",battle)
     save(destination,{"passed":True,"format":contract["format"],"fingerprint":fingerprint(contract),"stages":list(STAGES),"scope":contract["scope"],
-        "runId":run_id,"resultReceipts":{stage:hashlib.sha256((out/("gate-"+stage+".json")).read_bytes()).hexdigest() for stage in RESULTS},
+        "runId":run_id,"dexManifestSha256":file_digest(manifest),
+        "battleManifestSha256":file_digest(out/"battle-manifest.json"),"resultReceipts":{stage:hashlib.sha256((out/("gate-"+stage+".json")).read_bytes()).hexdigest() for stage in RESULTS},
         "compileReceiptSha256":hashlib.sha256((out/"gate-compile.json").read_bytes()).hexdigest()})
 def main():
     p=argparse.ArgumentParser();p.add_argument("action",choices=["verify","compile","run","receipt","promote"]);p.add_argument("contract",type=Path);p.add_argument("out",type=Path);p.add_argument("stage",nargs="?",choices=STAGES)
