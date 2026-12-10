@@ -3,14 +3,14 @@ import fs from 'node:fs';
 import {PS} from '../src/engine/vendor.ts';
 import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
 import {loadDex} from '../src/engine/load.ts';
-import {validateTeam,statPointProblems} from '../src/engine/sets.ts';
+import {validateTeam} from '../src/engine/sets.ts';
 import {makeAssumption} from '../src/engine/priors.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {playBattle} from '../src/engine/battle.ts';
 import {hash32} from '../src/engine/stats.ts';
 import {assessSet} from './discovery_usage_gate.ts';
 import {advanceCampaign} from './campaign.mjs';
-import {FORMAT,compositionId,digest} from './core.mjs';
+import {FORMAT,compositionId,digest,researchSpread} from './core.mjs';
 
 const [configFile,fieldFile,usageFile,certificateFile,journal,decisionFile]=process.argv.slice(2);
 assert(journal,'Usage: node scripts/run-campaign.ts CONFIG FIELD USAGE|- CERTIFICATE JOURNAL_DIRECTORY [DECISION.json]');
@@ -30,8 +30,7 @@ for (const opponents of Object.values(field.splits)) {
 }
 const validate=sets=>{
   if (!Array.isArray(sets)||sets.length!==6 || sets.some(set=>!Array.isArray(set.moves)||set.moves.length!==4||
-      !set.evs||Object.keys(set.evs).length!==6||statPointProblems(set.evs).length||
-      Object.values(set.evs).reduce((sum,n)=>sum+n,0)!==66)) return {ok:false,problems:['Invalid roster shape or Stat Points']};
+      !researchSpread(set.evs))) return {ok:false,problems:['Invalid roster shape or Stat Points']};
   return validateTeam(sets);
 };
 const assume=makeAssumption(dex);

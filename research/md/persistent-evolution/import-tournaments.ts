@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import {PS} from '../src/engine/vendor.ts';
 import {loadDex} from '../src/engine/load.ts';
 import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
-import {normalizeSet,statPointProblems,validateTeam} from '../src/engine/sets.ts';
+import {normalizeSet,validateTeam} from '../src/engine/sets.ts';
 import {ruleSpread} from '../src/engine/priors.ts';
-import {FORMAT,digest,buildId,executableId,compositionId,splitTournamentRows} from './core.mjs';
+import {FORMAT,digest,buildId,executableId,compositionId,researchSpread,splitTournamentRows} from './core.mjs';
 import {collectTournaments,completionEvidence,mdEvent,observedProvenance,topHalf,LIMITLESS} from './tournament-source.mjs';
 
 const [input,output,asOf,trainingBefore,developmentBefore] = process.argv.slice(2);
@@ -62,8 +62,7 @@ for (const {event,standings} of snapshot.events) {
           set.evs=ruleSpread(dex,set.species,set,dex.data.natures.find(n=>n.id===nature.id));
           inferredSlots.push(i+1);
         }
-        assert(Object.keys(set.evs).length===6 && !statPointProblems(set.evs).length &&
-          Object.values(set.evs).reduce((sum,value)=>sum+value,0)===66,'invalid Stat Point spread');
+        assert(researchSpread(set.evs),'invalid Stat Point spread');
         return set;
       });
       const verdict=validateTeam(sets);

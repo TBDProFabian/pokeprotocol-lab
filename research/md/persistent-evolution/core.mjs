@@ -20,6 +20,13 @@ export const executableId = sets => digest(sets);
 export const buildId = sets => digest(sets.map(set => digest({...set,moves:[...set.moves].sort()})).sort());
 export const compositionId = (sets, baseSpecies) => digest(sets.map(baseSpecies).map(normalizedId).sort());
 
+export function researchSpread(spread) {
+  if (!spread || Object.keys(spread).sort().join(',')!=='atk,def,hp,spa,spd,spe') return false;
+  const points=Object.values(spread);
+  return points.every(value=>Number.isInteger(value)&&value>=0&&value<=32)&&
+    points.reduce((sum,value)=>sum+value,0)===66;
+}
+
 export function classifyTrack(track, sets, {validate, classifyUsage, baseSpecies}) {
   assert(tracks.includes(track), 'Unknown campaign track');
   const verdict = validate(sets);

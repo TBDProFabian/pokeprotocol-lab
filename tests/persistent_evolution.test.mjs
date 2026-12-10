@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {buildId,classifyTrack,compositionId,digest,executableId,FORMAT,openJournal,splitTournamentRows}
+import {buildId,classifyTrack,compositionId,digest,executableId,FORMAT,openJournal,researchSpread,splitTournamentRows}
   from '../research/md/persistent-evolution/core.mjs';
 import {advanceCampaign} from '../research/md/persistent-evolution/campaign.mjs';
 import {mdEvent,topHalf,collectTournaments,completionEvidence,observedProvenance,LIMITLESS} from '../research/md/persistent-evolution/tournament-source.mjs';
@@ -211,4 +211,13 @@ test('arbitrary offline snapshots and incomplete archive manifests cannot claim 
   assert(!observedProvenance({...snapshot,source:'https://example.org/snapshot'},['event-a']));
   assert(!observedProvenance({...snapshot,source:LIMITLESS},['event-a']));
   assert(observedProvenance({...snapshot,source:LIMITLESS},['event-a'],true));
+});
+
+test('research Stat Point budgets require six exact stat keys and 66 legal points',()=>{
+  const spread={hp:32,atk:32,def:2,spa:0,spd:0,spe:0};
+  assert(researchSpread(spread));
+  assert(!researchSpread({...spread,atk:33,def:1}));
+  assert(!researchSpread({...spread,atk:31}));
+  const {spe,...others}=spread;
+  assert(!researchSpread({...others,speed:spe}));
 });
