@@ -11,7 +11,9 @@ export function mdEvent(event, asOf) {
   const explicit = event.format === FORMAT ||
     (/\bchampions\b/i.test(name) && /\b(?:reg(?:ulation)?(?:\s+set)?\s+)?m[- ]d\b/i.test(name));
   const vegas = /^2026-12-0[456]/.test(event.date) && /\blas vegas\b/i.test(name) && /\bregionals?\b/i.test(name);
-  const conflicting = /\bm[- ][a-ce-z]\b|\bsingles?\b/i.test(name);
+  const conflicting = /\bm[- ][a-ce-z]\b|\bsingles?\b|\b(?:custom (?:rules?|format)|draft league|monotype|random battles?)\b/i.test(name) ||
+    (Array.isArray(event.customRules)?event.customRules.length>0:Boolean(event.customRules)) ||
+    (event.format!=null&&event.format!==FORMAT);
   return validEventId(event.id) && explicit && !conflicting && !vegas && event.finished !== false &&
     Number.isInteger(event.players) && event.players >= 2 && when >= START && when < Date.parse(asOf);
 }
@@ -66,7 +68,7 @@ export async function collectTournaments(asOf, getRows=fetchRows) {
 export function observedProvenance(snapshot,eventIds,direct=false) {
   if (direct) return snapshot.source===LIMITLESS;
   const source=/^https:\/\/github\.com\/TBDProFabian\/pokeprotocol-lab\/actions\/runs\/[1-9]\d*$/;
-  if (!source.test(snapshot.source)) return false;
+  if (snapshot.source!==LIMITLESS && !source.test(snapshot.source)) return false;
   const files=snapshot.archiveEvidence?.files;
   const valid=file=>typeof files?.[file]==='string'&&/^[0-9a-f]{64}$/.test(files[file]);
   return valid('events.json')&&eventIds.length>0&&eventIds.every(id=>

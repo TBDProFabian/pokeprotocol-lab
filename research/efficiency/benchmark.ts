@@ -6,6 +6,7 @@ import os from 'node:os';
 import {serialize} from 'node:v8';
 import {BattleWorkerPool} from './worker_pool.ts';
 import {runBattles, type BattleJob, type CompactResult} from '../src/engine/runner.ts';
+import {importTeam,validateTeam} from '../src/engine/sets.ts';
 import {loadDex} from '../src/engine/load.ts';
 import {playJob} from '../src/engine/job.ts';
 import {HeuristicPlayer} from '../src/engine/policy/heuristic.ts';
@@ -19,6 +20,12 @@ assert([1,2,4].includes(workers), 'worker count must be 1, 2 or 4');
 assert(Number.isSafeInteger(size) && size >= 8 && size <= 128, 'wave size must be between 8 and 128');
 assert.equal(process.env.LAB_NO_FASTPATH, '1');
 assert(!fs.existsSync('data/field.json'), 'Use a certified engine without an active field file');
+const candidatePath = process.env.POKEPROTOCOL_BENCH_TEAM;
+const candidateBytes = candidatePath ? fs.readFileSync(candidatePath) : undefined;
+const candidate = candidateBytes ? importTeam(candidateBytes.toString()) : undefined;
+if (candidate) assert(validateTeam(candidate).ok, 'Benchmark candidate is not legal');
+const maxMemoryMiB = Number(process.env.POKEPROTOCOL_BENCH_MAX_MIB ?? '0');
+assert(Number.isSafeInteger(maxMemoryMiB) && maxMemoryMiB >= 0, 'Invalid benchmark RSS limit');
 const field = fs.readFileSync('../data/md/synthetic-seeds.json');
 const {format, observed, teams} = JSON.parse(field.toString());
 assert.equal(format, FORMAT_ID);
@@ -30,7 +37,7 @@ function* workload(wave: number): Generator<BattleJob> {
   for (let id = 0; id < size; id++) {
     const i = (wave + id) % training.length;
     const j = (i + 1 + Math.floor(id / training.length)) % training.length;
-    const a = training[i].sets;
+    const a = candidate ?? training[i].sets;
     const b = training[j].sets;
     const swapped = id % 2 === 1;
     yield {
@@ -45,13 +52,19 @@ const hash = (value: string | Buffer) => createHash('sha256').update(value).dige
 const rounded = (value: number) => Math.round(value * 100) / 100;
 const cap = '/sys/fs/cgroup/cpu.max';
 const common = {
-  mode, workers, jobsPerWave: size, chunk: 8, hashExcludes: ['|t:|'],
-  manifest: {format, pins: PINS, field: hash(field), dex: hash(fs.readFileSync('data/dex.json'))},
+  mode, workers, jobsPerWave: size, chunk: 8, maxMemoryMiB, hashExcludes: ['|t:|'],
+  manifest: {format, pins: PINS, field: hash(field), candidate: candidateBytes ? hash(candidateBytes) : null, dex: hash(fs.readFileSync('data/dex.json'))},
   environment: {
     cpuQuota: fs.existsSync(cap) ? fs.readFileSync(cap, 'utf8').trim() : 'unavailable',
     visibleCPUs: os.availableParallelism(), platform: process.platform, node: process.version,
   },
 };
+
+function peakRssKiB() {
+  const peak = process.resourceUsage().maxRSS;
+  assert(!maxMemoryMiB || peak <= maxMemoryMiB * 1024, 'Benchmark exceeded the peak RSS budget');
+  return peak;
+}
 
 function summarize(results: CompactResult[]) {
   assert.equal(results.length, size);
@@ -95,7 +108,7 @@ if (mode === 'profile') {
   }
   console.log(JSON.stringify({
     ...common, wallMs, phases: measure, serializationProxy: {bytes, ms: rounded(performance.now() - serializeStart)},
-    maxRssKiB: process.resourceUsage().maxRSS, ...summarize(results),
+    maxRssKiB: peakRssKiB(), ...summarize(results),
   }));
 } else {
   const start = performance.now();
@@ -120,5 +133,5 @@ if (mode === 'profile') {
     await pool?.close();
   }
   console.log(JSON.stringify({...common, startupMs, totalWallMs: rounded(performance.now() - start),
-    maxRssKiB: process.resourceUsage().maxRSS, batches}));
+    maxRssKiB: peakRssKiB(), batches}));
 }

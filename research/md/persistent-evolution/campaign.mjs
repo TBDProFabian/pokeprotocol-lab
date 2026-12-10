@@ -140,8 +140,9 @@ export async function advanceCampaign(directory, config, field, dependencies, de
     if (child&&!unique.has(child.id)) unique.set(child.id,child);
   }
   const trials=[...unique.values()];
+  const coherence=trials.map(team=>({id:team.id,advisories:dependencies.advise?.(team.sets)??[]}));
   const selection=await benchmark(trials,field.splits.training,repeats,seedset,'training-'+generation,dependencies.evaluate);
   const population=selection.ranking.slice(0,populationSize).map(row=>unique.get(row.id));
-  return journal.append({phase:'trained',generation:generation+1,population,selection,
+  return journal.append({phase:'trained',generation:generation+1,population,selection,coherence,
     lineage:trials.map(({id,parent,mutation})=>({id,parent:parent??null,mutation:mutation??null}))});
 }

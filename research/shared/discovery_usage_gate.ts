@@ -32,3 +32,33 @@ export function assessSet(set,usage,moveFor){
  const status=role.length?'incoherent':low.length?'low':unknown.length?'unmeasured':'active';
  return {status,low,unknown,role};
 }
+
+// Review signals are deliberately separate from eligibility. Mixed attacks,
+// priority, utility and unusual speed plans can be viable on a specific field.
+const lowersSpeed = new Set(['brave','relaxed','quiet','sassy']);
+export function coherenceAdvisories(sets, moveFor, baseSpecies) {
+ const hasDondozo=sets.some(set=>key(baseSpecies(set))==='dondozo');
+ return sets.flatMap((set,slot)=>{
+  const moves=set.moves.map(moveFor).filter(Boolean);
+  const ordinary=moves.filter(move=>!alternateDamage.has(key(move.name)));
+  const ids=new Set(moves.map(move=>key(move.name)));
+  const notices=[];
+  const nature=key(set.nature),item=key(set.item);
+  const evs=set.evs??{};
+  const hasPhysical=ordinary.some(move=>move.category==='Physical');
+  const hasSpecial=ordinary.some(move=>move.category==='Special');
+  if(hasPhysical&&hasSpecial&&evs.atk>=24&&evs.spa===0&&attackNatures.has(nature))
+   notices.push('mixed-attack-special-investment-review');
+  if(hasPhysical&&hasSpecial&&evs.spa>=24&&evs.atk===0&&attackNatures.has(nature))
+   notices.push('mixed-attack-physical-slot-review');
+  if(hasPhysical&&hasSpecial&&evs.atk>=24&&evs.spa===0&&specialNatures.has(nature))
+   notices.push('mixed-attack-special-slot-review');
+  if(item==='choicescarf'&&lowersSpeed.has(nature)&&evs.spe>=24)
+   notices.push('choice-scarf-speed-threshold-review');
+  if(item==='focussash'&&ids.has('dragonenergy'))
+   notices.push('focus-sash-hp-scaling-review');
+  if(key(baseSpecies(set))==='tatsugiri'&&key(set.ability)==='commander'&&!hasDondozo)
+   notices.push('commander-without-dondozo');
+  return notices.map(code=>({slot,species:set.species,code}));
+ });
+}

@@ -51,3 +51,15 @@ test('batch timeout releases a worker that stays alive without answering', async
   await assert.rejects(pool.run([{id: 1, mode: 'silent'}, {id: 2}]), /batch timed out/);
   await assert.rejects(pool.run([{id: 3}]), /closed/);
 });
+
+test('a fresh pool can retry the same ordered workload after a worker crash', async () => {
+  const failed = new BattleWorkerPool(url, 2, 1);
+  await assert.rejects(failed.run([{id: 7, mode: 'crash'}, {id: 3}]), /exited with code/);
+  const retry = new BattleWorkerPool(url, 2, 1);
+  try {
+    assert.deepEqual(await retry.run([{id: 7}, {id: 3}]),
+      [{id: 7, value: 14}, {id: 3, value: 6}]);
+  } finally {
+    await retry.close();
+  }
+});

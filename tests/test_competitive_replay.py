@@ -76,3 +76,18 @@ class ReplayTests(unittest.TestCase):
         claim_events(self.root, ["holdout"], "first")
         with self.assertRaisesRegex(ValueError,"already been evaluated"):
             claim_events(self.root, ["holdout", "another"], "second")
+
+
+class ObservationReviewTests(unittest.TestCase):
+    def test_switches_and_reveals_are_chronological_and_private(self):
+        from research.competitive.owner_replay_review import review_protocol
+
+        state = review_protocol(protocol())
+        first, second = state["decisionTime"]
+        self.assertEqual(first["active"]["p2a"], "Pelipper")
+        self.assertEqual(second["active"]["p2a"], "Sneasler")
+        self.assertIn("legal_joint_actions", first["unknown"])
+        before = state["events"][:first["eventCount"]]
+        self.assertTrue(all(event["kind"] != "move" for event in before))
+        self.assertEqual(state["revealedSelected"], {"p1": 2, "p2": 3})
+        self.assertNotIn("unexported-private-display-name", json.dumps(state))

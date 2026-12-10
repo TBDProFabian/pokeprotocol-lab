@@ -122,3 +122,21 @@ export function splitTournamentRows(rows, trainingBefore, developmentBefore) {
   }
   return {splits, crossSplitDuplicates};
 }
+
+// A new certification run has a new receipt ID. Resume depends on the
+// executable inputs and outputs, which must remain identical across runs.
+export function stableCertification(certificate, compile) {
+  assert(certificate.passed===true && certificate.format===FORMAT &&
+    certificate.resultReceipts?.battle && compile.passed===true && compile.stage==='compile' &&
+    compile.runId===certificate.runId && compile.fingerprint===certificate.fingerprint &&
+    compile.evidence.exitStatus===0 && Object.keys(compile.evidence.outputs).length>0,
+  'Require matching successful migration and compile evidence');
+  assert([certificate.fingerprint,certificate.dexManifestSha256,certificate.battleManifestSha256]
+    .every(value=>typeof value==='string'&&/^[0-9a-f]{64}$/.test(value)),
+  'Require hashed dex and battle provenance');
+  return {
+    fingerprint: certificate.fingerprint,
+    dex: certificate.dexManifestSha256, battle: certificate.battleManifestSha256,
+    compiler: compile.evidence.nodeVersion, outputs: compile.evidence.outputs,
+  };
+}
