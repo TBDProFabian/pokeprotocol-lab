@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
 import {PS} from '../src/engine/vendor.ts';
 import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
 import {loadDex} from '../src/engine/load.ts';
@@ -8,17 +10,20 @@ import {makeAssumption} from '../src/engine/priors.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {playBattle} from '../src/engine/battle.ts';
 import {hash32} from '../src/engine/stats.ts';
-import {assessSet} from './discovery_usage_gate.ts';
+import {assessSet,coherenceAdvisories} from './discovery_usage_gate.ts';
 import {advanceCampaign} from './campaign.mjs';
-import {FORMAT,compositionId,digest,researchSpread} from './core.mjs';
+import {FORMAT,compositionId,digest,researchSpread,stableCertification} from './core.mjs';
 
 const [configFile,fieldFile,usageFile,certificateFile,journal,decisionFile]=process.argv.slice(2);
 assert(journal,'Usage: node scripts/run-campaign.ts CONFIG FIELD USAGE|- CERTIFICATE JOURNAL_DIRECTORY [DECISION.json]');
 assert.equal(FORMAT_ID,FORMAT,'M-D engine required');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const config=read(configFile), field=read(fieldFile), certificate=read(certificateFile);
-assert(certificate.passed===true && certificate.format===FORMAT && certificate.compileReceiptSha256 &&
-  certificate.resultReceipts?.battle && certificate.fingerprint,'Require a passing M-D migration certificate');
+const compilePath=path.join(path.dirname(certificateFile),'gate-compile.json');
+const compileBytes=fs.readFileSync(compilePath);
+assert.equal(createHash('sha256').update(compileBytes).digest('hex'),certificate.compileReceiptSha256,
+  'Compile receipt bytes differ from the certificate');
+const certification=stableCertification(certificate,JSON.parse(compileBytes.toString()));
 assert.deepEqual(field.engine,PINS,'Field is not validated for this engine');
 const usage=usageFile==='-'?null:read(usageFile);
 assert(!config.track.startsWith('discovery-') ||
@@ -34,11 +39,12 @@ const validate=sets=>{
   return validateTeam(sets);
 };
 const assume=makeAssumption(dex);
-const evaluatorId=digest({format:FORMAT,pins:PINS,certificate:digest(certificate),usage:digest(usage),
+const evaluatorId=digest({format:FORMAT,pins:PINS,certification,usage:digest(usage),
   entrypoint:fs.readFileSync(new URL(import.meta.url),'utf8'),
   policy:['campaign.mjs','core.mjs','discovery_usage_gate.ts'].map(file=>digest(fs.readFileSync(new URL(file,import.meta.url),'utf8')))});
 const head=await advanceCampaign(journal,config,field,{
-  evaluatorId,evaluatorEvidence:{usage,certificate,pins:PINS},baseSpecies,validate,
+  evaluatorId,evaluatorEvidence:{usage,certification,pins:PINS},baseSpecies,validate,
+  advise:sets=>coherenceAdvisories(sets,move=>dex.getMove(move),baseSpecies),
   classifyUsage:set=>assessSet(set,usage,move=>dex.getMove(move)),
   evaluate(team,opponent,seed,side) {
     const p1=makePlayer({type:'heuristic'},dex,hash32(seed+'|p1'));

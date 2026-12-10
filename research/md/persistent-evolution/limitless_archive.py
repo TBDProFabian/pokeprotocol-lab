@@ -18,6 +18,7 @@ MD_START = "2026-12-02"
 EVENT_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 MD = re.compile(r"\b(?:m[-– ]?d|regmd)\b", re.I)
 OTHER = re.compile(r"\b(?:m[-– ]?[a-ce-z]|regm[a-ce-z]|reg(?:ulation)?\s+[i-j]|singles?)\b", re.I)
+CUSTOM = re.compile(r"\b(?:custom (?:rules?|format)|draft league|monotype|random battles?)\b", re.I)
 SET_FIELDS = ("species", "name", "id", "item", "ability", "nature", "attacks",
               "moves", "gender", "level", "statPoints")
 
@@ -84,7 +85,7 @@ def archive_to_snapshot(root, source, as_of):
         page = VisibleText()
         page.feed(details)
         text = unicodedata.normalize("NFKC", " ".join(page.chunks))
-        if not MD.search(text) or OTHER.search(text):
+        if not MD.search(text) or OTHER.search(text) or CUSTOM.search(name) or CUSTOM.search(text) or row.get("customRules"):
             excluded.append({"id": ident, "reason": "M-D regulation not established by archived details"})
             continue
         if not isinstance(standings, list):

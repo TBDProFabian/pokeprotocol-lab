@@ -209,7 +209,8 @@ test('arbitrary offline snapshots and incomplete archive manifests cannot claim 
   assert(observedProvenance(snapshot,['event-a']));
   assert(!observedProvenance(snapshot,['event-a','event-b']));
   assert(!observedProvenance({...snapshot,source:'https://example.org/snapshot'},['event-a']));
-  assert(!observedProvenance({...snapshot,source:LIMITLESS},['event-a']));
+  assert(observedProvenance({...snapshot,source:LIMITLESS},['event-a']));
+  assert(!observedProvenance({source:LIMITLESS},['event-a']));
   assert(observedProvenance({...snapshot,source:LIMITLESS},['event-a'],true));
 });
 
@@ -220,4 +221,24 @@ test('research Stat Point budgets require six exact stat keys and 66 legal point
   assert(!researchSpread({...spread,atk:31}));
   const {spe,...others}=spread;
   assert(!researchSpread({...others,speed:spe}));
+});
+
+test('new run receipts preserve resume identity when executable evidence matches', async()=>{
+  const {stableCertification}=await import('../research/md/persistent-evolution/core.mjs');
+  const certificate={passed:true,format:FORMAT,resultReceipts:{battle:'old'},fingerprint:'a'.repeat(64),runId:'run1',
+    dexManifestSha256:'b'.repeat(64),battleManifestSha256:'c'.repeat(64)};
+  const compile={passed:true,stage:'compile',runId:'run1',fingerprint:certificate.fingerprint,
+    evidence:{exitStatus:0,nodeVersion:'v24',outputs:{'index.js':'same'}}};
+  const stable=stableCertification(certificate,compile);
+  assert.deepEqual(stable,stableCertification({...certificate,runId:'run2',resultReceipts:{battle:'new'}},
+    {...compile,runId:'run2'}));
+  assert.notDeepEqual(stable,stableCertification(certificate,{...compile,evidence:{...compile.evidence,outputs:{'index.js':'different'}}}));
+  assert.throws(()=>stableCertification(certificate,{...compile,runId:'another-run'}),/matching/);
+});
+
+test('explicitly incompatible and custom formats cannot borrow an M-D title',()=>{
+  const event={id:'test-event',name:'Champions Regulation M-D',date:'2026-12-03',players:40,finished:true};
+  assert(!mdEvent({...event,format:'gen9customgame'},'2026-12-07'));
+  assert(!mdEvent({...event,customRules:['!Species Clause']},'2026-12-07'));
+  assert(!mdEvent({...event,name:event.name+' custom rules'},'2026-12-07'));
 });

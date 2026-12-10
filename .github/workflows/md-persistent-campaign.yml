@@ -1,0 +1,63 @@
+name: Advance one reviewed M-D campaign step
+on:
+  workflow_dispatch:
+    inputs:
+      input_run:
+        description: Same-repository run ID for the sealed input artifact
+        required: true
+        type: string
+      input_artifact:
+        description: Name of the sealed campaign input artifact
+        required: true
+        type: string
+      manifest_sha256:
+        description: Expected SHA-256 of SHA256.json
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: md-persistent-${{ inputs.manifest_sha256 }}
+  cancel-in-progress: false
+jobs:
+  step:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.input_artifact }}
+          run-id: ${{ inputs.input_run }}
+          github-token: ${{ github.token }}
+          path: campaign-input
+      - name: Verify frozen input
+        env:
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+        run: python3 research/md/persistent-evolution/checkpoint_bundle.py verify campaign-input --sha256 "$MANIFEST_SHA256"
+      - uses: ./.github/actions/md-offline
+      - name: Advance exactly one step and seal the next checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a campaign-input campaign-output
+          rm campaign-output/SHA256.json
+          cp research/md/persistent-evolution/{core.mjs,campaign.mjs,run-campaign.ts} champions-lab/scripts/
+          cp research/shared/discovery_usage_gate.ts champions-lab/scripts/
+          usage=-
+          if [[ -f campaign-output/usage.json ]]; then usage=../campaign-output/usage.json; fi
+          (cd champions-lab && node scripts/run-campaign.ts ../campaign-output/config.json ../campaign-output/field.json "$usage" ../reports/md/migration-certification.json ../campaign-output/journal)
+          digest=$(python3 research/md/persistent-evolution/checkpoint_bundle.py seal campaign-output)
+          printf 'Resume manifest SHA-256: `%s`\n' "$digest" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md-campaign-checkpoint
+          path: campaign-output/
+          if-no-files-found: error
