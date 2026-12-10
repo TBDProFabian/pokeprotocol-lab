@@ -1,0 +1,23 @@
+{
+  "aa_passed": true,
+  "candidate_p95_ms": 77.78602599999977,
+  "changed_candidate_leads": 0,
+  "clustered_95_interval": [
+    0.0,
+    0.0
+  ],
+  "commander_activations": {
+    "aa": 0,
+    "candidate": 0,
+    "control": 0
+  },
+  "eligible_for_review": false,
+  "events": 3,
+  "field_kind": "synthetic",
+  "field_sha256": "429a2b28fbe2a71ffc2d7d9f7040f834e2bee5dea546d53ffa3c4237e381847d",
+  "jobs": 36,
+  "paired_effect": 0.0,
+  "results_sha256": "f44ceb5a43e58689f1f73fa9f68cce466a5ff2d9ed92ac6d69564af1547d4cfa",
+  "split": "development",
+  "study_sha256": "6e12ce1ab58b8077b747c7a143e1e09841f59950922b48f0bad5ad8a452c2110"
+}
