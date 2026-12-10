@@ -1,6 +1,6 @@
 # Persistent M-D research
 
-This offline entry point keeps separate journals for `discovery-competitive`, `discovery-exploration`, `directed-commander`, and `directed-alternative`. Existing Discovery, Cactus, Venom, and Chimera controls and workflows are unchanged. [Overnight evidence](overnight-evidence.json) records completed run metadata, recorded observations and artifact retrieval status. The results include an alternative-ability Storm Drain observation. The evidence does not change Commander eligibility or designate a replacement for Venom. Downloaded selected builds and exact reports are still needed for reproducible comparisons.
+This offline entry point keeps separate journals for `discovery-competitive`, `discovery-exploration`, `directed-commander`, and `directed-alternative`. Existing checked-in controls and workflows are unchanged. The exact owner Venom paste remains unavailable. The [historical Venom screen](https://github.com/TBDProFabian/pokeprotocol-lab/tree/d5a9241/research/md/venom) includes a Commander baseline and a Raichu-based proxy with inferred partners. Neither identifies the owner’s exact current build. [Overnight evidence](overnight-evidence.json) records completed run metadata, recorded observations and artifact retrieval status. The results include an alternative-ability Storm Drain observation. The evidence does not change Commander eligibility or designate a replacement for Venom. Downloaded selected builds and exact reports are still needed for reproducible comparisons.
 
 ## Stage a verified engine
 
