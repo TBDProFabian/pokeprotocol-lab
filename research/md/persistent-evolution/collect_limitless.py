@@ -1,0 +1,140 @@
+"""Resume public, authorized Limitless collection on a machine with normal access."""
+import argparse
+from datetime import date, datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import tempfile
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from limitless_archive import EVENT_ID, archive_to_snapshot
+
+HOST = "https://play.limitlesstcg.com"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def fetch(url):
+    with build_opener(NoRedirect()).open(Request(url, headers={
+        "User-Agent": "Poképrotocol public M-D tournament snapshot"
+    }), timeout=15) as response:
+        return response.read(10_000_001)
+
+
+def install(path, body):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent) as temp:
+        temp.write(body)
+        temp.flush()
+        # Exclusive publication of complete content; failed fetches leave no cache.
+        os.link(temp.name, path)
+
+
+def collect(root, as_of, download=fetch, max_pages=40):
+    root.mkdir(parents=True, exist_ok=True)
+    state = root / "collection.json"
+    params = {"source": HOST + "/api", "asOf": as_of}
+    if not state.exists():
+        install(state, json.dumps(params).encode())
+    if json.loads(state.read_bytes()) != params:
+        raise ValueError("Resume requires the same source and exclusive date")
+    ledger = root / "requests.jsonl"
+    # Read all recorded hashes so neither changed data nor an unsealed partial
+    # response can be treated as an authorized snapshot on resume.
+    receipts = {}
+    if ledger.exists():
+        for line in ledger.read_text().splitlines():
+            record = json.loads(line)
+            if record["status"] == "downloaded":
+                receipts[record["path"]] = record
+
+    def record(row):
+        with ledger.open("a") as out:
+            out.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), **row}) + "\n")
+
+    def read(relative, route):
+        path = root / relative
+        url = HOST + route
+        if path.exists():
+            data = path.read_bytes()
+            prior = receipts.get(relative)
+            if not prior or prior["url"] != url or prior["sha256"] != hashlib.sha256(data).hexdigest():
+                raise ValueError(f"Unsealed or modified cache: {relative}")
+            return data
+        try:
+            data = download(url)
+        except (HTTPError, OSError) as error:
+            record({"path": relative, "url": url, "status": "stopped", "httpStatus": getattr(error, "code", None)})
+            raise
+        if not data or len(data) > 10_000_000:
+            raise ValueError(f"Invalid source response size: {relative}")
+        install(path, data)
+        record({"path": relative, "url": url, "status": "downloaded",
+                "sha256": hashlib.sha256(data).hexdigest()})
+        return data
+
+    events = []
+    prior_day = "9999-12-31"
+    for page in range(1, max_pages + 1):
+        params = urlencode({"game": "VGC", "limit": 100, "page": page})
+        rows = json.loads(read(f"pages/{page}.json", "/api/tournaments?" + params))
+        if not isinstance(rows, list):
+            raise ValueError("listing did not return rows")
+        for row in rows:
+            day = row["date"][:10]
+            if date.fromisoformat(day).isoformat() != day or day > prior_day:
+                raise ValueError("unordered or malformed event listing")
+            prior_day = day
+            if "2026-12-02" <= day < as_of:
+                events.append(row)
+        if len(rows) < 100 or prior_day < "2026-12-02":
+            break
+    else:
+        raise ValueError("listing limit reached before regulation boundary")
+    ids = [event["id"] for event in events]
+    if len(set(ids)) != len(ids) or any(not isinstance(i, str) or not EVENT_ID.fullmatch(i) for i in ids):
+        raise ValueError("invalid or duplicated event ID")
+    raw_events = json.dumps(events, sort_keys=True).encode()
+    index = root / "events.json"
+    if index.exists():
+        if index.read_bytes() != raw_events:
+            raise ValueError("event index differs from frozen listing")
+    else:
+        install(index, raw_events)
+    for event in events:
+        ident = event["id"]
+        if event.get("finished") is False:
+            continue
+        read(f"{ident}/details.html", f"/tournament/{ident}/details")
+        read(f"{ident}/standings.json", f"/api/tournaments/{ident}/standings")
+    return archive_to_snapshot(root, HOST + "/api", as_of)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--as-of", required=True, help="exclusive ISO date")
+    args = parser.parse_args()
+    if date.fromisoformat(args.as_of).isoformat() != args.as_of or args.as_of <= "2026-12-02":
+        parser.error("choose an exclusive ISO date after M-D launch")
+    try:
+        payload = collect(args.directory, args.as_of)
+    except (HTTPError, OSError, ValueError) as error:
+        parser.exit(1, f"Collection stopped without publishing: {error}\n")
+    output = args.directory / "normalized.json"
+    body = (json.dumps(payload, indent=2) + "\n").encode()
+    if output.exists():
+        if output.read_bytes() != body:
+            parser.exit(1, "Existing normalized snapshot differs\n")
+    else:
+        install(output, body)
+
+
+if __name__ == "__main__":
+    main()

@@ -18,7 +18,7 @@ MD_START = "2026-12-02"
 EVENT_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 MD = re.compile(r"\b(?:m[-– ]?d|regmd)\b", re.I)
 OTHER = re.compile(r"\b(?:m[-– ]?[a-ce-z]|regm[a-ce-z]|reg(?:ulation)?\s+[i-j]|singles?)\b", re.I)
-CUSTOM = re.compile(r"\b(?:custom (?:rules?|format)|draft league|monotype|random battles?)\b", re.I)
+CUSTOM = re.compile(r"\b(?:custom rules?|draft league|monotype|random battles?)\b", re.I)
 SET_FIELDS = ("species", "name", "id", "item", "ability", "nature", "attacks",
               "moves", "gender", "level", "statPoints")
 
@@ -47,6 +47,13 @@ def content(path, hashes, root):
     raw = path.read_bytes()
     hashes[str(path.relative_to(root))] = hashlib.sha256(raw).hexdigest()
     return raw.decode("utf-8")
+
+
+def rejected_rules(text):
+    restricted = re.sub(r"\b(?:no|without) custom rules?\b", "", text, flags=re.I)
+    return OTHER.search(text) or CUSTOM.search(restricted) or re.search(
+        r"(?i)\b(?:bans|banlist|banned(?: pok[eé]mon)?|restricted pok[eé]mon)\s*:\s*(?!none\b)\S", text
+    )
 
 
 def archive_to_snapshot(root, source, as_of):
@@ -85,7 +92,7 @@ def archive_to_snapshot(root, source, as_of):
         page = VisibleText()
         page.feed(details)
         text = unicodedata.normalize("NFKC", " ".join(page.chunks))
-        if not MD.search(text) or OTHER.search(text) or CUSTOM.search(name) or CUSTOM.search(text) or row.get("customRules"):
+        if not MD.search(text) or rejected_rules(text) or CUSTOM.search(name) or row.get("customRules") or OTHER.search(str(row.get("format", ""))):
             excluded.append({"id": ident, "reason": "M-D regulation not established by archived details"})
             continue
         if not isinstance(standings, list):
@@ -104,7 +111,16 @@ def archive_to_snapshot(root, source, as_of):
         for key in ("finished", "status"):
             if key in row:
                 event[key] = row[key]
-        events.append({"event": event, "standings": entrants})
+        cutoff = (event["players"] + 1) // 2
+        top = [row for row in entrants if type(row["placing"]) is int and 1 <= row["placing"] <= cutoff]
+        published = {row["placing"] for row in top}
+        events.append({"event": event, "standings": entrants, "intakeEvidence": {
+            "regulationEvidence": f"{ident}/details.html",
+            "sourceFinished": event.get("finished", event.get("status")),
+            "topHalfCutoff": cutoff,
+            "missingPlacements": sorted(set(range(1, cutoff + 1)) - published),
+            "topHalfRowsWithoutSixSlots": sum(len(row["decklist"]) != 6 for row in top),
+        }})
     return {"source": source, "asOf": as_of, "events": events,
             "archiveEvidence": {"files": hashes, "excludedEvents": excluded}}
 

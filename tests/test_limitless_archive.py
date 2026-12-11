@@ -73,3 +73,12 @@ class LimitlessArchiveTests(unittest.TestCase):
         first = output.read_bytes()
         self.assertNotEqual(subprocess.run(args, capture_output=True).returncode, 0)
         self.assertEqual(output.read_bytes(), first)
+
+    def test_platform_custom_label_with_standard_rules_and_true_restrictions(self):
+        allowed = self.event("generic", "<b>Custom format</b><p>Standard Champions Regulation M-D</p>",
+                             name="Custom format")
+        blocked = self.event("rules", "<p>Regulation M-D</p><p>Banned Pokémon: Rillaboom</p>")
+        only_label = self.event("unverified", "<b>Custom format</b>")
+        result = self.convert({**allowed, "format": "Custom format"}, blocked, only_label)
+        self.assertEqual([row["event"]["id"] for row in result["events"]], ["generic"])
+        self.assertEqual(result["events"][0]["intakeEvidence"]["topHalfRowsWithoutSixSlots"], 1)

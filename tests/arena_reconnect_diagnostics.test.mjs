@@ -114,3 +114,15 @@ test('CLI writes the sanitized diagnostic when prepared inputs are unavailable',
   assert.equal(existsSync(join(temp,'preflight.json')),false);
  }finally{rmSync(temp,{recursive:true,force:true});}
 });
+
+test('CRLF framing is accepted only for the exact authenticated pause phrase',async()=>{
+ const run=fixture();run.socket.open();
+ run.socket.message([challenge,auth,pause].join('\r\n')+'\r\n');
+ run.advance(12);
+ assert.equal((await run.promise).ok,true);
+ assert.equal(run.socket.sent.length,2);
+ const ambiguous=fixture();ambiguous.socket.open();
+ ambiguous.socket.message([challenge,auth,pause,'|popup|Owner status unknown'].join('\r\n'));
+ ambiguous.advance(45);
+ assert.equal((await ambiguous.promise).teamSent,false);
+});

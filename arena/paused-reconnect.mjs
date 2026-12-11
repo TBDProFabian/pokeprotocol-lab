@@ -38,7 +38,7 @@ export function pausedAttempt({number,name,token,team,
    const frame=String(event.data);
    const pause=ownerPause(frame);
    try{
-    for(const line of frame.split('\n')){
+    for(const line of frame.split(/\r?\n/)){
      const parts=line.split('|');
      const tag=parts[1];
      if(line.startsWith('>battle-')||tag==='request'){finish('unexpected-battle-traffic');return;}

@@ -59,3 +59,19 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_limitle
 The Node suite checks top-half positions beyond 16, chronology and deduplication, wrong regulation, candidate identity, distinct tracks, requested budgets, missed/tampered inputs, atomic append, interruption and terminal evidence, and explicit decision provenance. The archive suite tests file hashes, provenance, Las Vegas exclusion despite misleading labels, and non-replacement. For a native smoke, generate local fixtures with `node research/md/persistent-evolution/smoke-fixture.mjs data/md/synthetic-seeds.json /path/to/new-fixture-dir`. Import the resulting snapshot and advance `config.json`, `directed-commander.json`, and `directed-alternative.json` through one training step, freezing, review and an idempotent fourth invocation. Expected field splits are 4/2/2 and the placement-21 control is omitted. The supplied synthetic usage input cannot generate evidence for a competitive promotion.
 
 Current limitations are observed intake access, serial offline execution, a simple single-slot mutation proposal, a single pinned heuristic, and independent observed evaluation and external diagnostics pending. Legacy workflows continue on their existing data and schedules.
+
+### Resumable collection on a network with authorized public access
+
+Run `python3 research/md/persistent-evolution/collect_limitless.py NEW_DIRECTORY --as-of YYYY-MM-DD`
+from this repository on a machine authorized to reach `play.limitlesstcg.com`. Repeat with the same
+directory and date to resume. The collector stores original public listings, rule details and standings,
+a URL/timestamp/SHA-256 receipt per downloaded resource, and a normalized snapshot. It stops on HTTP
+or transport errors, including denial. It follows no redirects and requires no credentials. A crash
+between writing a resource and sealing its receipt leaves an unsealed cache that requires operator
+review and a clean collection directory. Do not synthesize a lost receipt.
+
+Transfer the unchanged directory through an authorized channel. Verify the source receipts and rebuild
+the normalized snapshot with the archive converter before running the pinned importer. Generic platform
+“Custom format” labels do not block positively verified standard M-D rules. Explicit custom restrictions
+or an incompatible format do. The normalized evidence records completion markers, missing top-half
+places and incomplete sheets, and the importer still verifies final status, legality and spread provenance.

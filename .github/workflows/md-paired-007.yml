@@ -1,0 +1,43 @@
+name: M-D assignment 007 paired diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      paired_seeds:
+        description: Seeds per opponent and side, synthetic diagnostic only
+        type: choice
+        required: true
+        options: ['1', '2', '4', '8']
+        default: '1'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Score frozen comparisons
+        env:
+          POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+          LAB_NO_FASTPATH: '1'
+          PAIRED_SEEDS: ${{ inputs.paired_seeds }}
+        run: |
+          mkdir -p reports/paired-007
+          cp research/md/paired-007/study.ts champions-lab/scripts/paired-007.ts
+          cd champions-lab
+          node scripts/paired-007.ts ../research/md/paired-007 ../reports/paired-007/results.json "$PAIRED_SEEDS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-paired-007
+          path: |
+            reports/paired-007/
+            reports/md/
+          if-no-files-found: warn
