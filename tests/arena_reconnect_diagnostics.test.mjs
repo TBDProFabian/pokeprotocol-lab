@@ -12,7 +12,7 @@ const token='pka_do-not-record';
 const packed='do-not-record-packed-team';
 const challenge='|challstr|0|do-not-record-challenge';
 const auth='|updateuser|'+identity+'|1';
-const pause='|popup|Your owner has paused this bot';
+const pause="|popup|This bot's owner paused it: the arena starts nothing new for it until they resume it from their account. It plays what it is playing, and the rest of any best-of set it is in.";
 
 function fixture(options={}){
  let time=0,next=0;
@@ -156,4 +156,20 @@ test('diagnostic-only operation emits fixed categories and never uploads on exac
  assert.equal(result.reason,'diagnostic-exact-pause');
  assert.deepEqual(result.popupShapes.map(x=>x.category),['pause-like-variant','exact-pause']);
  assert(!JSON.stringify(result).includes('PRIVATE_DATA'));
+});
+
+// The old speculative wording and self-cancelsearch are not owner-pause authorization.
+test('only the documented owner notice authorizes upload',async()=>{
+ for(const notice of ['|popup|Your owner has paused this bot',
+  '|popup|The arena starts nothing new for this bot: it plays what it is playing, and the rest of any best-of set it is in. Once |updatesearch| lists no games it can go offline without losing anything. /search, or logging in again, undoes this.',
+  '|popup|This bot can play again.',pause+'\n|popup|This bot can play again.']){
+  const run=fixture();run.socket.open();
+  for(const frame of [challenge,auth,notice])run.socket.message(frame);
+  run.advance(45);assert.equal((await run.promise).teamSent,false);
+ }
+});
+test('documented resume notice revokes pause during grace',async()=>{
+ const run=fixture();run.socket.open();
+ for(const frame of [challenge,auth,pause,'|popup|This bot can play again.'])run.socket.message(frame);
+ assert.equal((await run.promise).reason,'owner-pause-lost');
 });

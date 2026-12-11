@@ -1,5 +1,5 @@
 // Owner-paused preflight only. Diagnostics deliberately exclude frames and identities.
-import {ownerPause} from './owner-state.mjs';
+import {ownerPause,OWNER_PAUSE_NOTICE} from './owner-state.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -12,8 +12,8 @@ export function popupDiagnostic(lines, scoped) {
  const popups=lines.filter(line=>line.startsWith('|popup|')).map(line=>line.slice(7));
  if(!popups.length)return null;
  const classes=new Set(popups.map(body=>{
-  if(body==='Your owner has paused this bot')return 'exact-pause';
-  if(/\b(?:unpaused|resumed|not paused)\b/i.test(body))return 'resume-like';
+  if('|popup|'+body===OWNER_PAUSE_NOTICE)return 'exact-pause';
+  if(body==='This bot can play again.'||/\b(?:unpaused|resumed|not paused)\b/i.test(body))return 'resume-like';
   if(/\bpaus(?:e|ed|ing)\b/i.test(body))return 'pause-like-variant';
   return 'other';
  }));

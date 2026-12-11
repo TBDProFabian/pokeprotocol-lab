@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {TrialGuard} from './arena_supervised_trial.ts';
 
-const paused='|popup|Your owner has paused this bot';
+const paused="|popup|This bot's owner paused it: the arena starts nothing new for it until they resume it from their account. It plays what it is playing, and the rest of any best-of set it is in.";
 const unpaused='|popup|Your owner has unpaused this bot';
 const room='>battle-gen9championsvgc2026regmdots-1';
 const other='>battle-gen9championsvgc2026regmdots-2';
