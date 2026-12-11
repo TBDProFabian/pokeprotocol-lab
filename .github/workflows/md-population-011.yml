@@ -1,0 +1,146 @@
+name: M-D full population 011
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/md-population-011.yml'
+      - 'research/md/population-011/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          print("matrix=" + json.dumps([{"start": i, "count": min(1024, 23005-i)} for i in range(4494,23005,1024)]))
+          PY
+  shard:
+    needs: schedule
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        pair: ${{ fromJSON(needs.schedule.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-observed-009
+          run-id: 48813183186
+          github-token: ${{ github.token }}
+          path: predecessor
+      - uses: ./.github/actions/md-offline
+      - name: Execute one disjoint shard
+        env:
+          ROUND_ONLY: '1'
+          PAIR_START: ${{ matrix.pair.start }}
+          PAIR_COUNT: ${{ matrix.pair.count }}
+        run: |
+          field=$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)
+          printf "%s  %s\n" eb55c36638896e781283f024146abdb8e90f39aee80712e25f98803551512fc9 "$field" | sha256sum -c -
+          bash research/md/population-010/run.sh "$(dirname "$field")/campaigns" "$field" reports/population-011
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md011-shard-${{ matrix.pair.start }}
+          path: reports/population-011/round/
+          if-no-files-found: error
+  aggregate:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-observed-009
+          run-id: 48813183186
+          github-token: ${{ github.token }}
+          path: predecessor
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-population-010-shard
+          run-id: 48817352774
+          github-token: ${{ github.token }}
+          path: previous-hosted
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: md011-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Verify full matrix and publish rankings
+        run: |
+          tar -xzf audit/010/round-robin-shards.tar.gz -C shards
+          tar -xzf audit/011/early-shards.tar.gz -C shards
+          previous=$(find previous-hosted -type f -name '*-1284-321.json')
+          test -f "$previous"
+          cp --no-clobber "$previous" shards/
+          field=$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)
+          mkdir matrix-results
+          node research/md/population-010/aggregate.mjs "$field" matrix-results/ratings.json shards/*.json
+          jq -e '.games == 46010 and .pairings == .target and ([.ratings[].opponents] | min) == 214' matrix-results/ratings.json
+          node research/md/population-011/stability.mjs "$field" matrix-results/stability.json shards/*.json
+          jq '{games,pairings,leader:.ratings[0],wallSeconds:([.footprints[].wallMs]|add/1000)}' matrix-results/ratings.json | tee -a "$GITHUB_STEP_SUMMARY"
+          jq '{spearman,top10Overlap}' matrix-results/stability.json | tee -a "$GITHUB_STEP_SUMMARY"
+          printf '::notice title=Rank stability::%s\n' "$(jq -c '{spearman,top10Overlap}' matrix-results/stability.json)"
+          printf '::notice title=Population verification::%s\n' "$(jq -c '{games,pairings,leader:.ratings[0],wallSeconds:([.footprints[].wallMs]|add/1000)}' matrix-results/ratings.json)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md011-complete-ratings
+          path: matrix-results/
+          if-no-files-found: error
+  full-rating-panel:
+    needs: aggregate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: md011-complete-ratings
+          path: matrix-results
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-observed-009
+          run-id: 48813183186
+          github-token: ${{ github.token }}
+          path: predecessor
+      - uses: ./.github/actions/md-offline
+      - name: Test complete-rating panels on both Kaede tracks
+        run: |
+          field=$(realpath "$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)")
+          mkdir parents
+          tar -xzf audit/010/frozen-checkpoints.tar.gz -C parents
+          cp research/md/population-011/continue.ts champions-lab/scripts/continue-011.ts
+          cp research/md/persistent-evolution/core.mjs champions-lab/scripts/
+          (cd champions-lab && node scripts/continue-011.ts .. ../parents "$field" ../matrix-results/ratings.json ../rated-panels)
+          for track in discovery-competitive discovery-exploration; do
+            python3 research/md/population-011/advance.py "rated-panels/$track" --budget 240 --max-steps 1
+            checkpoint=$(jq -r .directory "rated-panels/$track-status.json")
+            printf '::notice title=%s rated panel::%s\n' "$track" "$(jq -c '{games:(.payload.selection.rows|length),population:[.payload.population[].id]}' "$checkpoint/journal/step-000000.json")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md011-rated-kaede
+          path: rated-panels/
+          if-no-files-found: error
