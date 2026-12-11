@@ -1,0 +1,212 @@
+{
+  "engine": "6090547f666b5d593459940984513a5da1edb75e986811d5824fbaec9da70051",
+  "profiles": {
+    "directed-commander": {
+      "context": {
+        "slot": 2,
+        "gain": 2
+      },
+      "rejected": {},
+      "panelGames": 16,
+      "totals": {
+        "baseline": 9,
+        "haze-taunt": 8,
+        "armor-tail-support": 9,
+        "context-bundle": 8
+      },
+      "pruned": {
+        "haze-taunt": 8,
+        "context-bundle": 8
+      },
+      "winner": "baseline",
+      "checkpoint": "22d2a3db6af067e7ac48cdb690bc28d55021684a1ec54fc8ac01420171d92438",
+      "finished": true,
+      "journalSequence": 7,
+      "opponentCount": 8,
+      "leadPatterns": {
+        "baseline": {
+          "2,4": 7,
+          "0,1": 8,
+          "2,5": 1
+        },
+        "haze-taunt": {
+          "2,4": 7,
+          "0,1": 8,
+          "2,5": 1
+        },
+        "armor-tail-support": {
+          "2,4": 7,
+          "0,1": 8,
+          "2,5": 1
+        },
+        "context-bundle": {
+          "0,1": 14,
+          "2,5": 1,
+          "4,5": 1
+        }
+      },
+      "hazeMatchups": {
+        "baseline": {
+          "games": 4,
+          "points": 1
+        },
+        "haze-taunt": {
+          "games": 4,
+          "points": 0
+        },
+        "armor-tail-support": {
+          "games": 4,
+          "points": 1
+        },
+        "context-bundle": {
+          "games": 4,
+          "points": 0
+        }
+      }
+    },
+    "discovery-competitive": {
+      "context": {
+        "slot": 3,
+        "gain": 1
+      },
+      "rejected": {},
+      "panelGames": 16,
+      "totals": {
+        "baseline": 10,
+        "primarina-open-item": 10,
+        "heatran-speed-power": 9,
+        "context-bundle": 11
+      },
+      "pruned": {
+        "heatran-speed-power": 8
+      },
+      "winner": "context-bundle",
+      "checkpoint": "003fd3893dc2c5575b04a685bfd5b4fcf3ff89ab3ee8786f149471d6496bbfeb",
+      "finished": true,
+      "journalSequence": 7,
+      "opponentCount": 8,
+      "leadPatterns": {
+        "baseline": {
+          "1,3": 14,
+          "1,2": 2
+        },
+        "primarina-open-item": {
+          "1,3": 14,
+          "1,2": 2
+        },
+        "heatran-speed-power": {
+          "1,3": 14,
+          "1,2": 2
+        },
+        "context-bundle": {
+          "1,2": 5,
+          "1,3": 10,
+          "0,3": 1
+        }
+      },
+      "hazeMatchups": {
+        "baseline": {
+          "games": 4,
+          "points": 2
+        },
+        "primarina-open-item": {
+          "games": 4,
+          "points": 2
+        },
+        "heatran-speed-power": {
+          "games": 4,
+          "points": 3
+        },
+        "context-bundle": {
+          "games": 4,
+          "points": 1
+        }
+      }
+    },
+    "discovery-exploration": {
+      "context": {
+        "slot": 0,
+        "gain": 1
+      },
+      "rejected": {},
+      "panelGames": 16,
+      "totals": {
+        "baseline": 8,
+        "sun-coverage": 9,
+        "scarf-speed": 9,
+        "coverage-and-speed": 7,
+        "context-bundle": 13
+      },
+      "pruned": {
+        "coverage-and-speed": 8
+      },
+      "winner": "context-bundle",
+      "checkpoint": "013d36d9c5198080072d49c27914b72dea7e128861bd34c325ccd79160bb4587",
+      "finished": true,
+      "journalSequence": 7,
+      "opponentCount": 8,
+      "leadPatterns": {
+        "baseline": {
+          "2,5": 8,
+          "0,2": 2,
+          "3,5": 2,
+          "0,5": 3,
+          "1,5": 1
+        },
+        "sun-coverage": {
+          "3,5": 3,
+          "2,5": 8,
+          "2,3": 1,
+          "0,5": 3,
+          "1,5": 1
+        },
+        "scarf-speed": {
+          "3,5": 3,
+          "2,5": 8,
+          "0,2": 2,
+          "0,5": 3
+        },
+        "coverage-and-speed": {
+          "3,5": 3,
+          "2,5": 8,
+          "2,3": 1,
+          "0,5": 3,
+          "1,5": 1
+        },
+        "context-bundle": {
+          "0,5": 8,
+          "2,5": 6,
+          "0,2": 2
+        }
+      },
+      "hazeMatchups": {
+        "baseline": {
+          "games": 4,
+          "points": 1
+        },
+        "sun-coverage": {
+          "games": 4,
+          "points": 2
+        },
+        "scarf-speed": {
+          "games": 4,
+          "points": 1
+        },
+        "coverage-and-speed": {
+          "games": 4,
+          "points": 0
+        },
+        "context-bundle": {
+          "games": 4,
+          "points": 3
+        }
+      }
+    }
+  },
+  "wallMs": 282.677371,
+  "nativeResults": 208,
+  "localPilotGames": 160,
+  "localExpansionGames": 64,
+  "firstCompleteWallMs": 38202.793184,
+  "additionalGamesOnResume": 0
+}

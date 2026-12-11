@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -41,6 +43,12 @@ jobs:
       - run: node --test tests/*.test.mjs research/efficiency/worker_pool.test.ts
       - uses: ./.github/actions/md-offline
       - run: bash scripts/check_md_operations.sh
+      - name: Bounded intelligence screen on the certified engine
+        run: |
+          changes=$(git diff --name-only HEAD^1 HEAD)
+          if [[ "$changes" == *research/md/intelligence-012/* ]]; then
+            bash research/md/intelligence-012/run.sh reports/intelligence-012
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,4 +57,5 @@ jobs:
             reports/md/
             reports/arena/
             reports/operational/
+            reports/intelligence-012/
           if-no-files-found: warn
