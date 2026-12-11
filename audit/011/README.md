@@ -19,3 +19,15 @@ All 160 matches used the same two seeds per observed opponent and both player si
 | Regidrago + Corviknight + U-turn | 18/32 | 1/8 | 10/24 | 14/24 | 30/32 |
 
 The native level-50 isolated Heat Wave case dealt 186–218 into 205-HP Corviknight before Occa. Heatran's Speed was 129 and Corviknight's was 87; nominal Tailwind raises Corviknight to 174. Earth Power landed for zero into Corviknight. Rillaboom's Wood Hammer dealt 93–111 into 277-HP Regidrago. Regidrago was Speed 145 against that Rillaboom's 137. These cases omit field context and do not certify damage in every doubles state.
+
+## Sustained results
+
+All three lineages completed ten generations and froze one challenger apiece. Generation journals contain exact parents, mutations, rank/score and retained species diversity. The report also records elapsed time at each checkpoint. Local runs used provisional population ranks because the completed matrix was still in progress. The experimental incumbents stayed fixed as controls while the evolving population was reranked every generation.
+
+| Track | Training and development games | Wall seconds | Frozen candidate vs incumbent, paired development |
+| --- | ---: | ---: | ---: |
+| Reina Commander | 1,664 | 227.673 | 17/32 vs 16/32 |
+| Kaede competitive | 672 | 83.185 | 28/32 vs 27/32 |
+| Kaede unrestricted exploration | 1,008 | 147.320 | 18/32 vs 12/32 |
+
+The separate 192-game finalist comparison reused development opponents and is a tuning diagnostic. The Reina finalist kept Dondozo/Tatsugiri and used Farigiraf, Corviknight, Rillaboom and Regidrago. Competitive and exploratory discoveries retained distinct usages and experimental statuses. See [generation records](generations.json), [sealed final checkpoints](sustained-checkpoints.tar.gz), and the exact candidate imports in this directory.

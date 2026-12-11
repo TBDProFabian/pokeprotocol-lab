@@ -1,9 +1,6 @@
 name: M-D full population 011
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/md-population-011.yml'
-      - 'research/md/population-011/**'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
