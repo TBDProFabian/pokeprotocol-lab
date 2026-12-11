@@ -53,6 +53,35 @@ def receipts_for(root):
     return receipts
 
 
+def read_listing(read, as_of, max_pages=40):
+    events = []
+    prior_day = "9999-12-31"
+    listing_ids = set()
+    for page in range(1, max_pages + 1):
+        params = urlencode({"game": "VGC", "limit": 100, "page": page})
+        rows = json.loads(read(f"pages/{page}.json", "/api/tournaments?" + params))
+        if not isinstance(rows, list):
+            raise ValueError("listing did not return rows")
+        if len(rows) > 100:
+            raise ValueError("listing exceeded requested page size")
+        for row in rows:
+            ident = row["id"]
+            if not isinstance(ident, str) or not EVENT_ID.fullmatch(ident) or ident in listing_ids:
+                raise ValueError("invalid or duplicated listing ID")
+            listing_ids.add(ident)
+            day = row["date"][:10]
+            if date.fromisoformat(day).isoformat() != day or day > prior_day:
+                raise ValueError("unordered or malformed event listing")
+            prior_day = day
+            if "2026-12-02" <= day < as_of:
+                events.append(row)
+        if len(rows) < 100 or prior_day < "2026-12-02":
+            break
+    else:
+        raise ValueError("listing limit reached before regulation boundary")
+    return events
+
+
 def verify_partial(root):
     root = root.resolve()
     receipts = receipts_for(root)
@@ -70,23 +99,33 @@ def verify_partial(root):
             raise ValueError(f"Modified or unattributed cache: {relative}")
     if not index.exists():
         raise ValueError("Listing incomplete: an event index has not yet been frozen")
-    from_listing = []
-    for relative in sorted((key for key in receipts if key.startswith("pages/")),
-                           key=lambda key: int(Path(key).stem)):
-        if relative in pending:
-            raise ValueError("Listing receipt without raw listing page")
-        from_listing.extend(row for row in json.loads((root / relative).read_bytes())
-                            if "2026-12-02" <= row["date"][:10] < as_of)
+    def verified_page(relative, route):
+        prior = receipts.get(relative)
+        if not prior or relative in pending or prior["url"] != HOST + route:
+            raise ValueError(f"Missing or unattributed listing page: {relative}")
+        return (root / relative).read_bytes()
+
+    from_listing = read_listing(verified_page, as_of)
     if from_listing != json.loads(index.read_bytes()):
         raise ValueError("Event index differs from verified pages")
+    missing = []
     for event in from_listing:
-        for filename in ("details.html", "standings.json"):
-            relative = event["id"] + "/" + filename
-            if (root / relative).exists() and relative not in receipts:
-                raise ValueError(f"Unsealed source file: {relative}")
+        ident = event["id"]
+        for filename, route in (("details.html", f"/tournament/{ident}/details"),
+                                ("standings.json", f"/api/tournaments/{ident}/standings")):
+            relative = f"{ident}/{filename}"
+            if (root / relative).exists():
+                if relative not in receipts or receipts[relative]["url"] != HOST + route:
+                    raise ValueError(f"Unsealed source file: {relative}")
+            elif event.get("finished") is not False:
+                missing.append(relative)
     payload = archive_to_snapshot(root, HOST + "/api", as_of)
+    published = root / "normalized.json"
+    complete = not missing and not pending and published.exists()
+    if complete and json.loads(published.read_bytes()) != payload:
+        raise ValueError("Published snapshot differs from reconstructed sources")
     payload["archiveEvidence"].update({"collectorReceipts": receipts, "unpublishedReceipts": pending,
-                                      "collectionComplete": (root / "normalized.json").exists() and not pending})
+                                      "missingSourceFiles": missing, "collectionComplete": complete})
     return payload
 
 
@@ -131,34 +170,7 @@ def collect(root, as_of, download=fetch, max_pages=40):
         install(path, data)
         return data
 
-    events = []
-    prior_day = "9999-12-31"
-    listing_ids = set()
-    for page in range(1, max_pages + 1):
-        params = urlencode({"game": "VGC", "limit": 100, "page": page})
-        rows = json.loads(read(f"pages/{page}.json", "/api/tournaments?" + params))
-        if not isinstance(rows, list):
-            raise ValueError("listing did not return rows")
-        if len(rows) > 100:
-            raise ValueError("listing exceeded requested page size")
-        for row in rows:
-            ident = row["id"]
-            if not isinstance(ident, str) or not EVENT_ID.fullmatch(ident) or ident in listing_ids:
-                raise ValueError("invalid or duplicated listing ID")
-            listing_ids.add(ident)
-            day = row["date"][:10]
-            if date.fromisoformat(day).isoformat() != day or day > prior_day:
-                raise ValueError("unordered or malformed event listing")
-            prior_day = day
-            if "2026-12-02" <= day < as_of:
-                events.append(row)
-        if len(rows) < 100 or prior_day < "2026-12-02":
-            break
-    else:
-        raise ValueError("listing limit reached before regulation boundary")
-    ids = [event["id"] for event in events]
-    if len(set(ids)) != len(ids) or any(not isinstance(i, str) or not EVENT_ID.fullmatch(i) for i in ids):
-        raise ValueError("invalid or duplicated event ID")
+    events = read_listing(read, as_of, max_pages)
     raw_events = json.dumps(events, sort_keys=True).encode()
     index = root / "events.json"
     if index.exists():

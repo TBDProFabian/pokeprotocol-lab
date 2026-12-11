@@ -50,6 +50,7 @@ class CollectionTests(unittest.TestCase):
                 collect(root, "2026-12-08", fetch)
             verified = verify_partial(root)
             self.assertFalse(verified["archiveEvidence"]["collectionComplete"])
+            self.assertEqual(verified["archiveEvidence"]["missingSourceFiles"], ["event/standings.json"])
             self.assertEqual(verified["archiveEvidence"]["excludedEvents"][0]["id"], "event")
             (root / "event/standings.json").write_text("[]")
             with self.assertRaisesRegex(ValueError, "Unsealed"):
