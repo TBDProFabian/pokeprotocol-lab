@@ -2,6 +2,11 @@ name: M-D assignment 007 paired diagnostics
 on:
   workflow_dispatch:
     inputs:
+      panel:
+        description: Historical 007 or separate 008 synthetic panel
+        type: choice
+        options: ['007', '008']
+        default: '007'
       paired_seeds:
         description: Seeds per opponent and side, synthetic diagnostic only
         type: choice
@@ -27,12 +32,13 @@ jobs:
         env:
           POKEPROTOCOL_BATTLE_EVIDENCE: '1'
           LAB_NO_FASTPATH: '1'
+          PANEL: ${{ inputs.panel }}
           PAIRED_SEEDS: ${{ inputs.paired_seeds }}
         run: |
           mkdir -p reports/paired-007
           cp research/md/paired-007/study.ts champions-lab/scripts/paired-007.ts
           cd champions-lab
-          node scripts/paired-007.ts ../research/md/paired-007 ../reports/paired-007/results.json "$PAIRED_SEEDS"
+          node scripts/paired-007.ts ../research/md/paired-007 ../reports/paired-007/results.json "$PAIRED_SEEDS" "$PANEL"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

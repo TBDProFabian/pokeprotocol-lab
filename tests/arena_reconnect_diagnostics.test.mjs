@@ -126,3 +126,13 @@ test('CRLF framing is accepted only for the exact authenticated pause phrase',as
  ambiguous.advance(45);
  assert.equal((await ambiguous.promise).teamSent,false);
 });
+
+test('room-scoped pause cannot authorize a paused reconnect upload',async()=>{
+ const run=fixture();
+ run.socket.open();
+ for(const frame of [challenge,auth,'>other-room\r\n'+pause])run.socket.message(frame);
+ run.advance(45);
+ const result=await run.promise;
+ assert.equal(result.teamSent,false);
+ assert(result.stages.some(stage=>stage.classification==='room-scoped'));
+});

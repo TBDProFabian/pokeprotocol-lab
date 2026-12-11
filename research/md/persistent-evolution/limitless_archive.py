@@ -45,7 +45,7 @@ class VisibleText(HTMLParser):
 def content(path, hashes, root):
     path.resolve().relative_to(root)
     raw = path.read_bytes()
-    hashes[str(path.relative_to(root))] = hashlib.sha256(raw).hexdigest()
+    hashes[path.relative_to(root).as_posix()] = hashlib.sha256(raw).hexdigest()
     return raw.decode("utf-8")
 
 

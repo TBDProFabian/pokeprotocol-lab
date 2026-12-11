@@ -1,0 +1,38 @@
+{
+  "directed-alternative": {
+    "id": "205f0601d3c645ccb19bae93432483847b5c2d309243085d42eb5d75a563583a",
+    "sequence": 2,
+    "phase": "review",
+    "generation": 1,
+    "manifest_sha256": "4c7cb8052c17eb3432ecf5d3e3eab2cf85cb6345ded72081a98bc92941a741ce",
+    "battles": {
+      "selection": 32,
+      "development": 8,
+      "comparison": 4
+    }
+  },
+  "discovery-exploration": {
+    "id": "0f4f277920b471f65438dbb6d191f84bfad5ee7f102923aeb1303d2b6675ffd1",
+    "sequence": 2,
+    "phase": "review",
+    "generation": 1,
+    "manifest_sha256": "b2445b5591673c5ad6bdd1e191725c71e3e6b69acc5a98fa2c6f07b06c3407a8",
+    "battles": {
+      "selection": 32,
+      "development": 8,
+      "comparison": 4
+    }
+  },
+  "directed-commander": {
+    "id": "7ac1f2244e20be8b9e80e999c21d2e86813ac321a9859e363ea295db904a039c",
+    "sequence": 2,
+    "phase": "review",
+    "generation": 1,
+    "manifest_sha256": "a6260fc115a76c39dd9b44cdb336ea816e9bdf9c05f42fcfff135d47dc0760b6",
+    "battles": {
+      "selection": 32,
+      "development": 8,
+      "comparison": 8
+    }
+  }
+}

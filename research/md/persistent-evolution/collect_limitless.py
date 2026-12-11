@@ -29,11 +29,65 @@ def fetch(url):
 
 def install(path, body):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent) as temp:
-        temp.write(body)
-        temp.flush()
-        # Exclusive publication of complete content; failed fetches leave no cache.
-        os.link(temp.name, path)
+    # Close the handle before publication so Windows does not deny sharing.
+    with tempfile.TemporaryDirectory(dir=path.parent) as scratch:
+        temporary = Path(scratch) / "content"
+        with temporary.open("xb") as out:
+            out.write(body)
+            out.flush()
+            os.fsync(out.fileno())
+        os.link(temporary, path)
+
+
+def receipts_for(root):
+    receipts = {}
+    ledger = root / "requests.jsonl"
+    if ledger.exists():
+        for line in ledger.read_text(encoding="utf-8").splitlines():
+            record = json.loads(line)
+            if record["status"] == "downloaded":
+                previous = receipts.get(record["path"])
+                if previous and any(previous[key] != record[key] for key in ("url", "sha256")):
+                    raise ValueError("Conflicting collection receipts")
+                receipts[record["path"]] = record
+    return receipts
+
+
+def verify_partial(root):
+    root = root.resolve()
+    receipts = receipts_for(root)
+    index = root / "events.json"
+    settings = json.loads((root / "collection.json").read_bytes())
+    as_of = settings["asOf"]
+    pending = []
+    for relative, receipt in receipts.items():
+        path = root / relative
+        path.resolve().relative_to(root)
+        if not path.exists():
+            pending.append(relative)
+        elif (not receipt["url"].startswith(HOST + "/") or
+              hashlib.sha256(path.read_bytes()).hexdigest() != receipt["sha256"]):
+            raise ValueError(f"Modified or unattributed cache: {relative}")
+    if not index.exists():
+        raise ValueError("Listing incomplete: an event index has not yet been frozen")
+    from_listing = []
+    for relative in sorted((key for key in receipts if key.startswith("pages/")),
+                           key=lambda key: int(Path(key).stem)):
+        if relative in pending:
+            raise ValueError("Listing receipt without raw listing page")
+        from_listing.extend(row for row in json.loads((root / relative).read_bytes())
+                            if "2026-12-02" <= row["date"][:10] < as_of)
+    if from_listing != json.loads(index.read_bytes()):
+        raise ValueError("Event index differs from verified pages")
+    for event in from_listing:
+        for filename in ("details.html", "standings.json"):
+            relative = event["id"] + "/" + filename
+            if (root / relative).exists() and relative not in receipts:
+                raise ValueError(f"Unsealed source file: {relative}")
+    payload = archive_to_snapshot(root, HOST + "/api", as_of)
+    payload["archiveEvidence"].update({"collectorReceipts": receipts, "unpublishedReceipts": pending,
+                                      "collectionComplete": (root / "normalized.json").exists() and not pending})
+    return payload
 
 
 def collect(root, as_of, download=fetch, max_pages=40):
@@ -45,18 +99,13 @@ def collect(root, as_of, download=fetch, max_pages=40):
     if json.loads(state.read_bytes()) != params:
         raise ValueError("Resume requires the same source and exclusive date")
     ledger = root / "requests.jsonl"
-    # Read all recorded hashes so neither changed data nor an unsealed partial
-    # response can be treated as an authorized snapshot on resume.
-    receipts = {}
-    if ledger.exists():
-        for line in ledger.read_text().splitlines():
-            record = json.loads(line)
-            if record["status"] == "downloaded":
-                receipts[record["path"]] = record
+    receipts = receipts_for(root)
 
     def record(row):
-        with ledger.open("a") as out:
+        with ledger.open("a", encoding="utf-8") as out:
             out.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), **row}) + "\n")
+            out.flush()
+            os.fsync(out.fileno())
 
     def read(relative, route):
         path = root / relative
@@ -74,19 +123,29 @@ def collect(root, as_of, download=fetch, max_pages=40):
             raise
         if not data or len(data) > 10_000_000:
             raise ValueError(f"Invalid source response size: {relative}")
-        install(path, data)
+        prior = receipts.get(relative)
+        if prior and (prior["url"] != url or prior["sha256"] != hashlib.sha256(data).hexdigest()):
+            raise ValueError(f"Source changed since pending receipt: {relative}")
         record({"path": relative, "url": url, "status": "downloaded",
                 "sha256": hashlib.sha256(data).hexdigest()})
+        install(path, data)
         return data
 
     events = []
     prior_day = "9999-12-31"
+    listing_ids = set()
     for page in range(1, max_pages + 1):
         params = urlencode({"game": "VGC", "limit": 100, "page": page})
         rows = json.loads(read(f"pages/{page}.json", "/api/tournaments?" + params))
         if not isinstance(rows, list):
             raise ValueError("listing did not return rows")
+        if len(rows) > 100:
+            raise ValueError("listing exceeded requested page size")
         for row in rows:
+            ident = row["id"]
+            if not isinstance(ident, str) or not EVENT_ID.fullmatch(ident) or ident in listing_ids:
+                raise ValueError("invalid or duplicated listing ID")
+            listing_ids.add(ident)
             day = row["date"][:10]
             if date.fromisoformat(day).isoformat() != day or day > prior_day:
                 raise ValueError("unordered or malformed event listing")
@@ -119,9 +178,14 @@ def collect(root, as_of, download=fetch, max_pages=40):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--as-of", required=True, help="exclusive ISO date")
+    parser.add_argument("--as-of", help="exclusive ISO date")
+    parser.add_argument("--verify-partial", type=Path, metavar="OUTPUT")
     args = parser.parse_args()
-    if date.fromisoformat(args.as_of).isoformat() != args.as_of or args.as_of <= "2026-12-02":
+    if args.verify_partial:
+        payload = verify_partial(args.directory)
+        install(args.verify_partial, (json.dumps(payload, indent=2) + "\n").encode())
+        return
+    if not args.as_of or date.fromisoformat(args.as_of).isoformat() != args.as_of or args.as_of <= "2026-12-02":
         parser.error("choose an exclusive ISO date after M-D launch")
     try:
         payload = collect(args.directory, args.as_of)

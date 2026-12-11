@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {PS} from '../src/engine/vendor.ts';
 import {FORMAT_ID} from '../src/engine/pins.ts';
-import {importTeam,normalizeSet,validateTeam,statPointProblems} from '../src/engine/sets.ts';
+import {importTeam,exportTeam,normalizeSet,validateTeam,statPointProblems} from '../src/engine/sets.ts';
 import {runBattles} from '../src/engine/runner.ts';
 
-const [root, report, count='1']=process.argv.slice(2);
-assert(root&&report&&['1','2','4','8'].includes(count));
+const [root, report, count='1', panel='007']=process.argv.slice(2);
+assert(root&&report&&['1','2','4','8'].includes(count)&&['007','008'].includes(panel));
 assert(process.env.POKEPROTOCOL_BATTLE_EVIDENCE==='1');
 const cert=JSON.parse(fs.readFileSync('../reports/md/migration-certification.json','utf8'));
 assert(cert.passed&&cert.format===FORMAT_ID&&cert.battleManifestSha256);
@@ -43,7 +43,7 @@ const replica=[
  build('Glimmora','Assault Vest','Toxic Debris','Timid',spread(31,0,1,1,1,32),['Power Gem','Mortal Spin','Earth Power','Sludge Bomb']),
  build('Heatran','Life Orb','Flash Fire','Modest',spread(3,0,0,31,0,32),['Protect','Flash Cannon','Earth Power','Heat Wave']),
 ];
-const variants={
+let variants={
  discovery, 'discovery-regidrago':regi(discovery), 'discovery-archaludon':arch(discovery),
  'discovery-storm-drain':storm(discovery), 'discovery-combined':storm(arch(regi(discovery))),
  curly, bulky, intermediate, 'bulky-pulse':move(bulky,'Tatsugiri','Draco Meteor','Dragon Pulse'),
@@ -59,14 +59,33 @@ const variants={
  'replica-glimmora-herb':change(replica,'Glimmora',{item:'White Herb'}),
  'hybrid-speed-sub-latias':replace(speed(substitute(sash(curly))),'Heatran',latias),
 };
+if(panel==='008'){
+ const keep=['discovery','discovery-regidrago','discovery-archaludon','discovery-storm-drain','discovery-combined',
+  'curly','bulky','sash-only','sash-staraptor','sash-raichu-y','sash-latias','sash-gyarados',
+  'dozo-speed','dozo-substitute'];
+ variants={...Object.fromEntries(keep.map(k=>[k,variants[k]])),
+  'dozo-water-veil':change(curly,'Dondozo',{ability:'Water Veil'}),
+  'incineroar-lariat':move(curly,'Incineroar','Taunt','Darkest Lariat'),
+  'sneasler-rock-tomb':move(curly,'Sneasler','Acrobatics','Rock Tomb'),
+ };
+}
 const comparator=key=>key.startsWith('discovery')?'discovery':
  key.startsWith('replica-glimmora')?'replica':key.startsWith('bulky-')?'bulky':
  key==='sash-latias-recover'?'sash-latias':key.startsWith('sash-')&&key!=='sash-only'?'sash-only':'curly';
 const trap=build('Gengar','Gengarite','Cursed Body','Timid',spread(32,0,0,2,0,32),['Shadow Ball','Perish Song','Protect','Disable']);
 const ground=seedField.teams.find(t=>t.id==='commander');
 const room=seedField.teams.find(t=>t.id==='room');
-const opponents=[...seedField.teams.filter(t=>['rain','room','vest','fairy','dragon-artillery','commander','toxic'].includes(t.id)),
+let opponents=[...seedField.teams.filter(t=>['rain','room','vest','fairy','dragon-artillery','commander','toxic'].includes(t.id)),
  {id:'perish-trap',sets:replace(room.sets,'Camerupt',trap)}];
+if(panel==='008') {
+ const make=(id,base,sets)=>({id,sets:sets??seedField.teams.find(t=>t.id===base).sets});
+ opponents=[
+  ...['balance','sun','choice-holdout'].map(id=>make(id,id)),
+  ...opponents.filter(o=>['rain','room','fairy','commander','toxic','perish-trap'].includes(o.id))
+   .map(o=>({id:o.id+'-altered',sets:[...o.sets.slice(1),o.sets[0]].map((set,i)=>
+    i===0?{...set,nature:set.nature==='Hardy'?'Serious':'Hardy'}:set)})),
+ ];
+}
 function legal(name,sets){
  const verdict=validateTeam(sets);assert(verdict.ok,name+': '+verdict.problems.join('; '));
  assert(sets.every(s=>!statPointProblems(s.evs).length&&Object.values(s.evs).reduce((a,b)=>a+b,0)===66),name+' invalid spread');
@@ -82,10 +101,44 @@ statsBattle.setPlayer('p2',{name:'control',team:ground.sets});
 const replicaStats=statsBattle.p1.pokemon.map(p=>[p.maxhp,...['atk','def','spa','spd','spe'].map(k=>p.storedStats[k])]);
 assert.deepEqual(replicaStats,[[167,99,89,110,106,158],[189,141,92,63,82,167],[241,143,135,76,101,79],
  [143,63,82,172,115,147],[189,67,111,151,102,151],[169,99,126,199,126,129]]);
+const benchmarks={}, damage=[];
+if(panel==='008') {
+ for(const [key,sets] of Object.entries(variants)){
+  const battle=new PS.Battle({formatid:FORMAT_ID,seed:[1,2,3,4]});
+  battle.setPlayer('p1',{name:'candidate',team:sets});
+  battle.setPlayer('p2',{name:'opponent',team:opponents[0].sets});
+  benchmarks[key]=battle.p1.pokemon.map(p=>({species:p.species.name,hp:p.maxhp,
+   stats:p.storedStats,scarfSpeed:p.item==='choicescarf'?Math.floor(p.storedStats.spe*1.5):null}));
+
+  const targets=key.startsWith('discovery')?['Regidrago','Archaludon']:['Dondozo','Tatsugiri'];
+  for(const opponent of opponents) {
+   const duel=new PS.Battle({formatid:FORMAT_ID,seed:[1,2,3,4]});
+   duel.setPlayer('p1',{name:'candidate',team:sets});
+   duel.setPlayer('p2',{name:'opponent',team:opponent.sets});
+   for(const defender of duel.p1.pokemon.filter(p=>targets.includes(p.species.name))) {
+    for(const attacker of duel.p2.pokemon) for(const id of attacker.moves) {
+     const move=duel.dex.getActiveMove(id);
+     if(move.category==='Status'||!['Electric','Grass','Ground','Psychic','Fairy','Water'].includes(move.type)||
+       move.multihit||move.damageCallback||move.basePowerCallback||move.onBasePower||!move.basePower)continue;
+     move.willCrit=false;
+     const rolls=Array.from({length:16},(_,i)=>{
+      duel.randomizer=base=>duel.trunc(duel.trunc(base*(100-i))/100);
+      const value=duel.actions.getDamage(attacker,defender,move,true);
+      return typeof value==='number'?value:0;
+     });
+     damage.push({key,opponent:opponent.id,attacker:attacker.species.name,move:move.name,
+      defender:defender.species.name,hp:defender.maxhp,min:Math.min(...rolls),max:Math.max(...rolls),
+      koRolls:rolls.filter(value=>value>=defender.maxhp).length,
+      attackerSpeed:attacker.storedStats.spe,defenderSpeed:defender.storedStats.spe});
+    }
+   }
+  }
+ }
+}
 const jobs=[], index=[];
 for(const [name,sets] of Object.entries(variants))for(const opponent of opponents)
  for(let i=0;i<Number(count);i++)for(const side of ['p1','p2']){
-  const seed='assignment-007|'+opponent.id+'|'+i;
+  const seed='assignment-'+panel+'|'+opponent.id+'|'+i;
   index.push({name,opponent:opponent.id,seed,side});
   jobs.push({id:jobs.length,p1:side==='p1'?sets:opponent.sets,p2:side==='p2'?sets:opponent.sets,
    p1Player:{type:'heuristic'},p2Player:{type:'heuristic'},seed,keepLog:true});
@@ -115,5 +168,6 @@ const comparisons=Object.keys(variants).filter(n=>!['curly','discovery'].include
 });
 fs.writeFileSync(report,JSON.stringify({scope:'bounded synthetic diagnostics; no independent promotion evidence',certificate:cert.fingerprint,
  seedFieldSha256:createHash('sha256').update(fs.readFileSync('../data/md/synthetic-seeds.json')).digest('hex'),
- games:rows.length,valid:rows.filter(r=>r.valid).length,replicaStats,variants,comparisons,rows},null,2)+'\n',{flag:'wx'});
+ games:rows.length,valid:rows.filter(r=>r.valid).length,replicaStats,variants,comparisons,benchmarks,damage,
+ imports:panel==='008'?Object.fromEntries(Object.entries(variants).map(([k,t])=>[k,exportTeam(t)])):undefined,rows},null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({games:rows.length,valid:rows.filter(r=>r.valid).length,comparisons},null,2));

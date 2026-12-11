@@ -36,7 +36,9 @@ export function pausedAttempt({number,name,token,team,
   ws.addEventListener('message',event=>{
    if(done)return;
    const frame=String(event.data);
-   const pause=ownerPause(frame);
+   const lines=frame.split(/\r?\n/);
+   const scoped=lines.some(line=>line.startsWith('>'));
+   const pause=scoped?false:ownerPause(frame);
    try{
     for(const line of frame.split(/\r?\n/)){
      const parts=line.split('|');
@@ -54,7 +56,7 @@ export function pausedAttempt({number,name,token,team,
      if(tag==='popup'){
       if(/reject|illegal|invalid|not legal|earlier regulation/i.test(line)){finish('team-or-ladder-rejected');return;}
       paused=logged&&pause===true;
-      record('owner-pause',!logged?'before-authentication':paused?'exact':'unrecognized-or-contradictory');
+      record('owner-pause',!logged?'before-authentication':paused?'exact':scoped?'room-scoped':'unrecognized-or-contradictory');
       if(uploaded&&!paused){finish('owner-pause-lost');return;}
      }
     }

@@ -43,7 +43,7 @@ node scripts/run-campaign.ts /path/to/config.json /path/to/new-field.json /path/
 
 Pass `-` for usage on directed tracks. Each invocation advances one complete step. Mutation, seeds, executable ordering and evidence hashes are deterministic. An interrupted step adds no record. A complete step uses an atomic no-replace append. The journal copies the frozen field, usage and evaluator provenance into hashed blobs rather than depending on action artifact expiry. Independent writers cannot both commit the same step. Move/roster order is retained in executable identity, while unordered build and species composition IDs support deduplication. Training advances the population; development selects a challenger. Synthetic holdouts run only as diagnostic comparisons. Observed holdouts remain unread by this campaign evaluator once the pair is frozen for independent assessment.
 
-The manual `md-persistent-campaign.yml` uses the same offline M-D certification action as existing research workflows. It consumes a same-repository artifact with `config.json`, `field.json`, optional `usage.json`, an optional `journal/`, and a sealed SHA-256 index. Prepare or verify it with `python3 research/md/persistent-evolution/checkpoint_bundle.py seal DIRECTORY` and `verify DIRECTORY --sha256 DIGEST`. A run advances one step and publishes a sealed successor bundle. Keep each successor in durable authorized storage before Actions retention expires. The workflow accepts no promotion decision or Arena credentials. It has no push or schedule trigger. Existing workflows remain independent.
+The manual `md-persistent-campaign.yml` uses the same offline M-D certification action as existing research workflows. It consumes a same-repository artifact with `config.json`, `field.json`, optional `usage.json`, an optional `journal/`, and a sealed SHA-256 index. Prepare or verify it with `python3 research/md/persistent-evolution/checkpoint_bundle.py seal DIRECTORY` and `verify DIRECTORY --sha256 DIGEST`. A run advances up to four steps and publishes a sealed successor bundle. Keep each successor in durable authorized storage before Actions retention expires. The workflow accepts no promotion decision or Arena credentials. It has no push or schedule trigger. Existing workflows remain independent.
 
 Resume keys bind executable evidence rather than certification run IDs. Supply `gate-compile.json` beside the migration certificate. Existing journals made with the earlier evaluator identity remain readable as history; start a new journal for the updated engine evidence contract.
 
@@ -66,12 +66,56 @@ Run `python3 research/md/persistent-evolution/collect_limitless.py NEW_DIRECTORY
 from this repository on a machine authorized to reach `play.limitlesstcg.com`. Repeat with the same
 directory and date to resume. The collector stores original public listings, rule details and standings,
 a URL/timestamp/SHA-256 receipt per downloaded resource, and a normalized snapshot. It stops on HTTP
-or transport errors, including denial. It follows no redirects and requires no credentials. A crash
-between writing a resource and sealing its receipt leaves an unsealed cache that requires operator
-review and a clean collection directory. Do not synthesize a lost receipt.
+or transport errors, including denial. It follows no redirects and requires no credentials. If a crash leaves a receipt without a published resource, collection resumes only when the new download matches that receipt.
 
 Transfer the unchanged directory through an authorized channel. Verify the source receipts and rebuild
 the normalized snapshot with the archive converter before running the pinned importer. Generic platform
 “Custom format” labels do not block positively verified standard M-D rules. Explicit custom restrictions
 or an incompatible format do. The normalized evidence records completion markers, missing top-half
 places and incomplete sheets, and the importer still verifies final status, legality and spread provenance.
+
+### Operational entrypoint and recovery
+
+From the repository root, use the freshly certified engine staged by the
+`md-offline` action and a sealed, frozen bundle.
+
+```sh
+python3 research/md/persistent-evolution/operate.py /path/to/bundle --sha256 DIGEST --status
+python3 research/md/persistent-evolution/operate.py /path/to/bundle --sha256 DIGEST --steps 4 --report /path/to/status.json
+```
+
+The wrapper runs up to four complete steps with a shared time budget. It publishes
+each as a digest-named sibling and prints its head, phase, and resume digest. At
+review it emits exact packed-roundtrip-checked Showdown imports and review evidence
+beside the status file. It stops before independent decision and never writes an
+active team. Keep the bundle tree and its manifests in durable authorized storage.
+Restart from the last verified sibling and digest. If a step was interrupted before
+publication, its results are regenerated deterministically, and no prior completed
+step is counted again. This is step-level recovery. Simulations within an unfinished
+step can be recomputed. Use one writer per working directory and a local filesystem
+with no-replace hard links (NTFS on Windows).
+
+The Actions entrypoint takes the same-repository artifact run ID, artifact name,
+manifest SHA-256, and bounded step count. For another batch, use the last
+`md-campaign-checkpoint` and digest from `md-campaign-status`; archive both before
+expiration. The offline PR check exercises the same CLI and three separate synthetic
+tracks. This workflow remains manually dispatched and has no Arena credentials.
+
+### Windows snapshot transfer
+
+From PowerShell on a machine with authorized public access and Python 3.12:
+
+```powershell
+$Snapshot = Join-Path $PWD 'limitless-md'
+& .\research\md\persistent-evolution\Collect-Limitless.ps1 -Snapshot $Snapshot -AsOf '2026-12-11'
+Compress-Archive -LiteralPath $Snapshot -DestinationPath .\limitless-md.zip
+```
+
+Use the same date and directory to resume on an authorized network. Stop on
+denial. A partial transfer can be inspected with
+`collect_limitless.py DIRECTORY --verify-partial OUTSIDE_DIRECTORY/verified.json`;
+the verifier requires a frozen listing, validates recorded bytes, and identifies
+missing event files. Previously downloaded public exports with `events.json` and
+event subdirectories can use the archive adapter above. Supply original source and
+collection date and retain the originals. Import a changed intake into a new field
+and journal. Frozen competition splits are immutable.

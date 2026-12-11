@@ -2,6 +2,11 @@ name: Advance one reviewed M-D campaign step
 on:
   workflow_dispatch:
     inputs:
+      steps:
+        description: Maximum complete campaign steps before publishing the checkpoint
+        type: choice
+        options: ['1', '2', '3', '4']
+        default: '1'
       input_run:
         description: Same-repository run ID for the sealed input artifact
         required: true
@@ -43,21 +48,34 @@ jobs:
           MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
         run: python3 research/md/persistent-evolution/checkpoint_bundle.py verify campaign-input --sha256 "$MANIFEST_SHA256"
       - uses: ./.github/actions/md-offline
-      - name: Advance exactly one step and seal the next checkpoint
+      - name: Advance bounded campaign and report latest sealed checkpoint
         shell: bash
+        env:
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+          CAMPAIGN_STEPS: ${{ inputs.steps }}
         run: |
           set -euo pipefail
-          cp -a campaign-input campaign-output
-          rm campaign-output/SHA256.json
-          cp research/md/persistent-evolution/{core.mjs,campaign.mjs,run-campaign.ts} champions-lab/scripts/
-          cp research/shared/discovery_usage_gate.ts champions-lab/scripts/
-          usage=-
-          if [[ -f campaign-output/usage.json ]]; then usage=../campaign-output/usage.json; fi
-          (cd champions-lab && node scripts/run-campaign.ts ../campaign-output/config.json ../campaign-output/field.json "$usage" ../reports/md/migration-certification.json ../campaign-output/journal)
-          digest=$(python3 research/md/persistent-evolution/checkpoint_bundle.py seal campaign-output)
-          printf 'Resume manifest SHA-256: `%s`\n' "$digest" >> "$GITHUB_STEP_SUMMARY"
+          python3 research/md/persistent-evolution/operate.py campaign-input \
+            --sha256 "$MANIFEST_SHA256" --steps "$CAMPAIGN_STEPS" --report campaign-status.json
+      - name: Publish latest completed step and status
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f campaign-status.json ]]; then
+            directory=$(jq -er '.directory' campaign-status.json)
+            cp -a "$directory" campaign-output
+            digest=$(jq -er '.manifest_sha256' campaign-status.json)
+            printf 'Resume manifest SHA-256: `%s`\n' "$digest" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: md-campaign-checkpoint
           path: campaign-output/
-          if-no-files-found: error
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-campaign-status
+          path: campaign-status.*
+          if-no-files-found: ignore

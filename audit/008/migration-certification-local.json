@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "format": "gen9championsvgc2026regmd",
+  "fingerprint": "aabf52cfa74dc73aa8a36b6d08cd2f94a09b8be221bf9d17cd62edec6e327462",
+  "stages": [
+    "database",
+    "compile",
+    "regression",
+    "changes",
+    "battle"
+  ],
+  "scope": "migration certification for synthetic pilot only; not real-world win-rate certification",
+  "runId": "eaac92624bb64498b13fbc206c86f37e",
+  "dexManifestSha256": "94df27a4f00db897fe446c1b5af51feee3ebb23422cb462c55192e4935c82f6d",
+  "battleManifestSha256": "19f3a477a48fb61fa655bb8204c13c3c0a5f73940bc33d30eb78919a86ec581c",
+  "resultReceipts": {
+    "regression": "4ca7741e685d009d9cf3eb7fea15463af5e35466c4ed1909725db63de6db7555",
+    "changes": "e6405e4c9a392d787e7f5f2881a546fcd8ed2c1dcf0552d11510c4c57e1c7029",
+    "battle": "3f139f893550ce3873ab76638b9af40df1ec01cbd795647913910943bdec9096"
+  },
+  "compileReceiptSha256": "9b51b0ae7e065867805d726b1fb6c554dc16f6095dd05364fb9fba42b08b3c04"
+}
