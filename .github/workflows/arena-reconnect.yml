@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths: ['.github/workflows/arena-reconnect.yml','arena/paused-reconnect.mjs']
   workflow_dispatch:
+    inputs:
+      owner_verified_paused:
+        description: Both owner cards paused, only M-D OTS assigned, concurrency one
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -47,7 +53,7 @@ jobs:
           if-no-files-found: ignore
   preflight:
     needs: prepare
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.owner_verified_paused
     strategy:
       fail-fast: false
       max-parallel: 1

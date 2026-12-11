@@ -1,0 +1,52 @@
+name: M-D offline operational checks
+on:
+  pull_request:
+    paths:
+      - 'arena/**'
+      - 'data/md/**'
+      - 'research/md/**'
+      - 'research/efficiency/**'
+      - 'scripts/*migration*'
+      - 'tests/**'
+      - '.github/actions/md-offline/**'
+      - '.github/workflows/md-*'
+permissions:
+  contents: read
+jobs:
+  windows-intake:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -B -m unittest discover -s tests -p 'test_limitless*.py'
+      - run: node --test tests/persistent_evolution.test.mjs
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -s tests -p 'test_*.py'
+      - run: node --test tests/*.test.mjs research/efficiency/worker_pool.test.ts
+      - uses: ./.github/actions/md-offline
+      - run: bash scripts/check_md_operations.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-operational-evidence
+          path: |
+            reports/md/
+            reports/arena/
+            reports/operational/
+          if-no-files-found: warn

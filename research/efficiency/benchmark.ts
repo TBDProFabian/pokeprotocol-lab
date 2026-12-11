@@ -12,9 +12,11 @@ import {playJob} from '../src/engine/job.ts';
 import {HeuristicPlayer} from '../src/engine/policy/heuristic.ts';
 import {FORMAT_ID, PINS} from '../src/engine/pins.ts';
 
-const [mode, count, waveSize = '32'] = process.argv.slice(2);
+const [mode, count, waveSize = '32', waves = '2'] = process.argv.slice(2);
 const workers = Number(count);
 const size = Number(waveSize);
+const waveCount = Number(waves);
+assert(Number.isSafeInteger(waveCount) && waveCount >= 1 && waveCount <= 8, 'wave count must be between 1 and 8');
 assert(['baseline','persistent','profile'].includes(mode), 'mode must be baseline, persistent or profile');
 assert([1,2,4].includes(workers), 'worker count must be 1, 2 or 4');
 assert(Number.isSafeInteger(size) && size >= 8 && size <= 128, 'wave size must be between 8 and 128');
@@ -121,7 +123,7 @@ if (mode === 'profile') {
       await pool.ready();
       startupMs = rounded(performance.now() - start);
     }
-    for (let wave = 0; wave < 2; wave++) {
+    for (let wave = 0; wave < waveCount; wave++) {
       const begin = performance.now();
       const cpu = process.cpuUsage();
       const results = pool ? await pool.run(workload(wave)) : await runBattles(Array.from(workload(wave)), {workers});

@@ -1,0 +1,2368 @@
+{
+  "discovery": {
+    "balance": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 7,
+        "Archaludon / Charizard / Primarina / Regidrago": 1
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Garchomp / Charizard": 5,
+        "Garchomp / Primarina": 2,
+        "Garchomp / Archaludon": 1
+      },
+      "selected": {
+        "Charizard / Garchomp / Primarina / Regidrago": 3,
+        "Archaludon / Garchomp / Primarina / Regidrago": 2,
+        "Archaludon / Charizard / Garchomp / Primarina": 1,
+        "Archaludon / Charizard / Garchomp / Regidrago": 1,
+        "Archaludon / Garchomp / Regidrago / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Charizard / Primarina": 4,
+        "Garchomp / Primarina": 1,
+        "Tatsugiri / Primarina": 3
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Tatsugiri": 6,
+        "Archaludon / Charizard / Garchomp / Primarina": 1,
+        "Archaludon / Charizard / Primarina / Regidrago": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Tatsugiri": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 7,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 0,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Regidrago": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 7,
+        "Garchomp / Primarina / Regidrago / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 4,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Primarina / Regidrago": 2
+      }
+    }
+  },
+  "discovery-regidrago": {
+    "balance": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Regidrago / Primarina": 6,
+        "Regidrago / Charizard": 1,
+        "Regidrago / Archaludon": 1
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Garchomp / Regidrago": 1,
+        "Archaludon / Garchomp / Regidrago / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 2,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 2,
+      "leads": {
+        "Charizard / Primarina": 5,
+        "Garchomp / Primarina": 1,
+        "Tatsugiri / Primarina": 2
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Regidrago": 5,
+        "Garchomp / Primarina / Regidrago / Tatsugiri": 3
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 4,
+      "mega_points": 1,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Archaludon / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Charizard / Garchomp / Primarina": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 7,
+        "Garchomp / Primarina / Regidrago / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 4,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 2,
+      "leads": {
+        "Archaludon / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Primarina / Regidrago": 2
+      }
+    }
+  },
+  "discovery-archaludon": {
+    "balance": {
+      "games": 8,
+      "points": 6,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 5,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 7,
+        "Archaludon / Charizard / Primarina / Regidrago": 1
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Garchomp / Primarina": 5,
+        "Regidrago / Primarina": 1,
+        "Garchomp / Charizard": 1,
+        "Garchomp / Archaludon": 1
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 5,
+        "Archaludon / Charizard / Primarina / Regidrago": 1,
+        "Archaludon / Charizard / Garchomp / Regidrago": 1,
+        "Archaludon / Garchomp / Regidrago / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 6,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 6,
+      "leads": {
+        "Tatsugiri / Primarina": 5,
+        "Garchomp / Primarina": 3
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Tatsugiri": 5,
+        "Archaludon / Charizard / Garchomp / Primarina": 3
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 2,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Tatsugiri": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 7,
+      "leads": {
+        "Garchomp / Archaludon": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 2,
+      "leads": {
+        "Archaludon / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Regidrago": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 6,
+      "mega_points": 5,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Primarina / Regidrago": 2
+      }
+    }
+  },
+  "discovery-storm-drain": {
+    "balance": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 7,
+        "Archaludon / Charizard / Primarina / Regidrago": 1
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Garchomp / Charizard": 5,
+        "Garchomp / Primarina": 2,
+        "Garchomp / Archaludon": 1
+      },
+      "selected": {
+        "Charizard / Garchomp / Primarina / Regidrago": 3,
+        "Archaludon / Garchomp / Primarina / Regidrago": 2,
+        "Archaludon / Charizard / Garchomp / Primarina": 1,
+        "Archaludon / Charizard / Garchomp / Regidrago": 1,
+        "Archaludon / Garchomp / Regidrago / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Charizard / Primarina": 4,
+        "Garchomp / Primarina": 1,
+        "Tatsugiri / Primarina": 3
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Tatsugiri": 6,
+        "Archaludon / Charizard / Garchomp / Primarina": 1,
+        "Archaludon / Charizard / Primarina / Regidrago": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Tatsugiri": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 7,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 0,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Regidrago": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 7,
+        "Garchomp / Primarina / Regidrago / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 4,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Primarina / Regidrago": 2
+      }
+    }
+  },
+  "discovery-combined": {
+    "balance": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 6,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Regidrago / Primarina": 6,
+        "Regidrago / Charizard": 1,
+        "Regidrago / Archaludon": 1
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Garchomp / Regidrago": 1,
+        "Archaludon / Garchomp / Regidrago / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 2,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 2,
+      "leads": {
+        "Charizard / Primarina": 5,
+        "Garchomp / Primarina": 3
+      },
+      "selected": {
+        "Archaludon / Charizard / Primarina / Regidrago": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 2,
+        "Archaludon / Charizard / Garchomp / Primarina": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 4,
+      "leads": {
+        "Regidrago / Archaludon": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Archaludon / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Charizard / Garchomp / Primarina": 5,
+        "Archaludon / Garchomp / Primarina / Regidrago": 3
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Garchomp / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 6,
+      "mega_points": 5,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 6,
+      "leads": {
+        "Regidrago / Primarina": 8
+      },
+      "selected": {
+        "Archaludon / Garchomp / Primarina / Regidrago": 6,
+        "Archaludon / Charizard / Primarina / Regidrago": 2
+      }
+    }
+  },
+  "curly": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 7,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 5,
+        "Dondozo / Tatsugiri": 3
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 5,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 3
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 8,
+      "commander": 8,
+      "commander_points": 8,
+      "mega": 7,
+      "mega_points": 7,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 8,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 8,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 5,
+      "mega_points": 5,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 5,
+      "commander_points": 3,
+      "mega": 3,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 7,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  },
+  "bulky": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 7,
+      "commander_points": 0,
+      "mega": 4,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 5,
+        "Dondozo / Tatsugiri": 3
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 5,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 3
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 8,
+      "mega_points": 7,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 5,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 8,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 8,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 5,
+      "mega_points": 4,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 2,
+      "commander_points": 0,
+      "mega": 4,
+      "mega_points": 2,
+      "leads": {
+        "Rillaboom / Sneasler": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 5,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  },
+  "sash-only": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 5,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 6,
+        "Dondozo / Tatsugiri": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 6,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 2
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 8,
+      "commander": 8,
+      "commander_points": 8,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 2,
+      "commander": 8,
+      "commander_points": 2,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 5,
+      "commander_points": 2,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 1
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 5,
+      "commander_points": 2,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 1
+      }
+    }
+  },
+  "sash-staraptor": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 6,
+      "mega_points": 1,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Sneasler / Staraptor / Tatsugiri": 8
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 5,
+      "commander": 8,
+      "commander_points": 5,
+      "mega": 7,
+      "mega_points": 4,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Staraptor / Tatsugiri": 8
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Staraptor / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Staraptor / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 3,
+      "commander_points": 2,
+      "mega": 8,
+      "mega_points": 5,
+      "leads": {
+        "Tatsugiri / Rillaboom": 2,
+        "Rillaboom / Staraptor": 6
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Staraptor / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 8,
+      "commander_points": 4,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Sneasler / Staraptor / Tatsugiri": 5,
+        "Dondozo / Rillaboom / Staraptor / Tatsugiri": 3
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 4,
+      "commander_points": 1,
+      "mega": 5,
+      "mega_points": 2,
+      "leads": {
+        "Rillaboom / Staraptor": 4,
+        "Rillaboom / Sneasler": 3,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Staraptor / Tatsugiri": 4,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 3,
+        "Dondozo / Sneasler / Staraptor / Tatsugiri": 1
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 7,
+      "mega_points": 5,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Staraptor / Tatsugiri": 8
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 5,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Staraptor / Tatsugiri": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Rillaboom": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Staraptor / Tatsugiri": 7,
+        "Dondozo / Incineroar / Staraptor / Tatsugiri": 1
+      }
+    }
+  },
+  "sash-raichu-y": {
+    "balance": {
+      "games": 8,
+      "points": 2,
+      "commander": 8,
+      "commander_points": 2,
+      "mega": 1,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 7,
+        "Dondozo / Raichu / Sneasler / Tatsugiri": 1
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 5,
+      "commander": 8,
+      "commander_points": 5,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 8
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Rillaboom / Tatsugiri": 8
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 5,
+      "commander_points": 3,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 3,
+      "commander_points": 0,
+      "mega": 6,
+      "mega_points": 3,
+      "leads": {
+        "Sneasler / Raichu": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Raichu / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 8,
+      "commander_points": 4,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 8
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 7,
+      "commander_points": 3,
+      "mega": 4,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Rillaboom": 4,
+        "Rillaboom / Raichu": 3,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 4,
+        "Dondozo / Raichu / Rillaboom / Tatsugiri": 3,
+        "Dondozo / Incineroar / Raichu / Tatsugiri": 1
+      }
+    }
+  },
+  "sash-latias": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 1,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 7,
+        "Sneasler / Latias": 1
+      },
+      "selected": {
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 7,
+        "Dondozo / Latias / Sneasler / Tatsugiri": 1
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 5,
+      "commander": 8,
+      "commander_points": 5,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 8
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 7,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Latias / Tatsugiri": 7,
+        "Dondozo / Incineroar / Rillaboom / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 2,
+      "mega": 7,
+      "mega_points": 2,
+      "leads": {
+        "Rillaboom / Latias": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Latias / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 5,
+      "mega_points": 4,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Latias / Rillaboom / Tatsugiri": 6,
+        "Dondozo / Latias / Sneasler / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Sneasler": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Latias / Sneasler / Tatsugiri": 6,
+        "Dondozo / Incineroar / Latias / Tatsugiri": 2
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 7,
+      "commander_points": 4,
+      "mega": 4,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Latias": 4,
+        "Dondozo / Tatsugiri": 4
+      },
+      "selected": {
+        "Dondozo / Latias / Rillaboom / Tatsugiri": 4,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 3,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Rillaboom": 4,
+        "Rillaboom / Latias": 4
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 4,
+        "Dondozo / Latias / Rillaboom / Tatsugiri": 4
+      }
+    }
+  },
+  "sash-gyarados": {
+    "balance": {
+      "games": 8,
+      "points": 2,
+      "commander": 8,
+      "commander_points": 2,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 5,
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 3
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 3,
+      "mega_points": 1,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 4,
+        "Dondozo / Gyarados / Incineroar / Tatsugiri": 4
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 4,
+      "commander": 8,
+      "commander_points": 4,
+      "mega": 8,
+      "mega_points": 4,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Gyarados / Incineroar / Tatsugiri": 7,
+        "Dondozo / Gyarados / Rillaboom / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 7,
+      "commander_points": 3,
+      "mega": 5,
+      "mega_points": 0,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Gyarados / Rillaboom / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 4,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Gyarados / Rillaboom / Tatsugiri": 4,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 4
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Sneasler": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 4,
+      "commander": 8,
+      "commander_points": 4,
+      "mega": 3,
+      "mega_points": 1,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Gyarados / Sneasler / Tatsugiri": 6,
+        "Dondozo / Incineroar / Sneasler / Tatsugiri": 2
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 7,
+      "commander_points": 1,
+      "mega": 4,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 4,
+        "Dondozo / Gyarados / Rillaboom / Tatsugiri": 4
+      }
+    }
+  },
+  "dozo-speed": {
+    "balance": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 6,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 5,
+        "Dondozo / Tatsugiri": 3
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 5,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 2,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 8,
+      "commander": 8,
+      "commander_points": 8,
+      "mega": 7,
+      "mega_points": 7,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 2,
+      "commander": 8,
+      "commander_points": 2,
+      "mega": 8,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 8,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 8,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 6,
+      "mega_points": 5,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 4,
+      "commander_points": 1,
+      "mega": 4,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 2,
+        "Sneasler / Heatran": 6
+      },
+      "selected": {
+        "Heatran / Rillaboom / Sneasler / Tatsugiri": 2,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 7,
+      "mega_points": 1,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 4,
+      "commander_points": 2,
+      "mega": 4,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  },
+  "dozo-substitute": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 6,
+      "commander_points": 1,
+      "mega": 8,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 6,
+        "Dondozo / Tatsugiri": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 6,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 2
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 7,
+      "mega_points": 6,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 8,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 8,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 6,
+      "mega_points": 5,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 6,
+      "commander_points": 1,
+      "mega": 6,
+      "mega_points": 1,
+      "leads": {
+        "Sneasler / Heatran": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 7,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 5,
+      "commander_points": 4,
+      "mega": 3,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 7,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  },
+  "dozo-water-veil": {
+    "balance": {
+      "games": 8,
+      "points": 0,
+      "commander": 7,
+      "commander_points": 0,
+      "mega": 4,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 5,
+        "Dondozo / Tatsugiri": 3
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 5,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 3
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 8,
+      "commander": 8,
+      "commander_points": 8,
+      "mega": 7,
+      "mega_points": 7,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 5,
+      "commander": 2,
+      "commander_points": 1,
+      "mega": 6,
+      "mega_points": 4,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 8,
+      "commander_points": 6,
+      "mega": 8,
+      "mega_points": 6,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 5,
+      "commander_points": 3,
+      "mega": 3,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 7,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  },
+  "incineroar-lariat": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 6,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 6,
+        "Dondozo / Tatsugiri": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 6,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 2
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 8,
+      "commander": 8,
+      "commander_points": 8,
+      "mega": 6,
+      "mega_points": 6,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 8
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 2,
+      "commander": 8,
+      "commander_points": 2,
+      "mega": 6,
+      "mega_points": 1,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Incineroar / Rillaboom / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 8,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 8,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 5,
+      "mega_points": 5,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 8,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 8
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 5,
+      "commander_points": 3,
+      "mega": 3,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 7,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  },
+  "sneasler-rock-tomb": {
+    "balance": {
+      "games": 8,
+      "points": 1,
+      "commander": 7,
+      "commander_points": 0,
+      "mega": 5,
+      "mega_points": 0,
+      "leads": {
+        "Rillaboom / Heatran": 5,
+        "Dondozo / Tatsugiri": 3
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 5,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 3
+      }
+    },
+    "sun": {
+      "games": 8,
+      "points": 8,
+      "commander": 8,
+      "commander_points": 8,
+      "mega": 7,
+      "mega_points": 7,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 1
+      }
+    },
+    "choice-holdout": {
+      "games": 8,
+      "points": 0,
+      "commander": 8,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 7,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 1
+      }
+    },
+    "commander-altered": {
+      "games": 8,
+      "points": 8,
+      "commander": 0,
+      "commander_points": 0,
+      "mega": 8,
+      "mega_points": 8,
+      "leads": {
+        "Tatsugiri / Rillaboom": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 8
+      }
+    },
+    "rain-altered": {
+      "games": 8,
+      "points": 7,
+      "commander": 8,
+      "commander_points": 7,
+      "mega": 5,
+      "mega_points": 5,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 6,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 2
+      }
+    },
+    "fairy-altered": {
+      "games": 8,
+      "points": 2,
+      "commander": 6,
+      "commander_points": 0,
+      "mega": 0,
+      "mega_points": 0,
+      "leads": {
+        "Dondozo / Tatsugiri": 6,
+        "Rillaboom / Sneasler": 2
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 6,
+        "Dondozo / Rillaboom / Sneasler / Tatsugiri": 2
+      }
+    },
+    "toxic-altered": {
+      "games": 8,
+      "points": 3,
+      "commander": 8,
+      "commander_points": 3,
+      "mega": 7,
+      "mega_points": 3,
+      "leads": {
+        "Dondozo / Tatsugiri": 8
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    },
+    "room-altered": {
+      "games": 8,
+      "points": 6,
+      "commander": 5,
+      "commander_points": 3,
+      "mega": 3,
+      "mega_points": 2,
+      "leads": {
+        "Dondozo / Tatsugiri": 4,
+        "Rillaboom / Heatran": 4
+      },
+      "selected": {
+        "Dondozo / Heatran / Sneasler / Tatsugiri": 4,
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 4
+      }
+    },
+    "perish-trap-altered": {
+      "games": 8,
+      "points": 1,
+      "commander": 8,
+      "commander_points": 1,
+      "mega": 7,
+      "mega_points": 1,
+      "leads": {
+        "Rillaboom / Heatran": 7,
+        "Dondozo / Tatsugiri": 1
+      },
+      "selected": {
+        "Dondozo / Heatran / Rillaboom / Tatsugiri": 7,
+        "Dondozo / Heatran / Incineroar / Tatsugiri": 1
+      }
+    }
+  }
+}

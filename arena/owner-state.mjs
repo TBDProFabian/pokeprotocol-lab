@@ -1,7 +1,7 @@
 // The captured protocol has no authenticated structured owner-pause field.
 // Search state is authoritative for room membership only.
 export function ownerPause(frame) {
- const popups=frame.split('\n').filter(line=>line.startsWith('|popup|'));
+ const popups=frame.split(/\r?\n/).filter(line=>line.startsWith('|popup|'));
  if (!popups.length) return undefined;
  return popups.every(line=>line==='|popup|Your owner has paused this bot') ? true : false;
 }

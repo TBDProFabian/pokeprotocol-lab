@@ -34,6 +34,7 @@ export class TrialGuard {
   this.pauseAt=null;this.empty=false;this.ready=false;this.pendingTeam='';this.logged=false;
  }
  observe(frame:string){
+  frame=frame.replaceAll('\r\n','\n');
   const room=frame.split('\n')[0];
   if(room.startsWith('>battle-')){
    const id=room.slice(1);
@@ -97,7 +98,7 @@ async function main(){
     if(finished)return;
     if(!guard.remaining){finish('trial deadline');return;}
     try{
-     const frame=String(data);
+     const frame=String(data).replaceAll('\r\n','\n');
      // Protocol frames may carry multiple room blocks. Process each in order.
      const blocks=frame.split(/\n(?=>[^\n]+\n)/);
      for(const block of blocks){

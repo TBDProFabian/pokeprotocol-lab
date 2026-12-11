@@ -36,17 +36,19 @@ export function pausedAttempt({number,name,token,team,
   ws.addEventListener('message',event=>{
    if(done)return;
    const frame=String(event.data);
-   const pause=ownerPause(frame);
+   const lines=frame.split(/\r?\n/);
+   const scoped=lines.some(line=>line.startsWith('>'));
+   const pause=scoped?false:ownerPause(frame);
    try{
-    for(const line of frame.split('\n')){
+    for(const line of frame.split(/\r?\n/)){
      const parts=line.split('|');
      const tag=parts[1];
      if(line.startsWith('>battle-')||tag==='request'){finish('unexpected-battle-traffic');return;}
-     if(tag==='challstr'&&open&&!challenge){
+     if(!scoped&&tag==='challstr'&&open&&!challenge){
       challenge=true;waitingFor='authentication';record('challenge-received');
       ws.send('|/trn '+name+',0,'+token);
      }
-     if(tag==='updateuser'&&parts[3]==='1'&&normalize(parts[2])===normalize(name)){
+     if(!scoped&&tag==='updateuser'&&parts[3]==='1'&&normalize(parts[2])===normalize(name)){
       if(!challenge){record('authentication-ignored','before-challenge');continue;}
       if(!logged){logged=true;waitingFor='owner-pause';record('authentication-accepted');}
      }
@@ -54,7 +56,7 @@ export function pausedAttempt({number,name,token,team,
      if(tag==='popup'){
       if(/reject|illegal|invalid|not legal|earlier regulation/i.test(line)){finish('team-or-ladder-rejected');return;}
       paused=logged&&pause===true;
-      record('owner-pause',!logged?'before-authentication':paused?'exact':'unrecognized-or-contradictory');
+      record('owner-pause',!logged?'before-authentication':paused?'exact':scoped?'room-scoped':'unrecognized-or-contradictory');
       if(uploaded&&!paused){finish('owner-pause-lost');return;}
      }
     }
