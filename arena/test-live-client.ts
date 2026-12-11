@@ -9,7 +9,7 @@ s.receive('|updateuser| Guest|0|1|{}');assert.equal(sent.length,1);
 s.receive('|updateuser| test|1|1|{}');assert.equal(sent.length,1);
 assert.equal(s.ready,false);
 s.receive('|popup|Your owner has unpaused this bot');assert(!s.ready);
-s.receive('|popup|Your owner has paused this bot');assert(s.ready);assert.equal(sent[1],'|/utm fake-team');
+s.receive("|popup|This bot's owner paused it: the arena starts nothing new for it until they resume it from their account. It plays what it is playing, and the rest of any best-of set it is in.");assert(s.ready);assert.equal(sent[1],'|/utm fake-team');
 const room='>battle-gen9championsvgc2026regmdots-1';
 s.receive(room+'\n|init|battle');
 assert.throws(()=>s.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle'),/Another Arena battle/);
@@ -26,7 +26,7 @@ const drain=new Session({name:'test',token:'fake-test-token',team:'fake-team',ro
  send:x=>drainSent.push(x),note:()=>{},drainOnly:true,drainRoom:room.slice(1)});
 assert.throws(()=>drain.receive(room+'\n|init|battle'),/authorization/);
 drain.receive('|updateuser| test|1|1|{}');
-drain.receive('|popup|Your owner has paused this bot');
+drain.receive("|popup|This bot's owner paused it: the arena starts nothing new for it until they resume it from their account. It plays what it is playing, and the rest of any best-of set it is in.");
 assert.equal(drainSent.length,0,'draining never sends a team');
 assert.throws(()=>drain.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle'),/authorization/);
 drain.receive(room+'\n|request|{"rqid":7}');
