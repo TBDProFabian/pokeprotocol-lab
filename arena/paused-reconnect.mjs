@@ -44,11 +44,11 @@ export function pausedAttempt({number,name,token,team,
      const parts=line.split('|');
      const tag=parts[1];
      if(line.startsWith('>battle-')||tag==='request'){finish('unexpected-battle-traffic');return;}
-     if(tag==='challstr'&&open&&!challenge){
+     if(!scoped&&tag==='challstr'&&open&&!challenge){
       challenge=true;waitingFor='authentication';record('challenge-received');
       ws.send('|/trn '+name+',0,'+token);
      }
-     if(tag==='updateuser'&&parts[3]==='1'&&normalize(parts[2])===normalize(name)){
+     if(!scoped&&tag==='updateuser'&&parts[3]==='1'&&normalize(parts[2])===normalize(name)){
       if(!challenge){record('authentication-ignored','before-challenge');continue;}
       if(!logged){logged=true;waitingFor='owner-pause';record('authentication-accepted');}
      }

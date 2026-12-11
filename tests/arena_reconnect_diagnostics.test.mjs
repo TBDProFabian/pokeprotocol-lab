@@ -136,3 +136,13 @@ test('room-scoped pause cannot authorize a paused reconnect upload',async()=>{
  assert.equal(result.teamSent,false);
  assert(result.stages.some(stage=>stage.classification==='room-scoped'));
 });
+
+test('room-scoped authentication cannot authorize a later global pause',async()=>{
+ const run=fixture();
+ run.socket.open();
+ for(const frame of [challenge,'>other-room\r\n'+auth,pause])run.socket.message(frame);
+ run.advance(45);
+ const result=await run.promise;
+ assert.equal(result.authenticated,false);
+ assert.equal(result.teamSent,false);
+});
