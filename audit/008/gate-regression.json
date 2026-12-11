@@ -1,0 +1,20 @@
+{
+  "stage": "regression",
+  "passed": true,
+  "fingerprint": "aabf52cfa74dc73aa8a36b6d08cd2f94a09b8be221bf9d17cd62edec6e327462",
+  "format": "gen9championsvgc2026regmd",
+  "at": "2026-12-11T06:15:20.278001+00:00",
+  "runId": "eaac92624bb64498b13fbc206c86f37e",
+  "priorReceipts": {
+    "database": "bc3f405a8b48b6c0a467003d1c7a95e8dc4507c333105c6c8f9714b6c51d2255",
+    "compile": "9b51b0ae7e065867805d726b1fb6c554dc16f6095dd05364fb9fba42b08b3c04"
+  },
+  "results": {
+    "native-smoke.json": "8fbeab9ff9c17cf9142f185c741830914b1c2131d859496f5d76113e35a1dbd4",
+    "native-actions.json": "b1af4680fc40fd716083ca78ead18819892f96ed34d240758a962aa964960c07",
+    "battle-manifest.json": "19f3a477a48fb61fa655bb8204c13c3c0a5f73940bc33d30eb78919a86ec581c",
+    "regression.json": "c18a49f24c2d2d7944eb4af2c7002dedb5e1cda22ef5b0a2bdf521161abc7c41",
+    "calc-coverage.json": "8c1bd0e40b49219ae339d1f462332f3609df4a2319d343225c86352563f4d08c",
+    "oracle-field.json": "ef8a5b642cd64b65cf2f76bcfa914697471ab6fe873a688628504515b6190c68"
+  }
+}
