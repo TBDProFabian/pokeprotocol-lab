@@ -1,0 +1,708 @@
+{
+  "checks": {
+    "discovery-competitive-status.json": {
+      "head": {
+        "id": "606f6531dcada91266bf21c570776255bd69b4caf121efb8b4f0c3a737331c79",
+        "sequence": 1,
+        "phase": "frozen",
+        "generation": 1,
+        "manifest_sha256": "7f37f051ce57a7d6e02528fd7704b314d928830f859db3dab4b997c8127352b5"
+      },
+      "continuation": {
+        "review": "5e8477ae009507fc981e83e2474d9eb6915c3408c792affa7614297fff0ce33c",
+        "sealedParent": "a766f5b4d9a54b431a4b33f2d86a5b50206721d8ae727fa82c405f489ef07e45",
+        "generationOffset": 1,
+        "experimentalBaseline": "0f07a9920cec211d99b5ff0403731ec8caa95ff245de491eb1170f224ba8eb64",
+        "parents": [
+          "0f07a9920cec211d99b5ff0403731ec8caa95ff245de491eb1170f224ba8eb64",
+          "5fd7c92088076d1cda29ad4bcefbd9b17ddceaf6ea8c5507ed2fed4775b65b94"
+        ],
+        "retiredHoldout": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+        "independentConfirmation": "pending new tournament events"
+      },
+      "trainingGames": 160,
+      "developmentGames": 48,
+      "lineage": [
+        {
+          "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "fb3f2058a71416617c06a7bc1db3427f98663bad3649266d9168ec4274ad6afe",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+          "parent": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+          "mutation": {
+            "slot": 0,
+            "from": "Froslass",
+            "to": "Regieleki"
+          }
+        },
+        {
+          "id": "8d9948d352f0c064fb0f8da60f4fe7585bbec241f37275f1cc37376d87b3f63f",
+          "parent": "fb3f2058a71416617c06a7bc1db3427f98663bad3649266d9168ec4274ad6afe",
+          "mutation": {
+            "slot": 1,
+            "from": "Ninetales-Alola",
+            "to": "Gholdengo"
+          }
+        }
+      ],
+      "comparisonIds": [
+        "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1"
+      ]
+    },
+    "directed-commander-status.json": {
+      "head": {
+        "id": "9854b3f60742422f49a616c9e337048fdcf94bfa4d4792b5208d4921357de9fc",
+        "sequence": 1,
+        "phase": "frozen",
+        "generation": 1,
+        "manifest_sha256": "461723653e2611ab5e1b55254eb9643be16d650889c53a28754cd919cdf0e101"
+      },
+      "continuation": {
+        "review": "cec0f2bf19339a6bf07fdaa568783a0df4359daa257744704f97529d7b05e01d",
+        "sealedParent": "6772aa7534670da445efd197e1fe0c8cb9678b665cef454e0f0fc6889589d25d",
+        "generationOffset": 1,
+        "experimentalBaseline": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+        "parents": [
+          "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+          "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b"
+        ],
+        "retiredHoldout": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+        "independentConfirmation": "pending new tournament events"
+      },
+      "trainingGames": 320,
+      "developmentGames": 96,
+      "lineage": [
+        {
+          "id": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "c97716c81896780523f559735ebde4145856673712c9118e3632064422215405",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "853731d6ca1354a9f0f9d235ed5d8694b3f48dc849c48fb5ddaba3c7eb257645",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+          "parent": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+          "mutation": {
+            "slot": 5,
+            "from": "Heatran",
+            "to": "Regidrago"
+          }
+        },
+        {
+          "id": "44c463eac8518238466e10e6419f4851088405d006c5eb5ae922b62440f25131",
+          "parent": "c97716c81896780523f559735ebde4145856673712c9118e3632064422215405",
+          "mutation": {
+            "slot": 2,
+            "from": "Rillaboom",
+            "to": "Basculegion"
+          }
+        },
+        {
+          "id": "886ee64eaab6c0001052fbf15f62bf23f2840039e9dfee3df67da2a89e7fdb51",
+          "parent": "853731d6ca1354a9f0f9d235ed5d8694b3f48dc849c48fb5ddaba3c7eb257645",
+          "mutation": {
+            "slot": 2,
+            "from": "Rillaboom",
+            "to": "Ninetales-Alola"
+          }
+        },
+        {
+          "id": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+          "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+          "mutation": {
+            "slot": 3,
+            "from": "Incineroar",
+            "to": "Whimsicott"
+          }
+        }
+      ],
+      "comparisonIds": [
+        "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+        "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d"
+      ]
+    },
+    "discovery-exploration-status.json": {
+      "head": {
+        "id": "c0419522830a43aeef27e80e7e007e07612c2c7bef851d9a4d2e509d2304f37a",
+        "sequence": 1,
+        "phase": "frozen",
+        "generation": 1,
+        "manifest_sha256": "d12341c34969b787dcdb004976bf6975c13e1c43b492432f2df094788be7063c"
+      },
+      "continuation": {
+        "review": "07c4879090e0e0010dd041351862a4cd3bdc94220d73c991c3b12ffdfa76c1d8",
+        "sealedParent": "a38d437e859e0cd7580080ee98412acc389de8a3cba6b477ae3a6c07b2deb663",
+        "generationOffset": 1,
+        "experimentalBaseline": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+        "parents": [
+          "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+          "76b5569034115f38ecbd258b33e3c63362616843a4ea79bae72c050d1d2f5311"
+        ],
+        "retiredHoldout": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+        "independentConfirmation": "pending new tournament events"
+      },
+      "trainingGames": 240,
+      "developmentGames": 72,
+      "lineage": [
+        {
+          "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "137fc15f692bc8eb98d5ce450c44a11829aa326a5c712fcfe2dcf2b77dd837e0",
+          "parent": null,
+          "mutation": null
+        },
+        {
+          "id": "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+          "parent": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+          "mutation": {
+            "slot": 0,
+            "from": "Garchomp",
+            "to": "Heatran"
+          }
+        },
+        {
+          "id": "d265a26404b3d54d8e28c9e783ed06f7a9874b4f818a604966b3faf71c03e271",
+          "parent": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+          "mutation": {
+            "slot": 1,
+            "from": "Regidrago",
+            "to": "Volcarona"
+          }
+        },
+        {
+          "id": "a155bff084e1730664f01b38b1171ecc59777a01540c8cf6573c23fcc8a7e1db",
+          "parent": "137fc15f692bc8eb98d5ce450c44a11829aa326a5c712fcfe2dcf2b77dd837e0",
+          "mutation": {
+            "slot": 2,
+            "from": "Tatsugiri",
+            "to": "Froslass"
+          }
+        }
+      ],
+      "comparisonIds": [
+        "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc"
+      ]
+    }
+  },
+  "diagnostics": {
+    "directed-commander/incumbent/inferred": {
+      "games": 18,
+      "points": 11,
+      "groundGames": 18,
+      "groundPoints": 11,
+      "hazeGames": 2,
+      "hazePoints": 1,
+      "switches": 6,
+      "mega": 13,
+      "leads": {
+        "[0, 1]": 16,
+        "[4, 5]": 2
+      },
+      "selected": {
+        "[0, 1, 3, 4]": 12,
+        "[0, 1, 3, 5]": 2,
+        "[0, 1, 4, 5]": 2,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:6": 2,
+        "Fake Out:5": 3,
+        "Fake Out:8": 1,
+        "Fake Out:9": 1
+      }
+    },
+    "directed-commander/incumbent/bulk": {
+      "games": 18,
+      "points": 8,
+      "groundGames": 18,
+      "groundPoints": 8,
+      "hazeGames": 2,
+      "hazePoints": 1,
+      "switches": 7,
+      "mega": 14,
+      "leads": {
+        "[0, 1]": 16,
+        "[4, 5]": 2
+      },
+      "selected": {
+        "[0, 1, 3, 4]": 12,
+        "[0, 1, 3, 5]": 2,
+        "[0, 1, 4, 5]": 2,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:7": 2,
+        "Fake Out:10": 2,
+        "Fake Out:6": 2,
+        "Fake Out:13": 1,
+        "Fake Out:8": 3,
+        "Fake Out:5": 3,
+        "Taunt:7": 1,
+        "Fake Out:9": 2
+      }
+    },
+    "directed-commander/challenger/inferred": {
+      "games": 18,
+      "points": 11,
+      "groundGames": 18,
+      "groundPoints": 11,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 9,
+      "mega": 11,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 5]": 4
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 5,
+        "[0, 1, 3, 5]": 7,
+        "[0, 1, 3, 4]": 4,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:5": 2,
+        "Fake Out:9": 1,
+        "Tailwind:9": 1,
+        "Fake Out:11": 1,
+        "Tailwind:5": 3,
+        "Fake Out:6": 2,
+        "Tailwind:6": 1,
+        "Tailwind:7": 1
+      }
+    },
+    "directed-commander/challenger/bulk": {
+      "games": 18,
+      "points": 14,
+      "groundGames": 18,
+      "groundPoints": 14,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 7,
+      "mega": 14,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 5]": 4
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 5,
+        "[0, 1, 3, 5]": 7,
+        "[0, 1, 3, 4]": 4,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:5": 2,
+        "Tailwind:11": 1,
+        "Fake Out:12": 1,
+        "Fake Out:10": 1,
+        "Tailwind:10": 1,
+        "Tailwind:4": 1,
+        "Taunt:7": 1,
+        "Tailwind:6": 1,
+        "Roost:9": 1,
+        "Tailwind:5": 1,
+        "Roost:7": 1,
+        "Fake Out:13": 1,
+        "Fake Out:6": 1
+      }
+    },
+    "directed-commander/009-regidrago/inferred": {
+      "games": 18,
+      "points": 11,
+      "groundGames": 18,
+      "groundPoints": 11,
+      "hazeGames": 2,
+      "hazePoints": 1,
+      "switches": 6,
+      "mega": 13,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 4]": 2,
+        "[3, 5]": 2
+      },
+      "selected": {
+        "[0, 1, 3, 4]": 10,
+        "[0, 1, 4, 5]": 1,
+        "[0, 1, 3, 5]": 5,
+        "[0, 1, 2, 5]": 2
+      },
+      "moveTurns": {
+        "Fake Out:6": 1,
+        "Fake Out:5": 2,
+        "Fake Out:3": 1,
+        "Fake Out:7": 1,
+        "Fake Out:14": 1,
+        "Fake Out:8": 1
+      }
+    },
+    "directed-commander/009-regidrago/bulk": {
+      "games": 18,
+      "points": 12,
+      "groundGames": 18,
+      "groundPoints": 12,
+      "hazeGames": 2,
+      "hazePoints": 1,
+      "switches": 6,
+      "mega": 12,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 4]": 2,
+        "[3, 5]": 2
+      },
+      "selected": {
+        "[0, 1, 3, 4]": 10,
+        "[0, 1, 4, 5]": 1,
+        "[0, 1, 3, 5]": 5,
+        "[0, 1, 2, 5]": 2
+      },
+      "moveTurns": {
+        "Fake Out:6": 3,
+        "Fake Out:5": 2,
+        "Taunt:7": 1,
+        "Fake Out:3": 1,
+        "Fake Out:12": 1,
+        "Fake Out:15": 1,
+        "Fake Out:9": 1
+      }
+    },
+    "directed-commander/009-regidrago-corviknight/inferred": {
+      "games": 18,
+      "points": 11,
+      "groundGames": 18,
+      "groundPoints": 11,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 9,
+      "mega": 11,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 5]": 4
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 5,
+        "[0, 1, 3, 5]": 7,
+        "[0, 1, 3, 4]": 4,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:5": 2,
+        "Fake Out:9": 1,
+        "Tailwind:9": 1,
+        "Fake Out:11": 1,
+        "Tailwind:5": 3,
+        "Fake Out:6": 2,
+        "Tailwind:6": 1,
+        "Tailwind:7": 1
+      }
+    },
+    "directed-commander/009-regidrago-corviknight/bulk": {
+      "games": 18,
+      "points": 14,
+      "groundGames": 18,
+      "groundPoints": 14,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 7,
+      "mega": 14,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 5]": 4
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 5,
+        "[0, 1, 3, 5]": 7,
+        "[0, 1, 3, 4]": 4,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:5": 2,
+        "Tailwind:11": 1,
+        "Fake Out:12": 1,
+        "Fake Out:10": 1,
+        "Tailwind:10": 1,
+        "Tailwind:4": 1,
+        "Taunt:7": 1,
+        "Tailwind:6": 1,
+        "Roost:9": 1,
+        "Tailwind:5": 1,
+        "Roost:7": 1,
+        "Fake Out:13": 1,
+        "Fake Out:6": 1
+      }
+    },
+    "directed-commander/corviknight-taunt/inferred": {
+      "games": 18,
+      "points": 11,
+      "groundGames": 18,
+      "groundPoints": 11,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 9,
+      "mega": 11,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 5]": 4
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 5,
+        "[0, 1, 3, 5]": 7,
+        "[0, 1, 3, 4]": 4,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:5": 2,
+        "Fake Out:9": 1,
+        "Tailwind:9": 1,
+        "Fake Out:11": 1,
+        "Tailwind:5": 4,
+        "Fake Out:6": 1,
+        "Tailwind:7": 1,
+        "Taunt:8": 1
+      }
+    },
+    "directed-commander/corviknight-taunt/bulk": {
+      "games": 18,
+      "points": 14,
+      "groundGames": 18,
+      "groundPoints": 14,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 7,
+      "mega": 14,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 5]": 4
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 5,
+        "[0, 1, 3, 5]": 7,
+        "[0, 1, 3, 4]": 4,
+        "[0, 1, 2, 4]": 2
+      },
+      "moveTurns": {
+        "Fake Out:5": 2,
+        "Tailwind:11": 1,
+        "Fake Out:12": 1,
+        "Fake Out:10": 1,
+        "Tailwind:10": 1,
+        "Tailwind:4": 1,
+        "Taunt:7": 1,
+        "Tailwind:6": 1,
+        "Tailwind:5": 1,
+        "Fake Out:13": 1,
+        "Fake Out:6": 1
+      }
+    },
+    "directed-commander/rillaboom-pivot/inferred": {
+      "games": 18,
+      "points": 14,
+      "groundGames": 18,
+      "groundPoints": 14,
+      "hazeGames": 2,
+      "hazePoints": 2,
+      "switches": 8,
+      "mega": 13,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 4]": 2,
+        "[3, 5]": 2
+      },
+      "selected": {
+        "[0, 1, 3, 4]": 10,
+        "[0, 1, 4, 5]": 1,
+        "[0, 1, 3, 5]": 5,
+        "[0, 1, 2, 5]": 2
+      },
+      "moveTurns": {
+        "Fake Out:6": 1,
+        "Fake Out:5": 3,
+        "Fake Out:1": 1,
+        "Fake Out:7": 1,
+        "Fake Out:4": 1,
+        "Fake Out:8": 2,
+        "U-turn:11": 1,
+        "U-turn:12": 1,
+        "U-turn:13": 1,
+        "U-turn:14": 1
+      }
+    },
+    "directed-commander/rillaboom-pivot/bulk": {
+      "games": 18,
+      "points": 13,
+      "groundGames": 18,
+      "groundPoints": 13,
+      "hazeGames": 2,
+      "hazePoints": 2,
+      "switches": 9,
+      "mega": 11,
+      "leads": {
+        "[0, 1]": 14,
+        "[3, 4]": 2,
+        "[3, 5]": 2
+      },
+      "selected": {
+        "[0, 1, 3, 4]": 10,
+        "[0, 1, 4, 5]": 1,
+        "[0, 1, 3, 5]": 5,
+        "[0, 1, 2, 5]": 2
+      },
+      "moveTurns": {
+        "Fake Out:6": 3,
+        "Fake Out:5": 3,
+        "Taunt:7": 1,
+        "Fake Out:1": 1,
+        "Fake Out:9": 2,
+        "Fake Out:12": 1,
+        "Fake Out:15": 1
+      }
+    },
+    "discovery-competitive/incumbent/inferred": {
+      "games": 18,
+      "points": 16,
+      "groundGames": 18,
+      "groundPoints": 16,
+      "hazeGames": 2,
+      "hazePoints": 2,
+      "switches": 15,
+      "mega": 17,
+      "leads": {
+        "[1, 4]": 2,
+        "[1, 3]": 15,
+        "[1, 2]": 1
+      },
+      "selected": {
+        "[1, 2, 4, 5]": 3,
+        "[1, 2, 3, 4]": 3,
+        "[1, 3, 4, 5]": 8,
+        "[1, 2, 3, 5]": 4
+      },
+      "moveTurns": {
+        "Tailwind:4": 1,
+        "Tailwind:3": 4,
+        "Tailwind:2": 3,
+        "Fake Out:5": 2,
+        "Fake Out:6": 1,
+        "Fake Out:1": 5,
+        "Tailwind:7": 2,
+        "Tailwind:1": 2,
+        "Tailwind:6": 1
+      }
+    },
+    "discovery-competitive/incumbent/bulk": {
+      "games": 18,
+      "points": 14,
+      "groundGames": 18,
+      "groundPoints": 14,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 21,
+      "mega": 17,
+      "leads": {
+        "[1, 4]": 2,
+        "[1, 3]": 15,
+        "[1, 2]": 1
+      },
+      "selected": {
+        "[1, 2, 4, 5]": 3,
+        "[1, 2, 3, 4]": 3,
+        "[1, 3, 4, 5]": 8,
+        "[1, 2, 3, 5]": 4
+      },
+      "moveTurns": {
+        "Tailwind:3": 6,
+        "Tailwind:2": 3,
+        "Fake Out:5": 2,
+        "Fake Out:2": 1,
+        "Fake Out:1": 6,
+        "Tailwind:1": 4,
+        "Tailwind:5": 1,
+        "Tailwind:7": 1,
+        "Tailwind:13": 1,
+        "Fake Out:6": 1,
+        "Tailwind:6": 1
+      }
+    },
+    "discovery-exploration/incumbent/inferred": {
+      "games": 18,
+      "points": 1,
+      "groundGames": 18,
+      "groundPoints": 1,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 14,
+      "mega": 17,
+      "leads": {
+        "[0, 5]": 5,
+        "[0, 3]": 1,
+        "[1, 5]": 2,
+        "[0, 4]": 3,
+        "[3, 4]": 1,
+        "[3, 5]": 6
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 6,
+        "[0, 3, 4, 5]": 1,
+        "[0, 1, 3, 5]": 3,
+        "[1, 2, 3, 5]": 1,
+        "[1, 3, 4, 5]": 5,
+        "[0, 2, 3, 5]": 2
+      },
+      "moveTurns": {}
+    },
+    "discovery-exploration/incumbent/bulk": {
+      "games": 18,
+      "points": 4,
+      "groundGames": 18,
+      "groundPoints": 4,
+      "hazeGames": 2,
+      "hazePoints": 0,
+      "switches": 14,
+      "mega": 17,
+      "leads": {
+        "[0, 5]": 5,
+        "[0, 3]": 1,
+        "[1, 5]": 2,
+        "[0, 4]": 3,
+        "[3, 4]": 1,
+        "[3, 5]": 6
+      },
+      "selected": {
+        "[0, 1, 4, 5]": 6,
+        "[0, 3, 4, 5]": 1,
+        "[0, 1, 3, 5]": 3,
+        "[1, 2, 3, 5]": 1,
+        "[1, 3, 4, 5]": 5,
+        "[0, 2, 3, 5]": 2
+      },
+      "moveTurns": {}
+    }
+  }
+}

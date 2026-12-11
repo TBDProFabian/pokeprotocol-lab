@@ -45,13 +45,17 @@ jobs:
         run: |
           field=$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)
           test -n "$field"
+          printf "%s  %s\n" eb55c36638896e781283f024146abdb8e90f39aee80712e25f98803551512fc9 "$field" | sha256sum -c -
           bash research/md/population-010/run.sh "$(dirname "$field")/campaigns" "$field" reports/population-010
       - name: Continue three verified campaign lineages offline
         if: github.event_name == 'pull_request'
         run: |
           field=$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)
           test -n "$field"
-          bash research/md/population-010/run.sh "$(dirname "$field")/campaigns" "$field" reports/population-010
+          printf "%s  %s\n" eb55c36638896e781283f024146abdb8e90f39aee80712e25f98803551512fc9 "$field" | sha256sum -c -
+          mkdir exact-predecessors
+          tar -xzf audit/010/predecessor-checkpoints.tar.gz -C exact-predecessors
+          bash research/md/population-010/run.sh exact-predecessors "$field" reports/population-010
       - uses: actions/upload-artifact@v4
         if: always()
         with:
