@@ -82,3 +82,13 @@ class LimitlessArchiveTests(unittest.TestCase):
         result = self.convert({**allowed, "format": "Custom format"}, blocked, only_label)
         self.assertEqual([row["event"]["id"] for row in result["events"]], ["generic"])
         self.assertEqual(result["events"][0]["intakeEvidence"]["topHalfRowsWithoutSixSlots"], 1)
+
+    def test_archived_bracket_and_ordinary_words_are_not_battle_formats(self):
+        tenki = self.event("tenki", "Custom format Standard Champions Regulation M-D "
+                           "Top Cut Single Elimination Bracket My opponent has a disconnect")
+        spanish = self.event("express", "Organized by MI.Team Custom format Reglas Reg M-D "
+                             "Fase Se Corta cabezas Single Elimination Bracket")
+        incompatible = self.event("singles", "Regulation M-D. Format: Singles")
+        conflict = self.event("mixed", "Regulation M-D. Platform Regulation Set M-C")
+        accepted = self.convert(tenki, spanish, incompatible, conflict)
+        self.assertEqual([r["event"]["id"] for r in accepted["events"]], ["tenki", "express"])

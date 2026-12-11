@@ -1,0 +1,36 @@
+name: M-D observed field 009
+on:
+  pull_request:
+    paths:
+      - 'research/md/observed-009/**'
+      - '.github/workflows/md-observed-009.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Run the pinned observed study
+        run: |
+          git fetch origin bb12201842d053e4656adfcde81deda93a8fcfb1
+          git show FETCH_HEAD:limitless-md.zip > "$RUNNER_TEMP/limitless-md.zip"
+          bash research/md/observed-009/run.sh "$RUNNER_TEMP/limitless-md.zip" reports/observed-009
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-observed-009
+          path: |
+            reports/md/
+            reports/observed-009/*.json
+            reports/observed-009/campaigns/
+          if-no-files-found: warn

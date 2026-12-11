@@ -11,7 +11,7 @@ export function mdEvent(event, asOf) {
   const explicit = event.format === FORMAT ||
     (/\bchampions\b/i.test(name) && /\b(?:reg(?:ulation)?(?:\s+set)?\s+)?m[- ]d\b/i.test(name));
   const vegas = /^2026-12-0[456]/.test(event.date) && /\blas vegas\b/i.test(name) && /\bregionals?\b/i.test(name);
-  const conflicting = /\bm[- ][a-ce-z]\b|\bsingles?\b|\b(?:custom rules?|draft league|monotype|random battles?)\b/i.test(name.replace(/\b(?:no|without) custom rules?\b/gi,'')) ||
+  const conflicting = /\bm[-–/][a-ce-z]\b|\bsingles?\s+(?:battle[s]?|format|ladder)\b|\b(?:custom rules?|draft league|monotype|random battles?)\b/i.test(name.replace(/\b(?:no|without) custom rules?\b/gi,'')) ||
     (Array.isArray(event.customRules)?event.customRules.length>0:Boolean(event.customRules)) ||
     (event.format!=null&&event.format!==FORMAT);
   return validEventId(event.id) && explicit && !conflicting && !vegas && event.finished !== false &&

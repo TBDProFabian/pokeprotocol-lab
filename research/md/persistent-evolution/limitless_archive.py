@@ -16,8 +16,8 @@ import unicodedata
 FORMAT = "gen9championsvgc2026regmd"
 MD_START = "2026-12-02"
 EVENT_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
-MD = re.compile(r"\b(?:m[-– ]?d|regmd)\b", re.I)
-OTHER = re.compile(r"\b(?:m[-– ]?[a-ce-z]|regm[a-ce-z]|reg(?:ulation)?\s+[i-j]|singles?)\b", re.I)
+MD = re.compile(r"\b(?:m[-–/]d|regmd|(?:reg(?:ulation)?\s*(?:set\s*)?)md)\b", re.I)
+OTHER = re.compile(r"\b(?:m[-–/][a-ce-z]|regm[a-ce-z]|reg(?:ulation)?\s+[i-j]|singles?\s+(?:battles?|format|ladder)|(?:battle format|format)\s*:\s*singles\b)\b", re.I)
 CUSTOM = re.compile(r"\b(?:custom rules?|draft league|monotype|random battles?)\b", re.I)
 SET_FIELDS = ("species", "name", "id", "item", "ability", "nature", "attacks",
               "moves", "gender", "level", "statPoints")
@@ -92,8 +92,11 @@ def archive_to_snapshot(root, source, as_of):
         page = VisibleText()
         page.feed(details)
         text = unicodedata.normalize("NFKC", " ".join(page.chunks))
-        if not MD.search(text) or rejected_rules(text) or CUSTOM.search(name) or row.get("customRules") or OTHER.search(str(row.get("format", ""))):
-            excluded.append({"id": ident, "reason": "M-D regulation not established by archived details"})
+        if not MD.search(text):
+            excluded.append({"id": ident, "reason": "no affirmative M-D rules"})
+            continue
+        if rejected_rules(text) or rejected_rules(name) or row.get("customRules") or OTHER.search(str(row.get("format", ""))):
+            excluded.append({"id": ident, "reason": "conflicting regulation or custom battle rules"})
             continue
         if not isinstance(standings, list):
             excluded.append({"id": ident, "reason": "standings is not an array"})

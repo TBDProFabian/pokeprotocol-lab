@@ -14,7 +14,7 @@ const challenge='|challstr|0|do-not-record-challenge';
 const auth='|updateuser|'+identity+'|1';
 const pause='|popup|Your owner has paused this bot';
 
-function fixture(){
+function fixture(options={}){
  let time=0,next=0;
  const timers=new Map();
  class Socket extends EventTarget{
@@ -26,7 +26,7 @@ function fixture(){
  }
  const socket=new Socket();
  const promise=pausedAttempt({number:2,name:identity,token,team:packed,connect:()=>socket,
-  clock:()=>time,deadlineMs:45,graceMs:12,
+  clock:()=>time,deadlineMs:45,graceMs:12,...options,
   schedule(fn,ms){const id=++next;timers.set(id,{at:time+ms,fn});return id;},
   cancel(id){timers.delete(id);}});
  function advance(until){
@@ -145,4 +145,15 @@ test('room-scoped authentication cannot authorize a later global pause',async()=
  const result=await run.promise;
  assert.equal(result.authenticated,false);
  assert.equal(result.teamSent,false);
+});
+
+test('diagnostic-only operation emits fixed categories and never uploads on exact pause',async()=>{
+ const run=fixture({diagnosticOnly:true});
+ run.socket.open();
+ for(const frame of [challenge,auth,'|popup|The owner paused service for PRIVATE_DATA',pause])run.socket.message(frame);
+ const result=await run.promise;
+ assert.equal(result.teamSent,false);
+ assert.equal(result.reason,'diagnostic-exact-pause');
+ assert.deepEqual(result.popupShapes.map(x=>x.category),['pause-like-variant','exact-pause']);
+ assert(!JSON.stringify(result).includes('PRIVATE_DATA'));
 });

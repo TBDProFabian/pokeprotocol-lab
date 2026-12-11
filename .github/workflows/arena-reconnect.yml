@@ -5,6 +5,10 @@ on:
     paths: ['.github/workflows/arena-reconnect.yml','arena/paused-reconnect.mjs']
   workflow_dispatch:
     inputs:
+      diagnostic_only:
+        description: Authenticate and record sanitized popup categories without uploading a team
+        type: boolean
+        default: true
       owner_verified_paused:
         description: Both owner cards paused, only M-D OTS assigned, concurrency one
         type: boolean
@@ -78,6 +82,7 @@ jobs:
           path: arena-ready
       - name: Authenticate twice, verify owner pause, resend exact team
         env:
+          ARENA_DIAGNOSTIC_ONLY: ${{ inputs.diagnostic_only }}
           ARENA_BOT_NAME: ${{ matrix.name }}
           ARENA_BOT_TOKEN: ${{ secrets[matrix.secret] }}
         run: node arena/paused-reconnect.mjs
