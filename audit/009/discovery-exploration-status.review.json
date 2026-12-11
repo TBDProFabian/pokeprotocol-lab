@@ -1,0 +1,353 @@
+{
+  "id": "07c4879090e0e0010dd041351862a4cd3bdc94220d73c991c3b12ffdfa76c1d8",
+  "phase": "review",
+  "generation": 1,
+  "comparison": null,
+  "teams": [
+    {
+      "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+      "sets": [
+        {
+          "species": "Garchomp",
+          "name": "",
+          "item": "Garchompite Z",
+          "ability": "Sand Veil",
+          "moves": [
+            "Draco Meteor",
+            "Earthquake",
+            "Protect",
+            "Dragon Claw"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Regidrago",
+          "name": "",
+          "item": "Focus Sash",
+          "ability": "Dragon's Maw",
+          "moves": [
+            "Explosion",
+            "Dragon Energy",
+            "Protect",
+            "Draco Meteor"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Tatsugiri",
+          "name": "",
+          "item": "Tatsugirinite",
+          "ability": "Commander",
+          "moves": [
+            "Draco Meteor",
+            "Surf",
+            "Protect",
+            "Dragon Pulse"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Charizard",
+          "name": "",
+          "item": "Charizardite Y",
+          "ability": "Blaze",
+          "moves": [
+            "Air Slash",
+            "Protect",
+            "Dragon Claw",
+            "Heat Wave"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Archaludon",
+          "name": "",
+          "item": "Choice Scarf",
+          "ability": "Stamina",
+          "moves": [
+            "Steel Beam",
+            "Draco Meteor",
+            "Aura Sphere",
+            "Dragon Pulse"
+          ],
+          "nature": "Quiet",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Primarina",
+          "name": "",
+          "item": "Choice Specs",
+          "ability": "Liquid Voice",
+          "moves": [
+            "Hyper Voice",
+            "Energy Ball",
+            "Moonblast",
+            "Aqua Jet"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        }
+      ]
+    },
+    {
+      "id": "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+      "sets": [
+        {
+          "species": "Heatran",
+          "name": "Heatran",
+          "item": "Shuca Berry",
+          "ability": "Flash Fire",
+          "moves": [
+            "Magma Storm",
+            "Earth Power",
+            "Flash Cannon",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Regidrago",
+          "name": "Regidrago",
+          "item": "Focus Sash",
+          "ability": "Dragon's Maw",
+          "moves": [
+            "Explosion",
+            "Dragon Energy",
+            "Protect",
+            "Draco Meteor"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Tatsugiri",
+          "name": "Tatsugiri",
+          "item": "Tatsugirinite",
+          "ability": "Commander",
+          "moves": [
+            "Draco Meteor",
+            "Surf",
+            "Protect",
+            "Dragon Pulse"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Charizard",
+          "name": "Charizard",
+          "item": "Charizardite Y",
+          "ability": "Blaze",
+          "moves": [
+            "Air Slash",
+            "Protect",
+            "Dragon Claw",
+            "Heat Wave"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Archaludon",
+          "name": "Archaludon",
+          "item": "Choice Scarf",
+          "ability": "Stamina",
+          "moves": [
+            "Steel Beam",
+            "Draco Meteor",
+            "Aura Sphere",
+            "Dragon Pulse"
+          ],
+          "nature": "Quiet",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Primarina",
+          "name": "Primarina",
+          "item": "Choice Specs",
+          "ability": "Liquid Voice",
+          "moves": [
+            "Hyper Voice",
+            "Energy Ball",
+            "Moonblast",
+            "Aqua Jet"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        }
+      ],
+      "parent": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+      "mutation": {
+        "slot": 0,
+        "from": "Garchomp",
+        "to": "Heatran"
+      }
+    }
+  ],
+  "incumbent": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+  "candidate": "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+  "status": "independent review required",
+  "holdoutDigest": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+  "frozenRecord": "46e91d5664f35eeab387baf86d03878d507b648cbde2ee97f5db7353fe6ac8c1"
+}

@@ -1,0 +1,353 @@
+{
+  "id": "cec0f2bf19339a6bf07fdaa568783a0df4359daa257744704f97529d7b05e01d",
+  "phase": "review",
+  "generation": 1,
+  "comparison": null,
+  "teams": [
+    {
+      "id": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+      "sets": [
+        {
+          "species": "Dondozo",
+          "name": "",
+          "item": "Leftovers",
+          "ability": "Unaware",
+          "moves": [
+            "Order Up",
+            "Wave Crash",
+            "Ice Fang",
+            "Protect"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 20,
+            "def": 0,
+            "spa": 0,
+            "spd": 14,
+            "spe": 0
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "species": "Tatsugiri",
+          "name": "",
+          "item": "Tatsugirinite",
+          "ability": "Commander",
+          "moves": [
+            "Draco Meteor",
+            "Muddy Water",
+            "Icy Wind",
+            "Protect"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "species": "Rillaboom",
+          "name": "Quest Love",
+          "item": "Assault Vest",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Fake Out",
+            "Wood Hammer",
+            "Grassy Glide",
+            "Knock Off"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "species": "Incineroar",
+          "name": "",
+          "item": "Sitrus Berry",
+          "ability": "Intimidate",
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Taunt",
+            "Parting Shot"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 15,
+            "def": 10,
+            "spa": 0,
+            "spd": 10,
+            "spe": 0
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "species": "Sneasler",
+          "name": "",
+          "item": "White Herb",
+          "ability": "Unburden",
+          "moves": [
+            "Dire Claw",
+            "Close Combat",
+            "Acrobatics",
+            "Protect"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Heatran",
+          "name": "",
+          "item": "Life Orb",
+          "ability": "Flash Fire",
+          "moves": [
+            "Heat Wave",
+            "Earth Power",
+            "Flash Cannon",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 24,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 10
+          },
+          "gender": "",
+          "level": 50
+        }
+      ]
+    },
+    {
+      "id": "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+      "sets": [
+        {
+          "species": "Dondozo",
+          "name": "Dondozo",
+          "item": "Leftovers",
+          "ability": "Unaware",
+          "moves": [
+            "Order Up",
+            "Wave Crash",
+            "Ice Fang",
+            "Protect"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 20,
+            "def": 0,
+            "spa": 0,
+            "spd": 14,
+            "spe": 0
+          },
+          "gender": "F",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Tatsugiri",
+          "name": "Tatsugiri",
+          "item": "Tatsugirinite",
+          "ability": "Commander",
+          "moves": [
+            "Draco Meteor",
+            "Muddy Water",
+            "Icy Wind",
+            "Protect"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "F",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "name": "Quest Love",
+          "item": "Assault Vest",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Fake Out",
+            "Wood Hammer",
+            "Grassy Glide",
+            "Knock Off"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "M",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Incineroar",
+          "name": "Incineroar",
+          "item": "Sitrus Berry",
+          "ability": "Intimidate",
+          "moves": [
+            "Fake Out",
+            "Flare Blitz",
+            "Taunt",
+            "Parting Shot"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 15,
+            "def": 10,
+            "spa": 0,
+            "spd": 10,
+            "spe": 0
+          },
+          "gender": "F",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Sneasler",
+          "name": "Sneasler",
+          "item": "White Herb",
+          "ability": "Unburden",
+          "moves": [
+            "Dire Claw",
+            "Close Combat",
+            "Acrobatics",
+            "Protect"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Regidrago",
+          "name": "Regidrago",
+          "item": "Life Orb",
+          "ability": "Dragon's Maw",
+          "moves": [
+            "Earth Power",
+            "Dragon Energy",
+            "Protect",
+            "Draco Meteor"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        }
+      ],
+      "parent": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+      "mutation": {
+        "slot": 5,
+        "from": "Heatran",
+        "to": "Regidrago"
+      }
+    }
+  ],
+  "incumbent": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+  "candidate": "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+  "status": "independent review required",
+  "holdoutDigest": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+  "frozenRecord": "76411ef8b5b5b23569f2c9abaea318850058f745c840a7148598da5b804f69b9"
+}

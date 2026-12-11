@@ -82,7 +82,7 @@ def read_listing(read, as_of, max_pages=40):
     return events
 
 
-def verify_partial(root):
+def verify_partial(root, *, rebuild=False):
     root = root.resolve()
     receipts = receipts_for(root)
     index = root / "events.json"
@@ -122,7 +122,7 @@ def verify_partial(root):
     payload = archive_to_snapshot(root, HOST + "/api", as_of)
     published = root / "normalized.json"
     complete = not missing and not pending and published.exists()
-    if complete and json.loads(published.read_bytes()) != payload:
+    if complete and not rebuild and json.loads(published.read_bytes()) != payload:
         raise ValueError("Published snapshot differs from reconstructed sources")
     payload["archiveEvidence"].update({"collectorReceipts": receipts, "unpublishedReceipts": pending,
                                       "missingSourceFiles": missing, "collectionComplete": complete})
@@ -191,12 +191,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--as-of", help="exclusive ISO date")
+    parser.add_argument("--rebuild", action="store_true", help="reclassify verified raw bytes without comparing an older derived snapshot")
     parser.add_argument("--verify-partial", type=Path, metavar="OUTPUT")
     args = parser.parse_args()
     if args.verify_partial:
-        payload = verify_partial(args.directory)
+        payload = verify_partial(args.directory, rebuild=args.rebuild)
         install(args.verify_partial, (json.dumps(payload, indent=2) + "\n").encode())
         return
+    if args.rebuild:
+        parser.error("--rebuild requires --verify-partial")
     if not args.as_of or date.fromisoformat(args.as_of).isoformat() != args.as_of or args.as_of <= "2026-12-02":
         parser.error("choose an exclusive ISO date after M-D launch")
     try:
