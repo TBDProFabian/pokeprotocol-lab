@@ -1,0 +1,347 @@
+{
+  "id": "5e8477ae009507fc981e83e2474d9eb6915c3408c792affa7614297fff0ce33c",
+  "phase": "review",
+  "generation": 1,
+  "comparison": null,
+  "teams": [
+    {
+      "id": "2bf102842c494669549b1ee14f265a577b7662ea913c728d7139ef643c5f3e63",
+      "sets": [
+        {
+          "species": "Regidrago",
+          "name": "",
+          "item": "Dragon Fang",
+          "ability": "Dragon's Maw",
+          "moves": [
+            "Dragon Energy",
+            "Draco Meteor",
+            "Earth Power",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Gholdengo",
+          "name": "",
+          "item": "Life Orb",
+          "ability": "Good as Gold",
+          "moves": [
+            "Make It Rain",
+            "Shadow Ball",
+            "Nasty Plot",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Whimsicott",
+          "name": "",
+          "item": "Focus Sash",
+          "ability": "Prankster",
+          "moves": [
+            "Moonblast",
+            "Tailwind",
+            "Encore",
+            "Protect"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Sneasler",
+          "name": "",
+          "item": "White Herb",
+          "ability": "Unburden",
+          "moves": [
+            "Close Combat",
+            "Dire Claw",
+            "Rock Tomb",
+            "Protect"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Charizard",
+          "name": "",
+          "item": "Charizardite Y",
+          "ability": "Blaze",
+          "moves": [
+            "Heat Wave",
+            "Weather Ball",
+            "Solar Beam",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "species": "Incineroar",
+          "name": "",
+          "item": "Assault Vest",
+          "ability": "Intimidate",
+          "moves": [
+            "Flare Blitz",
+            "Throat Chop",
+            "Snarl",
+            "Fake Out"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50
+        }
+      ]
+    },
+    {
+      "id": "0f07a9920cec211d99b5ff0403731ec8caa95ff245de491eb1170f224ba8eb64",
+      "sets": [
+        {
+          "species": "Froslass",
+          "name": "Froslass",
+          "item": "Froslassite",
+          "ability": "Cursed Body",
+          "moves": [
+            "Blizzard",
+            "Shadow Ball",
+            "Protect",
+            "Aurora Veil"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Salamence",
+          "name": "Salamence",
+          "item": "Salamencite",
+          "ability": "Intimidate",
+          "moves": [
+            "Hyper Voice",
+            "Draco Meteor",
+            "Protect",
+            "Tailwind"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Heatran",
+          "name": "Heatran",
+          "item": "Life Orb",
+          "ability": "Flash Fire",
+          "moves": [
+            "Heat Wave",
+            "Flash Cannon",
+            "Protect",
+            "Earth Power"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "name": "Rillaboom",
+          "item": "Assault Vest",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Wood Hammer",
+            "High Horsepower",
+            "Fake Out",
+            "Grassy Glide"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Sneasler",
+          "name": "Sneasler",
+          "item": "Grassy Seed",
+          "ability": "Unburden",
+          "moves": [
+            "Close Combat",
+            "Dire Claw",
+            "Protect",
+            "Rock Slide"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        },
+        {
+          "species": "Basculegion",
+          "name": "Basculegion",
+          "item": "Choice Band",
+          "ability": "Adaptability",
+          "moves": [
+            "Wave Crash",
+            "Last Respects",
+            "Aqua Jet",
+            "Flip Turn"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "gender": "",
+          "level": 50,
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          }
+        }
+      ]
+    }
+  ],
+  "incumbent": "2bf102842c494669549b1ee14f265a577b7662ea913c728d7139ef643c5f3e63",
+  "candidate": "0f07a9920cec211d99b5ff0403731ec8caa95ff245de491eb1170f224ba8eb64",
+  "status": "independent review required",
+  "holdoutDigest": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+  "frozenRecord": "9a660efe4360d50524cd2e56ee26ad6a635612441be500c3c66620c8034397d6"
+}

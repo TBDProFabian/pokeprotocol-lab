@@ -1,0 +1,822 @@
+{
+  "holdoutEventChampion": {
+    "id": "6b17d58a10f9412be58b87cc:0",
+    "species": [
+      "Tyranitar",
+      "Salamence",
+      "Rillaboom",
+      "Milotic",
+      "Excadrill",
+      "Heatran"
+    ]
+  },
+  "studies": {
+    "results": {
+      "games": 1350,
+      "valid": 1350,
+      "results": [
+        {
+          "name": "curly",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 48,
+          "commander": 77,
+          "mega": 61
+        },
+        {
+          "name": "curly",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 47,
+          "commander": 73,
+          "mega": 58
+        },
+        {
+          "name": "raichu",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 42,
+          "commander": 81,
+          "mega": 8
+        },
+        {
+          "name": "raichu",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 41,
+          "commander": 77,
+          "mega": 7
+        },
+        {
+          "name": "corviknight",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 46,
+          "commander": 76,
+          "mega": 19,
+          "Iron Head": 75,
+          "Tailwind": 64,
+          "Roost": 15
+        },
+        {
+          "name": "corviknight",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 46,
+          "commander": 72,
+          "mega": 18,
+          "Iron Head": 74,
+          "Tailwind": 62,
+          "Roost": 15
+        },
+        {
+          "name": "original",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 25,
+          "commander": 0,
+          "mega": 82
+        },
+        {
+          "name": "original",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 23,
+          "commander": 0,
+          "mega": 78
+        },
+        {
+          "name": "combined",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 25,
+          "commander": 0,
+          "mega": 80
+        },
+        {
+          "name": "combined",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 24,
+          "commander": 0,
+          "mega": 76
+        },
+        {
+          "name": "curly",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 7,
+          "commander": 8,
+          "mega": 6
+        },
+        {
+          "name": "raichu",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 5,
+          "commander": 8,
+          "mega": 0
+        },
+        {
+          "name": "corviknight",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 4,
+          "commander": 8,
+          "mega": 0,
+          "Tailwind": 9,
+          "Iron Head": 9,
+          "Roost": 2
+        },
+        {
+          "name": "original",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 0,
+          "commander": 0,
+          "mega": 7
+        },
+        {
+          "name": "combined",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 1,
+          "commander": 0,
+          "mega": 8
+        },
+        {
+          "name": "curly",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 52,
+          "commander": 96,
+          "mega": 83
+        },
+        {
+          "name": "raichu",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 37,
+          "commander": 95,
+          "mega": 13
+        },
+        {
+          "name": "corviknight",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 45,
+          "commander": 97,
+          "mega": 23,
+          "Iron Head": 51,
+          "Tailwind": 55,
+          "Roost": 13
+        },
+        {
+          "name": "original",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 45,
+          "commander": 0,
+          "mega": 98
+        },
+        {
+          "name": "combined",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 44,
+          "commander": 0,
+          "mega": 95
+        },
+        {
+          "name": "curly",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 37,
+          "commander": 68,
+          "mega": 57
+        },
+        {
+          "name": "raichu",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 26,
+          "commander": 68,
+          "mega": 4
+        },
+        {
+          "name": "corviknight",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 35,
+          "commander": 69,
+          "mega": 15,
+          "Tailwind": 48,
+          "Iron Head": 39,
+          "Roost": 11
+        },
+        {
+          "name": "original",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 29,
+          "commander": 0,
+          "mega": 71
+        },
+        {
+          "name": "combined",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 31,
+          "commander": 0,
+          "mega": 70
+        },
+        {
+          "name": "curly",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 11,
+          "commander": 20,
+          "mega": 20
+        },
+        {
+          "name": "raichu",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 4,
+          "commander": 19,
+          "mega": 5
+        },
+        {
+          "name": "corviknight",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 5,
+          "commander": 20,
+          "mega": 4,
+          "Tailwind": 5,
+          "Iron Head": 9,
+          "Roost": 2
+        },
+        {
+          "name": "original",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 8,
+          "commander": 0,
+          "mega": 19
+        },
+        {
+          "name": "combined",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 8,
+          "commander": 0,
+          "mega": 17
+        },
+        {
+          "name": "curly",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 4,
+          "mega": 3
+        },
+        {
+          "name": "raichu",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 4,
+          "mega": 0
+        },
+        {
+          "name": "corviknight",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 4,
+          "mega": 3,
+          "Tailwind": 4,
+          "Iron Head": 8
+        },
+        {
+          "name": "original",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 0,
+          "mega": 4
+        },
+        {
+          "name": "combined",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 2,
+          "commander": 0,
+          "mega": 4
+        }
+      ]
+    },
+    "optimization": {
+      "games": 336,
+      "valid": 336,
+      "results": [
+        {
+          "name": "occa",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 46,
+          "commander": 76,
+          "mega": 19,
+          "Iron Head": 75,
+          "Tailwind": 64,
+          "Roost": 15
+        },
+        {
+          "name": "occa",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 46,
+          "commander": 72,
+          "mega": 18,
+          "Iron Head": 74,
+          "Tailwind": 62,
+          "Roost": 15
+        },
+        {
+          "name": "helmet",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 46,
+          "commander": 78,
+          "mega": 21,
+          "Iron Head": 58,
+          "Tailwind": 50,
+          "Roost": 8
+        },
+        {
+          "name": "helmet",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 46,
+          "commander": 74,
+          "mega": 20,
+          "Iron Head": 57,
+          "Tailwind": 48,
+          "Roost": 8
+        },
+        {
+          "name": "speed",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 41,
+          "commander": 77,
+          "mega": 23,
+          "Iron Head": 78,
+          "Roost": 16,
+          "Tailwind": 64
+        },
+        {
+          "name": "speed",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 41,
+          "commander": 73,
+          "mega": 22,
+          "Iron Head": 78,
+          "Roost": 16,
+          "Tailwind": 64
+        },
+        {
+          "name": "special",
+          "split": "development",
+          "scope": "overall",
+          "games": 84,
+          "valid": 84,
+          "points": 40,
+          "commander": 78,
+          "mega": 18,
+          "Iron Head": 71,
+          "Tailwind": 60,
+          "Roost": 14
+        },
+        {
+          "name": "special",
+          "split": "development",
+          "scope": "ground-single",
+          "games": 80,
+          "valid": 80,
+          "points": 40,
+          "commander": 74,
+          "mega": 17,
+          "Iron Head": 69,
+          "Tailwind": 58,
+          "Roost": 14
+        },
+        {
+          "name": "occa",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 4,
+          "commander": 8,
+          "mega": 0,
+          "Tailwind": 9,
+          "Iron Head": 9,
+          "Roost": 2
+        },
+        {
+          "name": "helmet",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 4,
+          "commander": 8,
+          "mega": 0,
+          "Tailwind": 7,
+          "Iron Head": 4,
+          "Roost": 1
+        },
+        {
+          "name": "speed",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 5,
+          "commander": 8,
+          "mega": 0,
+          "Tailwind": 9,
+          "Iron Head": 9,
+          "Roost": 2
+        },
+        {
+          "name": "special",
+          "split": "development",
+          "scope": "ground-spread",
+          "games": 8,
+          "valid": 8,
+          "points": 4,
+          "commander": 8,
+          "mega": 0,
+          "Tailwind": 8,
+          "Iron Head": 10,
+          "Roost": 1
+        }
+      ]
+    },
+    "frozen": {
+      "games": 600,
+      "valid": 600,
+      "results": [
+        {
+          "name": "incumbent",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 52,
+          "commander": 96,
+          "mega": 83
+        },
+        {
+          "name": "frozen",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 54,
+          "commander": 95,
+          "mega": 79
+        },
+        {
+          "name": "discovery-competitive-incumbent",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 60,
+          "commander": 0,
+          "mega": 23,
+          "Tailwind": 39
+        },
+        {
+          "name": "discovery-competitive-challenger",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 64,
+          "commander": 0,
+          "mega": 97,
+          "Tailwind": 43
+        },
+        {
+          "name": "discovery-exploration-incumbent",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 45,
+          "commander": 0,
+          "mega": 98
+        },
+        {
+          "name": "discovery-exploration-challenger",
+          "split": "holdout",
+          "scope": "overall",
+          "games": 100,
+          "valid": 100,
+          "points": 40,
+          "commander": 0,
+          "mega": 80
+        },
+        {
+          "name": "incumbent",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 37,
+          "commander": 68,
+          "mega": 57
+        },
+        {
+          "name": "frozen",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 39,
+          "commander": 67,
+          "mega": 55
+        },
+        {
+          "name": "discovery-competitive-incumbent",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 37,
+          "commander": 0,
+          "mega": 18,
+          "Tailwind": 26
+        },
+        {
+          "name": "discovery-competitive-challenger",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 43,
+          "commander": 0,
+          "mega": 71,
+          "Tailwind": 28
+        },
+        {
+          "name": "discovery-exploration-incumbent",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 29,
+          "commander": 0,
+          "mega": 71
+        },
+        {
+          "name": "discovery-exploration-challenger",
+          "split": "holdout",
+          "scope": "ground-single",
+          "games": 72,
+          "valid": 72,
+          "points": 26,
+          "commander": 0,
+          "mega": 63
+        },
+        {
+          "name": "incumbent",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 11,
+          "commander": 20,
+          "mega": 20
+        },
+        {
+          "name": "frozen",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 10,
+          "commander": 20,
+          "mega": 18
+        },
+        {
+          "name": "discovery-competitive-incumbent",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 15,
+          "commander": 0,
+          "mega": 5,
+          "Tailwind": 18
+        },
+        {
+          "name": "discovery-competitive-challenger",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 17,
+          "commander": 0,
+          "mega": 19,
+          "Tailwind": 11
+        },
+        {
+          "name": "discovery-exploration-incumbent",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 8,
+          "commander": 0,
+          "mega": 19
+        },
+        {
+          "name": "discovery-exploration-challenger",
+          "split": "holdout",
+          "scope": "ground-spread",
+          "games": 20,
+          "valid": 20,
+          "points": 10,
+          "commander": 0,
+          "mega": 15
+        },
+        {
+          "name": "incumbent",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 4,
+          "mega": 3
+        },
+        {
+          "name": "frozen",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 4,
+          "mega": 3
+        },
+        {
+          "name": "discovery-competitive-incumbent",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 2,
+          "commander": 0,
+          "mega": 0
+        },
+        {
+          "name": "discovery-competitive-challenger",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 2,
+          "commander": 0,
+          "mega": 4
+        },
+        {
+          "name": "discovery-exploration-incumbent",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 0,
+          "mega": 4
+        },
+        {
+          "name": "discovery-exploration-challenger",
+          "split": "holdout",
+          "scope": "event-champion",
+          "games": 4,
+          "valid": 4,
+          "points": 0,
+          "commander": 0,
+          "mega": 4
+        }
+      ]
+    }
+  },
+  "checkpoints": {
+    "discovery-competitive-status.json": {
+      "id": "5e8477ae009507fc981e83e2474d9eb6915c3408c792affa7614297fff0ce33c",
+      "sha256": "a766f5b4d9a54b431a4b33f2d86a5b50206721d8ae727fa82c405f489ef07e45",
+      "phase": "review"
+    },
+    "directed-commander-status.json": {
+      "id": "cec0f2bf19339a6bf07fdaa568783a0df4359daa257744704f97529d7b05e01d",
+      "sha256": "6772aa7534670da445efd197e1fe0c8cb9678b665cef454e0f0fc6889589d25d",
+      "phase": "review"
+    },
+    "discovery-exploration-status.json": {
+      "id": "07c4879090e0e0010dd041351862a4cd3bdc94220d73c991c3b12ffdfa76c1d8",
+      "sha256": "a38d437e859e0cd7580080ee98412acc389de8a3cba6b477ae3a6c07b2deb663",
+      "phase": "review"
+    }
+  }
+}

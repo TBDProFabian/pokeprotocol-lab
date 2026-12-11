@@ -1,0 +1,3046 @@
+{
+  "sourceDigest": "cea03a06dca3eeb976293fd2ddc70609ff6b65bcecde1f25b15335f1b7e1ffdf",
+  "trainingSheets": 231,
+  "species": {
+    "regidrago": 55,
+    "gholdengo": 46,
+    "whimsicott": 52,
+    "sneasler": 97,
+    "charizard": 38,
+    "incineroar": 39,
+    "froslass": 65,
+    "salamence": 31,
+    "heatran": 117,
+    "rillaboom": 168,
+    "basculegion": 44,
+    "regieleki": 56,
+    "gengar": 12,
+    "staraptor": 27,
+    "dragapult": 7,
+    "sylveon": 16,
+    "raichu": 65,
+    "farigiraf": 36,
+    "kingambit": 22,
+    "primarina": 76,
+    "milotic": 10,
+    "meganium": 4,
+    "gliscor": 2,
+    "pelipper": 10,
+    "talonflame": 4,
+    "dragonite": 5,
+    "delphox": 3,
+    "garchomp": 44,
+    "blaziken": 4,
+    "zangoose": 6,
+    "terrakion": 6,
+    "overqwil": 2,
+    "aggron": 2,
+    "alakazam": 2,
+    "sceptile": 2,
+    "jolteon": 1,
+    "sableye": 2,
+    "scovillain": 3,
+    "latias": 18,
+    "ninetalesalola": 13,
+    "toxapex": 5,
+    "camerupt": 9,
+    "tyranitar": 13,
+    "venusaur": 9,
+    "sinistcha": 10,
+    "palafin": 1,
+    "tatsugiri": 5,
+    "flamigo": 2,
+    "virizion": 1,
+    "politoed": 2,
+    "dondozo": 2,
+    "annihilape": 4,
+    "regirock": 4,
+    "volcarona": 5,
+    "archaludon": 9,
+    "swampert": 5,
+    "golisopod": 5,
+    "excadrill": 11,
+    "grimmsnarl": 5,
+    "gardevoir": 3,
+    "klefki": 1,
+    "hippowdon": 1,
+    "registeel": 2,
+    "glaceon": 1,
+    "indeedee": 3,
+    "glimmora": 3,
+    "abomasnow": 1,
+    "beartic": 1,
+    "regice": 2,
+    "mamoswine": 3,
+    "vanilluxe": 1,
+    "kommoo": 1,
+    "goodra": 1,
+    "clefable": 3,
+    "araquanid": 1,
+    "cobalion": 3,
+    "corviknight": 3,
+    "aerodactyl": 4,
+    "metagross": 2,
+    "gallade": 1,
+    "umbreon": 1,
+    "tinkaton": 1,
+    "empoleon": 1,
+    "latios": 4,
+    "lycanrocdusk": 1,
+    "malamar": 1,
+    "porygonz": 2,
+    "arcaninehisui": 2,
+    "kangaskhan": 2,
+    "vileplume": 1,
+    "torkoal": 1,
+    "typhlosionhisui": 1,
+    "tsareena": 1,
+    "armarouge": 1,
+    "maushold": 1,
+    "lucario": 1,
+    "baxcalibur": 1,
+    "espathra": 1,
+    "bellibolt": 1,
+    "morpeko": 1
+  },
+  "profiles": {
+    "regidrago": {
+      "nature": {
+        "modest": 15,
+        "timid": 40
+      },
+      "ability": {
+        "dragonsmaw": 55
+      },
+      "move": {
+        "dragonenergy": 55,
+        "dracometeor": 52,
+        "earthpower": 54,
+        "protect": 42,
+        "ancientpower": 7,
+        "dragonpulse": 8,
+        "hyperbeam": 1,
+        "earthquake": 1
+      }
+    },
+    "gholdengo": {
+      "nature": {
+        "modest": 39,
+        "timid": 7
+      },
+      "ability": {
+        "goodasgold": 46
+      },
+      "move": {
+        "makeitrain": 45,
+        "shadowball": 46,
+        "nastyplot": 27,
+        "protect": 26,
+        "powergem": 19,
+        "trick": 15,
+        "dazzlinggleam": 2,
+        "focusblast": 1,
+        "thunderbolt": 2,
+        "flashcannon": 1
+      }
+    },
+    "whimsicott": {
+      "nature": {
+        "timid": 48,
+        "bold": 2,
+        "modest": 1,
+        "calm": 1
+      },
+      "ability": {
+        "prankster": 52
+      },
+      "move": {
+        "moonblast": 51,
+        "tailwind": 52,
+        "encore": 46,
+        "protect": 44,
+        "beatup": 3,
+        "endeavor": 1,
+        "charm": 5,
+        "faketears": 2,
+        "trickroom": 1,
+        "lightscreen": 2,
+        "sunnyday": 1
+      }
+    },
+    "sneasler": {
+      "nature": {
+        "adamant": 77,
+        "jolly": 20
+      },
+      "ability": {
+        "unburden": 93,
+        "poisontouch": 4
+      },
+      "move": {
+        "closecombat": 97,
+        "direclaw": 63,
+        "rocktomb": 25,
+        "protect": 83,
+        "rockslide": 10,
+        "gunkshot": 32,
+        "fakeout": 56,
+        "feint": 2,
+        "quickguard": 1,
+        "poisonjab": 2,
+        "acrobatics": 12,
+        "throatchop": 2,
+        "coaching": 1,
+        "swordsdance": 1,
+        "taunt": 1
+      }
+    },
+    "charizard": {
+      "nature": {
+        "modest": 33,
+        "timid": 4,
+        "quiet": 1
+      },
+      "ability": {
+        "blaze": 31,
+        "solarpower": 6,
+        "drought": 1
+      },
+      "move": {
+        "heatwave": 38,
+        "weatherball": 38,
+        "solarbeam": 14,
+        "protect": 38,
+        "airslash": 1,
+        "scorchingsands": 16,
+        "focusblast": 1,
+        "ancientpower": 2,
+        "helpinghand": 1,
+        "hurricane": 3
+      }
+    },
+    "incineroar": {
+      "nature": {
+        "adamant": 12,
+        "careful": 11,
+        "sassy": 3,
+        "impish": 7,
+        "relaxed": 3,
+        "brave": 3
+      },
+      "ability": {
+        "intimidate": 39
+      },
+      "move": {
+        "flareblitz": 37,
+        "throatchop": 11,
+        "snarl": 2,
+        "fakeout": 39,
+        "partingshot": 33,
+        "helpinghand": 4,
+        "protect": 4,
+        "burningjealousy": 1,
+        "heatwave": 1,
+        "darkestlariat": 20,
+        "closecombat": 3,
+        "stompingtantrum": 1
+      }
+    },
+    "froslass": {
+      "nature": {
+        "timid": 42,
+        "modest": 23
+      },
+      "ability": {
+        "cursedbody": 60,
+        "snowcloak": 3,
+        "snowwarning": 2
+      },
+      "move": {
+        "blizzard": 65,
+        "shadowball": 65,
+        "protect": 65,
+        "auroraveil": 60,
+        "frostbreath": 1,
+        "thunderbolt": 2,
+        "taunt": 1,
+        "disable": 1
+      }
+    },
+    "salamence": {
+      "nature": {
+        "timid": 20,
+        "modest": 9,
+        "jolly": 1,
+        "hasty": 1
+      },
+      "ability": {
+        "intimidate": 30,
+        "aerilate": 1
+      },
+      "move": {
+        "hypervoice": 31,
+        "dracometeor": 28,
+        "protect": 31,
+        "tailwind": 30,
+        "flamethrower": 1,
+        "dragonpulse": 1,
+        "doubleedge": 2
+      }
+    },
+    "heatran": {
+      "nature": {
+        "modest": 108,
+        "quiet": 2,
+        "relaxed": 1,
+        "bold": 2,
+        "calm": 1,
+        "timid": 3
+      },
+      "ability": {
+        "flashfire": 116,
+        "flamebody": 1
+      },
+      "move": {
+        "heatwave": 98,
+        "flashcannon": 77,
+        "protect": 115,
+        "earthpower": 115,
+        "heatcrash": 1,
+        "magmastorm": 26,
+        "substitute": 22,
+        "heavyslam": 7,
+        "overheat": 1,
+        "powergem": 6
+      }
+    },
+    "rillaboom": {
+      "nature": {
+        "adamant": 164,
+        "careful": 1,
+        "jolly": 1,
+        "impish": 1,
+        "brave": 1
+      },
+      "ability": {
+        "grassysurge": 166,
+        "overgrow": 2
+      },
+      "move": {
+        "woodhammer": 164,
+        "highhorsepower": 110,
+        "fakeout": 167,
+        "grassyglide": 167,
+        "uturn": 58,
+        "stompingtantrum": 1,
+        "knockoff": 1,
+        "protect": 2,
+        "lowkick": 1,
+        "hammerarm": 1
+      }
+    },
+    "basculegion": {
+      "nature": {
+        "adamant": 24,
+        "jolly": 19,
+        "quiet": 1
+      },
+      "ability": {
+        "adaptability": 40,
+        "swiftswim": 4
+      },
+      "move": {
+        "wavecrash": 41,
+        "lastrespects": 43,
+        "aquajet": 41,
+        "flipturn": 27,
+        "protect": 16,
+        "headsmash": 1,
+        "liquidation": 3,
+        "icebeam": 1,
+        "hydropump": 1,
+        "muddywater": 1,
+        "shadowball": 1
+      }
+    },
+    "regieleki": {
+      "nature": {
+        "timid": 34,
+        "modest": 21,
+        "rash": 1
+      },
+      "ability": {
+        "transistor": 56
+      },
+      "move": {
+        "protect": 53,
+        "electroweb": 54,
+        "thunderbolt": 53,
+        "voltswitch": 52,
+        "acrobatics": 1,
+        "thundercage": 3,
+        "hyperbeam": 1,
+        "lightscreen": 1,
+        "reflect": 1,
+        "risingvoltage": 3,
+        "wildcharge": 1,
+        "eerieimpulse": 1
+      }
+    },
+    "gengar": {
+      "nature": {
+        "timid": 8,
+        "modest": 4
+      },
+      "ability": {
+        "cursedbody": 12
+      },
+      "move": {
+        "protect": 11,
+        "substitute": 4,
+        "shadowball": 12,
+        "sludgebomb": 10,
+        "perishsong": 6,
+        "haze": 1,
+        "disable": 2,
+        "taunt": 1,
+        "energyball": 1
+      }
+    },
+    "staraptor": {
+      "nature": {
+        "jolly": 24,
+        "adamant": 3
+      },
+      "ability": {
+        "intimidate": 27
+      },
+      "move": {
+        "protect": 27,
+        "tailwind": 19,
+        "closecombat": 27,
+        "dualwingbeat": 3,
+        "bravebird": 24,
+        "roost": 7,
+        "helpinghand": 1
+      }
+    },
+    "dragapult": {
+      "nature": {
+        "jolly": 4,
+        "modest": 2,
+        "timid": 1
+      },
+      "ability": {
+        "clearbody": 5,
+        "infiltrator": 2
+      },
+      "move": {
+        "uturn": 6,
+        "outrage": 1,
+        "dragonclaw": 1,
+        "phantomforce": 4,
+        "psychicfangs": 1,
+        "dragondarts": 3,
+        "dracometeor": 3,
+        "shadowball": 3,
+        "willowisp": 1,
+        "lightscreen": 1,
+        "breakingswipe": 1,
+        "steelwing": 1,
+        "hydropump": 1,
+        "thunderbolt": 1
+      }
+    },
+    "sylveon": {
+      "nature": {
+        "modest": 10,
+        "quiet": 5,
+        "bold": 1
+      },
+      "ability": {
+        "pixilate": 16
+      },
+      "move": {
+        "hypervoice": 16,
+        "hyperbeam": 9,
+        "quickattack": 6,
+        "detect": 10,
+        "moonblast": 8,
+        "mysticalfire": 3,
+        "psyshock": 1,
+        "protect": 3,
+        "calmmind": 3,
+        "yawn": 4,
+        "drainingkiss": 1
+      }
+    },
+    "raichu": {
+      "nature": {
+        "timid": 57,
+        "modest": 3,
+        "adamant": 2,
+        "jolly": 2,
+        "hasty": 1
+      },
+      "ability": {
+        "lightningrod": 63,
+        "noguard": 1,
+        "static": 1
+      },
+      "move": {
+        "zapcannon": 60,
+        "focusblast": 60,
+        "fakeout": 62,
+        "protect": 62,
+        "encore": 4,
+        "volttackle": 3,
+        "feint": 1,
+        "voltswitch": 2,
+        "lightscreen": 1,
+        "risingvoltage": 1,
+        "upperhand": 1,
+        "helpinghand": 1,
+        "thunderpunch": 1,
+        "knockoff": 1
+      }
+    },
+    "farigiraf": {
+      "nature": {
+        "bold": 13,
+        "relaxed": 6,
+        "modest": 1,
+        "calm": 12,
+        "quiet": 2,
+        "sassy": 2
+      },
+      "ability": {
+        "armortail": 35,
+        "cudchew": 1
+      },
+      "move": {
+        "psychic": 31,
+        "trickroom": 35,
+        "helpinghand": 28,
+        "protect": 27,
+        "allyswitch": 2,
+        "raindance": 2,
+        "expandingforce": 2,
+        "imprison": 1,
+        "psychicnoise": 2,
+        "hypervoice": 2,
+        "dazzlinggleam": 1,
+        "thunderbolt": 6,
+        "twinbeam": 1,
+        "roar": 3,
+        "beatup": 1
+      }
+    },
+    "kingambit": {
+      "nature": {
+        "adamant": 21,
+        "brave": 1
+      },
+      "ability": {
+        "defiant": 22
+      },
+      "move": {
+        "kowtowcleave": 22,
+        "suckerpunch": 22,
+        "ironhead": 16,
+        "lowkick": 10,
+        "protect": 12,
+        "swordsdance": 6
+      }
+    },
+    "primarina": {
+      "nature": {
+        "modest": 67,
+        "timid": 2,
+        "calm": 2,
+        "bold": 2,
+        "quiet": 3
+      },
+      "ability": {
+        "liquidvoice": 73,
+        "torrent": 3
+      },
+      "move": {
+        "hypervoice": 75,
+        "moonblast": 75,
+        "calmmind": 50,
+        "protect": 75,
+        "haze": 18,
+        "helpinghand": 1,
+        "drainingkiss": 1,
+        "lifedew": 1,
+        "icebeam": 1,
+        "dazzlinggleam": 3,
+        "flipturn": 1,
+        "perishsong": 1,
+        "aquajet": 2
+      }
+    },
+    "milotic": {
+      "nature": {
+        "calm": 6,
+        "modest": 1,
+        "bold": 2,
+        "timid": 1
+      },
+      "ability": {
+        "competitive": 10
+      },
+      "move": {
+        "muddywater": 1,
+        "icebeam": 6,
+        "haze": 6,
+        "protect": 10,
+        "scald": 9,
+        "icywind": 7,
+        "lifedew": 1
+      }
+    },
+    "meganium": {
+      "nature": {
+        "modest": 4
+      },
+      "ability": {
+        "overgrow": 1,
+        "leafguard": 3
+      },
+      "move": {
+        "protect": 4,
+        "solarbeam": 4,
+        "dazzlinggleam": 3,
+        "earthpower": 2,
+        "weatherball": 3
+      }
+    },
+    "gliscor": {
+      "nature": {
+        "jolly": 1,
+        "adamant": 1
+      },
+      "ability": {
+        "poisonheal": 2
+      },
+      "move": {
+        "highhorsepower": 1,
+        "protect": 2,
+        "dualwingbeat": 2,
+        "tailwind": 1,
+        "earthquake": 1,
+        "swordsdance": 1
+      }
+    },
+    "pelipper": {
+      "nature": {
+        "timid": 1,
+        "quiet": 2,
+        "calm": 4,
+        "modest": 2,
+        "bold": 1
+      },
+      "ability": {
+        "drizzle": 10
+      },
+      "move": {
+        "weatherball": 10,
+        "hurricane": 10,
+        "tailwind": 8,
+        "wideguard": 6,
+        "uturn": 2,
+        "icebeam": 2,
+        "protect": 2
+      }
+    },
+    "talonflame": {
+      "nature": {
+        "jolly": 4
+      },
+      "ability": {
+        "galewings": 4
+      },
+      "move": {
+        "dualwingbeat": 3,
+        "tailwind": 4,
+        "flareblitz": 4,
+        "protect": 2,
+        "quickguard": 1,
+        "upperhand": 1,
+        "bravebird": 1
+      }
+    },
+    "dragonite": {
+      "nature": {
+        "modest": 4,
+        "adamant": 1
+      },
+      "ability": {
+        "innerfocus": 2,
+        "multiscale": 3
+      },
+      "move": {
+        "dragonpulse": 4,
+        "heatwave": 3,
+        "tailwind": 2,
+        "protect": 5,
+        "hurricane": 1,
+        "haze": 1,
+        "extremespeed": 1,
+        "dragonclaw": 1,
+        "lowkick": 1,
+        "thunderbolt": 1
+      }
+    },
+    "delphox": {
+      "nature": {
+        "timid": 3
+      },
+      "ability": {
+        "blaze": 3
+      },
+      "move": {
+        "protect": 3,
+        "heatwave": 3,
+        "nastyplot": 2,
+        "psychic": 3,
+        "encore": 1
+      }
+    },
+    "garchomp": {
+      "nature": {
+        "adamant": 12,
+        "jolly": 18,
+        "modest": 13,
+        "timid": 1
+      },
+      "ability": {
+        "roughskin": 42,
+        "sandveil": 2
+      },
+      "move": {
+        "earthquake": 14,
+        "dragonclaw": 29,
+        "rockslide": 28,
+        "stompingtantrum": 29,
+        "protect": 26,
+        "earthpower": 14,
+        "dracometeor": 9,
+        "powergem": 12,
+        "dragonpulse": 5,
+        "poisonjab": 5,
+        "flamethrower": 3,
+        "breakingswipe": 1,
+        "stoneedge": 1
+      }
+    },
+    "blaziken": {
+      "nature": {
+        "adamant": 2,
+        "modest": 1,
+        "jolly": 1
+      },
+      "ability": {
+        "speedboost": 4
+      },
+      "move": {
+        "closecombat": 3,
+        "rockslide": 4,
+        "protect": 1,
+        "flareblitz": 3,
+        "detect": 3,
+        "heatwave": 1,
+        "aurasphere": 1
+      }
+    },
+    "zangoose": {
+      "nature": {
+        "jolly": 4,
+        "adamant": 2
+      },
+      "ability": {
+        "toxicboost": 5,
+        "immunity": 1
+      },
+      "move": {
+        "powertrip": 1,
+        "bellydrum": 1,
+        "facade": 6,
+        "detect": 3,
+        "fakeout": 5,
+        "knockoff": 3,
+        "protect": 2,
+        "closecombat": 3
+      }
+    },
+    "terrakion": {
+      "nature": {
+        "jolly": 6
+      },
+      "ability": {
+        "justified": 6
+      },
+      "move": {
+        "rockslide": 6,
+        "sacredsword": 3,
+        "highhorsepower": 4,
+        "ironhead": 2,
+        "closecombat": 3,
+        "zenheadbutt": 1,
+        "earthquake": 1,
+        "protect": 3,
+        "quickguard": 1
+      }
+    },
+    "overqwil": {
+      "nature": {
+        "jolly": 2
+      },
+      "ability": {
+        "swiftswim": 2
+      },
+      "move": {
+        "throatchop": 2,
+        "barbbarrage": 2,
+        "liquidation": 2,
+        "poisonjab": 2
+      }
+    },
+    "aggron": {
+      "nature": {
+        "careful": 2
+      },
+      "ability": {
+        "sturdy": 2
+      },
+      "move": {
+        "bodypress": 2,
+        "irondefense": 2,
+        "heavyslam": 2,
+        "protect": 2
+      }
+    },
+    "alakazam": {
+      "nature": {
+        "timid": 2
+      },
+      "ability": {
+        "innerfocus": 2
+      },
+      "move": {
+        "allyswitch": 2,
+        "speedswap": 2,
+        "expandingforce": 2,
+        "dazzlinggleam": 2
+      }
+    },
+    "sceptile": {
+      "nature": {
+        "timid": 2
+      },
+      "ability": {
+        "overgrow": 2
+      },
+      "move": {
+        "energyball": 1,
+        "dragonpulse": 2,
+        "earthpower": 2,
+        "detect": 2,
+        "leafstorm": 1
+      }
+    },
+    "jolteon": {
+      "nature": {
+        "modest": 1
+      },
+      "ability": {
+        "quickfeet": 1
+      },
+      "move": {
+        "discharge": 1,
+        "faketears": 1,
+        "charm": 1,
+        "detect": 1
+      }
+    },
+    "sableye": {
+      "nature": {
+        "impish": 1,
+        "careful": 1
+      },
+      "ability": {
+        "prankster": 2
+      },
+      "move": {
+        "raindance": 1,
+        "willowisp": 1,
+        "quash": 1,
+        "foulplay": 1,
+        "fakeout": 1,
+        "disable": 1,
+        "encore": 1,
+        "detect": 1
+      }
+    },
+    "scovillain": {
+      "nature": {
+        "calm": 3
+      },
+      "ability": {
+        "moody": 3
+      },
+      "move": {
+        "overheat": 3,
+        "ragepowder": 3,
+        "leechseed": 1,
+        "protect": 3,
+        "gigadrain": 2
+      }
+    },
+    "latias": {
+      "nature": {
+        "timid": 15,
+        "calm": 1,
+        "modest": 2
+      },
+      "ability": {
+        "levitate": 18
+      },
+      "move": {
+        "dragonpulse": 5,
+        "mistball": 18,
+        "calmmind": 4,
+        "recover": 1,
+        "dracometeor": 11,
+        "icywind": 3,
+        "tailwind": 12,
+        "protect": 15,
+        "shadowball": 1,
+        "aurasphere": 1,
+        "icebeam": 1
+      }
+    },
+    "ninetalesalola": {
+      "nature": {
+        "timid": 12,
+        "modest": 1
+      },
+      "ability": {
+        "snowwarning": 11,
+        "snowcloak": 2
+      },
+      "move": {
+        "protect": 8,
+        "blizzard": 12,
+        "auroraveil": 11,
+        "encore": 8,
+        "freezedry": 5,
+        "disable": 4,
+        "moonblast": 2,
+        "charm": 1,
+        "dazzlinggleam": 1
+      }
+    },
+    "toxapex": {
+      "nature": {
+        "relaxed": 2,
+        "bold": 2,
+        "calm": 1
+      },
+      "ability": {
+        "regenerator": 5
+      },
+      "move": {
+        "infestation": 5,
+        "toxic": 5,
+        "wideguard": 5,
+        "banefulbunker": 5
+      }
+    },
+    "camerupt": {
+      "nature": {
+        "modest": 1,
+        "quiet": 8
+      },
+      "ability": {
+        "magmaarmor": 2,
+        "solidrock": 7
+      },
+      "move": {
+        "heatwave": 9,
+        "earthpower": 9,
+        "ancientpower": 9,
+        "protect": 9
+      }
+    },
+    "tyranitar": {
+      "nature": {
+        "adamant": 5,
+        "jolly": 7,
+        "brave": 1
+      },
+      "ability": {
+        "sandstream": 13
+      },
+      "move": {
+        "rockslide": 13,
+        "knockoff": 13,
+        "lowkick": 7,
+        "icepunch": 1,
+        "dragondance": 3,
+        "protect": 11,
+        "highhorsepower": 1,
+        "dragontail": 1,
+        "superpower": 1,
+        "ancientpower": 1
+      }
+    },
+    "venusaur": {
+      "nature": {
+        "modest": 6,
+        "quiet": 1,
+        "timid": 2
+      },
+      "ability": {
+        "chlorophyll": 9
+      },
+      "move": {
+        "leafstorm": 4,
+        "sludgebomb": 9,
+        "earthpower": 5,
+        "protect": 8,
+        "solarbeam": 1,
+        "sleeppowder": 5,
+        "gigadrain": 2,
+        "energyball": 1,
+        "sunnyday": 1
+      }
+    },
+    "sinistcha": {
+      "nature": {
+        "relaxed": 1,
+        "bold": 8,
+        "calm": 1
+      },
+      "ability": {
+        "hospitality": 10
+      },
+      "move": {
+        "matchagotcha": 10,
+        "trickroom": 4,
+        "ragepowder": 10,
+        "protect": 6,
+        "shadowball": 2,
+        "strengthsap": 7,
+        "lifedew": 1
+      }
+    },
+    "palafin": {
+      "nature": {
+        "jolly": 1
+      },
+      "ability": {
+        "zerotohero": 1
+      },
+      "move": {
+        "flipturn": 1,
+        "jetpunch": 1,
+        "wavecrash": 1,
+        "closecombat": 1
+      }
+    },
+    "tatsugiri": {
+      "nature": {
+        "modest": 3,
+        "timid": 1,
+        "bold": 1
+      },
+      "ability": {
+        "stormdrain": 3,
+        "commander": 2
+      },
+      "move": {
+        "batonpass": 1,
+        "protect": 5,
+        "dragonpulse": 5,
+        "muddywater": 4,
+        "icywind": 2,
+        "surf": 1,
+        "nastyplot": 2
+      }
+    },
+    "flamigo": {
+      "nature": {
+        "jolly": 2
+      },
+      "ability": {
+        "scrappy": 2
+      },
+      "move": {
+        "wideguard": 2,
+        "closecombat": 2,
+        "dualwingbeat": 1,
+        "feint": 1,
+        "bravebird": 1,
+        "detect": 1
+      }
+    },
+    "virizion": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "justified": 1
+      },
+      "move": {
+        "stoneedge": 1,
+        "zenheadbutt": 1,
+        "closecombat": 1,
+        "leafblade": 1
+      }
+    },
+    "politoed": {
+      "nature": {
+        "bold": 1,
+        "calm": 1
+      },
+      "ability": {
+        "drizzle": 2
+      },
+      "move": {
+        "protect": 2,
+        "weatherball": 1,
+        "helpinghand": 1,
+        "perishsong": 2,
+        "encore": 1,
+        "muddywater": 1
+      }
+    },
+    "dondozo": {
+      "nature": {
+        "adamant": 2
+      },
+      "ability": {
+        "unaware": 2
+      },
+      "move": {
+        "wavecrash": 2,
+        "bodypress": 2,
+        "earthquake": 1,
+        "orderup": 2,
+        "protect": 1
+      }
+    },
+    "annihilape": {
+      "nature": {
+        "jolly": 1,
+        "careful": 2,
+        "brave": 1
+      },
+      "ability": {
+        "defiant": 4
+      },
+      "move": {
+        "phantomforce": 1,
+        "closecombat": 1,
+        "rocktomb": 1,
+        "protect": 4,
+        "drainpunch": 3,
+        "ragefist": 3,
+        "bulkup": 3
+      }
+    },
+    "regirock": {
+      "nature": {
+        "impish": 2,
+        "adamant": 1,
+        "careful": 1
+      },
+      "ability": {
+        "clearbody": 4
+      },
+      "move": {
+        "rocktomb": 2,
+        "bodypress": 4,
+        "protect": 3,
+        "irondefense": 3,
+        "rockslide": 2,
+        "firepunch": 1,
+        "icepunch": 1
+      }
+    },
+    "volcarona": {
+      "nature": {
+        "modest": 3,
+        "timid": 2
+      },
+      "ability": {
+        "flamebody": 5
+      },
+      "move": {
+        "fierydance": 4,
+        "strugglebug": 4,
+        "quiverdance": 2,
+        "protect": 3,
+        "gigadrain": 1,
+        "bugbuzz": 1,
+        "ragepowder": 3,
+        "tailwind": 1,
+        "overheat": 1
+      }
+    },
+    "archaludon": {
+      "nature": {
+        "calm": 1,
+        "bold": 2,
+        "modest": 6
+      },
+      "ability": {
+        "stamina": 9
+      },
+      "move": {
+        "protect": 1,
+        "flashcannon": 9,
+        "dragonpulse": 6,
+        "electroshot": 9,
+        "dracometeor": 3,
+        "snarl": 6,
+        "aurasphere": 2
+      }
+    },
+    "swampert": {
+      "nature": {
+        "adamant": 4,
+        "impish": 1
+      },
+      "ability": {
+        "torrent": 5
+      },
+      "move": {
+        "protect": 5,
+        "icepunch": 4,
+        "wavecrash": 4,
+        "highhorsepower": 3,
+        "flipturn": 1,
+        "wideguard": 1,
+        "earthquake": 2
+      }
+    },
+    "golisopod": {
+      "nature": {
+        "adamant": 4,
+        "brave": 1
+      },
+      "ability": {
+        "emergencyexit": 5
+      },
+      "move": {
+        "leechlife": 5,
+        "protect": 4,
+        "ironhead": 5,
+        "liquidation": 1,
+        "suckerpunch": 1,
+        "drillrun": 3,
+        "firstimpression": 1
+      }
+    },
+    "excadrill": {
+      "nature": {
+        "adamant": 8,
+        "jolly": 3
+      },
+      "ability": {
+        "sandrush": 10,
+        "moldbreaker": 1
+      },
+      "move": {
+        "highhorsepower": 10,
+        "ironhead": 11,
+        "rockslide": 10,
+        "protect": 11,
+        "earthquake": 1,
+        "stompingtantrum": 1
+      }
+    },
+    "grimmsnarl": {
+      "nature": {
+        "sassy": 1,
+        "careful": 2,
+        "impish": 2
+      },
+      "ability": {
+        "prankster": 5
+      },
+      "move": {
+        "spiritbreak": 5,
+        "partingshot": 5,
+        "reflect": 5,
+        "lightscreen": 5
+      }
+    },
+    "gardevoir": {
+      "nature": {
+        "timid": 2,
+        "modest": 1
+      },
+      "ability": {
+        "trace": 3
+      },
+      "move": {
+        "dazzlinggleam": 2,
+        "psychic": 1,
+        "protect": 3,
+        "calmmind": 1,
+        "moonblast": 1,
+        "aurasphere": 2,
+        "hypervoice": 1,
+        "shadowball": 1
+      }
+    },
+    "klefki": {
+      "nature": {
+        "bold": 1
+      },
+      "ability": {
+        "prankster": 1
+      },
+      "move": {
+        "thunderwave": 1,
+        "lightscreen": 1,
+        "reflect": 1,
+        "dazzlinggleam": 1
+      }
+    },
+    "hippowdon": {
+      "nature": {
+        "careful": 1
+      },
+      "ability": {
+        "sandstream": 1
+      },
+      "move": {
+        "highhorsepower": 1,
+        "protect": 1,
+        "yawn": 1,
+        "stoneedge": 1
+      }
+    },
+    "registeel": {
+      "nature": {
+        "impish": 1,
+        "careful": 1
+      },
+      "ability": {
+        "clearbody": 2
+      },
+      "move": {
+        "amnesia": 1,
+        "bodypress": 2,
+        "irondefense": 2,
+        "protect": 2,
+        "heavyslam": 1
+      }
+    },
+    "glaceon": {
+      "nature": {
+        "modest": 1
+      },
+      "ability": {
+        "snowcloak": 1
+      },
+      "move": {
+        "blizzard": 1,
+        "freezedry": 1,
+        "iceshard": 1,
+        "detect": 1
+      }
+    },
+    "indeedee": {
+      "nature": {
+        "modest": 2,
+        "quiet": 1
+      },
+      "ability": {
+        "psychicsurge": 3
+      },
+      "move": {
+        "expandingforce": 3,
+        "dazzlinggleam": 1,
+        "mysticalfire": 2,
+        "trick": 2,
+        "protect": 2,
+        "trickroom": 1,
+        "hypervoice": 1
+      }
+    },
+    "glimmora": {
+      "nature": {
+        "modest": 2,
+        "timid": 1
+      },
+      "ability": {
+        "toxicdebris": 3
+      },
+      "move": {
+        "sludgebomb": 3,
+        "powergem": 3,
+        "earthpower": 3,
+        "spikyshield": 3
+      }
+    },
+    "abomasnow": {
+      "nature": {
+        "timid": 1
+      },
+      "ability": {
+        "snowwarning": 1
+      },
+      "move": {
+        "sheercold": 1,
+        "blizzard": 1,
+        "gigadrain": 1,
+        "earthpower": 1
+      }
+    },
+    "beartic": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "slushrush": 1
+      },
+      "move": {
+        "protect": 1,
+        "iciclecrash": 1,
+        "rockslide": 1,
+        "lowkick": 1
+      }
+    },
+    "regice": {
+      "nature": {
+        "bold": 1,
+        "modest": 1
+      },
+      "ability": {
+        "icebody": 2
+      },
+      "move": {
+        "blizzard": 2,
+        "chargebeam": 1,
+        "ancientpower": 2,
+        "focusblast": 1,
+        "thunderbolt": 1,
+        "icebeam": 1
+      }
+    },
+    "mamoswine": {
+      "nature": {
+        "jolly": 1,
+        "adamant": 2
+      },
+      "ability": {
+        "oblivious": 3
+      },
+      "move": {
+        "protect": 3,
+        "iceshard": 3,
+        "rockslide": 1,
+        "highhorsepower": 3,
+        "iciclecrash": 2
+      }
+    },
+    "vanilluxe": {
+      "nature": {
+        "bold": 1
+      },
+      "ability": {
+        "snowwarning": 1
+      },
+      "move": {
+        "protect": 1,
+        "blizzard": 1,
+        "freezedry": 1,
+        "sheercold": 1
+      }
+    },
+    "kommoo": {
+      "nature": {
+        "modest": 1
+      },
+      "ability": {
+        "soundproof": 1
+      },
+      "move": {
+        "clangingscales": 1,
+        "aurasphere": 1,
+        "protect": 1,
+        "clangoroussoul": 1
+      }
+    },
+    "goodra": {
+      "nature": {
+        "modest": 1
+      },
+      "ability": {
+        "sapsipper": 1
+      },
+      "move": {
+        "dragonpulse": 1,
+        "fireblast": 1,
+        "sludgebomb": 1,
+        "hydropump": 1
+      }
+    },
+    "clefable": {
+      "nature": {
+        "bold": 2,
+        "calm": 1
+      },
+      "ability": {
+        "unaware": 3
+      },
+      "move": {
+        "followme": 3,
+        "icebeam": 1,
+        "protect": 3,
+        "moonblast": 3,
+        "helpinghand": 1,
+        "airslash": 1
+      }
+    },
+    "araquanid": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "waterbubble": 1
+      },
+      "move": {
+        "liquidation": 1,
+        "leechlife": 1,
+        "wideguard": 1,
+        "protect": 1
+      }
+    },
+    "cobalion": {
+      "nature": {
+        "impish": 3
+      },
+      "ability": {
+        "justified": 3
+      },
+      "move": {
+        "bodypress": 3,
+        "heavyslam": 1,
+        "quickguard": 1,
+        "protect": 3,
+        "ironhead": 2,
+        "irondefense": 2
+      }
+    },
+    "corviknight": {
+      "nature": {
+        "impish": 2,
+        "adamant": 1
+      },
+      "ability": {
+        "mirrorarmor": 3
+      },
+      "move": {
+        "bravebird": 3,
+        "bodypress": 2,
+        "tailwind": 3,
+        "taunt": 1,
+        "roost": 2,
+        "ironhead": 1
+      }
+    },
+    "aerodactyl": {
+      "nature": {
+        "jolly": 4
+      },
+      "ability": {
+        "unnerve": 3,
+        "toughclaws": 1
+      },
+      "move": {
+        "rockslide": 4,
+        "dualwingbeat": 3,
+        "wideguard": 2,
+        "tailwind": 4,
+        "protect": 2,
+        "psychicfangs": 1
+      }
+    },
+    "metagross": {
+      "nature": {
+        "jolly": 2
+      },
+      "ability": {
+        "clearbody": 2
+      },
+      "move": {
+        "ironhead": 2,
+        "psychicfangs": 2,
+        "stompingtantrum": 1,
+        "protect": 2,
+        "icepunch": 1
+      }
+    },
+    "gallade": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "sharpness": 1
+      },
+      "move": {
+        "psychocut": 1,
+        "sacredsword": 1,
+        "nightslash": 1,
+        "protect": 1
+      }
+    },
+    "umbreon": {
+      "nature": {
+        "calm": 1
+      },
+      "ability": {
+        "innerfocus": 1
+      },
+      "move": {
+        "snarl": 1,
+        "foulplay": 1,
+        "taunt": 1,
+        "moonlight": 1
+      }
+    },
+    "tinkaton": {
+      "nature": {
+        "jolly": 1
+      },
+      "ability": {
+        "moldbreaker": 1
+      },
+      "move": {
+        "fakeout": 1,
+        "gigatonhammer": 1,
+        "encore": 1,
+        "protect": 1
+      }
+    },
+    "empoleon": {
+      "nature": {
+        "modest": 1
+      },
+      "ability": {
+        "competitive": 1
+      },
+      "move": {
+        "surf": 1,
+        "protect": 1,
+        "flashcannon": 1,
+        "icebeam": 1
+      }
+    },
+    "latios": {
+      "nature": {
+        "modest": 1,
+        "timid": 3
+      },
+      "ability": {
+        "levitate": 4
+      },
+      "move": {
+        "dracometeor": 4,
+        "lusterpurge": 4,
+        "aurasphere": 1,
+        "trick": 1,
+        "tailwind": 3,
+        "protect": 3
+      }
+    },
+    "lycanrocdusk": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "toughclaws": 1
+      },
+      "move": {
+        "rockslide": 1,
+        "closecombat": 1,
+        "accelerock": 1,
+        "protect": 1
+      }
+    },
+    "malamar": {
+      "nature": {
+        "impish": 1
+      },
+      "ability": {
+        "contrary": 1
+      },
+      "move": {
+        "superpower": 1,
+        "helpinghand": 1,
+        "topsyturvy": 1,
+        "trickroom": 1
+      }
+    },
+    "porygonz": {
+      "nature": {
+        "timid": 1,
+        "sassy": 1
+      },
+      "ability": {
+        "adaptability": 2
+      },
+      "move": {
+        "hyperbeam": 1,
+        "triattack": 2,
+        "voltswitch": 1,
+        "icebeam": 1,
+        "darkpulse": 1,
+        "blizzard": 1,
+        "protect": 1
+      }
+    },
+    "arcaninehisui": {
+      "nature": {
+        "jolly": 2
+      },
+      "ability": {
+        "rockhead": 2
+      },
+      "move": {
+        "headsmash": 2,
+        "flareblitz": 2,
+        "extremespeed": 2,
+        "protect": 2
+      }
+    },
+    "kangaskhan": {
+      "nature": {
+        "adamant": 1,
+        "brave": 1
+      },
+      "ability": {
+        "scrappy": 2
+      },
+      "move": {
+        "doubleedge": 2,
+        "fakeout": 2,
+        "lowkick": 1,
+        "suckerpunch": 2,
+        "hammerarm": 1
+      }
+    },
+    "vileplume": {
+      "nature": {
+        "timid": 1
+      },
+      "ability": {
+        "chlorophyll": 1
+      },
+      "move": {
+        "leafstorm": 1,
+        "protect": 1,
+        "sleeppowder": 1,
+        "afteryou": 1
+      }
+    },
+    "torkoal": {
+      "nature": {
+        "quiet": 1
+      },
+      "ability": {
+        "drought": 1
+      },
+      "move": {
+        "eruption": 1,
+        "weatherball": 1,
+        "earthpower": 1,
+        "protect": 1
+      }
+    },
+    "typhlosionhisui": {
+      "nature": {
+        "timid": 1
+      },
+      "ability": {
+        "blaze": 1
+      },
+      "move": {
+        "eruption": 1,
+        "shadowball": 1,
+        "fireblast": 1,
+        "focusblast": 1
+      }
+    },
+    "tsareena": {
+      "nature": {
+        "jolly": 1
+      },
+      "ability": {
+        "queenlymajesty": 1
+      },
+      "move": {
+        "powerwhip": 1,
+        "tripleaxel": 1,
+        "lowsweep": 1,
+        "zenheadbutt": 1
+      }
+    },
+    "armarouge": {
+      "nature": {
+        "modest": 1
+      },
+      "ability": {
+        "flashfire": 1
+      },
+      "move": {
+        "protect": 1,
+        "armorcannon": 1,
+        "expandingforce": 1,
+        "wideguard": 1
+      }
+    },
+    "maushold": {
+      "nature": {
+        "jolly": 1
+      },
+      "ability": {
+        "friendguard": 1
+      },
+      "move": {
+        "superfang": 1,
+        "beatup": 1,
+        "followme": 1,
+        "protect": 1
+      }
+    },
+    "lucario": {
+      "nature": {
+        "timid": 1
+      },
+      "ability": {
+        "innerfocus": 1
+      },
+      "move": {
+        "protect": 1,
+        "calmmind": 1,
+        "aurasphere": 1,
+        "flashcannon": 1
+      }
+    },
+    "baxcalibur": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "thermalexchange": 1
+      },
+      "move": {
+        "iceshard": 1,
+        "glaiverush": 1,
+        "highhorsepower": 1,
+        "protect": 1
+      }
+    },
+    "espathra": {
+      "nature": {
+        "timid": 1
+      },
+      "ability": {
+        "speedboost": 1
+      },
+      "move": {
+        "luminacrash": 1,
+        "calmmind": 1,
+        "protect": 1,
+        "batonpass": 1
+      }
+    },
+    "bellibolt": {
+      "nature": {
+        "quiet": 1
+      },
+      "ability": {
+        "electromorphosis": 1
+      },
+      "move": {
+        "paraboliccharge": 1,
+        "discharge": 1,
+        "soak": 1,
+        "raindance": 1
+      }
+    },
+    "morpeko": {
+      "nature": {
+        "adamant": 1
+      },
+      "ability": {
+        "hungerswitch": 1
+      },
+      "move": {
+        "batonpass": 1,
+        "substitute": 1,
+        "aurawheel": 1,
+        "fakeout": 1
+      }
+    }
+  },
+  "acceptedEvents": [
+    {
+      "eventId": "6b17d58a10f9412be58b87cc",
+      "date": "2026-12-10",
+      "name": "Hydra TCG Serbia VGC REG M-D Tournament",
+      "players": 7,
+      "cutoff": 4,
+      "completion": "full published standings",
+      "standingsRows": 7,
+      "eligibleRows": 4,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "date": "2026-12-09",
+      "name": "VGC: 2do Torneo Express Reg M-D",
+      "players": 40,
+      "cutoff": 20,
+      "completion": "full published standings",
+      "standingsRows": 40,
+      "eligibleRows": 20,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "date": "2026-12-09",
+      "name": "HeroicTitan\u2019s VGC Battle Arena",
+      "players": 54,
+      "cutoff": 27,
+      "completion": "full published standings",
+      "standingsRows": 54,
+      "eligibleRows": 27,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "date": "2026-12-07",
+      "name": "Amyverse VGC Champions Arena #22 \u2764\ufe0f Cash Prize!",
+      "players": 109,
+      "cutoff": 55,
+      "completion": "full published standings",
+      "standingsRows": 109,
+      "eligibleRows": 55,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0fa9bfe0b5cca158bc2065",
+      "date": "2026-12-06",
+      "name": "BPL M-D Week 1 Tourney",
+      "players": 8,
+      "cutoff": 4,
+      "completion": "full published standings",
+      "standingsRows": 8,
+      "eligibleRows": 4,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0c905dada8eea1c94d5a58",
+      "date": "2026-12-06",
+      "name": "biffpipp\u2019s Battle Frontier - CHAMPS M-D TOUR #1",
+      "players": 21,
+      "cutoff": 11,
+      "completion": "full published standings",
+      "standingsRows": 21,
+      "eligibleRows": 11,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b007528e0b5cca158bb9bb5",
+      "date": "2026-12-06",
+      "name": "Grombrooklyn Gaming Rumble #20",
+      "players": 5,
+      "cutoff": 3,
+      "completion": "full published standings",
+      "standingsRows": 5,
+      "eligibleRows": 3,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0f44e5ada8eea1c94d71f9",
+      "date": "2026-12-06",
+      "name": "Raichu Rivalry",
+      "players": 21,
+      "cutoff": 11,
+      "completion": "full published standings",
+      "standingsRows": 21,
+      "eligibleRows": 11,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "date": "2026-12-05",
+      "name": "[$80] Donuts Grand Championship Qualifier #1",
+      "players": 152,
+      "cutoff": 76,
+      "completion": "full published standings",
+      "standingsRows": 152,
+      "eligibleRows": 76,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0e1a95ada8eea1c94d6900",
+      "date": "2026-12-05",
+      "name": "Circuito Z2R - DESAFIO MICHAEL DOUGLAS (PRIZE \ud83d\udcb0)",
+      "players": 34,
+      "cutoff": 17,
+      "completion": "full published standings",
+      "standingsRows": 34,
+      "eligibleRows": 17,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "date": "2026-12-05",
+      "name": "\u2694\ufe0fTorre Lotta Cup #5\u2694\ufe0f \ud83c\udfc650\u20ac Amazon Gift Cards\ud83c\udfc6",
+      "players": 138,
+      "cutoff": 69,
+      "completion": "full published standings",
+      "standingsRows": 138,
+      "eligibleRows": 69,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b12b18bada8eea1c94d8d43",
+      "date": "2026-12-05",
+      "name": "\uc81c5\ud68c \ub108\ud074\uc2dc\ud2f0 \ucc4c\ub9b0\uc800\uc2a4 [Hammerlocke Challengers]",
+      "players": 21,
+      "cutoff": 11,
+      "completion": "full published standings",
+      "standingsRows": 21,
+      "eligibleRows": 11,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0d85f4ada8eea1c94d5ff7",
+      "date": "2026-12-04",
+      "name": "Floette Champions Cheese #03 - Regulation M-D",
+      "players": 9,
+      "cutoff": 5,
+      "completion": "full published standings",
+      "standingsRows": 9,
+      "eligibleRows": 5,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0c07d0e0b5cca158bc0185",
+      "date": "2026-12-04",
+      "name": "Reg M-D CTS Tournament",
+      "players": 14,
+      "cutoff": 7,
+      "completion": "full published standings",
+      "standingsRows": 14,
+      "eligibleRows": 7,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b05e996ada8eea1c94d1e1e",
+      "date": "2026-12-03",
+      "name": "Amyverse VGC Arena Reg. M-D Special \u2b50",
+      "players": 26,
+      "cutoff": 13,
+      "completion": "full published standings",
+      "standingsRows": 26,
+      "eligibleRows": 13,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0ce453ada8eea1c94d5d7f",
+      "date": "2026-12-03",
+      "name": "Mons at Noon - #1 - $10 Prize!",
+      "players": 51,
+      "cutoff": 26,
+      "completion": "full published standings",
+      "standingsRows": 51,
+      "eligibleRows": 26,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "date": "2026-12-03",
+      "name": "Tenki's Cart Weekly #129 - Reg M-D",
+      "players": 66,
+      "cutoff": 33,
+      "completion": "full published standings",
+      "standingsRows": 66,
+      "eligibleRows": 33,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b0dcc4bada8eea1c94d6505",
+      "date": "2026-12-02",
+      "name": "VGC: 1er Torneo Express Reg M-D",
+      "players": 23,
+      "cutoff": 12,
+      "completion": "full published standings",
+      "standingsRows": 23,
+      "eligibleRows": 12,
+      "missingTopHalfPositions": []
+    }
+  ],
+  "rejected": [
+    {
+      "eventId": "6b12bf94e0b5cca158bc3873",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b19e14213afd1a674547971",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b08770fada8eea1c94d32dd",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "placing": 1,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "placing": 9,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "placing": 10,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "placing": 15,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "placing": 16,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b193fb413afd1a6745473df",
+      "placing": 18,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b189a7113afd1a67454700b",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "placing": 1,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "placing": 5,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "placing": 9,
+      "reason": "\"highorsepower\" is an invalid move."
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "placing": 15,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "placing": 16,
+      "reason": "Indeedee can't learn Follow Me.; \"aqua\" is an invalid move."
+    },
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "placing": 21,
+      "reason": "\"fake\" is an invalid move."
+    },
+    {
+      "eventId": "6b060f48ada8eea1c94d1fd8",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0fd34ae0b5cca158bc208b",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b1210a3e0b5cca158bc3312",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b16224813afd1a674545cf1",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b15a32dc7486bd27a15f315",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6ac16df185920e4d25363417",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 5,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 15,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 23,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 25,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 27,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 34,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 35,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 41,
+      "reason": "Indeedee can't learn Reflect."
+    },
+    {
+      "eventId": "6b0e28fee0b5cca158bc15e7",
+      "placing": 45,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0d27f1e0b5cca158bc099a",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0fa9bfe0b5cca158bc2065",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0c905dada8eea1c94d5a58",
+      "placing": 1,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0c905dada8eea1c94d5a58",
+      "placing": 6,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0c9a11ada8eea1c94d5a7f",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0d71a9ada8eea1c94d5fa8",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b007528e0b5cca158bb9bb5",
+      "placing": 1,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b007528e0b5cca158bb9bb5",
+      "placing": 2,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e33fbe0b5cca158bc166e",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0f44e5ada8eea1c94d71f9",
+      "placing": 2,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0f44e5ada8eea1c94d71f9",
+      "placing": 3,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0f44e5ada8eea1c94d71f9",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 6,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 8,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 11,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 14,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 17,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 37,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 39,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 45,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 47,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 58,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 62,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 66,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 68,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 70,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 72,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b020ccde0b5cca158bbacdc",
+      "placing": 74,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b1183c0ada8eea1c94d81da",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0e1a95ada8eea1c94d6900",
+      "placing": 1,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0e1a95ada8eea1c94d6900",
+      "placing": 9,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0e1a95ada8eea1c94d6900",
+      "placing": 10,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b00b52ee0b5cca158bb9f46",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 1,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 15,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 26,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 33,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 42,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 44,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 50,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 51,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 53,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 55,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 58,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 63,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 68,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b075278ada8eea1c94d2a21",
+      "placing": 69,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b105451ada8eea1c94d7802",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b12b18bada8eea1c94d8d43",
+      "placing": 5,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b12b18bada8eea1c94d8d43",
+      "placing": 7,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0ee268e0b5cca158bc19b8",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0d85f4ada8eea1c94d5ff7",
+      "placing": 1,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b0a89e0e0b5cca158bbf696",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b1075e2ada8eea1c94d799a",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0c07d0e0b5cca158bc0185",
+      "placing": 1,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0c07d0e0b5cca158bc0185",
+      "placing": 3,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6ac968ba115c12b73a5a00f5",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6ad8ecc3115c12b73a5a905e",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0ec65fe0b5cca158bc192c",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b05e996ada8eea1c94d1e1e",
+      "placing": 3,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b05e996ada8eea1c94d1e1e",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b05e996ada8eea1c94d1e1e",
+      "placing": 10,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b05e996ada8eea1c94d1e1e",
+      "placing": 11,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6ab2b515e905c1db68747d6a",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0ce453ada8eea1c94d5d7f",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0ce453ada8eea1c94d5d7f",
+      "placing": 6,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0ce453ada8eea1c94d5d7f",
+      "placing": 14,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 3,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 10,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 12,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 13,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 16,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 21,
+      "reason": "Indeedee can't learn Follow Me."
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 23,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 29,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 32,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b08bec1e0b5cca158bbe43f",
+      "placing": 33,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b105317ada8eea1c94d77f5",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0dcc4bada8eea1c94d6505",
+      "placing": 4,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0dcc4bada8eea1c94d6505",
+      "placing": 8,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b0dcc4bada8eea1c94d6505",
+      "placing": 12,
+      "reason": "unrecognized or incomplete public set"
+    },
+    {
+      "eventId": "6b104e9fe0b5cca158bc231d",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b08764ee0b5cca158bbe0ca",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6afd9c84ee43ef7891477ea1",
+      "reason": "completion unverified from status or full published standings"
+    },
+    {
+      "eventId": "6b0666d0e0b5cca158bbd01d",
+      "reason": "completion unverified from status or full published standings"
+    }
+  ],
+  "archiveExcluded": [
+    {
+      "id": "6aeb39360c463890f304b1c9",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6af7a126ee43ef7891473d15",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b17575f13afd1a674546770",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0cd4e8e0b5cca158bc07f1",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6afff366ada8eea1c94ce8ca",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b198d9b10f9412be58b927e",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b16302713afd1a674545dad",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b14249b7af758ea4ced0e61",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b10b1b2ada8eea1c94d7d1d",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b17ef1c13afd1a674546a87",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b16c9a913afd1a674545fdf",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b16dbbf10f9412be58b7d52",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b16086010f9412be58b77ef",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b16866810f9412be58b7b5e",
+      "reason": "out of scope or unfinished"
+    },
+    {
+      "id": "6b119779ada8eea1c94d8287",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b11b142e0b5cca158bc2e93",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b15ac5410f9412be58b7435",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0c5e27e0b5cca158bc03d4",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0cca30ada8eea1c94d5c1d",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0cc4d0e0b5cca158bc0701",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b14ba617af758ea4ced15c5",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b0cafb7ada8eea1c94d5b3a",
+      "reason": "out of scope or unfinished"
+    },
+    {
+      "id": "6b101d30ada8eea1c94d7699",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0f61e3ada8eea1c94d737b",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0c21f5e0b5cca158bc0217",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0ed74bada8eea1c94d6d9d",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0d9493e0b5cca158bc0bad",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b0e3e53ada8eea1c94d6b0f",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0b8345e0b5cca158bbfe37",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0ae445ada8eea1c94d4ca6",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b1293b5e0b5cca158bc3684",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0a0021ada8eea1c94d42cc",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b102398e0b5cca158bc21ff",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6ad7442e8a8383117e3efee1",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0e87e0ada8eea1c94d6c45",
+      "reason": "out of scope or unfinished"
+    },
+    {
+      "id": "6b10ca55ada8eea1c94d7e86",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b0ccc55ada8eea1c94d5c33",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6aff0e979c256f7bbd23ff05",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6ad8f1978a8383117e3f0c28",
+      "reason": "conflicting regulation or custom battle rules"
+    }
+  ],
+  "crossSplitDuplicates": [
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:1",
+      "compositionId": "b52740eb0ecd303e984166396b88ae718871bc510df7d7540710c5e687997929",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:10",
+      "compositionId": "d53ead3c5ba84b54b1dd9d8542fecf0c56a9d860042f6c35310fe2326c0091b9",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:11",
+      "compositionId": "9d1ae57caf596984f705cc760691dad656013afef42dd9996dc665dba3736e6d",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:12",
+      "compositionId": "d53ead3c5ba84b54b1dd9d8542fecf0c56a9d860042f6c35310fe2326c0091b9",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:13",
+      "compositionId": "7c1c8b4eaadf8b8ebed7bf9d7cce3762754013dc678ca48bedb093dfae11bdfd",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:15",
+      "compositionId": "3dae5e6c430166135bd70590b89974b528faaf4186b9a973f93af8aa21ea9ca5",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:17",
+      "compositionId": "b844e8d3954062e634aa41c61540739d8f6305ca6418cb53bcd7364b2b6da115",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:18",
+      "compositionId": "858acaa7547b8643ec3427692f3a4d44b41096d5040a0b52f6a529f8543c5771",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:2",
+      "compositionId": "968c7571533fb53e1faf8d0b706ad4ef3dbb933504b49927cca9b434099ae690",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:23",
+      "compositionId": "2d5974f0f7db4784f6a418872ba9bb11ff7e557992ee6af7ff9c174fc2ec6ea7",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:28",
+      "compositionId": "01eb83c69d1c7da1e846155f385b2292766c282b66aeb9b2a0c713dc0e00ac5a",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:31",
+      "compositionId": "2d5974f0f7db4784f6a418872ba9bb11ff7e557992ee6af7ff9c174fc2ec6ea7",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:32",
+      "compositionId": "96d9b3769b45cc03925401e87cb40240cf4873b578c45386202ab7d8ddf5f0c1",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:35",
+      "compositionId": "24929871a96fce55ca2e6bf8019af4f8667e63441101e2a3684adcc9130e2153",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:36",
+      "compositionId": "b844e8d3954062e634aa41c61540739d8f6305ca6418cb53bcd7364b2b6da115",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:41",
+      "compositionId": "5f11bca5858b23ec7f89b1adbcd6c76fb8d2cacbc52dbb9c7d67e15572004a44",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:42",
+      "compositionId": "7c1c8b4eaadf8b8ebed7bf9d7cce3762754013dc678ca48bedb093dfae11bdfd",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:43",
+      "compositionId": "95c643b013a7d746800f75237503b6951b4cead8d732896e07b6a171ad6ea647",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:46",
+      "compositionId": "d53ead3c5ba84b54b1dd9d8542fecf0c56a9d860042f6c35310fe2326c0091b9",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:48",
+      "compositionId": "96d9b3769b45cc03925401e87cb40240cf4873b578c45386202ab7d8ddf5f0c1",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:5",
+      "compositionId": "858acaa7547b8643ec3427692f3a4d44b41096d5040a0b52f6a529f8543c5771",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:6",
+      "compositionId": "4077d5cd6828d9af4e670be239587fea9336f42c4e08e578e4a8d670b677f161",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:7",
+      "compositionId": "dedecc75b74625cf23987f051a365900ee22d705253dbf012979574ef73f4ba4",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b0e28fee0b5cca158bc15e7:9",
+      "compositionId": "7c72c1b9e548806b88e0992dd48c8430527bf80a45a0323838d60e95cc405abb",
+      "split": "development",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:10",
+      "compositionId": "7c72c1b9e548806b88e0992dd48c8430527bf80a45a0323838d60e95cc405abb",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:11",
+      "compositionId": "95c643b013a7d746800f75237503b6951b4cead8d732896e07b6a171ad6ea647",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:12",
+      "compositionId": "c7d257dcaddf9597e7695ddb4caa75344fb8ec2acc7494acbccd9493700a8f40",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:13",
+      "compositionId": "d53ead3c5ba84b54b1dd9d8542fecf0c56a9d860042f6c35310fe2326c0091b9",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:17",
+      "compositionId": "ee2bfd3ae3b946360472695676ea9cf3993800d81d7cf1a03adb3c33107eddf9",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:19",
+      "compositionId": "d53ead3c5ba84b54b1dd9d8542fecf0c56a9d860042f6c35310fe2326c0091b9",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:22",
+      "compositionId": "ee2bfd3ae3b946360472695676ea9cf3993800d81d7cf1a03adb3c33107eddf9",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b17385210f9412be58b825a:24",
+      "compositionId": "61d6c8937ea52e832b6de3ad03193303a6da392aba290c1c95514d1656be66f4",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b193fb413afd1a6745473df:10",
+      "compositionId": "f3a5e4a910a84f048f3aed3fcd325b4dfb921f6d0460bca141ee2d5806c70e0d",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b193fb413afd1a6745473df:16",
+      "compositionId": "2d5974f0f7db4784f6a418872ba9bb11ff7e557992ee6af7ff9c174fc2ec6ea7",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b193fb413afd1a6745473df:18",
+      "compositionId": "d53ead3c5ba84b54b1dd9d8542fecf0c56a9d860042f6c35310fe2326c0091b9",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b193fb413afd1a6745473df:5",
+      "compositionId": "99cdec0f806257d1104e07c670711f0807294cb6685612673b2b33e8d1ac38e9",
+      "split": "holdout",
+      "firstSplit": "training"
+    },
+    {
+      "id": "6b193fb413afd1a6745473df:7",
+      "compositionId": "50390a783abd4ed430e3b3463fafa7b08c9f23e31d8a991c320a9a15a8af127e",
+      "split": "holdout",
+      "firstSplit": "training"
+    }
+  ],
+  "splits": {
+    "training": 215,
+    "development": 21,
+    "holdout": 25
+  }
+}
