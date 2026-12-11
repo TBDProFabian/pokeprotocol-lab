@@ -1,0 +1,3634 @@
+{
+  "sha": "eb55c36638896e781283f024146abdb8e90f39aee80712e25f98803551512fc9",
+  "games": 5136,
+  "pairings": 2568,
+  "target": 23005,
+  "footprints": [
+    {
+      "start": 0,
+      "count": 321,
+      "wallMs": 38403.444458,
+      "cpu": {
+        "user": 85175061,
+        "system": 3913863
+      },
+      "maxRssKiB": 1056856,
+      "sha256": "04073a0866942ebb2561018d797e06b9b179cf5949eba9e2e7734f345bf2996a"
+    },
+    {
+      "start": 1605,
+      "count": 321,
+      "wallMs": 40343.741919,
+      "cpu": {
+        "user": 88802328,
+        "system": 2850211
+      },
+      "maxRssKiB": 1084756,
+      "sha256": "3ff0ddde6d634f7698b335a8ad9353dcecad99839ae528edd942ee8b864b8b39"
+    },
+    {
+      "start": 1926,
+      "count": 321,
+      "wallMs": 43546.826627999995,
+      "cpu": {
+        "user": 90228112,
+        "system": 1704657
+      },
+      "maxRssKiB": 1096184,
+      "sha256": "7e4bfbdb5e2255a60552177aefd948b2a5363efaf396bee767d2ba3eb4171a9d"
+    },
+    {
+      "start": 2247,
+      "count": 321,
+      "wallMs": 37021.753433000005,
+      "cpu": {
+        "user": 84483060,
+        "system": 1705562
+      },
+      "maxRssKiB": 1030008,
+      "sha256": "86891fc874c77afba83c275a5173383d3bf36399a99f0c6dbad95ba555eac49a"
+    },
+    {
+      "start": 2568,
+      "count": 321,
+      "wallMs": 41025.729209,
+      "cpu": {
+        "user": 92821521,
+        "system": 1968015
+      },
+      "maxRssKiB": 1045588,
+      "sha256": "b21462951d1a6a7b919133407aa7019fcd00b98fe9814c2986753b635349be35"
+    },
+    {
+      "start": 321,
+      "count": 321,
+      "wallMs": 37748.843895000005,
+      "cpu": {
+        "user": 85722696,
+        "system": 1981354
+      },
+      "maxRssKiB": 1085404,
+      "sha256": "07d7c28068e3b215cbc448c7104579966587e490e6c63f0b97fff227331bce44"
+    },
+    {
+      "start": 642,
+      "count": 321,
+      "wallMs": 35227.52463,
+      "cpu": {
+        "user": 80886269,
+        "system": 1638734
+      },
+      "maxRssKiB": 1108304,
+      "sha256": "9c3e3b75210b9cd77059fcd8a887dd6f265e85fd67ff1ab57a220dd1d3bdbbf5"
+    },
+    {
+      "start": 963,
+      "count": 321,
+      "wallMs": 39813.965061,
+      "cpu": {
+        "user": 88627491,
+        "system": 1675820
+      },
+      "maxRssKiB": 1065520,
+      "sha256": "7b71c502c571dea2c72e3c8d76f6fe2a45f49d18176fced47a633a0553859e28"
+    }
+  ],
+  "ratings": [
+    {
+      "rating": 1715.3632919184654,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:33",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 34,
+          "field": 152,
+          "fraction": 0.2236842105263158
+        }
+      ]
+    },
+    {
+      "rating": 1692.9163951288388,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:34",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 1,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 35,
+          "field": 152,
+          "fraction": 0.23026315789473684
+        }
+      ]
+    },
+    {
+      "rating": 1691.335224079501,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:8",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 12,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 9,
+          "field": 152,
+          "fraction": 0.05921052631578947
+        },
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 10,
+          "field": 21,
+          "fraction": 0.47619047619047616
+        }
+      ]
+    },
+    {
+      "rating": 1683.4661258432186,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:18",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 19,
+          "field": 152,
+          "fraction": 0.125
+        }
+      ]
+    },
+    {
+      "rating": 1661.5817931926856,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:20",
+      "archetype": "Earthquake/Haze/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 21,
+          "field": 152,
+          "fraction": 0.13815789473684212
+        }
+      ]
+    },
+    {
+      "rating": 1657.1820128735494,
+      "opponents": 24,
+      "id": "6b0c905dada8eea1c94d5a58:7",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 8,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 8,
+          "field": 21,
+          "fraction": 0.38095238095238093
+        }
+      ]
+    },
+    {
+      "rating": 1653.6142475892352,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:33",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 34,
+          "field": 138,
+          "fraction": 0.2463768115942029
+        }
+      ]
+    },
+    {
+      "rating": 1649.177432566856,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:37",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 1,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 38,
+          "field": 152,
+          "fraction": 0.25
+        },
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 46,
+          "field": 152,
+          "fraction": 0.3026315789473684
+        },
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 48,
+          "field": 152,
+          "fraction": 0.3157894736842105
+        },
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 35,
+          "field": 138,
+          "fraction": 0.2536231884057971
+        }
+      ]
+    },
+    {
+      "rating": 1647.664878465286,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:27",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 28,
+          "field": 152,
+          "fraction": 0.18421052631578946
+        }
+      ]
+    },
+    {
+      "rating": 1640.7718535309484,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:25",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 26,
+          "field": 152,
+          "fraction": 0.17105263157894737
+        }
+      ]
+    },
+    {
+      "rating": 1639.1901479891258,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:64",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 65,
+          "field": 152,
+          "fraction": 0.4276315789473684
+        }
+      ]
+    },
+    {
+      "rating": 1637.0707377789145,
+      "opponents": 23,
+      "id": "6b0c905dada8eea1c94d5a58:6",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 7,
+          "field": 21,
+          "fraction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "rating": 1635.3421785865894,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:8",
+      "archetype": "Aurora Veil/Haze",
+      "archetypeCoverage": 9,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 9,
+          "field": 26,
+          "fraction": 0.34615384615384615
+        }
+      ]
+    },
+    {
+      "rating": 1632.5761614407686,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:13",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 14,
+          "field": 34,
+          "fraction": 0.4117647058823529
+        }
+      ]
+    },
+    {
+      "rating": 1631.2057719284028,
+      "opponents": 23,
+      "id": "6b0c905dada8eea1c94d5a58:8",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 9,
+          "field": 21,
+          "fraction": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "rating": 1624.6993286049399,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:21",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 7,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 22,
+          "field": 152,
+          "fraction": 0.14473684210526316
+        }
+      ]
+    },
+    {
+      "rating": 1618.5797916693245,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:16",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 17,
+          "field": 66,
+          "fraction": 0.25757575757575757
+        }
+      ]
+    },
+    {
+      "rating": 1612.095773444554,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:43",
+      "archetype": "other",
+      "archetypeCoverage": 12,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 44,
+          "field": 152,
+          "fraction": 0.2894736842105263
+        }
+      ]
+    },
+    {
+      "rating": 1611.4974403509636,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:8",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 9,
+          "field": 51,
+          "fraction": 0.17647058823529413
+        }
+      ]
+    },
+    {
+      "rating": 1611.3825509967232,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:14",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 15,
+          "field": 152,
+          "fraction": 0.09868421052631579
+        }
+      ]
+    },
+    {
+      "rating": 1609.794981562763,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:26",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 27,
+          "field": 152,
+          "fraction": 0.17763157894736842
+        }
+      ]
+    },
+    {
+      "rating": 1605.236619232956,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:58",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 59,
+          "field": 152,
+          "fraction": 0.3881578947368421
+        }
+      ]
+    },
+    {
+      "rating": 1603.7128737508053,
+      "opponents": 24,
+      "id": "6b0d85f4ada8eea1c94d5ff7:1",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0d85f4ada8eea1c94d5ff7",
+          "placement": 2,
+          "field": 9,
+          "fraction": 0.2222222222222222
+        }
+      ]
+    },
+    {
+      "rating": 1602.6456014034002,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:13",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 14,
+          "field": 138,
+          "fraction": 0.10144927536231885
+        }
+      ]
+    },
+    {
+      "rating": 1602.2173551122507,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:11",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 12,
+          "field": 138,
+          "fraction": 0.08695652173913043
+        }
+      ]
+    },
+    {
+      "rating": 1601.2360102005978,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:4",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 5,
+          "field": 23,
+          "fraction": 0.21739130434782608
+        }
+      ]
+    },
+    {
+      "rating": 1599.4549334577825,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:0",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 1,
+          "field": 152,
+          "fraction": 0.006578947368421052
+        }
+      ]
+    },
+    {
+      "rating": 1597.7588194580153,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:24",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 25,
+          "field": 51,
+          "fraction": 0.49019607843137253
+        }
+      ]
+    },
+    {
+      "rating": 1594.5766880211834,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:39",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 40,
+          "field": 138,
+          "fraction": 0.2898550724637681
+        }
+      ]
+    },
+    {
+      "rating": 1594.1991229492887,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:30",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 31,
+          "field": 152,
+          "fraction": 0.20394736842105263
+        }
+      ]
+    },
+    {
+      "rating": 1593.5713697343,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:9",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 10,
+          "field": 23,
+          "fraction": 0.43478260869565216
+        }
+      ]
+    },
+    {
+      "rating": 1592.0619287945988,
+      "opponents": 24,
+      "id": "6b0e1a95ada8eea1c94d6900:10",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 11,
+          "field": 34,
+          "fraction": 0.3235294117647059
+        }
+      ]
+    },
+    {
+      "rating": 1591.8004504388855,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:30",
+      "archetype": "other",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 31,
+          "field": 138,
+          "fraction": 0.2246376811594203
+        }
+      ]
+    },
+    {
+      "rating": 1587.8945272460596,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:51",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 52,
+          "field": 138,
+          "fraction": 0.37681159420289856
+        }
+      ]
+    },
+    {
+      "rating": 1587.5600183873426,
+      "opponents": 23,
+      "id": "6b0f44e5ada8eea1c94d71f9:10",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 11,
+          "field": 21,
+          "fraction": 0.5238095238095238
+        }
+      ]
+    },
+    {
+      "rating": 1586.3864721339726,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:72",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 73,
+          "field": 152,
+          "fraction": 0.48026315789473684
+        }
+      ]
+    },
+    {
+      "rating": 1586.1541562318291,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:6",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 7,
+          "field": 152,
+          "fraction": 0.046052631578947366
+        }
+      ]
+    },
+    {
+      "rating": 1584.5556584998249,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:3",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 4,
+          "field": 21,
+          "fraction": 0.19047619047619047
+        }
+      ]
+    },
+    {
+      "rating": 1584.5186002049938,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:22",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 12,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 23,
+          "field": 138,
+          "fraction": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "rating": 1583.8341801264944,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:70",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 71,
+          "field": 152,
+          "fraction": 0.46710526315789475
+        }
+      ]
+    },
+    {
+      "rating": 1582.0684899707303,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:10",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 11,
+          "field": 66,
+          "fraction": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "rating": 1579.5816439247524,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:56",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 57,
+          "field": 138,
+          "fraction": 0.41304347826086957
+        }
+      ]
+    },
+    {
+      "rating": 1579.3751987840608,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:59",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 60,
+          "field": 152,
+          "fraction": 0.39473684210526316
+        }
+      ]
+    },
+    {
+      "rating": 1577.6860116481598,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:8",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 9,
+          "field": 66,
+          "fraction": 0.13636363636363635
+        }
+      ]
+    },
+    {
+      "rating": 1577.1642738400449,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:2",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 10,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 3,
+          "field": 21,
+          "fraction": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "rating": 1576.3998629648895,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:10",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 11,
+          "field": 51,
+          "fraction": 0.21568627450980393
+        }
+      ]
+    },
+    {
+      "rating": 1573.3383467574536,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:39",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 40,
+          "field": 152,
+          "fraction": 0.2631578947368421
+        }
+      ]
+    },
+    {
+      "rating": 1573.1388124677358,
+      "opponents": 24,
+      "id": "6b0c07d0e0b5cca158bc0185:3",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0c07d0e0b5cca158bc0185",
+          "placement": 4,
+          "field": 14,
+          "fraction": 0.2857142857142857
+        }
+      ]
+    },
+    {
+      "rating": 1572.8229659022022,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:8",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 9,
+          "field": 138,
+          "fraction": 0.06521739130434782
+        }
+      ]
+    },
+    {
+      "rating": 1570.6585057038021,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:19",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 20,
+          "field": 66,
+          "fraction": 0.30303030303030304
+        },
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 8,
+          "field": 66,
+          "fraction": 0.12121212121212122
+        },
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 2,
+          "field": 138,
+          "fraction": 0.014492753623188406
+        },
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 15,
+          "field": 34,
+          "fraction": 0.4411764705882353
+        }
+      ]
+    },
+    {
+      "rating": 1568.226538373978,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:35",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 36,
+          "field": 138,
+          "fraction": 0.2608695652173913
+        }
+      ]
+    },
+    {
+      "rating": 1567.9503397566148,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:12",
+      "archetype": "Aurora Veil/Earthquake",
+      "archetypeCoverage": 11,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 13,
+          "field": 138,
+          "fraction": 0.09420289855072464
+        }
+      ]
+    },
+    {
+      "rating": 1567.8382074904391,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:6",
+      "archetype": "other",
+      "archetypeCoverage": 9,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 7,
+          "field": 26,
+          "fraction": 0.2692307692307692
+        }
+      ]
+    },
+    {
+      "rating": 1567.0206468030196,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:9",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 10,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 10,
+          "field": 21,
+          "fraction": 0.47619047619047616
+        }
+      ]
+    },
+    {
+      "rating": 1564.8336776783594,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:44",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 45,
+          "field": 138,
+          "fraction": 0.32608695652173914
+        }
+      ]
+    },
+    {
+      "rating": 1564.04811949316,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:13",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 8,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 14,
+          "field": 66,
+          "fraction": 0.21212121212121213
+        },
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 51,
+          "field": 152,
+          "fraction": 0.3355263157894737
+        }
+      ]
+    },
+    {
+      "rating": 1563.8271680448993,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:40",
+      "archetype": "Aurora Veil/Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 41,
+          "field": 138,
+          "fraction": 0.2971014492753623
+        }
+      ]
+    },
+    {
+      "rating": 1561.719618082971,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:23",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 24,
+          "field": 152,
+          "fraction": 0.15789473684210525
+        }
+      ]
+    },
+    {
+      "rating": 1561.3604630140924,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:42",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 43,
+          "field": 152,
+          "fraction": 0.28289473684210525
+        }
+      ]
+    },
+    {
+      "rating": 1559.2876320810108,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:15",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 16,
+          "field": 138,
+          "fraction": 0.11594202898550725
+        }
+      ]
+    },
+    {
+      "rating": 1557.549007026295,
+      "opponents": 24,
+      "id": "6b0fa9bfe0b5cca158bc2065:0",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0fa9bfe0b5cca158bc2065",
+          "placement": 1,
+          "field": 8,
+          "fraction": 0.125
+        }
+      ]
+    },
+    {
+      "rating": 1557.4609326527018,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:0",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 1,
+          "field": 66,
+          "fraction": 0.015151515151515152
+        }
+      ]
+    },
+    {
+      "rating": 1555.5586886929073,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:14",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 15,
+          "field": 66,
+          "fraction": 0.22727272727272727
+        },
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 12,
+          "field": 51,
+          "fraction": 0.23529411764705882
+        }
+      ]
+    },
+    {
+      "rating": 1555.5167386511982,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:18",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 19,
+          "field": 138,
+          "fraction": 0.13768115942028986
+        }
+      ]
+    },
+    {
+      "rating": 1554.9323169584313,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:23",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 24,
+          "field": 51,
+          "fraction": 0.47058823529411764
+        }
+      ]
+    },
+    {
+      "rating": 1554.5171106708988,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:11",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 12,
+          "field": 34,
+          "fraction": 0.35294117647058826
+        }
+      ]
+    },
+    {
+      "rating": 1550.3548068404916,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:22",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 7,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 23,
+          "field": 51,
+          "fraction": 0.45098039215686275
+        }
+      ]
+    },
+    {
+      "rating": 1549.97984342335,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:7",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 8,
+          "field": 51,
+          "fraction": 0.1568627450980392
+        }
+      ]
+    },
+    {
+      "rating": 1548.8139668913016,
+      "opponents": 23,
+      "id": "6b075278ada8eea1c94d2a21:65",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 9,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 66,
+          "field": 138,
+          "fraction": 0.4782608695652174
+        }
+      ]
+    },
+    {
+      "rating": 1547.4764006199819,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:0",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 1,
+          "field": 26,
+          "fraction": 0.038461538461538464
+        }
+      ]
+    },
+    {
+      "rating": 1545.7304439596637,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:1",
+      "archetype": "Aurora Veil/Haze",
+      "archetypeCoverage": 8,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 2,
+          "field": 51,
+          "fraction": 0.0392156862745098
+        }
+      ]
+    },
+    {
+      "rating": 1545.630534231564,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:16",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 17,
+          "field": 51,
+          "fraction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "rating": 1545.29512365063,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:11",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 12,
+          "field": 26,
+          "fraction": 0.46153846153846156
+        }
+      ]
+    },
+    {
+      "rating": 1544.1319355321418,
+      "opponents": 24,
+      "id": "6b0fa9bfe0b5cca158bc2065:2",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 8,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0fa9bfe0b5cca158bc2065",
+          "placement": 3,
+          "field": 8,
+          "fraction": 0.375
+        }
+      ]
+    },
+    {
+      "rating": 1544.0787706094893,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:52",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 53,
+          "field": 152,
+          "fraction": 0.34868421052631576
+        }
+      ]
+    },
+    {
+      "rating": 1543.0053525201047,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:7",
+      "archetype": "Aurora Veil/Trick Room",
+      "archetypeCoverage": 9,
+      "eventCoverage": 11,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 8,
+          "field": 34,
+          "fraction": 0.23529411764705882
+        }
+      ]
+    },
+    {
+      "rating": 1542.1687973931294,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:37",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 38,
+          "field": 138,
+          "fraction": 0.2753623188405797
+        }
+      ]
+    },
+    {
+      "rating": 1541.528147946907,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:20",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 21,
+          "field": 138,
+          "fraction": 0.15217391304347827
+        }
+      ]
+    },
+    {
+      "rating": 1539.5186171094351,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:21",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 22,
+          "field": 51,
+          "fraction": 0.43137254901960786
+        }
+      ]
+    },
+    {
+      "rating": 1539.481807815635,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:4",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 7,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 5,
+          "field": 66,
+          "fraction": 0.07575757575757576
+        }
+      ]
+    },
+    {
+      "rating": 1538.8077603551376,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:26",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 27,
+          "field": 138,
+          "fraction": 0.1956521739130435
+        }
+      ]
+    },
+    {
+      "rating": 1537.2757591235454,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:19",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 20,
+          "field": 152,
+          "fraction": 0.13157894736842105
+        }
+      ]
+    },
+    {
+      "rating": 1536.3221307640797,
+      "opponents": 23,
+      "id": "6b12b18bada8eea1c94d8d43:8",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 10,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 9,
+          "field": 21,
+          "fraction": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "rating": 1535.1773763299004,
+      "opponents": 24,
+      "id": "6b0c07d0e0b5cca158bc0185:6",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0c07d0e0b5cca158bc0185",
+          "placement": 7,
+          "field": 14,
+          "fraction": 0.5
+        }
+      ]
+    },
+    {
+      "rating": 1533.5191618438932,
+      "opponents": 24,
+      "id": "6b0c905dada8eea1c94d5a58:1",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 2,
+          "field": 21,
+          "fraction": 0.09523809523809523
+        }
+      ]
+    },
+    {
+      "rating": 1533.3247844961172,
+      "opponents": 24,
+      "id": "6b0f44e5ada8eea1c94d71f9:4",
+      "archetype": "other",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 5,
+          "field": 21,
+          "fraction": 0.23809523809523808
+        }
+      ]
+    },
+    {
+      "rating": 1532.415900603394,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:1",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 2,
+          "field": 23,
+          "fraction": 0.08695652173913043
+        },
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 7,
+          "field": 66,
+          "fraction": 0.10606060606060606
+        }
+      ]
+    },
+    {
+      "rating": 1530.753103340478,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:21",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 22,
+          "field": 138,
+          "fraction": 0.15942028985507245
+        }
+      ]
+    },
+    {
+      "rating": 1528.9378739754225,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:17",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 18,
+          "field": 138,
+          "fraction": 0.13043478260869565
+        }
+      ]
+    },
+    {
+      "rating": 1527.7377465064035,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:47",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 48,
+          "field": 138,
+          "fraction": 0.34782608695652173
+        }
+      ]
+    },
+    {
+      "rating": 1526.2954570554841,
+      "opponents": 23,
+      "id": "6b075278ada8eea1c94d2a21:7",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 8,
+          "field": 138,
+          "fraction": 0.057971014492753624
+        }
+      ]
+    },
+    {
+      "rating": 1522.6734065057194,
+      "opponents": 24,
+      "id": "6b0f44e5ada8eea1c94d71f9:6",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 7,
+          "field": 21,
+          "fraction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "rating": 1521.5237657344517,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:41",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 12,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 42,
+          "field": 152,
+          "fraction": 0.27631578947368424
+        }
+      ]
+    },
+    {
+      "rating": 1518.220143322467,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:2",
+      "archetype": "Haze",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 3,
+          "field": 51,
+          "fraction": 0.058823529411764705
+        },
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 10,
+          "field": 138,
+          "fraction": 0.07246376811594203
+        }
+      ]
+    },
+    {
+      "rating": 1517.9703558029187,
+      "opponents": 23,
+      "id": "6b0f44e5ada8eea1c94d71f9:7",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 8,
+          "field": 21,
+          "fraction": 0.38095238095238093
+        }
+      ]
+    },
+    {
+      "rating": 1516.889770683968,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:49",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 50,
+          "field": 152,
+          "fraction": 0.32894736842105265
+        }
+      ]
+    },
+    {
+      "rating": 1514.795148608721,
+      "opponents": 24,
+      "id": "6b0e1a95ada8eea1c94d6900:15",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 16,
+          "field": 34,
+          "fraction": 0.47058823529411764
+        }
+      ]
+    },
+    {
+      "rating": 1513.9303359143753,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:5",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 6,
+          "field": 138,
+          "fraction": 0.043478260869565216
+        }
+      ]
+    },
+    {
+      "rating": 1513.7274884201538,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:18",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 19,
+          "field": 66,
+          "fraction": 0.2878787878787879
+        }
+      ]
+    },
+    {
+      "rating": 1513.5313441169485,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:54",
+      "archetype": "Aurora Veil/Haze",
+      "archetypeCoverage": 12,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 55,
+          "field": 152,
+          "fraction": 0.3618421052631579
+        }
+      ]
+    },
+    {
+      "rating": 1512.6368646763972,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:29",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 30,
+          "field": 138,
+          "fraction": 0.21739130434782608
+        }
+      ]
+    },
+    {
+      "rating": 1511.7297891811422,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:48",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 49,
+          "field": 152,
+          "fraction": 0.3223684210526316
+        }
+      ]
+    },
+    {
+      "rating": 1506.7457219068747,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:31",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 32,
+          "field": 152,
+          "fraction": 0.21052631578947367
+        }
+      ]
+    },
+    {
+      "rating": 1505.2476405500397,
+      "opponents": 24,
+      "id": "6b0d85f4ada8eea1c94d5ff7:2",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0d85f4ada8eea1c94d5ff7",
+          "placement": 3,
+          "field": 9,
+          "fraction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "rating": 1505.164466838662,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:9",
+      "archetype": "Perish Song",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 10,
+          "field": 51,
+          "fraction": 0.19607843137254902
+        }
+      ]
+    },
+    {
+      "rating": 1504.4475165614613,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:64",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 65,
+          "field": 138,
+          "fraction": 0.47101449275362317
+        }
+      ]
+    },
+    {
+      "rating": 1504.2716586024853,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:32",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 1,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 33,
+          "field": 152,
+          "fraction": 0.21710526315789475
+        }
+      ]
+    },
+    {
+      "rating": 1504.2110362857222,
+      "opponents": 24,
+      "id": "6b0d85f4ada8eea1c94d5ff7:3",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 12,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0d85f4ada8eea1c94d5ff7",
+          "placement": 4,
+          "field": 9,
+          "fraction": 0.4444444444444444
+        }
+      ]
+    },
+    {
+      "rating": 1503.2873204376533,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:1",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 2,
+          "field": 26,
+          "fraction": 0.07692307692307693
+        },
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 54,
+          "field": 138,
+          "fraction": 0.391304347826087
+        }
+      ]
+    },
+    {
+      "rating": 1501.4272951477744,
+      "opponents": 24,
+      "id": "6b0c905dada8eea1c94d5a58:2",
+      "archetype": "other",
+      "archetypeCoverage": 10,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 3,
+          "field": 21,
+          "fraction": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "rating": 1500.774927408708,
+      "opponents": 24,
+      "id": "6b0f44e5ada8eea1c94d71f9:0",
+      "archetype": "Haze/Tailwind/Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 1,
+          "field": 21,
+          "fraction": 0.047619047619047616
+        }
+      ]
+    },
+    {
+      "rating": 1498.4402059496008,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:4",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 12,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 5,
+          "field": 138,
+          "fraction": 0.036231884057971016
+        }
+      ]
+    },
+    {
+      "rating": 1497.7476331473265,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:1",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 2,
+          "field": 152,
+          "fraction": 0.013157894736842105
+        },
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 17,
+          "field": 138,
+          "fraction": 0.12318840579710146
+        }
+      ]
+    },
+    {
+      "rating": 1496.3816016391665,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:42",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 43,
+          "field": 138,
+          "fraction": 0.3115942028985507
+        }
+      ]
+    },
+    {
+      "rating": 1492.8025656015977,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:23",
+      "archetype": "Earthquake",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 24,
+          "field": 66,
+          "fraction": 0.36363636363636365
+        }
+      ]
+    },
+    {
+      "rating": 1492.713662046418,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:6",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 7,
+          "field": 51,
+          "fraction": 0.13725490196078433
+        }
+      ]
+    },
+    {
+      "rating": 1492.2760207441172,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:15",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 16,
+          "field": 51,
+          "fraction": 0.3137254901960784
+        }
+      ]
+    },
+    {
+      "rating": 1492.1042567816555,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:10",
+      "archetype": "Earthquake/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 11,
+          "field": 21,
+          "fraction": 0.5238095238095238
+        }
+      ]
+    },
+    {
+      "rating": 1491.5672425165235,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:1",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 2,
+          "field": 34,
+          "fraction": 0.058823529411764705
+        }
+      ]
+    },
+    {
+      "rating": 1490.848573560801,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:2",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 3,
+          "field": 23,
+          "fraction": 0.13043478260869565
+        }
+      ]
+    },
+    {
+      "rating": 1489.2889602503694,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:11",
+      "archetype": "Aurora Veil/Tailwind/Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 12,
+          "field": 152,
+          "fraction": 0.07894736842105263
+        }
+      ]
+    },
+    {
+      "rating": 1489.0738955624709,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:17",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 18,
+          "field": 66,
+          "fraction": 0.2727272727272727
+        }
+      ]
+    },
+    {
+      "rating": 1488.9497503262041,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:75",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 76,
+          "field": 152,
+          "fraction": 0.5
+        }
+      ]
+    },
+    {
+      "rating": 1487.3070196378596,
+      "opponents": 23,
+      "id": "6b0c905dada8eea1c94d5a58:3",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 4,
+          "field": 21,
+          "fraction": 0.19047619047619047
+        }
+      ]
+    },
+    {
+      "rating": 1486.648466165614,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:46",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 47,
+          "field": 138,
+          "fraction": 0.34057971014492755
+        }
+      ]
+    },
+    {
+      "rating": 1485.5198286185537,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:58",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 59,
+          "field": 138,
+          "fraction": 0.427536231884058
+        }
+      ]
+    },
+    {
+      "rating": 1484.075640692821,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:15",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 16,
+          "field": 152,
+          "fraction": 0.10526315789473684
+        }
+      ]
+    },
+    {
+      "rating": 1482.5828099943208,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:74",
+      "archetype": "Earthquake",
+      "archetypeCoverage": 12,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 75,
+          "field": 152,
+          "fraction": 0.4934210526315789
+        }
+      ]
+    },
+    {
+      "rating": 1480.252910833752,
+      "opponents": 24,
+      "id": "6b0d85f4ada8eea1c94d5ff7:4",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0d85f4ada8eea1c94d5ff7",
+          "placement": 5,
+          "field": 9,
+          "fraction": 0.5555555555555556
+        }
+      ]
+    },
+    {
+      "rating": 1479.5378179552438,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:23",
+      "archetype": "Earthquake",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 24,
+          "field": 138,
+          "fraction": 0.17391304347826086
+        }
+      ]
+    },
+    {
+      "rating": 1478.3492655133032,
+      "opponents": 23,
+      "id": "6b0f44e5ada8eea1c94d71f9:5",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 6,
+          "field": 21,
+          "fraction": 0.2857142857142857
+        }
+      ]
+    },
+    {
+      "rating": 1472.2584135446873,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:21",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 22,
+          "field": 66,
+          "fraction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "rating": 1471.9724098409667,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:29",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 30,
+          "field": 66,
+          "fraction": 0.45454545454545453
+        }
+      ]
+    },
+    {
+      "rating": 1470.876774617392,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:63",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 64,
+          "field": 152,
+          "fraction": 0.42105263157894735
+        }
+      ]
+    },
+    {
+      "rating": 1470.6407770191925,
+      "opponents": 23,
+      "id": "6b0fa9bfe0b5cca158bc2065:1",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0fa9bfe0b5cca158bc2065",
+          "placement": 2,
+          "field": 8,
+          "fraction": 0.25
+        }
+      ]
+    },
+    {
+      "rating": 1469.4418528072958,
+      "opponents": 23,
+      "id": "6b0c905dada8eea1c94d5a58:10",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 10,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 11,
+          "field": 21,
+          "fraction": 0.5238095238095238
+        }
+      ]
+    },
+    {
+      "rating": 1467.9490905430177,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:9",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 10,
+          "field": 152,
+          "fraction": 0.06578947368421052
+        }
+      ]
+    },
+    {
+      "rating": 1465.6817628837025,
+      "opponents": 24,
+      "id": "6b0e1a95ada8eea1c94d6900:6",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 7,
+          "field": 34,
+          "fraction": 0.20588235294117646
+        }
+      ]
+    },
+    {
+      "rating": 1463.6783580787776,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:3",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 4,
+          "field": 34,
+          "fraction": 0.11764705882352941
+        }
+      ]
+    },
+    {
+      "rating": 1462.2667288372002,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:35",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 36,
+          "field": 152,
+          "fraction": 0.23684210526315788
+        }
+      ]
+    },
+    {
+      "rating": 1462.1039246706991,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:22",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 23,
+          "field": 152,
+          "fraction": 0.1513157894736842
+        }
+      ]
+    },
+    {
+      "rating": 1461.9787160685742,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:17",
+      "archetype": "Perish Song",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 18,
+          "field": 152,
+          "fraction": 0.11842105263157894
+        }
+      ]
+    },
+    {
+      "rating": 1461.818642276779,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:2",
+      "archetype": "other",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 3,
+          "field": 152,
+          "fraction": 0.019736842105263157
+        }
+      ]
+    },
+    {
+      "rating": 1461.698766417361,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:0",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 1,
+          "field": 51,
+          "fraction": 0.0196078431372549
+        }
+      ]
+    },
+    {
+      "rating": 1459.1082392739766,
+      "opponents": 23,
+      "id": "6b007528e0b5cca158bb9bb5:2",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b007528e0b5cca158bb9bb5",
+          "placement": 3,
+          "field": 5,
+          "fraction": 0.6
+        }
+      ]
+    },
+    {
+      "rating": 1457.953551623241,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:28",
+      "archetype": "other",
+      "archetypeCoverage": 11,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 29,
+          "field": 152,
+          "fraction": 0.19078947368421054
+        }
+      ]
+    },
+    {
+      "rating": 1456.4004224585565,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:2",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 3,
+          "field": 138,
+          "fraction": 0.021739130434782608
+        }
+      ]
+    },
+    {
+      "rating": 1456.159298404104,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:48",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 49,
+          "field": 138,
+          "fraction": 0.35507246376811596
+        }
+      ]
+    },
+    {
+      "rating": 1453.9524084718623,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:68",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 69,
+          "field": 152,
+          "fraction": 0.45394736842105265
+        }
+      ]
+    },
+    {
+      "rating": 1453.7592323773642,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:26",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 27,
+          "field": 66,
+          "fraction": 0.4090909090909091
+        }
+      ]
+    },
+    {
+      "rating": 1453.4335005123105,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:51",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 52,
+          "field": 152,
+          "fraction": 0.34210526315789475
+        }
+      ]
+    },
+    {
+      "rating": 1451.6255927025554,
+      "opponents": 24,
+      "id": "6b0c905dada8eea1c94d5a58:4",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0c905dada8eea1c94d5a58",
+          "placement": 5,
+          "field": 21,
+          "fraction": 0.23809523809523808
+        }
+      ]
+    },
+    {
+      "rating": 1451.6205501376562,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:10",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 11,
+          "field": 138,
+          "fraction": 0.07971014492753623
+        }
+      ]
+    },
+    {
+      "rating": 1450.1668576073967,
+      "opponents": 23,
+      "id": "6b075278ada8eea1c94d2a21:59",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 60,
+          "field": 138,
+          "fraction": 0.43478260869565216
+        }
+      ]
+    },
+    {
+      "rating": 1449.4449307938066,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:30",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 31,
+          "field": 66,
+          "fraction": 0.4696969696969697
+        }
+      ]
+    },
+    {
+      "rating": 1448.3304336494589,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:12",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 13,
+          "field": 51,
+          "fraction": 0.2549019607843137
+        }
+      ]
+    },
+    {
+      "rating": 1445.305662783261,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:10",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 11,
+          "field": 23,
+          "fraction": 0.4782608695652174
+        }
+      ]
+    },
+    {
+      "rating": 1444.5510683620817,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:61",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 62,
+          "field": 138,
+          "fraction": 0.4492753623188406
+        }
+      ]
+    },
+    {
+      "rating": 1444.2331928824365,
+      "opponents": 23,
+      "id": "6b075278ada8eea1c94d2a21:60",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 61,
+          "field": 138,
+          "fraction": 0.4420289855072464
+        }
+      ]
+    },
+    {
+      "rating": 1442.5845679407932,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:25",
+      "archetype": "Earthquake/Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 26,
+          "field": 66,
+          "fraction": 0.3939393939393939
+        }
+      ]
+    },
+    {
+      "rating": 1442.2011320778208,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:27",
+      "archetype": "Haze/Tailwind/Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 28,
+          "field": 138,
+          "fraction": 0.2028985507246377
+        }
+      ]
+    },
+    {
+      "rating": 1441.2156260088193,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:17",
+      "archetype": "Earthquake",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 18,
+          "field": 51,
+          "fraction": 0.35294117647058826
+        }
+      ]
+    },
+    {
+      "rating": 1440.9429472977556,
+      "opponents": 24,
+      "id": "6b0c07d0e0b5cca158bc0185:5",
+      "archetype": "Haze",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0c07d0e0b5cca158bc0185",
+          "placement": 6,
+          "field": 14,
+          "fraction": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "rating": 1440.6085449705743,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:4",
+      "archetype": "Perish Song",
+      "archetypeCoverage": 11,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 5,
+          "field": 152,
+          "fraction": 0.03289473684210526
+        }
+      ]
+    },
+    {
+      "rating": 1437.655875098871,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:55",
+      "archetype": "Aurora Veil/Haze/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 56,
+          "field": 152,
+          "fraction": 0.3684210526315789
+        }
+      ]
+    },
+    {
+      "rating": 1437.305096449903,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:31",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 32,
+          "field": 138,
+          "fraction": 0.2318840579710145
+        }
+      ]
+    },
+    {
+      "rating": 1434.8206981086666,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:55",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 56,
+          "field": 138,
+          "fraction": 0.4057971014492754
+        }
+      ]
+    },
+    {
+      "rating": 1434.058325422869,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:20",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 21,
+          "field": 51,
+          "fraction": 0.4117647058823529
+        }
+      ]
+    },
+    {
+      "rating": 1432.703936044356,
+      "opponents": 24,
+      "id": "6b0c07d0e0b5cca158bc0185:1",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0c07d0e0b5cca158bc0185",
+          "placement": 2,
+          "field": 14,
+          "fraction": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "rating": 1432.3871895442003,
+      "opponents": 23,
+      "id": "6b0dcc4bada8eea1c94d6505:0",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 1,
+          "field": 23,
+          "fraction": 0.043478260869565216
+        }
+      ]
+    },
+    {
+      "rating": 1432.133316366691,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:53",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 54,
+          "field": 152,
+          "fraction": 0.35526315789473684
+        }
+      ]
+    },
+    {
+      "rating": 1432.1295690552306,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:18",
+      "archetype": "Earthquake",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 19,
+          "field": 51,
+          "fraction": 0.37254901960784315
+        }
+      ]
+    },
+    {
+      "rating": 1432.077579791937,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:28",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 29,
+          "field": 138,
+          "fraction": 0.21014492753623187
+        }
+      ]
+    },
+    {
+      "rating": 1430.378703807504,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:5",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 9,
+      "eventCoverage": 10,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 6,
+          "field": 34,
+          "fraction": 0.17647058823529413
+        }
+      ]
+    },
+    {
+      "rating": 1430.1436602009016,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:8",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 9,
+          "field": 23,
+          "fraction": 0.391304347826087
+        }
+      ]
+    },
+    {
+      "rating": 1427.3929018239712,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:19",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 20,
+          "field": 138,
+          "fraction": 0.14492753623188406
+        }
+      ]
+    },
+    {
+      "rating": 1425.3078893145873,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:60",
+      "archetype": "other",
+      "archetypeCoverage": 11,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 61,
+          "field": 152,
+          "fraction": 0.40131578947368424
+        }
+      ]
+    },
+    {
+      "rating": 1425.2998589835427,
+      "opponents": 24,
+      "id": "6b0c07d0e0b5cca158bc0185:4",
+      "archetype": "other",
+      "archetypeCoverage": 9,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0c07d0e0b5cca158bc0185",
+          "placement": 5,
+          "field": 14,
+          "fraction": 0.35714285714285715
+        }
+      ]
+    },
+    {
+      "rating": 1424.477351890207,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:12",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 13,
+          "field": 152,
+          "fraction": 0.08552631578947369
+        }
+      ]
+    },
+    {
+      "rating": 1422.7889451948836,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:0",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 1,
+          "field": 21,
+          "fraction": 0.047619047619047616
+        }
+      ]
+    },
+    {
+      "rating": 1420.4098781880095,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:7",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 8,
+          "field": 21,
+          "fraction": 0.38095238095238093
+        }
+      ]
+    },
+    {
+      "rating": 1418.921200669522,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:6",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 12,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 7,
+          "field": 138,
+          "fraction": 0.050724637681159424
+        }
+      ]
+    },
+    {
+      "rating": 1414.9257920533241,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:14",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 15,
+          "field": 51,
+          "fraction": 0.29411764705882354
+        }
+      ]
+    },
+    {
+      "rating": 1412.3752518440926,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:4",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 5,
+          "field": 51,
+          "fraction": 0.09803921568627451
+        }
+      ]
+    },
+    {
+      "rating": 1408.1469928304666,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:7",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 8,
+          "field": 26,
+          "fraction": 0.3076923076923077
+        },
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 37,
+          "field": 138,
+          "fraction": 0.26811594202898553
+        }
+      ]
+    },
+    {
+      "rating": 1405.5850021244332,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:1",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 8,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 2,
+          "field": 66,
+          "fraction": 0.030303030303030304
+        }
+      ]
+    },
+    {
+      "rating": 1404.517601882624,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:3",
+      "archetype": "Aurora Veil/Trick Room",
+      "archetypeCoverage": 7,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 4,
+          "field": 66,
+          "fraction": 0.06060606060606061
+        }
+      ]
+    },
+    {
+      "rating": 1402.434270891522,
+      "opponents": 24,
+      "id": "6b0e1a95ada8eea1c94d6900:12",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 13,
+          "field": 34,
+          "fraction": 0.38235294117647056
+        }
+      ]
+    },
+    {
+      "rating": 1401.5199835589797,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:3",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 4,
+          "field": 152,
+          "fraction": 0.02631578947368421
+        }
+      ]
+    },
+    {
+      "rating": 1394.4746963988157,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:38",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 11,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 39,
+          "field": 138,
+          "fraction": 0.2826086956521739
+        }
+      ]
+    },
+    {
+      "rating": 1393.450530941216,
+      "opponents": 23,
+      "id": "6b0e1a95ada8eea1c94d6900:16",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 17,
+          "field": 34,
+          "fraction": 0.5
+        }
+      ]
+    },
+    {
+      "rating": 1393.430860744552,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:66",
+      "archetype": "Aurora Veil/Tailwind",
+      "archetypeCoverage": 12,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 67,
+          "field": 152,
+          "fraction": 0.4407894736842105
+        }
+      ]
+    },
+    {
+      "rating": 1392.0793437615462,
+      "opponents": 24,
+      "id": "6b0f44e5ada8eea1c94d71f9:8",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 9,
+          "field": 21,
+          "fraction": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "rating": 1389.0983468261543,
+      "opponents": 24,
+      "id": "6b0e1a95ada8eea1c94d6900:2",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 3,
+          "field": 34,
+          "fraction": 0.08823529411764706
+        }
+      ]
+    },
+    {
+      "rating": 1382.4337230882,
+      "opponents": 24,
+      "id": "6b0e1a95ada8eea1c94d6900:4",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b0e1a95ada8eea1c94d6900",
+          "placement": 5,
+          "field": 34,
+          "fraction": 0.14705882352941177
+        }
+      ]
+    },
+    {
+      "rating": 1381.8600212688402,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:66",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 67,
+          "field": 138,
+          "fraction": 0.4855072463768116
+        }
+      ]
+    },
+    {
+      "rating": 1379.6167300216896,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:56",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 57,
+          "field": 152,
+          "fraction": 0.375
+        }
+      ]
+    },
+    {
+      "rating": 1377.6674580985928,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:5",
+      "archetype": "other",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 6,
+          "field": 26,
+          "fraction": 0.23076923076923078
+        }
+      ]
+    },
+    {
+      "rating": 1371.443347261048,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:29",
+      "archetype": "Aurora Veil",
+      "archetypeCoverage": 11,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 30,
+          "field": 152,
+          "fraction": 0.19736842105263158
+        }
+      ]
+    },
+    {
+      "rating": 1367.3239327002143,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:1",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 11,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 2,
+          "field": 21,
+          "fraction": 0.09523809523809523
+        }
+      ]
+    },
+    {
+      "rating": 1366.8392855979037,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:24",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 12,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 25,
+          "field": 138,
+          "fraction": 0.18115942028985507
+        }
+      ]
+    },
+    {
+      "rating": 1354.6260471885969,
+      "opponents": 24,
+      "id": "6b075278ada8eea1c94d2a21:45",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 11,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 46,
+          "field": 138,
+          "fraction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "rating": 1338.3182760708237,
+      "opponents": 23,
+      "id": "6b075278ada8eea1c94d2a21:63",
+      "archetype": "Tailwind/Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 8,
+      "tournamentFinish": [
+        {
+          "event": "6b075278ada8eea1c94d2a21",
+          "placement": 64,
+          "field": 138,
+          "fraction": 0.463768115942029
+        }
+      ]
+    },
+    {
+      "rating": 1336.0658438131682,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:24",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 25,
+          "field": 152,
+          "fraction": 0.16447368421052633
+        }
+      ]
+    },
+    {
+      "rating": 1335.0951445511275,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:12",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 13,
+          "field": 26,
+          "fraction": 0.5
+        }
+      ]
+    },
+    {
+      "rating": 1333.6899676620337,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:40",
+      "archetype": "Tailwind",
+      "archetypeCoverage": 9,
+      "eventCoverage": 3,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 41,
+          "field": 152,
+          "fraction": 0.26973684210526316
+        }
+      ]
+    },
+    {
+      "rating": 1332.363476002212,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:5",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 10,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 6,
+          "field": 23,
+          "fraction": 0.2608695652173913
+        },
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 25,
+          "field": 66,
+          "fraction": 0.3787878787878788
+        }
+      ]
+    },
+    {
+      "rating": 1321.332868140975,
+      "opponents": 24,
+      "id": "6b0dcc4bada8eea1c94d6505:6",
+      "archetype": "Haze/Tailwind",
+      "archetypeCoverage": 8,
+      "eventCoverage": 6,
+      "tournamentFinish": [
+        {
+          "event": "6b0dcc4bada8eea1c94d6505",
+          "placement": 7,
+          "field": 23,
+          "fraction": 0.30434782608695654
+        }
+      ]
+    },
+    {
+      "rating": 1319.0599040419775,
+      "opponents": 24,
+      "id": "6b0ce453ada8eea1c94d5d7f:19",
+      "archetype": "Earthquake/Tailwind",
+      "archetypeCoverage": 7,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 20,
+          "field": 51,
+          "fraction": 0.39215686274509803
+        }
+      ]
+    },
+    {
+      "rating": 1299.8262022946003,
+      "opponents": 24,
+      "id": "6b12b18bada8eea1c94d8d43:5",
+      "archetype": "Earthquake/Perish Song",
+      "archetypeCoverage": 7,
+      "eventCoverage": 9,
+      "tournamentFinish": [
+        {
+          "event": "6b12b18bada8eea1c94d8d43",
+          "placement": 6,
+          "field": 21,
+          "fraction": 0.2857142857142857
+        }
+      ]
+    },
+    {
+      "rating": 1291.6089682281338,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:27",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 7,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 28,
+          "field": 66,
+          "fraction": 0.42424242424242425
+        }
+      ]
+    },
+    {
+      "rating": 1264.8908711152344,
+      "opponents": 24,
+      "id": "6b08bec1e0b5cca158bbe43f:5",
+      "archetype": "Perish Song",
+      "archetypeCoverage": 10,
+      "eventCoverage": 2,
+      "tournamentFinish": [
+        {
+          "event": "6b08bec1e0b5cca158bbe43f",
+          "placement": 6,
+          "field": 66,
+          "fraction": 0.09090909090909091
+        }
+      ]
+    },
+    {
+      "rating": 1249.9302206750624,
+      "opponents": 24,
+      "id": "6b05e996ada8eea1c94d1e1e:4",
+      "archetype": "Trick Room",
+      "archetypeCoverage": 9,
+      "eventCoverage": 4,
+      "tournamentFinish": [
+        {
+          "event": "6b05e996ada8eea1c94d1e1e",
+          "placement": 5,
+          "field": 26,
+          "fraction": 0.19230769230769232
+        },
+        {
+          "event": "6b0ce453ada8eea1c94d5d7f",
+          "placement": 26,
+          "field": 51,
+          "fraction": 0.5098039215686274
+        }
+      ]
+    },
+    {
+      "rating": 1229.3478877632188,
+      "opponents": 24,
+      "id": "6b020ccde0b5cca158bbacdc:62",
+      "archetype": "Perish Song",
+      "archetypeCoverage": 8,
+      "eventCoverage": 5,
+      "tournamentFinish": [
+        {
+          "event": "6b020ccde0b5cca158bbacdc",
+          "placement": 63,
+          "field": 152,
+          "fraction": 0.4144736842105263
+        }
+      ]
+    },
+    {
+      "rating": 1214.0962006375466,
+      "opponents": 23,
+      "id": "6b0f44e5ada8eea1c94d71f9:9",
+      "archetype": "other",
+      "archetypeCoverage": 8,
+      "eventCoverage": 7,
+      "tournamentFinish": [
+        {
+          "event": "6b0f44e5ada8eea1c94d71f9",
+          "placement": 10,
+          "field": 21,
+          "fraction": 0.47619047619047616
+        }
+      ]
+    }
+  ]
+}
