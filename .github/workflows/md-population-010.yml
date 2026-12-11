@@ -1,0 +1,53 @@
+name: M-D population 010
+on:
+  pull_request:
+    paths:
+      - 'research/md/population-010/**'
+      - '.github/workflows/md-population-010.yml'
+  workflow_dispatch:
+    inputs:
+      pair_start:
+        description: Zero-based index in the pinned 23005-pair schedule
+        default: '1284'
+        required: true
+      pair_count:
+        description: Number of pairings in this shard, maximum 1024
+        default: '321'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  population:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-observed-009
+          run-id: 48813183186
+          github-token: ${{ github.token }}
+          path: predecessor
+      - run: node --test tests/population_010.test.mjs
+      - uses: ./.github/actions/md-offline
+      - name: Evaluate one durable shard
+        env:
+          ROUND_ONLY: '1'
+          PAIR_START: ${{ inputs.pair_start || '1284' }}
+          PAIR_COUNT: ${{ inputs.pair_count || '321' }}
+        run: |
+          field=$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)
+          test -n "$field"
+          bash research/md/population-010/run.sh "$(dirname "$field")/campaigns" "$field" reports/population-010
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md-population-010-shard
+          path: reports/population-010/
+          if-no-files-found: error
