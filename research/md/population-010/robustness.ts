@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {importTeam,validateTeam} from '../src/engine/sets.ts';
+import {importTeam,exportTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
 import {runBattles} from '../src/engine/runner.ts';
 
 const [fieldFile,campaigns,engineRoot,out]=process.argv.slice(2);
@@ -21,8 +21,13 @@ for(const track of tracks){
   const load=file=>importTeam(fs.readFileSync(engineRoot+'/'+file,'utf8'));
   const frozen=load('audit/009/frozen.txt');
   const bird=load('audit/009/reina-corviknight.txt').find(s=>s.species==='Corviknight');
+  const birdTeam=frozen.map(s=>s.species==='Sneasler'?bird:s);
+  const replaceMove=(sets,species,from,to)=>sets.map(s=>s.species===species?
+   {...s,moves:s.moves.map(m=>m===from?to:m)}:s);
   fixtures.push({track,role:'009-regidrago',sets:frozen,probes},
-   {track,role:'009-regidrago-corviknight',sets:frozen.map(s=>s.species==='Sneasler'?bird:s),probes});
+   {track,role:'009-regidrago-corviknight',sets:birdTeam,probes},
+   {track,role:'corviknight-taunt',sets:replaceMove(birdTeam,'Corviknight','Roost','Taunt'),probes},
+   {track,role:'rillaboom-pivot',sets:replaceMove(frozen,'Rillaboom','Knock Off','U-turn'),probes});
  }
 }
 function bulkSpread(team){
@@ -58,4 +63,9 @@ const rows=results.map((r,i)=>{
   leads:p.leads,brought:p.brought,megaTurn:p.stats.megaTurn,switches:p.stats.switches,
   actions:r.log.filter(l=>/^\|(?:turn|move|switch|drag|-mega)\|/.test(l))};
 });
-fs.writeFileSync(out,JSON.stringify({confirmation:false,rows}),{flag:'wx'});
+const imports=Object.fromEntries(fixtures.map(f=>{
+ const paste=exportTeam(f.sets);
+ assert.equal(packTeam(importTeam(paste)),packTeam(f.sets));
+ return [f.track+'/'+f.role,paste];
+}));
+fs.writeFileSync(out,JSON.stringify({confirmation:false,imports,rows}),{flag:'wx'});
