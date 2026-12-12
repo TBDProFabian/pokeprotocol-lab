@@ -1,8 +1,11 @@
 name: VGC Arena supervised trial gate
 on:
+  pull_request:
+    branches: [main]
+    paths: ['arena/owner-state.mjs','arena/supervised-trial.ts','arena/test-supervised-trial.ts','.github/workflows/arena-supervised-trial.yml']
   push:
     branches: [main]
-    paths: ['arena/supervised-trial.ts','arena/test-supervised-trial.ts','.github/workflows/arena-supervised-trial.yml']
+    paths: ['arena/owner-state.mjs','arena/supervised-trial.ts','arena/test-supervised-trial.ts','.github/workflows/arena-supervised-trial.yml']
   workflow_dispatch:
     inputs:
       trainer:
