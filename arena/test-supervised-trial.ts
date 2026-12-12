@@ -8,6 +8,7 @@ const other='>battle-gen9championsvgc2026regmdots-2';
 const init='\n|init|battle';
 const win='\n|win|test';
 const noGames='|updatesearch|{"games":{}}';
+const nullGames='|updatesearch|{"searching":[],"games":null}';
 const active='|updatesearch|{"games":{"room":"active"}}';
 
 let now=0;
@@ -29,7 +30,7 @@ assert(!g.authorizeTeam(),'contradictory search snapshots');
 g.observe(noGames);
 now=45000;
 assert(!g.authorizeTeam(),'expired notice');
-g.observe(paused+'\n'+noGames);
+g.observe(paused+'\n'+nullGames);
 assert(g.authorizeTeam());
 g.uploaded();
 assert.throws(()=>g.observe(room+win),/unadmitted battle/);
@@ -48,13 +49,15 @@ g.observe(room+win);
 assert.equal(g.observe(room+win),false);
 assert.equal(g.terminalCount,1);
 assert(!g.drained(),'terminal requires a fresh empty search snapshot');
-for(const malformed of ['{"games":[]}','{}','{']){
+for(const malformed of ['{"games":[]}','{}','{','null','{"games":false}','{"games":0}','{"games":""}']){
  assert.throws(()=>g.observe('|updatesearch|'+malformed));
  assert(!g.drained());
 }
 g.observe(active+'\n'+noGames);
 assert(!g.drained());
-g.observe(noGames);
+g.observe(active+'\n'+nullGames);
+assert(!g.drained());
+g.observe(nullGames);
 assert(g.drained());
 g.observe(unpaused);
 assert(!g.drained());
