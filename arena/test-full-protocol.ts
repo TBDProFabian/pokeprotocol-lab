@@ -27,7 +27,7 @@ for(const [i,c] of cases.entries()){
   for(const sid of ['p1','p2'])b.setPlayer(sid,{name:sid,team:teams[sid]});
   const a=makePlayer({type:'heuristic'},dex,400+i),f=makePlayer({type:'heuristic'},dex,800+i);
   const player=c.force&&c.ours===commander?{preview:()=> 'team 1234',choose:v=>a.player.choose(v)}:a.player;
-  const room=new Room('battle-gen9championsvgc2026regmdots-test-'+i,c.ours,a.assume,player);
+  const room=new Room('battle-gen9championsvgc2026regmdots-test-'+i,c.ours,a.assume,player,true);
   // Native simulator format may not send OTS automatically; supply same six public sets with hidden SP stripped.
   for(const sid of ['p1','p2'])room.ingest('|showteam|'+sid+'|'+ots(teams[sid]));
   const flush=()=>{
