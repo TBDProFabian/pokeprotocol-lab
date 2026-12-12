@@ -32,3 +32,15 @@ assert.throws(()=>drain.receive('>battle-gen9championsvgc2026regmdots-2\n|init|b
 drain.receive(room+'\n|request|{"rqid":7}');
 assert.equal(drainSent.length,1);
 assert.match(drainSent[0],/\|\/choose /);
+
+// Supervised admission is owned by the persistent outer TrialGuard, while Session
+// still rejects simultaneous rooms and routes subsequent serial rooms.
+const serial=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,
+ send:()=>{},note:()=>{},drainOnly:true,supervisedAdmission:true});
+assert.throws(()=>serial.receive(room+'\n|init|battle'),/authorization/);
+serial.receive('|updateuser| test|1|1|{}');
+serial.receive(room+'\n|init|battle');
+assert.throws(()=>serial.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle'),/Another Arena battle/);
+serial.receive(room+'\n|win|test');
+serial.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle');
+serial.receive('>battle-gen9championsvgc2026regmdots-2\n|win|test');
