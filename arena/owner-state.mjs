@@ -10,7 +10,9 @@ export function ownerPause(frame) {
 
 export function searchIsEmpty(line) {
  const state=JSON.parse(line.slice('|updatesearch|'.length));
- const games=state?.games;
+ if (!state || typeof state!=='object' || Array.isArray(state) || !Object.hasOwn(state,'games')) throw Error('Malformed search state');
+ const games=state.games;
+ if (games===null) return true;
  if (!games || typeof games!=='object' || Array.isArray(games)) throw Error('Malformed search state');
  return Object.keys(games).length===0;
 }
