@@ -34,8 +34,8 @@ export class Room {
  private durationWindows=new Map<string,EffectWindow>();
  private unhandledTags=new Set<string>();
  issues=new Set<string>(); answered=new Set<number>(); pending:any=null;
- room:string; ownTeam:any[]; assume:any; player:any;
- constructor(room:string,ownTeam:any[],assume:any,player:any){this.room=room;this.ownTeam=ownTeam;this.assume=assume;this.player=player;}
+ room:string; ownTeam:any[]; assume:any; player:any; private verifyOwnSheet:boolean;
+ constructor(room:string,ownTeam:any[],assume:any,player:any,verifyOwnSheet=false){this.room=room;this.ownTeam=ownTeam;this.assume=assume;this.player=player;this.verifyOwnSheet=verifyOwnSheet;}
  private get(ref:string){return this.seen.get(sideOf(ref)+':'+nick(ref));}
  private setWindow(key:string,min:number,max:number|null){
   this.durationWindows.set(key,{start:Math.max(1,this.turn),min,max});
@@ -159,7 +159,15 @@ export class Room {
   const sid=req.side.id;assert(['p1','p2'].includes(sid));this.ownSide=sid;
   const foe=sid==='p1'?'p2':'p1',sheet=this.sheets.get(foe);assert(sheet?.length===6,'Complete OTS required');
   let choice:string;
-  if(req.teamPreview){choice=this.player.preview({side:sid,myTeam:this.ownTeam,oppTeam:sheet});assert(/^team [1-6]{4}$/.test(choice)&&new Set(choice.slice(5)).size===4);}
+  if(req.teamPreview){
+   if(this.verifyOwnSheet){
+    const ownSheet=this.sheets.get(sid);assert(ownSheet?.length===6&&this.ownTeam.length===6,'Complete own OTS required');
+    const identity=s=>JSON.stringify([id(s.species),id(s.item),id(s.ability),s.moves.map(id)]);
+    assert.deepEqual(ownSheet.map(identity),this.ownTeam.map(identity),'Own OTS differs from uploaded fixture');
+    assert.equal(req.side.pokemon.length,6,'Preview roster must contain six');
+    assert.deepEqual(req.side.pokemon.map(p=>id(spec(p.details))),this.ownTeam.map(s=>id(s.species)),'Own preview order differs from uploaded fixture');
+   }
+   choice=this.player.preview({side:sid,myTeam:this.ownTeam,oppTeam:sheet});assert(/^team [1-6]{4}$/.test(choice)&&new Set(choice.slice(5)).size===4);}
   else {
    const own=req.side.pokemon.map((p:any,i:number)=>{
     const s=this.ownTeam.find(s=>id(s.name||s.species)===id(nick(p.ident)))||this.ownTeam.find(s=>id(s.species)===id(spec(p.details)));
