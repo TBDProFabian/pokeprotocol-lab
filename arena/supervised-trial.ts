@@ -102,7 +102,7 @@ async function main(){
  const guard=new TrialGuard();let stop=false,attempt=0,lastReason='initial authorization';
  while(!stop&&guard.canConnect){
   guard.begin();attempt++;
-  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));return new Room(room,team,a.assume,a.player);});
+  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));return new Room(room,team,a.assume,a.player,true);});
   const outcome=await new Promise(resolve=>{
    const ws=new WebSocket('wss://vgc.bot/showdown/websocket');
    let failure='',awaiting=false,finished=false,readyAt=0,reminded=false;
