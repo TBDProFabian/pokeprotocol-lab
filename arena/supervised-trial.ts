@@ -32,17 +32,20 @@ export class TrialGuard {
  get paused(){return this.pauseAt!==null&&(this.authorized||this.clock()-this.pauseAt<45000);}
  get canAuthorizeInitial(){return !this.authorized;}
  get drainRoom(){return this.battle;}
+ // A disconnected pregame authorization is not permission to start again.
+ get requiresFreshSupervision(){return this.authorized&&!this.battle&&!this.completed.size;}
  get needsCancel(){return this.logged&&this.authorized&&!this.cancelSent&&(this.battle!==null||this.completed.size>0);}
  get remaining(){return Math.max(0,this.started+(this.authorized?900000:120000)-this.clock());}
  get canConnect(){return this.attempts<4&&this.remaining>0;}
  begin(){
   assert(this.canConnect,'Trial deadline or reconnect limit reached');
+  assert(!this.requiresFreshSupervision,'Fresh supervised start required before first battle reconnect');
   this.attempts++;
   this.pauseAt=null;this.empty=false;this.ready=false;this.pendingTeam='';this.logged=false;
   this.cancelSent=false;this.cancelConfirmed=false;
  }
  reconnectUploaded(){
-  assert(this.logged&&this.authorized&&!this.ready&&this.remaining>0,'Unauthorized reconnect');
+  assert(this.logged&&this.authorized&&!this.requiresFreshSupervision&&!this.ready&&this.remaining>0,'Unauthorized reconnect');
   this.ready=true;
  }
  requestedCancel(){
@@ -90,6 +93,11 @@ export class TrialGuard {
  uploaded(){assert(this.authorizeTeam());this.pendingTeam='';this.ready=true;this.authorized=true;}
  drained(){return this.remaining>0&&this.completed.size>0&&!this.battle&&this.logged&&this.paused&&this.cancelConfirmed&&this.empty;}
 }
+// Shared message boundary used by the live handler and offline regressions.
+export function processTrialMessage(frame:string,handleBlock:(block:string)=>void,guard:TrialGuard){
+ for(const block of frame.replaceAll('\r\n','\n').split(/\n(?=>[^\n]+\n)/))handleBlock(block);
+ return guard.drained();
+}
 async function main(){
  const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN,fixture=process.env.ARENA_TEAM_FIXTURE;
  assert(process.env.ARENA_SUPERVISED==='true','Explicit supervised trial required');
@@ -125,15 +133,12 @@ async function main(){
     if(finished)return;
     if(!guard.remaining){finish('trial deadline');return;}
     try{
-     const frame=String(data).replaceAll('\r\n','\n');
-     // Protocol frames may carry multiple room blocks. Process each in order.
-     const blocks=frame.split(/\n(?=>[^\n]+\n)/);
-     for(const block of blocks){
+     const drained=processTrialMessage(String(data),block=>{
       if(block.startsWith('>battle-')){
-       if(!guard.observe(block))continue;
+       if(!guard.observe(block))return;
        if(guard.needsCancel){ws.send('|/cancelsearch');guard.requestedCancel();note({event:'STOP_NEW_WORK_REQUESTED',instruction:'Owner pause now; continue all rooms of the current set.'});}
       }
-      if(block.startsWith('>')&&!block.startsWith('>battle-'))continue;
+      if(block.startsWith('>')&&!block.startsWith('>battle-'))return;
       if(block.split('\n').some(line=>line.startsWith('|popup|')&&/reject|illegal|invalid|not legal|earlier regulation/i.test(line)))throw Error('Server rejected team');
       const wasLogged=session.logged;
       session.receive(block);guard.logged=session.logged;
@@ -156,9 +161,8 @@ async function main(){
        deadline=setTimeout(()=>finish('trial deadline'),guard.remaining);readyAt=Date.now();
        note({event:'SUPERVISED_READY_PAUSED',instruction:'Owner may resume only while supervising. Pause immediately after the first battle begins; the client will stop new work and play all remaining rooms.'});
       }
-     }
-     // A later room block in this same WebSocket message can invalidate empty search.
-     if(guard.drained()){finish('owner-paused and drained');return;}
+     },guard);
+     if(drained){finish('owner-paused and drained');return;}
     }catch(e){note({event:'protocol-failure',errorType:e instanceof Error?e.name:'unknown',instruction:'Owner pause now; inspect failed decision before restarting'});failure='protocol failure';ws.terminate();}
    });
    ws.on('error',()=>note({event:'socket-error',attempt}));
@@ -168,6 +172,11 @@ async function main(){
   note({event:'connection-end',attempt,...outcome});
   if(outcome.reason==='owner-paused and drained'){stop=true;break;}
   if(outcome.code===4001||outcome.reason==='protocol failure'||outcome.reason==='trial deadline'){process.exitCode=1;break;}
+  if(guard.requiresFreshSupervision){
+   lastReason='pregame disconnect requires fresh supervision';
+   note({event:'OPERATOR_PAUSE_NOW',instruction:'Pause on account page and verify no outstanding battle. A fresh supervised dispatch is required; no automatic reconnect.'});
+   process.exitCode=1;break;
+  }
   if(guard.canConnect)await new Promise(r=>setTimeout(r,Math.min(5000,guard.remaining)));
  }
  if(!stop){process.exitCode=1;note({event:'TRIAL_STOPPED',instruction:'Verify owner pause and check for an outstanding battle.'});}
