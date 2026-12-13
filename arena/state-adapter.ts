@@ -170,9 +170,15 @@ export class Room {
    choice=this.player.preview({side:sid,myTeam:this.ownTeam,oppTeam:sheet});assert(/^team [1-6]{4}$/.test(choice)&&new Set(choice.slice(5)).size===4);}
   else {
    const own=req.side.pokemon.map((p:any,i:number)=>{
-    const s=this.ownTeam.find(s=>id(s.name||s.species)===id(nick(p.ident)))||this.ownTeam.find(s=>id(s.species)===id(spec(p.details)));
+    const old=this.get(p.ident),current=spec(p.details);
+    // Live OTS can use a nickname shared by several forms (e.g. Tatsugiri).
+    // Bind a publicly observed form change to its original, exact OTS set,
+    // never to another member merely sharing a species family.
+    if(old)assert(id(old.species)===id(current),'Own request not matched to team');
+    const registered=old?old.set.species:current;
+    const s=this.ownTeam.find(s=>id(s.species)===id(registered));
     assert(s,'Own request not matched to team');
-    const old=this.get(p.ident),m=mon(sid+':'+nick(p.ident),spec(p.details),s,i);
+    const m=mon(sid+':'+nick(p.ident),current,s,i);
     const h=hp(p.condition),position=p.active?i:-1;
     assert(!p.active||position<2,'Active order differs from native request');
     if(p.active&&!h.fainted)assert(old?.active&&old.position===position,'Active position not confirmed');

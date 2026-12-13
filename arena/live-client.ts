@@ -34,7 +34,17 @@ export class Session {
    assert(!this.activeRoom||this.activeRoom===room,'Another Arena battle is active');
    this.activeRoom=room;
    this.paused=false;
-   const commands=this.router.feed(frame);
+   let commands:string[];
+   try{commands=this.router.feed(frame);}
+   catch(e){
+    // Never log raw websocket frames, tokens, private requests or unchecked error messages.
+    const state=this.router.rooms?.get(room)?.publicDecision();
+    const location=e instanceof Error?e.stack?.split('\n').map(line=>line.match(/(?:arena_state_adapter|arena_live_client|arena_supervised_trial|actions|heuristic)\.ts:\d+:\d+/)?.[0]).find(Boolean):undefined;
+    const known=['Own request not matched to team','Active order differs from native request','Active position not confirmed','Missing or ambiguous opponent state','Policy choice outside enumerated legal choices','Switch cannot be matched to OTS','Missing sheet for switch','Complete OTS required'];
+    const assertion=e instanceof Error&&known.includes(e.message)?e.message:undefined;
+    this.note({event:'adapter-failure',room,errorType:e instanceof Error?e.name:'unknown',location,assertion,publicState:state});
+    throw e;
+   }
    for(const cmd of commands){this.send(cmd);this.note({event:'decision',submission:'sent-locally',serverAcknowledgement:'unknown',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
    if(/\n\|(?:win|tie)(?:\||\n|$)/.test(frame)){
     this.terminalRooms.add(room);this.activeRoom=null;this.note({event:'terminal',room});
