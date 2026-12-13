@@ -46,7 +46,14 @@ export class Session {
   for(const line of lines){
    const f=line.split('|');
    if(f[1]==='challstr')this.send('|/trn '+this.name+',0,'+this.token);
-   if(f[1]==='updateuser'&&f[3]==='1'&&normalize(f[2])===normalize(this.name)&&!this.logged){this.logged=true;}
+   if(f[1]==='updateuser'){
+    const valid=f[3]==='1'&&normalize(f[2])===normalize(this.name);
+    if(!valid){
+     const lost=this.logged;
+     this.logged=false;this.paused=false;this.ready=false;
+     if(lost){this.fatal=true;throw Error('Authenticated identity changed');}
+    }else{this.logged=true;}
+   }
    if(f[1]==='nametaken'){this.fatal=true;throw Error('Login refused');}
    if(f[1]==='popup'){
     if(/rejected|illegal|not legal|earlier regulation/i.test(line)){this.rejected=true;this.fatal=true;throw Error('Team or ladder rejected');}
