@@ -53,3 +53,12 @@ for(const identity of ['|updateuser| Guest|0|1|{}','|updateuser| other|1|1|{}'])
  assert(!auth.logged&&!auth.ready&&!auth.paused&&auth.fatal);
  assert.throws(()=>auth.receive(room+'\n|init|battle'),/authorization/);
 }
+
+// A new authentication challenge must never retain a previous login or send a choice.
+const challengedSent=[];
+const challenged=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,send:x=>challengedSent.push(x),note:()=>{},supervisedAdmission:true});
+challenged.receive('|updateuser| test|1|1|{}');
+assert.throws(()=>challenged.receive('|challstr|2|new-challenge\n|updateuser| test|1|1|{}'),/Authentication challenge after login/);
+assert(!challenged.logged&&!challenged.paused&&!challenged.ready&&challenged.fatal);
+assert.throws(()=>challenged.receive(room+'\n|request|{"rqid":7}'),/authorization/);
+assert.equal(challengedSent.length,0);
