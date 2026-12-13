@@ -45,7 +45,13 @@ export class Session {
   const lines=frame.split('\n');
   for(const line of lines){
    const f=line.split('|');
-   if(f[1]==='challstr')this.send('|/trn '+this.name+',0,'+this.token);
+   if(f[1]==='challstr'){
+    if(this.logged){
+     this.logged=false;this.paused=false;this.ready=false;this.fatal=true;
+     throw Error('Authentication challenge after login');
+    }
+    this.send('|/trn '+this.name+',0,'+this.token);
+   }
    if(f[1]==='updateuser'){
     const valid=f[3]==='1'&&normalize(f[2])===normalize(this.name);
     if(!valid){
