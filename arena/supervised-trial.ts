@@ -141,7 +141,7 @@ async function main(){
        clearTimeout(startup);
        if(!guard.ready){
         ws.send('|/utm '+packed);guard.reconnectUploaded();
-        ws.send('|/cancelsearch');guard.requestedCancel();
+        if(guard.needsCancel){ws.send('|/cancelsearch');guard.requestedCancel();}
         note({event:'reconnect-team-sent',serverAcknowledgement:'unknown'});
        }
       }
@@ -156,8 +156,9 @@ async function main(){
        deadline=setTimeout(()=>finish('trial deadline'),guard.remaining);readyAt=Date.now();
        note({event:'SUPERVISED_READY_PAUSED',instruction:'Owner may resume only while supervising. Pause immediately after the first battle begins; the client will stop new work and play all remaining rooms.'});
       }
-      if(guard.drained()){finish('owner-paused and drained');return;}
      }
+     // A later room block in this same WebSocket message can invalidate empty search.
+     if(guard.drained()){finish('owner-paused and drained');return;}
     }catch(e){note({event:'protocol-failure',errorType:e instanceof Error?e.name:'unknown',instruction:'Owner pause now; inspect failed decision before restarting'});failure='protocol failure';ws.terminate();}
    });
    ws.on('error',()=>note({event:'socket-error',attempt}));
