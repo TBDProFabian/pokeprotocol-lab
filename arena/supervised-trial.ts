@@ -12,26 +12,45 @@ import {Session} from './arena_live_client.ts';
 import {ownerPause,searchIsEmpty} from './owner-state.mjs';
 const FORMAT='battle-gen9championsvgc2026regmdots-';
 // Adapter-independent guard, also exercised by the offline contract test.
+// Arena owns set sequencing; there is no documented set identifier.
+// Exact owner pause plus acknowledged stop-new-work plus fresh empty search
+// is the drain boundary. Never infer a set from room numbering.
+export const CANCEL_NOTICE="|popup|The arena starts nothing new for this bot: it plays what it is playing, and the rest of any best-of set it is in. Once |updatesearch| lists no games it can go offline without losing anything. /search, or logging in again, undoes this.";
 export class TrialGuard {
  empty=false; ready=false; logged=false; pendingTeam='';
  private authorized=false;
  private battle:string|null=null;
- private terminal=false;
+ private completed=new Map<string,string>();
  private attempts=0;
  private readonly started:number;
  private pauseAt:number|null=null;
+ private cancelConfirmed=false;
+ private cancelSent=false;
  constructor(clock=()=>performance.now()){this.clock=clock;this.started=clock();}
  private readonly clock:()=>number;
- get terminalCount(){return Number(this.terminal);}
- get paused(){return this.pauseAt!==null&&this.clock()-this.pauseAt<45000;}
+ get terminalCount(){return this.completed.size;}
+ get paused(){return this.pauseAt!==null&&(this.authorized||this.clock()-this.pauseAt<45000);}
  get canAuthorizeInitial(){return !this.authorized;}
- get drainRoom(){return this.battle&&!this.terminal?this.battle:null;}
+ get drainRoom(){return this.battle;}
+ // A disconnected pregame authorization is not permission to start again.
+ get requiresFreshSupervision(){return this.authorized&&!this.battle&&!this.completed.size;}
+ get needsCancel(){return this.logged&&this.authorized&&!this.cancelSent&&(this.battle!==null||this.completed.size>0);}
  get remaining(){return Math.max(0,this.started+(this.authorized?900000:120000)-this.clock());}
  get canConnect(){return this.attempts<4&&this.remaining>0;}
  begin(){
   assert(this.canConnect,'Trial deadline or reconnect limit reached');
+  assert(!this.requiresFreshSupervision,'Fresh supervised start required before first battle reconnect');
   this.attempts++;
   this.pauseAt=null;this.empty=false;this.ready=false;this.pendingTeam='';this.logged=false;
+  this.cancelSent=false;this.cancelConfirmed=false;
+ }
+ reconnectUploaded(){
+  assert(this.logged&&this.authorized&&!this.requiresFreshSupervision&&!this.ready&&this.remaining>0,'Unauthorized reconnect');
+  this.ready=true;
+ }
+ requestedCancel(){
+  assert(this.logged&&this.authorized&&!this.cancelSent,'Invalid cancellation request');
+  this.cancelSent=true;this.cancelConfirmed=false;this.empty=false;
  }
  observe(frame:string){
   frame=frame.replaceAll('\r\n','\n');
@@ -39,20 +58,31 @@ export class TrialGuard {
   if(room.startsWith('>battle-')){
    const id=room.slice(1);
    assert(id.startsWith(FORMAT),'Unexpected ladder');
-   if(this.terminal&&id===this.battle)return false;
    assert(this.remaining>0,'Trial deadline reached');
-   assert(this.logged&&(this.ready||id===this.drainRoom),'Battle before authorization on this connection');
-   assert(!this.battle||id===this.battle,'Trial already admitted a different battle');
-   assert(this.battle||!/(?:^|\n)\|(?:win|tie)(?:\||\n|$)/.test(frame),'Terminal history for an unadmitted battle');
-   if(!this.battle)this.pauseAt=null;
+   assert(this.logged&&this.ready&&this.authorized,'Battle before authorization on this connection');
+   const results=frame.split('\n').filter(line=>/^\|(?:win|tie)(?:\||$)/.test(line));
+   assert(results.length<=1||results.every(line=>line===results[0]),'Contradictory terminal result');
+   const result=results[0];
+   if(this.completed.has(id)){
+    assert(!result||result===this.completed.get(id),'Contradictory terminal result');
+    return false;
+   }
+   assert(!this.battle||id===this.battle,'Another Arena battle is active');
+   assert(this.battle||!result,'Terminal history for an unadmitted battle');
+   if(!this.battle&&!this.completed.size)this.pauseAt=null;
    this.battle=id;this.empty=false;
-   if(/(?:^|\n)\|(?:win|tie)(?:\||\n|$)/.test(frame))this.terminal=true;
+   if(result){this.completed.set(id,result);this.battle=null;}
    return true;
   }
   if(room.startsWith('>')||!this.logged)return;
-  const pause=ownerPause(frame);
-  if(pause!==undefined){this.pauseAt=pause?this.clock():null;this.empty=false;}
   const lines=frame.split('\n');
+  const popups=lines.filter(line=>line.startsWith('|popup|')&&line!==CANCEL_NOTICE);
+  const pause=ownerPause(popups.join('\n'));
+  if(pause!==undefined){this.pauseAt=pause?this.clock():null;this.empty=false;}
+  if(lines.includes(CANCEL_NOTICE)){
+   assert(this.cancelSent,'Unsolicited cancel confirmation');
+   this.cancelConfirmed=true;this.empty=false;
+  }
   if(lines.some(line=>line.startsWith('|updatesearch|')))this.empty=false;
   const lastPopup=lines.findLastIndex(line=>line.startsWith('|popup|'));
   const search=lines.flatMap((line,index)=>line.startsWith('|updatesearch|')
@@ -61,7 +91,12 @@ export class TrialGuard {
  }
  authorizeTeam(){return this.remaining>0&&this.logged&&!!this.pendingTeam&&!this.authorized&&this.paused&&this.empty;}
  uploaded(){assert(this.authorizeTeam());this.pendingTeam='';this.ready=true;this.authorized=true;}
- drained(){return this.remaining>0&&this.terminal&&this.logged&&this.paused&&this.empty;}
+ drained(){return this.remaining>0&&this.completed.size>0&&!this.battle&&this.logged&&this.paused&&this.cancelConfirmed&&this.empty;}
+}
+// Shared message boundary used by the live handler and offline regressions.
+export function processTrialMessage(frame:string,handleBlock:(block:string)=>void,guard:TrialGuard){
+ for(const block of frame.replaceAll('\r\n','\n').split(/\n(?=>[^\n]+\n)/))handleBlock(block);
+ return guard.drained();
 }
 async function main(){
  const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN,fixture=process.env.ARENA_TEAM_FIXTURE;
@@ -75,12 +110,12 @@ async function main(){
  const guard=new TrialGuard();let stop=false,attempt=0,lastReason='initial authorization';
  while(!stop&&guard.canConnect){
   guard.begin();attempt++;
-  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));return new Room(room,team,a.assume,a.player);});
+  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));return new Room(room,team,a.assume,a.player,true);});
   const outcome=await new Promise(resolve=>{
    const ws=new WebSocket('wss://vgc.bot/showdown/websocket');
    let failure='',awaiting=false,finished=false,readyAt=0,reminded=false;
    function finish(reason:string){if(finished)return;finished=true;clearInterval(heartbeat);clearTimeout(startup);clearTimeout(deadline);try{ws.close(1000)}catch{};const kill=setTimeout(()=>ws.terminate(),2000);ws.once('close',()=>clearTimeout(kill));resolve({reason});}
-   const session=new Session({name,token,team:packed,router,drainOnly:!guard.canAuthorizeInitial,drainRoom:guard.drainRoom,send:s=>{
+   const session=new Session({name,token,team:packed,router,drainOnly:!guard.canAuthorizeInitial,drainRoom:guard.drainRoom,supervisedAdmission:true,send:s=>{
     if(s.startsWith('|/utm ')){guard.pendingTeam=s;return;}
     if(s.startsWith('|/trn ')||s.includes('|/choose '))ws.send(s);else throw Error('Unknown outgoing command');
    },note:o=>note({attempt,...o})});
@@ -98,16 +133,23 @@ async function main(){
     if(finished)return;
     if(!guard.remaining){finish('trial deadline');return;}
     try{
-     const frame=String(data).replaceAll('\r\n','\n');
-     // Protocol frames may carry multiple room blocks. Process each in order.
-     const blocks=frame.split(/\n(?=>[^\n]+\n)/);
-     for(const block of blocks){
-      if(block.startsWith('>battle-')&&!guard.observe(block))continue;
-      if(block.startsWith('>')&&!block.startsWith('>battle-'))continue;
-      if(block.startsWith('|popup|')&&/reject|illegal|invalid|not legal/i.test(block))throw Error('Server rejected team');
+     const drained=processTrialMessage(String(data),block=>{
+      if(block.startsWith('>battle-')){
+       if(!guard.observe(block))return;
+       if(guard.needsCancel){ws.send('|/cancelsearch');guard.requestedCancel();note({event:'STOP_NEW_WORK_REQUESTED',instruction:'Owner pause now; continue all rooms of the current set.'});}
+      }
+      if(block.startsWith('>')&&!block.startsWith('>battle-'))return;
+      if(block.split('\n').some(line=>line.startsWith('|popup|')&&/reject|illegal|invalid|not legal|earlier regulation/i.test(line)))throw Error('Server rejected team');
       const wasLogged=session.logged;
       session.receive(block);guard.logged=session.logged;
-      if(guard.logged&&!guard.canAuthorizeInitial)clearTimeout(startup);
+      if(guard.logged&&!guard.canAuthorizeInitial){
+       clearTimeout(startup);
+       if(!guard.ready){
+        ws.send('|/utm '+packed);guard.reconnectUploaded();
+        if(guard.needsCancel){ws.send('|/cancelsearch');guard.requestedCancel();}
+        note({event:'reconnect-team-sent',serverAcknowledgement:'unknown'});
+       }
+      }
       if(!block.startsWith('>')){
        // Ignore any popup preceding authentication, including bundled frames.
        const lines=block.split('\n');
@@ -117,10 +159,10 @@ async function main(){
       if(guard.authorizeTeam()){
        ws.send(guard.pendingTeam);guard.uploaded();clearTimeout(startup);clearTimeout(deadline);
        deadline=setTimeout(()=>finish('trial deadline'),guard.remaining);readyAt=Date.now();
-       note({event:'SUPERVISED_READY_PAUSED',instruction:'Owner may resume only while supervising. Pause after the battle begins and allow it to drain.'});
+       note({event:'SUPERVISED_READY_PAUSED',instruction:'Owner may resume only while supervising. Pause immediately after the first battle begins; the client will stop new work and play all remaining rooms.'});
       }
-      if(guard.drained()){finish('owner-paused and drained');return;}
-     }
+     },guard);
+     if(drained){finish('owner-paused and drained');return;}
     }catch(e){note({event:'protocol-failure',errorType:e instanceof Error?e.name:'unknown',instruction:'Owner pause now; inspect failed decision before restarting'});failure='protocol failure';ws.terminate();}
    });
    ws.on('error',()=>note({event:'socket-error',attempt}));
@@ -130,11 +172,16 @@ async function main(){
   note({event:'connection-end',attempt,...outcome});
   if(outcome.reason==='owner-paused and drained'){stop=true;break;}
   if(outcome.code===4001||outcome.reason==='protocol failure'||outcome.reason==='trial deadline'){process.exitCode=1;break;}
+  if(guard.requiresFreshSupervision){
+   lastReason='pregame disconnect requires fresh supervision';
+   note({event:'OPERATOR_PAUSE_NOW',instruction:'Pause on account page and verify no outstanding battle. A fresh supervised dispatch is required; no automatic reconnect.'});
+   process.exitCode=1;break;
+  }
   if(guard.canConnect)await new Promise(r=>setTimeout(r,Math.min(5000,guard.remaining)));
  }
  if(!stop){process.exitCode=1;note({event:'TRIAL_STOPPED',instruction:'Verify owner pause and check for an outstanding battle.'});}
  const result={terminalCount:guard.terminalCount,ownerPauseAndDrain:stop,attempts:attempt,
-  reason:stop?lastReason:!guard.remaining?'trial deadline':attempt===4?'reconnect limit':lastReason,scope:'supervised trial only; not permanent hosting certification'};
+  reason:stop?lastReason:!guard.remaining?'trial deadline':attempt===4?'reconnect limit':lastReason,scope:'bounded supervised serial session; no inferred set identity or permanent hosting certification'};
  note(result);fs.writeFileSync('../reports/arena-trial/receipt.json',JSON.stringify(result,null,2));
 }
 if(process.env.ARENA_RUN_TRIAL==='true')await main();

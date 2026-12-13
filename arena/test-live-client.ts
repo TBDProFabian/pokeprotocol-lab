@@ -32,3 +32,33 @@ assert.throws(()=>drain.receive('>battle-gen9championsvgc2026regmdots-2\n|init|b
 drain.receive(room+'\n|request|{"rqid":7}');
 assert.equal(drainSent.length,1);
 assert.match(drainSent[0],/\|\/choose /);
+
+// Supervised admission is owned by the persistent outer TrialGuard, while Session
+// still rejects simultaneous rooms and routes subsequent serial rooms.
+const serial=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,
+ send:()=>{},note:()=>{},drainOnly:true,supervisedAdmission:true});
+assert.throws(()=>serial.receive(room+'\n|init|battle'),/authorization/);
+serial.receive('|updateuser| test|1|1|{}');
+serial.receive(room+'\n|init|battle');
+assert.throws(()=>serial.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle'),/Another Arena battle/);
+serial.receive(room+'\n|win|test');
+serial.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle');
+serial.receive('>battle-gen9championsvgc2026regmdots-2\n|win|test');
+
+for(const identity of ['|updateuser| Guest|0|1|{}','|updateuser| other|1|1|{}']){
+ const auth=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,send:()=>{},note:()=>{},supervisedAdmission:true});
+ auth.receive('|updateuser| test|1|1|{}');
+ assert(auth.logged);
+ assert.throws(()=>auth.receive(identity),/Authenticated identity changed/);
+ assert(!auth.logged&&!auth.ready&&!auth.paused&&auth.fatal);
+ assert.throws(()=>auth.receive(room+'\n|init|battle'),/authorization/);
+}
+
+// A new authentication challenge must never retain a previous login or send a choice.
+const challengedSent=[];
+const challenged=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,send:x=>challengedSent.push(x),note:()=>{},supervisedAdmission:true});
+challenged.receive('|updateuser| test|1|1|{}');
+assert.throws(()=>challenged.receive('|challstr|2|new-challenge\n|updateuser| test|1|1|{}'),/Authentication challenge after login/);
+assert(!challenged.logged&&!challenged.paused&&!challenged.ready&&challenged.fatal);
+assert.throws(()=>challenged.receive(room+'\n|request|{"rqid":7}'),/authorization/);
+assert.equal(challengedSent.length,0);

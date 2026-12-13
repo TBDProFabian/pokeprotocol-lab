@@ -16,19 +16,21 @@ export class Session {
  name:string; token:string; team:string; router:any; send:any; note:any;
  logged=false; paused=false; ready=false; rejected=false; fatal=false;
  private drainOnly:boolean;
+ private supervisedAdmission:boolean;
  private drainRoom:string|null;
  private activeRoom:string|null=null;
  private terminalRooms=new Set<string>();
- constructor({name,token,team,router,send,note,drainOnly=false,drainRoom=null}){
+ constructor({name,token,team,router,send,note,drainOnly=false,drainRoom=null,supervisedAdmission=false}){
   Object.assign(this,{name,token,team,router,send,note});
-  this.drainOnly=drainOnly;this.drainRoom=drainRoom;
+  this.drainOnly=drainOnly;this.drainRoom=drainRoom;this.supervisedAdmission=supervisedAdmission;
  }
  receive(frame:string){
   if(frame.startsWith('>')){
    const room=frame.split('\n')[0].slice(1);
    assert(room.startsWith('battle-'+format+'-'),'Unexpected ladder');
-   assert(this.logged&&(this.drainOnly?room===this.drainRoom:this.ready),'Battle before confirmed authorization');
+   assert(this.logged&&(this.supervisedAdmission||(this.drainOnly?room===this.drainRoom:this.ready)),'Battle before confirmed authorization');
    if(this.terminalRooms.has(room))return;
+   // Supervised caller must admit the frame through its persistent TrialGuard first.
    assert(!this.activeRoom||this.activeRoom===room,'Another Arena battle is active');
    this.activeRoom=room;
    this.paused=false;
@@ -43,8 +45,21 @@ export class Session {
   const lines=frame.split('\n');
   for(const line of lines){
    const f=line.split('|');
-   if(f[1]==='challstr')this.send('|/trn '+this.name+',0,'+this.token);
-   if(f[1]==='updateuser'&&f[3]==='1'&&normalize(f[2])===normalize(this.name)&&!this.logged){this.logged=true;}
+   if(f[1]==='challstr'){
+    if(this.logged){
+     this.logged=false;this.paused=false;this.ready=false;this.fatal=true;
+     throw Error('Authentication challenge after login');
+    }
+    this.send('|/trn '+this.name+',0,'+this.token);
+   }
+   if(f[1]==='updateuser'){
+    const valid=f[3]==='1'&&normalize(f[2])===normalize(this.name);
+    if(!valid){
+     const lost=this.logged;
+     this.logged=false;this.paused=false;this.ready=false;
+     if(lost){this.fatal=true;throw Error('Authenticated identity changed');}
+    }else{this.logged=true;}
+   }
    if(f[1]==='nametaken'){this.fatal=true;throw Error('Login refused');}
    if(f[1]==='popup'){
     if(/rejected|illegal|not legal|earlier regulation/i.test(line)){this.rejected=true;this.fatal=true;throw Error('Team or ladder rejected');}
