@@ -7,6 +7,7 @@ import {importTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {Room,Router} from './arena_state_adapter.ts';
 import {buildView} from '../src/engine/view.ts';
+import {jointActions,encodeJoint} from '../src/engine/policy/actions.ts';
 const team=importTeam(fs.readFileSync('../arena/chimera-control.txt','utf8'));
 assert(validateTeam(team).ok);
 const zero={hp:0,atk:0,def:0,spa:0,spd:0,spe:0};
@@ -81,3 +82,64 @@ assert.throws(()=>send(name,request(req,3)),/Unsupported transition/);
 send(other,'|win|ours');assert(!router.rooms.has(other));
 assert.equal(send('battle-otherformat-1',...opening).length,0);
 console.log(JSON.stringify({status:'PASS',nativePreview:selection,nativeChoice:choice,tests:['native simulator accepts preview and first turn choice','room isolation','request id deduplication','wait and null requests','public boosts/status/field durations','unrevealed bench and opponent stat points hidden','unsupported transition blocked','terminal cleanup','wrong format ignored'],scope:'offline synthetic public switch fixture; not a live replay or full battle certification'}));
+
+ // Regression derived from Arena battle 1203434, turn 10 -> 11. Public
+ // species and nickname are exact; the missing private request is reconstructed
+ // from a native request, not presented as the original live request.
+ const commander=importTeam(fs.readFileSync('../arena/commander-control.txt','utf8')).map(s=>({...s,name:s.species}));
+ assert(validateTeam(commander).ok);
+ const liveCase=new PS.Battle({formatid:FORMAT_ID,seed:[21,43,65,87]});
+ liveCase.setPlayer('p1',{name:'ours',team:commander});
+ liveCase.setPlayer('p2',{name:'opponent',team});
+ assert(liveCase.choose('p1','team 5231'));
+ assert(liveCase.choose('p2','team 1234'));
+ const baseRequest=liveCase.getSide('p1').activeRequest;
+ assert.equal(baseRequest.active.length,2);
+ assert.equal(baseRequest.side.pokemon[1].details.split(',')[0],'Tatsugiri-Droopy');
+ const megaRequest=JSON.parse(JSON.stringify(baseRequest));
+ megaRequest.rqid=25;
+ const t=megaRequest.side.pokemon[1];
+ t.ident='p1: Tatsugiri';
+ t.details='Tatsugiri-Droopy-Mega, L50, M';
+ t.ability='specialorder';
+ megaRequest.active[1].canMegaEvo=false;
+ let identityChecked=false;
+ const identityRoom=new Room(prefix+'reina-1203434-transition',commander,undefined,{
+  choose(view:any){
+   const tatsu=view.me.mons[1];
+   assert.equal(tatsu.set.species,'Tatsugiri-Droopy');
+   assert.equal(tatsu.species,'Tatsugiri-Droopy-Mega');
+   assert(tatsu.isMega);
+   assert.equal(tatsu.boosts.spa,1);
+   assert.equal(tatsu.ability,'specialorder');
+   identityChecked=true;
+   const legal=jointActions(view);
+   assert(legal.length>0);
+   return encodeJoint(legal[0]);
+  }
+ },true);
+ for(const [sid,sets] of [['p1',commander],['p2',team]] as const)
+  identityRoom.ingest('|showteam|'+sid+'|'+packTeam(sets.map(s=>({...s,evs:{...zero}}))));
+ const g=megaRequest.side.pokemon[0];
+ for(const line of [
+  '|switch|p1a: '+g.ident.split(': ')[1]+'|'+g.details+'|'+g.condition,
+  '|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100',
+  '|switch|p2a: '+team[0].species+'|'+team[0].species+', L50|100/100',
+  '|switch|p2b: '+team[1].species+'|'+team[1].species+', L50|100/100',
+  '|turn|10',
+  '|detailschange|p1b: Tatsugiri|Tatsugiri-Droopy-Mega, L50, M',
+  '|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite',
+  '|-ability|p1b: Tatsugiri|Special Order|boost',
+  '|-boost|p1b: Tatsugiri|spa|1',
+  '|turn|11',
+  request(megaRequest,25)
+ ])identityRoom.ingest(line);
+ assert(identityRoom.decide()?.endsWith('|25'));
+ assert(identityChecked,'Reconstructed live Mega identity did not reach policy');
+ assert.equal(identityRoom.decide(),null);
+ // Do not permit an unobserved different Mega form to borrow the old set.
+ const wrong=JSON.parse(JSON.stringify(megaRequest));
+ wrong.side.pokemon[1].details='Tatsugiri-Stretchy-Mega, L50, M';
+ identityRoom.ingest(request(wrong,26));
+ assert.throws(()=>identityRoom.decide(),/Own request not matched to team/);
+ console.log(JSON.stringify({status:'PASS',test:'arena-1203434-mega-identity',scope:'reconstructed private request using actual public alias and form; original assertion not available'}));
