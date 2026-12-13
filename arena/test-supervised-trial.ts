@@ -115,3 +115,18 @@ time=900000;
 assert(!deadline.canConnect);
 assert.throws(()=>deadline.observe(room+init),/deadline/);
 console.log(JSON.stringify({pass:true,scope:'offline serial BO3 admission, pause and stop-new-work, mid/between-game reconnect, terminal dedupe and monotonic budgets'}));
+
+// Reconnect before first battle must preserve matchmaking until the first room.
+const pregame=new TrialGuard(()=>0);
+pregame.begin();pregame.logged=true;pregame.pendingTeam='packed';
+pregame.observe(paused+'\n'+noGames);pregame.uploaded();
+pregame.begin();pregame.logged=true;pregame.reconnectUploaded();
+assert(!pregame.needsCancel,'no cancellation before first room');
+pregame.observe(room+init);assert(pregame.needsCancel);
+pregame.requestedCancel();pregame.observe(CANCEL_NOTICE+'\n'+paused+'\n'+active);
+pregame.observe(room+win);
+// Evaluate drain only after all room blocks in a message are processed.
+const combined=noGames+'\n'+other+init;
+for(const block of combined.split(/\n(?=>[^\n]+\n)/))pregame.observe(block);
+assert(!pregame.drained(),'next room in same message invalidates earlier empty snapshot');
+pregame.observe(other+win);pregame.observe(noGames);assert(pregame.drained());
