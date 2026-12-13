@@ -44,3 +44,12 @@ assert.throws(()=>serial.receive('>battle-gen9championsvgc2026regmdots-2\n|init|
 serial.receive(room+'\n|win|test');
 serial.receive('>battle-gen9championsvgc2026regmdots-2\n|init|battle');
 serial.receive('>battle-gen9championsvgc2026regmdots-2\n|win|test');
+
+for(const identity of ['|updateuser| Guest|0|1|{}','|updateuser| other|1|1|{}']){
+ const auth=new Session({name:'test',token:'fake-test-token',team:'fake-team',router,send:()=>{},note:()=>{},supervisedAdmission:true});
+ auth.receive('|updateuser| test|1|1|{}');
+ assert(auth.logged);
+ assert.throws(()=>auth.receive(identity),/Authenticated identity changed/);
+ assert(!auth.logged&&!auth.ready&&!auth.paused&&auth.fatal);
+ assert.throws(()=>auth.receive(room+'\n|init|battle'),/authorization/);
+}
