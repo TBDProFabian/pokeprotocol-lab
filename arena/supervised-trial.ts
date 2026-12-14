@@ -42,7 +42,8 @@ export class TrialGuard {
  private pauseAt:number|null=null;
  private cancelConfirmed=false;
  private cancelSent=false;
- constructor(clock=()=>performance.now(),private readonly consecutive=false){this.clock=clock;this.started=clock();}
+ private readonly consecutive:boolean;
+ constructor(clock=()=>performance.now(),consecutive=false){this.clock=clock;this.started=clock();this.consecutive=consecutive;}
  private readonly clock:()=>number;
  get terminalCount(){return this.completed.size;}
  get paused(){return this.pauseAt!==null&&(this.authorized||this.clock()-this.pauseAt<45000);}
