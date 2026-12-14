@@ -44,6 +44,22 @@ for(const sid of ['p1','p2'])for(const p of battle.getSide(sid).active){
 assert.equal(send(name,...switches,'|turn|1').length,0);
 const req=battle.getSide('p1').activeRequest;
 assert(req.active?.length===2,'Native turn request missing');
+// Arena 1209858: public targeted negative-stage reset, followed by a native
+// legal turn request. Synthetic mixed stages exercise all seven stage keys.
+const resetRoom=router.rooms.get(name)!;
+const resetTarget=[...resetRoom.seen.values()].find(x=>x.key.startsWith('p2:'))!;
+const resetOther=[...resetRoom.seen.values()].find(x=>x.key!==resetTarget.key)!;
+const resetRef='p2'+String.fromCharCode(97+resetTarget.position)+': '+resetTarget.key.slice(3);
+const otherRef=resetOther.key.slice(0,2)+String.fromCharCode(97+resetOther.position)+': '+resetOther.key.slice(3);
+for(const [stat,value] of Object.entries({atk:-2,def:2,spa:0,spd:-1,spe:6,accuracy:-6,evasion:3}))
+ send(name,'|-setboost|'+resetRef+'|'+stat+'|'+value);
+send(name,'|-unboost|'+otherRef+'|spe|2','|-clearnegativeboost|'+resetRef+'|[from] item: White Herb');
+assert.deepEqual(resetTarget.boosts,{atk:0,def:2,spa:0,spd:0,spe:6,accuracy:0,evasion:3});
+assert.equal(resetOther.boosts.spe,-2,'Unrelated Pokemon must retain stages');
+send(name,'|-clearnegativeboost|'+resetRef);
+assert.deepEqual(resetTarget.boosts,{atk:0,def:2,spa:0,spd:0,spe:6,accuracy:0,evasion:3},'Repeated reset is idempotent');
+assert.equal(resetRoom.issues.size,0);
+assert(!resetRoom.publicDecision().unhandledTags.includes('-clearnegativeboost'));
 const [move]=send(name,request(req,2));
 assert(move&&move.endsWith('|2'),'No move response');
 const choice=move.split('|')[1].slice('/choose '.length);
@@ -77,6 +93,12 @@ assert.equal(m.publicDecision().durations['field:weather'],undefined);
 assert(m.publicDecision().unhandledTags.includes('-mystery-state'));
 assert.equal(send(other,...opening,request(preview,1)).length,1,'reconnect rebuild permits a pending request once');
 assert.equal(send(other,request(preview,1)).length,0,'reconnect request retry duplicated');
+// A reset for an unknown target must not silently permit a decision.
+const badReset=make(prefix+'bad-reset');
+badReset.ingest('|-clearnegativeboost|p2a: unknown');
+badReset.ingest(request(req,91));
+assert.throws(()=>badReset.decide(),/invalid-clearnegativeboost-target/);
+console.log(JSON.stringify({status:'PASS',test:'arena-1209858-negative-stage-reset',scope:'synthetic public mixed stages, preserved unrelated target, native legal request, invalid target fails closed'}));
 send(name,'|-transform|'+ref+'|p1a: whatever');
 assert.throws(()=>send(name,request(req,3)),/Unsupported transition/);
 send(other,'|win|ours');assert(!router.rooms.has(other));

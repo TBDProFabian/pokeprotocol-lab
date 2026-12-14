@@ -15,7 +15,7 @@ const boosts=()=>({atk:0,def:0,spa:0,spd:0,spe:0,accuracy:0,evasion:0});
 const dex=()=>PS.Dex.forFormat(FORMAT_ID);
 const protect=new Set(['protect','detect','spikyshield','banefulbunker','kingsshield','obstruct','burningbulwark','silktrap']);
 const transient=new Set(['protect','detect','flinch','helpinghand','followme','ragepowder','wideguard','quickguard','endure']);
-const unsupported=new Set(['replace','-transform','-sethp','-copyboost','-swapboost','-invertboost','-clearpositiveboost','-clearnegativeboost','-swapsideconditions','swap']);
+const unsupported=new Set(['replace','-transform','-sethp','-copyboost','-swapboost','-invertboost','-clearpositiveboost','-swapsideconditions','swap']);
 const effect=(s:string)=>id(String(s||'').replace(/^(move|ability|item):\s*/i,''));
 function hp(s:string){const [value,status='']=s.split(' ');const [a,b]=value.split('/').map(Number);return {hp:a,maxhp:b||undefined,hpPct:status==='fnt'||a===0?0:b?Math.ceil(a/b*100):a,status:status==='fnt'?'':status,fainted:status==='fnt'||a===0};}
 function mon(key:string,sp:string,set:any,slot:number){
@@ -104,6 +104,13 @@ export class Room {
   }
   if(tag==='move'&&m){m.moveActions++;m.lastMove=id(a[1]);if(!protect.has(m.lastMove))m.protectStreak=0;return;}
   if(tag==='-boost'||tag==='-unboost'||tag==='-setboost'){if(m){const k=a[1],v=Number(a[2]);m.boosts[k]=tag==='-setboost'?v:Math.max(-6,Math.min(6,(m.boosts[k]||0)+(tag==='-boost'?v:-v)));}return;}
+  if(tag==='-clearnegativeboost'){
+   // Clear only negative stages on the identified Pokemon; positive stages survive.
+   // A missing or inconsistent target cannot safely be ignored.
+   if(!m||!m.active||m.fainted||m.position!==pos(a[0])){this.issues.add('invalid-clearnegativeboost-target');return;}
+   for(const k of Object.keys(boosts()))m.boosts[k]=Math.max(0,m.boosts[k]);
+   return;
+  }
   if(tag==='-clearboost'&&m){m.boosts=boosts();return;}
   if(tag==='-clearallboost'){for(const x of this.seen.values())x.boosts=boosts();return;}
   if(tag==='-ability'&&m){m.ability=effect(a[1]);return;}
