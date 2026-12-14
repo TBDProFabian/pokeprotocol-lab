@@ -1,0 +1,16 @@
+# Poképrotocol: first Arena milestone and M-D refresh — 2026-12-13
+
+## Evidence and reproducibility
+- Prior sealed tournament intake: evidence/md-2026-12-11; 18 accepted events, 404 top-half rows, 261 accepted unique builds. Preserve that archive and all frozen splits.
+- Fresh collector cutoff is exclusive 2026-12-14 UTC; collect full raw listings, details and standings, then validate before publishing a successor dataset. Keep incomplete, custom-format and unverified entries quarantined. Re-run native legality and top-half intake; never relabel old holdout as fresh. The collection job is not itself a training or promotion receipt.
+- Newly visible completed events for triage: Maddo's Cup #14 (282), MetaVGC Arena #7 (107), Friday Fight Night 85 (168), Sheep Cup #16 (74), Delites Cup #6 (62), ApexVGC Tour M-D #2 (58), Wolfey Patreon #6 (56), Valkrix #13 (50). Counts are listing counts, not accepted training counts. Primary listing https://play.limitlesstcg.com/tournaments/?game=VGC ; corroboration https://www.pikalytics.com/tournaments . Victory Road December Challenge #1 is a separate source https://circuit.victoryroad.pro/ ; do not claim final standings until confirmed.
+- Arena session receipts: arena-milestone.json; replay URLs https://vgc.bot/battles/{roomId}; workflow URLs https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/{run}. Owner-reported outcomes are not independently verified official ratings. Preserve bug trail issue #62 and PRs #69–73. No secrets in export.
+
+## Team bank
+- Control fixtures unchanged; actual Arena hashes in milestone JSON.
+- Assignment #012 exports recovered from PR #68 exact source 5317696dce3c8bcd526ce2f55d331a34f6655f29, not present on main at time of recovery. Offline scores: Reina retained baseline 9/16; Kaede competitive U-turn Rillaboom 11/16 versus 10/16; exploration context Incineroar 13/16 versus 8/16, development only, no independent promotion. Raw Torrent export archived unchanged; Liquid Voice variant is a separate candidate per owner correction, not credited the old offline score.
+- Owner reports ladder tests of competitive build: Torrent 1–2 (one unuploaded game), Liquid Voice 4–4; 10 recorded replays plus one reported missing loss. These are not controlled ability comparisons. Arena and Showdown results remain separate.
+- Session profile control (default), competitive or Kaede exploration. No arbitrary path or mid-session mutation. Native legality, six-member roster, exact SP, packed length and own OTS checked before/at play. Reina must retain Dondozo + Tatsugiri. Owner manually selects profile before dispatch; no auto promotion.
+
+## Next engineering gate
+Zhu Li implements candidate generation, evidence-based promotion/rollback, and bounded concurrent sessions; Scruffy independently audits source, metrics, coverage and certification, never writes production repair. Candidate hash pinned for entire BO3 and reconnect. Only change after acknowledged stop-new-work, owner pause, terminal completion and fresh empty games. No live dispatch/unpause by automation; permanent hosting and autonomous promotions remain uncertified. Preserve match records, raw source receipts, engine versions, build and policy hashes, and failure diagnostics for a shareable portfolio.
