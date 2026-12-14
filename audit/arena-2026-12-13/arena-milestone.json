@@ -1,0 +1,105 @@
+{
+  "schema": "pokeprotocol.arena-milestone.v1",
+  "localDate": "2026-12-13",
+  "regulation": "M-D",
+  "controls": {
+    "reina": {
+      "fixture": "arena/commander-control.txt",
+      "packedSha256": "41f6654eea88c21f1679ad27bba8203c15d003c31a1a74f6476934b1080125b6"
+    },
+    "kaede": {
+      "fixture": "arena/chimera-control.txt",
+      "packedSha256": "23b4147a6b26715c565d6e53fc64ec57edb0541d70e034b1a4ac1da812a19b80"
+    }
+  },
+  "sessions": [
+    {
+      "trainer": "reina",
+      "run": 49147185805,
+      "rooms": [
+        1203434
+      ],
+      "status": "failed",
+      "ownerReport": "timeout forfeiture; suspected Mega-form identity defect; exact historical assertion unproven",
+      "repairPR": 72
+    },
+    {
+      "trainer": "reina",
+      "run": 49174852878,
+      "rooms": [
+        1209040,
+        1209042
+      ],
+      "status": "drained",
+      "ownerReport": "lost"
+    },
+    {
+      "trainer": "kaede",
+      "run": 49176119262,
+      "rooms": [
+        1209265,
+        1209269
+      ],
+      "status": "drained",
+      "ownerReport": "not recorded"
+    },
+    {
+      "trainer": "reina",
+      "run": 49176885625,
+      "rooms": [],
+      "status": "startup-failed",
+      "ownerReport": "not paused before dispatch; likely guard"
+    },
+    {
+      "trainer": "reina",
+      "run": 49177139866,
+      "rooms": [
+        1209626,
+        1209640
+      ],
+      "status": "drained",
+      "decisions": 24,
+      "ownerReport": "won"
+    },
+    {
+      "trainer": "kaede",
+      "run": 49177865870,
+      "rooms": [
+        1209855,
+        1209858
+      ],
+      "terminalRooms": [
+        1209855
+      ],
+      "status": "failed",
+      "decisions": 18,
+      "ownerReport": "won game 1",
+      "failure": "-clearnegativeboost; turn 8 rqid23",
+      "repairPR": 73
+    },
+    {
+      "trainer": "kaede",
+      "run": 49205008969,
+      "rooms": [
+        1218217,
+        1218239
+      ],
+      "status": "drained",
+      "decisions": 19,
+      "ownerReport": "won"
+    },
+    {
+      "trainer": "reina",
+      "run": 49205658626,
+      "rooms": [
+        1218394,
+        1218418,
+        1218449
+      ],
+      "status": "drained",
+      "decisions": 40,
+      "ownerReport": "lost in game 3"
+    }
+  ],
+  "limitations": "Workflow terminal and drain receipts are not official match results. Owner reports are separate from verified execution. Arena public result API not retrieved. No claim that 12 terminal games were wins."
+}
