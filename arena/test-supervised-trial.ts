@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {TrialGuard,CANCEL_NOTICE,processTrialMessage} from './arena_supervised_trial.ts';
+import {TrialGuard,CANCEL_NOTICE,processTrialMessage,selectTrialFixture} from './arena_supervised_trial.ts';
 
 const paused="|popup|This bot's owner paused it: the arena starts nothing new for it until they resume it from their account. It plays what it is playing, and the rest of any best-of set it is in.";
 const unpaused='|popup|This bot can play again.';
@@ -131,3 +131,26 @@ pregame.observe(room+win);
 const combined=noGames+'\n'+other+init;
 assert(!processTrialMessage(combined,block=>{pregame.observe(block);},pregame),'next room in same message invalidates earlier empty snapshot');
 pregame.observe(other+win);pregame.observe(noGames);assert(pregame.drained());
+
+import fs from 'node:fs';
+import {importTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
+const fixtures=[
+ ['Zhu Li','control','commander-control'],['Zhu Li','competitive','commander-012'],
+ ['Zhu Li ZhuLChimera','control','chimera-control'],['Zhu Li ZhuLChimera','competitive','chimera-012-liquid-voice'],
+ ['Zhu Li ZhuLChimera','exploration','chimera-012-exploration']
+] as const;
+for(const [trainer,profile,expected] of fixtures){
+ assert.equal(selectTrialFixture(trainer,profile),expected);
+ const team=importTeam(fs.readFileSync('../arena/'+expected+'.txt','utf8'));
+ assert.equal(team.length,6);
+ assert(validateTeam(team).ok,'Native legality: '+expected);
+ for(const mon of team){assert.equal(mon.moves.length,4);assert.equal(Object.values(mon.evs).reduce((a,b)=>a+b,0),66);}
+ assert(packTeam(team).length<=4096,'Arena upload limit');
+ if(trainer==='Zhu Li'){assert(team.some(mon=>mon.species==='Dondozo'));assert(team.some(mon=>mon.species.startsWith('Tatsugiri')));}
+}
+assert.equal(selectTrialFixture('Zhu Li',undefined),'commander-control');
+assert.throws(()=>selectTrialFixture('Zhu Li','exploration'),/Unregistered/);
+assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','../commander-control'),/Unregistered/);
+assert.throws(()=>selectTrialFixture('constructor','control'),/Unknown trainer/);
+assert.throws(()=>selectTrialFixture('Zhu Li','constructor'),/Unregistered/);
+console.log(JSON.stringify({pass:true,scope:'trainer-specific immutable session fixture selection and native legality'}));
