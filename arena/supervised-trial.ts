@@ -11,6 +11,18 @@ import {Room,Router} from './arena_state_adapter.ts';
 import {Session} from './arena_live_client.ts';
 import {ownerPause,searchIsEmpty} from './owner-state.mjs';
 const FORMAT='battle-gen9championsvgc2026regmdots-';
+// Session selection is immutable; only registered trainer-specific fixtures may run.
+export function selectTrialFixture(name:string|undefined,profile:string|undefined){
+ const byTrainer:Record<string,Record<string,string>>={
+  'Zhu Li':{control:'commander-control',competitive:'commander-012'},
+  'Zhu Li ZhuLChimera':{control:'chimera-control',competitive:'chimera-012-liquid-voice',exploration:'chimera-012-exploration'}
+ };
+ assert(name&&Object.hasOwn(byTrainer,name),'Unknown trainer');
+ const choices=byTrainer[name],p=profile??'control';
+ assert(Object.hasOwn(choices,p),'Unregistered profile for trainer');
+ return choices[p];
+}
+
 // Adapter-independent guard, also exercised by the offline contract test.
 // Arena owns set sequencing; there is no documented set identifier.
 // Exact owner pause plus acknowledged stop-new-work plus fresh empty search
@@ -99,14 +111,16 @@ export function processTrialMessage(frame:string,handleBlock:(block:string)=>voi
  return guard.drained();
 }
 async function main(){
- const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN,fixture=process.env.ARENA_TEAM_FIXTURE;
+ const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN;
  assert(process.env.ARENA_SUPERVISED==='true','Explicit supervised trial required');
- assert(name&&token?.startsWith('pka_')&&['chimera-control','commander-control'].includes(fixture));
+ assert(name&&token?.startsWith('pka_'));
+ const profile=process.env.ARENA_TEAM_PROFILE??'control';
+ const fixture=selectTrialFixture(name,profile);
  const team=importTeam(fs.readFileSync('../arena/'+fixture+'.txt','utf8'));assert(validateTeam(team).ok);
  for(const s of team){assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);assert.equal(s.moves.length,4);}
  const packed=packTeam(team),dex=loadDex(),hash=createHash('sha256').update(packed).digest('hex');
  fs.mkdirSync('../reports/arena-trial',{recursive:true});
- const note=o=>{const record={at:new Date().toISOString(),name,hash,...o};console.log(JSON.stringify(record));fs.appendFileSync('../reports/arena-trial/events.jsonl',JSON.stringify(record)+'\n');};
+ const note=o=>{const record={at:new Date().toISOString(),name,hash,profile,fixture,...o};console.log(JSON.stringify(record));fs.appendFileSync('../reports/arena-trial/events.jsonl',JSON.stringify(record)+'\n');};
  const guard=new TrialGuard();let stop=false,attempt=0,lastReason='initial authorization';
  while(!stop&&guard.canConnect){
   guard.begin();attempt++;
