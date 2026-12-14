@@ -16,9 +16,28 @@ jobs:
         with:
           python-version: '3.12'
       - name: Collect immutable public source receipts
-        run: python research/md/persistent-evolution/collect_limitless.py reports/md-refresh/limitless --as-of 2026-12-14
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports/md-refresh
+          # Fresh immutable attempt directories: never reuse or rewrite a failed page.
+          # Retry only the observed pagination identity failure; other errors stop.
+          for attempt in 1 2 3; do
+            dir="reports/md-refresh/attempt-$attempt"
+            log="reports/md-refresh/attempt-$attempt.log"
+            if python research/md/persistent-evolution/collect_limitless.py "$dir" --as-of 2026-12-14 2>&1 | tee "$log"; then
+              printf 'MD_ARCHIVE=%s\n' "$dir" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            if ! grep -Fxq 'Collection stopped without publishing: invalid or duplicated listing ID' "$log"; then
+              exit 1
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep 15; fi
+          done
+          echo "No complete duplicate-free listing after bounded retries"
+          exit 1
       - name: Independently reconstruct and verify snapshot
-        run: python research/md/persistent-evolution/collect_limitless.py reports/md-refresh/limitless --verify-partial reports/md-refresh/verified.json
+        run: python research/md/persistent-evolution/collect_limitless.py "$MD_ARCHIVE" --verify-partial reports/md-refresh/verified.json
       - name: Check complete intake
         run: |
           python - <<'PY'
