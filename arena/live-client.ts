@@ -47,7 +47,13 @@ export class Session {
    }
    for(const cmd of commands){this.send(cmd);this.note({event:'decision',submission:'sent-locally',serverAcknowledgement:'unknown',room,rqid:Number(cmd.split('|').at(-1)),choice:cmd.split('|')[1].slice(8)});}
    if(/\n\|(?:win|tie)(?:\||\n|$)/.test(frame)){
-    this.terminalRooms.add(room);this.activeRoom=null;this.note({event:'terminal',room});
+    // Preserve the public terminal result without logging the winner's username.
+    // A malformed or ambiguous result remains unknown, never a guessed win/loss.
+    const results=[...new Set(frame.split('\n').filter(line=>/^\|(?:win|tie)(?:\||$)/.test(line)))];
+    const terminal=results.length===1?results[0].split('|'):[];
+    const winner=terminal[1]==='win'&&terminal.length===3?normalize(terminal[2]):'';
+    const outcome=terminal[1]==='tie'&&terminal.length<=3&&!terminal[2]?'tie':winner?(winner===normalize(this.name)?'win':'loss'):'unknown';
+    this.terminalRooms.add(room);this.activeRoom=null;this.note({event:'terminal',room,outcome});
    }
    return;
   }
