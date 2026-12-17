@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {TrialGuard,CANCEL_NOTICE,processTrialMessage,selectTrialFixture} from './arena_supervised_trial.ts';
+import {PS} from '../src/engine/vendor.ts';
+import {importTrialTeam,TrialGuard,CANCEL_NOTICE,processTrialMessage,selectTrialFixture} from './arena_supervised_trial.ts';
 
 const paused="|popup|This bot's owner paused it: the arena starts nothing new for it until they resume it from their account. It plays what it is playing, and the rest of any best-of set it is in.";
 const unpaused='|popup|This bot can play again.';
@@ -133,22 +134,32 @@ assert(!processTrialMessage(combined,block=>{pregame.observe(block);},pregame),'
 pregame.observe(other+win);pregame.observe(noGames);assert(pregame.drained());
 
 import fs from 'node:fs';
-import {importTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
+import {packTeam,validateTeam} from '../src/engine/sets.ts';
 const fixtures=[
+ ['Zhu Li','current','commander-20261217'],['Zhu Li ZhuLChimera','current','chimera-control'],
  ['Zhu Li','control','commander-control'],['Zhu Li','competitive','commander-012'],
  ['Zhu Li ZhuLChimera','control','chimera-control'],['Zhu Li ZhuLChimera','competitive','chimera-012-liquid-voice'],
  ['Zhu Li ZhuLChimera','exploration','chimera-012-exploration']
 ] as const;
 for(const [trainer,profile,expected] of fixtures){
  assert.equal(selectTrialFixture(trainer,profile),expected);
- const team=importTeam(fs.readFileSync('../arena/'+expected+'.txt','utf8'));
+ const team=importTrialTeam(fs.readFileSync('../arena/'+expected+'.txt','utf8'));
  assert.equal(team.length,6);
  assert(validateTeam(team).ok,'Native legality: '+expected);
  for(const mon of team){assert.equal(mon.moves.length,4);assert.equal(Object.values(mon.evs).reduce((a,b)=>a+b,0),66);}
  assert(packTeam(team).length<=4096,'Arena upload limit');
  if(trainer==='Zhu Li'){assert(team.some(mon=>mon.species==='Dondozo'));assert(team.some(mon=>mon.species.startsWith('Tatsugiri')));}
 }
-assert.equal(selectTrialFixture('Zhu Li',undefined),'commander-control');
+assert.equal(selectTrialFixture('Zhu Li',undefined),'commander-20261217');
+assert.equal(selectTrialFixture('Zhu Li ZhuLChimera',undefined),'chimera-control');
+const current=importTrialTeam(fs.readFileSync('../arena/commander-20261217.txt','utf8'));
+const restored=PS.Teams.unpack(packTeam(current));
+assert.deepEqual(restored.map(m=>m.species),["Dondozo","Tatsugiri-Droopy","Rillaboom","Gholdengo","Glimmora","Gliscor"]);
+for(const [i,mon] of restored.entries()){
+ assert.equal(mon.shiny,true);
+ assert.equal(mon.level,50);
+ for(const key of ['item','ability','nature','moves','evs'])assert.deepEqual(mon[key],current[i][key]);
+}
 assert.throws(()=>selectTrialFixture('Zhu Li','exploration'),/Unregistered/);
 assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','../commander-control'),/Unregistered/);
 assert.throws(()=>selectTrialFixture('constructor','control'),/Unknown trainer/);

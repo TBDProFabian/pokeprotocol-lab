@@ -10,15 +10,24 @@ import {hash32} from '../src/engine/stats.ts';
 import {Room,Router} from './arena_state_adapter.ts';
 import {Session} from './arena_live_client.ts';
 import {ownerPause,searchIsEmpty} from './owner-state.mjs';
+import {PS} from '../src/engine/vendor.ts';
+
+// Engine normalization omits cosmetic flags. Retain shiny in the Arena payload.
+export function importTrialTeam(paste:string){
+ const raw=PS.Teams.import(paste);
+ const team=importTeam(paste);
+ assert(raw && raw.length===team.length);
+ return team.map((mon,i)=>raw[i].shiny ? {...mon,shiny:true} : mon);
+}
 const FORMAT='battle-gen9championsvgc2026regmdots-';
 // Session selection is immutable; only registered trainer-specific fixtures may run.
 export function selectTrialFixture(name:string|undefined,profile:string|undefined){
  const byTrainer:Record<string,Record<string,string>>={
-  'Zhu Li':{control:'commander-control',competitive:'commander-012'},
-  'Zhu Li ZhuLChimera':{control:'chimera-control',competitive:'chimera-012-liquid-voice',exploration:'chimera-012-exploration'}
+  'Zhu Li':{current:'commander-20261217',control:'commander-control',competitive:'commander-012'},
+  'Zhu Li ZhuLChimera':{current:'chimera-control',control:'chimera-control',competitive:'chimera-012-liquid-voice',exploration:'chimera-012-exploration'}
  };
  assert(name&&Object.hasOwn(byTrainer,name),'Unknown trainer');
- const choices=byTrainer[name],p=profile??'control';
+ const choices=byTrainer[name],p=profile??'current';
  assert(Object.hasOwn(choices,p),'Unregistered profile for trainer');
  return choices[p];
 }
@@ -126,9 +135,9 @@ async function main(){
  const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN;
  assert(process.env.ARENA_SUPERVISED==='true','Explicit supervised trial required');
  assert(name&&token?.startsWith('pka_'));
- const profile=process.env.ARENA_TEAM_PROFILE??'control';
+ const profile=process.env.ARENA_TEAM_PROFILE??'current';
  const fixture=selectTrialFixture(name,profile);
- const team=importTeam(fs.readFileSync('../arena/'+fixture+'.txt','utf8'));assert(validateTeam(team).ok);
+ const team=importTrialTeam(fs.readFileSync('../arena/'+fixture+'.txt','utf8'));assert(validateTeam(team).ok);
  for(const s of team){assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);assert.equal(s.moves.length,4);}
  const packed=packTeam(team),dex=loadDex(),hash=createHash('sha256').update(packed).digest('hex');
  fs.mkdirSync('../reports/arena-trial',{recursive:true});
