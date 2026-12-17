@@ -1,6 +1,9 @@
 // Opt-in preview experiment. Keep the native four and original turn policy.
 // Score the opening against all visible enemy pairs, including bad matchups.
 import {unitOf,duel,estimateWeather} from '../src/engine/policy/preview.ts';
+import {makePlayer} from '../src/engine/players.ts';
+import {playBattle} from '../src/engine/battle.ts';
+import {hash32} from '../src/engine/stats.ts';
 import {toID} from '../src/engine/dex.ts';
 
 export function installTiming(player,dex,trace=(_x:any)=>{}){
@@ -43,8 +46,32 @@ export function installTiming(player,dex,trace=(_x:any)=>{}){
   }
   scores.sort((a,b)=>b.score-a.score);
   const lead=scores[0].pair;
-  const selected='team '+[...lead,...bring.filter(n=>!lead.includes(n))].join('');
-  trace({original:choice,selected,scores});
+  let selected='team '+[...lead,...bring.filter(n=>!lead.includes(n))].join('');
+  // A change needs evidence against the same modeled replies. Never use
+  // actual private opponent spreads, real battle seeds or future outcomes.
+  const trials=[];
+  const fallback=choice.slice(5,7).split('').sort().join('');
+  if(selected.slice(5,7).split('').sort().join('')!==fallback){
+   const proxy=foes.map(u=>u.set);
+   let margin=0;
+   for(let k=0;k<3;k++){
+    const seed='preview-check-'+k;
+    const play=order=>{
+     const us=makePlayer({type:'heuristic'},dex,hash32(seed+'a'));
+     const them=makePlayer({type:'heuristic'},dex,hash32(seed+'b'));
+     us.player.preview=()=>order;
+     const r=playBattle({seed,p1:info.myTeam,p2:proxy,players:[us.player,them.player],
+      assume:[us.assume,them.assume],maxTurns:12});
+     if(r.p1.stats.invalid||r.p2.stats.invalid)return null;
+     return r.winner?(r.winner==='p1'?1:-1):(r.p1.left-r.p2.left)/4;
+    };
+    const base=play(choice),alt=play(selected);
+    trials.push({base,alt});
+    if(base!==null&&alt!==null)margin+=alt-base;
+   }
+   if(margin<1||trials.some(x=>x.base===null||x.alt===null))selected=choice;
+  }else selected=choice;
+  trace({original:choice,selected,scores,trials});
   return selected;
  };
 }

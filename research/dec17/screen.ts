@@ -11,16 +11,17 @@ import {installTiming} from './timing.ts';
 const dex=loadDex(),out='../reports/arena/dec17';
 fs.mkdirSync(out,{recursive:true});
 const events=JSON.parse(fs.readFileSync('../research/dec17/field.json','utf8'));
+const extra=JSON.parse(fs.readFileSync('../research/dec17/check.json','utf8'));
 const field=[];
-for(const e of events){
+for(const e of [...events,...extra]){
  for(const [idx,rows] of e.teams.entries()){
   const team=importTeam(rows.map(([mon,item,ability,nature,moves])=>
    mon+' @ '+item+'\nAbility: '+ability+'\nLevel: 50\n'+nature+' Nature\n- '+moves.join('\n- ')).join('\n\n'));
   for(const mon of team)mon.evs=unitOf(dex,mon,true).set.evs;
   const check=validateTeam(team);
   const id=e.url.split('/').pop()+'-'+(idx+1);
-  if(!check.ok||team.length!==6){console.log('EXCLUDED',id,JSON.stringify(check));continue;}
-  field.push({id,team});
+  assert(team.length===6&&check.ok,id+' '+JSON.stringify(check));
+  field.push({id,team,screen:events.includes(e)});
  }
 }
 const read=name=>importTeam(fs.readFileSync('../arena/'+name+'.txt','utf8'));
@@ -30,19 +31,27 @@ for(const id of ['2679-1','2675-1','2646-1','2650-1','2677-1']){
  const candidate=field.find(f=>f.id===id);
  if(candidate){entries[id]=candidate.team;fs.writeFileSync(out+'/'+id+'.txt',exportTeam(candidate.team));}
 }
+assert.equal(field.length,85);
+const dump=(file,list)=>fs.writeFileSync(out+'/'+file+'.json',JSON.stringify(list.map(([id,sets])=>({id,sets}))));
+dump('teams',Object.entries(entries));
+dump('opponents',field.map(x=>[x.id,x.team]));
 const records=[];
-for(const [name,team] of Object.entries(entries)){
+const ranked=[];
+for(const stage of ['screen','check']){
+const pool=field.filter(f=>stage==='screen'?f.screen&&!f.id.endsWith('-1'):!f.screen);
+const subset=stage==='screen'?Object.entries(entries):Object.entries(entries).filter(([k])=>['baseline','timing','control',ranked[0].name].includes(k));
+for(const [name,team] of subset){
  assert(validateTeam(team).ok,name);
  const leads={},byEvent={};
  let wins=0,invalid=0,other=0;
- for(const foe of field)for(const flip of [false,true]){
+ for(const foe of pool)for(const flip of [false,true]){
   const seed='md-dec17-'+foe.id+'-'+Number(flip);
   const us=makePlayer({type:'heuristic'},dex,hash32(seed+'us'));
   const them=makePlayer({type:'heuristic'},dex,hash32(seed+'them'));
   let audit;
   if(name==='timing')installTiming(us.player,dex,x=>audit=x);
   const [a,b]=flip?[them,us]:[us,them];
-  const r=playBattle({seed,p1:flip?foe.team:team,p2:flip?team:foe.team,players:[a.player,b.player],assume:[a.assume,b.assume]});
+  const r=playBattle({seed,keepLog:true,p1:flip?foe.team:team,p2:flip?team:foe.team,players:[a.player,b.player],assume:[a.assume,b.assume]});
   const side=flip?'p2':'p1',own=r[side],win=r.winner===side;
   const lead=own.leads.map(i=>team[i].species).sort().join('/');
   const key=foe.id.split('-')[0];
@@ -54,9 +63,27 @@ for(const [name,team] of Object.entries(entries)){
    assert.deepEqual([...own.brought].sort(),[...base.brought].sort());
    if(audit)assert(audit.scores.length===6&&audit.scores.every(s=>Number.isFinite(s.score)));
   }
-  records.push({name,seed,side,lead,brought:own.brought,win,ended:r.endedBy,turns:r.turns,audit});
+  let turn=0,activation=null;
+  for(const line of r.log){
+   if(line.startsWith('|turn|'))turn=Number(line.split('|')[2]);
+   if(line.startsWith('|-activate|'+side)&&line.includes('ability: Commander')&&activation===null)activation=turn;
+  }
+  records.push({stage,activation,name,seed,side,lead,brought:own.brought,win,ended:r.endedBy,turns:r.turns,audit});
  }
- console.log('SCREEN '+JSON.stringify({name,wins,n:field.length*2,other,invalid,byEvent,leads}));
+ const rows=records.filter(x=>x.name===name&&x.stage===stage);
+ const activations=rows.reduce((a,r)=>{const k=r.activation===null?'none':r.activation===0?'opening':'later';a[k]=(a[k]||0)+1;return a},{});
+ const changed=rows.filter(r=>r.audit&&r.audit.original!==r.audit.selected).length;
+ const result={changed,stage,name,wins,n:pool.length*2,other,invalid,byEvent,activations,leads};
+ console.log('SCREEN '+JSON.stringify(result));
+ if(stage==='screen'&&!['baseline','timing','control'].includes(name)&&!invalid)ranked.push(result);
  fs.writeFileSync(out+'/games.json',JSON.stringify(records));
 }
-assert.equal(field.length,37);
+ranked.sort((a,b)=>b.wins-a.wins||a.name.localeCompare(b.name));
+ assert(ranked.length>0);
+}
+for(const name of ['baseline','timing','control',ranked[0].name]){
+ const other=name==='timing'?'baseline':'control';
+ if(name===other||name==='baseline')continue;
+ const paired=records.filter(x=>x.name===name&&x.stage==='check').map(x=>Number(x.win)-Number(records.find(y=>y.seed===x.seed&&y.name===other).win));
+ console.log('PAIRED '+JSON.stringify({name,gain:paired.filter(d=>d>0).length,loss:paired.filter(d=>d<0).length}));
+}

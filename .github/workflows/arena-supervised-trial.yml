@@ -80,6 +80,8 @@ jobs:
           cp research/dec17/{screen,timing}.ts champions-lab/scripts/
           cd champions-lab
           node scripts/screen.ts
+          cd ..
+          python research/shared/coverage_audit.py --dex champions-lab/data/dex.json --teams reports/arena/dec17/teams.json --field reports/arena/dec17/opponents.json --output reports/arena/dec17/coverage.json
       - name: Supervised Kaede trial (manual only)
         if: github.event_name == 'workflow_dispatch' && inputs.supervised && inputs.trainer == 'kaede'
         env:
