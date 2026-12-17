@@ -74,6 +74,12 @@ jobs:
           cp ../arena/supervised-trial.ts scripts/arena_supervised_trial.ts
           cp ../arena/test-supervised-trial.ts scripts/arena_test_supervised_trial.ts
           node scripts/arena_test_supervised_trial.ts
+      - name: December 17 offline screen
+        if: github.event_name == 'pull_request'
+        run: |
+          cp research/dec17/{screen,timing}.ts champions-lab/scripts/
+          cd champions-lab
+          node scripts/screen.ts
       - name: Supervised Kaede trial (manual only)
         if: github.event_name == 'workflow_dispatch' && inputs.supervised && inputs.trainer == 'kaede'
         env:
