@@ -32,7 +32,8 @@ for(const id of ['2679-1','2675-1','2646-1','2650-1','2677-1']){
  if(candidate){entries[id]=candidate.team;fs.writeFileSync(out+'/'+id+'.txt',exportTeam(candidate.team));}
 }
 assert.equal(field.length,85);
-const dump=(file,list)=>fs.writeFileSync(out+'/'+file+'.json',JSON.stringify(list.map(([id,sets])=>({id,sets}))));
+assert.deepEqual(read('chimera-20261217-candidate'),entries['2679-1']);
+const dump=(file,list)=>fs.writeFileSync(out+'/'+file+'.json',JSON.stringify(list.map(([id,sets])=>({id,sets:sets.map(s=>({...s,moves:s.moves.map(m=>dex.getMove(m)!.name)}))}))));
 dump('teams',Object.entries(entries));
 dump('opponents',field.map(x=>[x.id,x.team]));
 const records=[];

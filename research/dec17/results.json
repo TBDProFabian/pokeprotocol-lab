@@ -1,0 +1,396 @@
+[
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "baseline",
+    "wins": 40,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 10,
+      "2650": 11,
+      "2675": 6,
+      "2677": 5,
+      "2679": 8
+    },
+    "activations": {
+      "opening": 56,
+      "none": 7,
+      "later": 1
+    },
+    "leads": {
+      "Dondozo/Tatsugiri-Droopy": 56,
+      "Glimmora/Gliscor": 2,
+      "Rillaboom/Tatsugiri-Droopy": 2,
+      "Gliscor/Rillaboom": 2,
+      "Gholdengo/Rillaboom": 2
+    }
+  },
+  {
+    "changed": 19,
+    "stage": "screen",
+    "name": "timing",
+    "wins": 39,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 10,
+      "2650": 12,
+      "2675": 7,
+      "2677": 4,
+      "2679": 6
+    },
+    "activations": {
+      "opening": 37,
+      "none": 15,
+      "later": 12
+    },
+    "leads": {
+      "Dondozo/Tatsugiri-Droopy": 37,
+      "Dondozo/Gliscor": 2,
+      "Glimmora/Gliscor": 2,
+      "Gholdengo/Rillaboom": 6,
+      "Gholdengo/Glimmora": 3,
+      "Rillaboom/Tatsugiri-Droopy": 2,
+      "Gliscor/Rillaboom": 3,
+      "Gholdengo/Gliscor": 1,
+      "Glimmora/Rillaboom": 4,
+      "Dondozo/Gholdengo": 4
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "control",
+    "wins": 44,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 5,
+      "2650": 8,
+      "2675": 11,
+      "2677": 8,
+      "2679": 12
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Froslass/Rillaboom": 8,
+      "Regieleki/Rillaboom": 11,
+      "Heatran/Rillaboom": 7,
+      "Regidrago/Rillaboom": 32,
+      "Regidrago/Regieleki": 4,
+      "Heatran/Regidrago": 2
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "competitive",
+    "wins": 43,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 10,
+      "2650": 7,
+      "2675": 10,
+      "2677": 7,
+      "2679": 9
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Rillaboom/Salamence": 35,
+      "Primarina/Salamence": 6,
+      "Blaziken/Salamence": 15,
+      "Heatran/Primarina": 2,
+      "Heatran/Salamence": 6
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "exploration",
+    "wins": 33,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 6,
+      "2650": 8,
+      "2675": 7,
+      "2677": 5,
+      "2679": 7
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Incineroar/Primarina": 16,
+      "Garchomp/Incineroar": 11,
+      "Garchomp/Primarina": 29,
+      "Charizard/Primarina": 2,
+      "Charizard/Garchomp": 4,
+      "Dragapult/Incineroar": 2
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "2679-1",
+    "wins": 43,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 8,
+      "2650": 10,
+      "2675": 9,
+      "2677": 6,
+      "2679": 10
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Rillaboom/Salamence": 57,
+      "Kingambit/Salamence": 3,
+      "Raichu/Salamence": 4
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "2675-1",
+    "wins": 27,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 9,
+      "2650": 5,
+      "2675": 5,
+      "2677": 2,
+      "2679": 6
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Archaludon/Pelipper": 26,
+      "Pelipper/Swampert": 16,
+      "Archaludon/Swampert": 12,
+      "Archaludon/Charizard": 9,
+      "Charizard/Swampert": 1
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "2646-1",
+    "wins": 34,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 5,
+      "2650": 6,
+      "2675": 9,
+      "2677": 4,
+      "2679": 10
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Rillaboom/Sneasler": 27,
+      "Garchomp/Incineroar": 2,
+      "Incineroar/Sneasler": 11,
+      "Garchomp/Sneasler": 6,
+      "Incineroar/Rillaboom": 9,
+      "Floette-Eternal/Rillaboom": 1,
+      "Floette-Eternal/Sneasler": 6,
+      "Garchomp/Rillaboom": 2
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "2650-1",
+    "wins": 32,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 6,
+      "2650": 8,
+      "2675": 6,
+      "2677": 6,
+      "2679": 6
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Metagross/Whimsicott": 12,
+      "Charizard/Regidrago": 13,
+      "Metagross/Regidrago": 28,
+      "Regidrago/Whimsicott": 11
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "screen",
+    "name": "2677-1",
+    "wins": 13,
+    "n": 64,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2646": 3,
+      "2650": 3,
+      "2675": 2,
+      "2677": 0,
+      "2679": 5
+    },
+    "activations": {
+      "none": 64
+    },
+    "leads": {
+      "Farigiraf/Sylveon": 2,
+      "Camerupt/Farigiraf": 2,
+      "Camerupt/Rillaboom": 19,
+      "Rillaboom/Sylveon": 6,
+      "Regidrago/Rillaboom": 18,
+      "Camerupt/Regidrago": 4,
+      "Regidrago/Sylveon": 9,
+      "Camerupt/Sylveon": 2,
+      "Kingambit/Rillaboom": 2
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "check",
+    "name": "baseline",
+    "wins": 53,
+    "n": 96,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2610": 8,
+      "2612": 10,
+      "2614": 7,
+      "2647": 9,
+      "2651": 9,
+      "2692": 10
+    },
+    "activations": {
+      "opening": 82,
+      "none": 9,
+      "later": 5
+    },
+    "leads": {
+      "Dondozo/Tatsugiri-Droopy": 82,
+      "Rillaboom/Tatsugiri-Droopy": 2,
+      "Gholdengo/Rillaboom": 10,
+      "Glimmora/Rillaboom": 1,
+      "Gliscor/Rillaboom": 1
+    }
+  },
+  {
+    "changed": 18,
+    "stage": "check",
+    "name": "timing",
+    "wins": 56,
+    "n": 96,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2610": 9,
+      "2612": 13,
+      "2614": 5,
+      "2647": 9,
+      "2651": 9,
+      "2692": 11
+    },
+    "activations": {
+      "opening": 64,
+      "none": 18,
+      "later": 14
+    },
+    "leads": {
+      "Dondozo/Tatsugiri-Droopy": 64,
+      "Rillaboom/Tatsugiri-Droopy": 2,
+      "Gholdengo/Gliscor": 4,
+      "Gholdengo/Rillaboom": 12,
+      "Dondozo/Gholdengo": 2,
+      "Glimmora/Rillaboom": 3,
+      "Glimmora/Tatsugiri-Droopy": 2,
+      "Gholdengo/Glimmora": 3,
+      "Gliscor/Rillaboom": 3,
+      "Glimmora/Gliscor": 1
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "check",
+    "name": "control",
+    "wins": 62,
+    "n": 96,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2610": 10,
+      "2612": 10,
+      "2614": 8,
+      "2647": 9,
+      "2651": 13,
+      "2692": 12
+    },
+    "activations": {
+      "none": 96
+    },
+    "leads": {
+      "Regidrago/Rillaboom": 37,
+      "Heatran/Rillaboom": 17,
+      "Regieleki/Rillaboom": 28,
+      "Froslass/Rillaboom": 3,
+      "Regidrago/Regieleki": 4,
+      "Heatran/Regidrago": 3,
+      "Froslass/Regieleki": 2,
+      "Regidrago/Sneasler": 2
+    }
+  },
+  {
+    "changed": 0,
+    "stage": "check",
+    "name": "2679-1",
+    "wins": 63,
+    "n": 96,
+    "other": 0,
+    "invalid": 0,
+    "byEvent": {
+      "2610": 10,
+      "2612": 7,
+      "2614": 9,
+      "2647": 12,
+      "2651": 13,
+      "2692": 12
+    },
+    "activations": {
+      "none": 96
+    },
+    "leads": {
+      "Rillaboom/Salamence": 83,
+      "Kingambit/Salamence": 8,
+      "Raichu/Salamence": 1,
+      "Salamence/Sneasler": 4
+    }
+  }
+]

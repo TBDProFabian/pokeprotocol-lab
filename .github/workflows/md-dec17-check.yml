@@ -1,0 +1,33 @@
+name: December 17 M-D offline comparison
+on:
+  pull_request:
+    paths:
+      - 'research/dec17/**'
+      - 'arena/chimera-20261217-candidate.txt'
+      - '.github/workflows/md-dec17-check.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Compare frozen opponents and audit coverage
+        run: |
+          cp research/dec17/{screen,timing}.ts champions-lab/scripts/
+          (cd champions-lab && node scripts/screen.ts)
+          python research/dec17/summarize.py reports/arena/dec17/games.json
+          python research/shared/coverage_audit.py --dex champions-lab/data/dex.json --teams reports/arena/dec17/teams.json --field reports/arena/dec17/opponents.json --output reports/arena/dec17/coverage.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-dec17-offline
+          path: reports/arena/dec17/

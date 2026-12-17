@@ -135,6 +135,13 @@ pregame.observe(other+win);pregame.observe(noGames);assert(pregame.drained());
 
 import fs from 'node:fs';
 import {packTeam,validateTeam} from '../src/engine/sets.ts';
+// Dec 17 offline challenger remains outside the live profile registry.
+assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','dec17'),/Unregistered/);
+const challenger=importTrialTeam(fs.readFileSync('../arena/chimera-20261217-candidate.txt','utf8'));
+assert.equal(challenger.length,6);
+assert(validateTeam(challenger).ok);
+assert(packTeam(challenger).length<=4096);
+assert.deepEqual(PS.Teams.unpack(packTeam(challenger)).map(s=>s.species),challenger.map(s=>s.species));
 const fixtures=[
  ['Zhu Li','current','commander-20261217'],['Zhu Li ZhuLChimera','current','chimera-control'],
  ['Zhu Li','control','commander-control'],['Zhu Li','competitive','commander-012'],
