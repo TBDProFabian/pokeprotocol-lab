@@ -19,8 +19,14 @@ on:
         type: choice
         options: [control, competitive, exploration]
         default: control
+      mode:
+        description: 'Single set (default) or supervised consecutive sets, five-minute admission window'
+        required: true
+        type: choice
+        options: [single-set, consecutive]
+        default: single-set
       supervised:
-        description: 'I will resume only when READY, then pause and drain before stopping'
+        description: 'I will supervise the entire session, resume only when READY, then pause and drain before stopping'
         required: true
         type: boolean
         default: false
@@ -74,6 +80,7 @@ jobs:
           ARENA_BOT_NAME: Zhu Li ZhuLChimera
           ARENA_BOT_TOKEN: ${{ secrets.ARENA_CHIMERA_TOKEN }}
           ARENA_TEAM_PROFILE: ${{ inputs.profile }}
+          ARENA_TRIAL_MODE: ${{ inputs.mode }}
           ARENA_SUPERVISED: 'true'
           ARENA_RUN_TRIAL: 'true'
         run: |
@@ -85,6 +92,7 @@ jobs:
           ARENA_BOT_NAME: Zhu Li
           ARENA_BOT_TOKEN: ${{ secrets.ARENA_BOT_TOKEN }}
           ARENA_TEAM_PROFILE: ${{ inputs.profile }}
+          ARENA_TRIAL_MODE: ${{ inputs.mode }}
           ARENA_SUPERVISED: 'true'
           ARENA_RUN_TRIAL: 'true'
         run: |
