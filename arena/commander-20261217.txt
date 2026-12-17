@@ -1,0 +1,65 @@
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 25 SpD / 9 Spe
+Jolly Nature
+- Order Up
+- Wave Crash
+- Protect
+- Body Press
+
+Tatsugiri-Droopy @ Tatsugirinite
+Ability: Commander
+Level: 50
+Shiny: Yes
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Draco Meteor
+- Muddy Water
+- Icy Wind
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Fake Out
+- Wood Hammer
+- Grassy Glide
+- Knock Off
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+Shiny: Yes
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dazzling Gleam
+- Shadow Ball
+- Make It Rain
+- Psychic
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+Shiny: Yes
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Sludge Bomb
+- Earth Power
+- Mortal Spin
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Level: 50
+Shiny: Yes
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- High Horsepower
+- Tailwind
+- Dual Wingbeat
