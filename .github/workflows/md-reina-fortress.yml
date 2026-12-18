@@ -1,0 +1,33 @@
+name: M-D Reina Fortress A/B offline
+on:
+  pull_request:
+    paths:
+      - 'research/fortress/**'
+      - '.github/workflows/md-reina-fortress.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Compare incumbent and fortress using frozen matched cells
+        run: |
+          cp research/fortress/fortress.ts champions-lab/scripts/
+          (cd champions-lab && node scripts/fortress.ts)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-reina-fortress-offline
+          path: |
+            reports/arena/fortress/
+            reports/md/
+          if-no-files-found: warn
