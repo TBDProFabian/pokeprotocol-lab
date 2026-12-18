@@ -30,6 +30,7 @@ class Cycle(unittest.TestCase):
         self.inbox = self.root / 'inbox'
         self.inbox.mkdir()
         self.path = self.root / 'ledger.json'
+        cycle.run(self.command('init'))
         for name, team in self.teams.items():
             shutil.copyfile(cycle.HERE.parents[1] / 'arena' / (team['file']+'.txt'), self.root/(name+'.txt'))
 
@@ -163,13 +164,30 @@ class Cycle(unittest.TestCase):
                 self.sync()
         finally:
             os.close(fd)
+        files=set(self.root.iterdir())
         with patch.object(cycle.os,'replace',side_effect=OSError):
             with self.assertRaises(OSError):
                 self.sync()
+        self.assertEqual(set(self.root.iterdir()),files)
         self.assertEqual(self.path.read_bytes(),before)
         self.assertEqual(self.sync()['eligibleDelta'],1)
 
+    def test_missing_established_checkpoint(self):
+        self.receipt(1)
+        self.sync()
+        self.inbox.rename(self.root/'archive')
+        self.inbox.mkdir()
+        backup=self.root/'backup'
+        self.path.rename(backup)
+        for command in ('sync','status','shadow','init'):
+            with self.assertRaises(cycle.WorkflowError):
+                cycle.run(self.command(command))
+            self.assertFalse(self.path.exists())
+        backup.rename(self.path)
+        self.assertEqual(self.sync()['trainers']['Reina']['eligibleRooms'],1)
+
     def test_unsafe_storage(self):
+        before=self.path.read_bytes()
         self.root.chmod(0o755)
         with self.assertRaises(ValueError):
             self.sync()
@@ -177,4 +195,4 @@ class Cycle(unittest.TestCase):
         (self.root/'.git').write_text('gitdir: elsewhere')
         with self.assertRaises(ValueError):
             self.sync()
-        self.assertFalse(self.path.exists())
+        self.assertEqual(self.path.read_bytes(),before)

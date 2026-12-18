@@ -50,12 +50,33 @@ def batches(inbox):
 def publish(path, rows, directory_fd):
     # One replacement for the entire batch. A failed write leaves the prior snapshot intact.
     data = ledger.checkpoint(rows)
-    with tempfile.NamedTemporaryFile(dir=path.parent, mode='w', delete=False) as temp:
-        temp.write(data)
-        temp.flush()
-        os.fsync(temp.fileno())
-    os.replace(temp.name, path)
+    temp = tempfile.NamedTemporaryFile(dir=path.parent, mode='w', delete=False)
+    try:
+        with temp:
+            temp.write(data)
+            temp.flush()
+            os.fsync(temp.fileno())
+        os.replace(temp.name, path)
+    except BaseException:
+        Path(temp.name).unlink(missing_ok=True)
+        raise
     os.fsync(directory_fd)
+
+
+def initialize(root, path, fd):
+    marker = root / '.initialized'
+    check(not marker.is_symlink() and not marker.exists(), 'Already initialized. Restore a verified backup if missing.')
+    if path.exists():
+        ledger.load(path)  # adopt an existing verified #87 ledger without replacing it
+    else:
+        check(not (root / 'sessions').exists(), 'Prior sessions found. Restore the ledger before continuing.')
+        publish(path, [], fd)
+    with marker.open('xb') as handle:
+        handle.write(b'private-cycle-v1\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.fsync(fd)
+    return dict(initialized=True)
 
 
 def progress(rows):
@@ -89,15 +110,19 @@ def inspect(rows, args, root):
 def run(args):
     root = private_root(args.root)
     path = root / 'ledger.json'
-    syncing = args.command == 'sync'
+    syncing = args.command in ('sync', 'init')
     fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(fd, (fcntl.LOCK_EX if syncing else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         check(not path.is_symlink(), 'unsafe checkpoint')
         if path.exists():
             check(path.is_file() and not path.stat().st_mode & 0o077, 'require private checkpoint (0600)')
-        else:
-            check(syncing, 'run sync first')
+        if args.command == 'init':
+            return initialize(root, path, fd)
+        check(path.is_file(), 'Missing ledger. Restore a verified backup. Use init only for first setup.')
+        marker = root / '.initialized'
+        check(not marker.is_symlink() and marker.is_file() and marker.read_bytes() == b'private-cycle-v1\n',
+              'Run init once to adopt a verified pre-existing checkpoint.')
         rows = ledger.load(path)
         if not syncing:
             return progress(rows) if args.command == 'status' else inspect(rows, args, root)
@@ -111,7 +136,7 @@ def run(args):
                 unique[ledger.encode(row)] = row
         rows = list(unique.values())
         report = progress(rows)
-        if len(rows) != before or not path.exists():
+        if len(rows) != before:
             publish(path, rows, fd)
         return dict(report, scanned=scanned, addedRecords=len(rows)-before,
                     eligibleDelta=len(ledger.classify(rows)[0])-previous)
@@ -123,6 +148,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('root', type=Path)
     commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('init')
     commands.add_parser('sync')
     commands.add_parser('status')
     shadow = commands.add_parser('shadow')
