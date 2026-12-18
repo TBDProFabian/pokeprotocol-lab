@@ -1,0 +1,101 @@
+name: M-D verified matrix recovery 011
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/md-population-recovery-011.yml'
+      - 'research/md/population-recovery-011/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-observed-009
+          run-id: 48813183186
+          github-token: ${{ github.token }}
+          path: predecessor
+      - uses: ./.github/actions/md-offline
+      - name: Wait for existing shard jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..24}; do
+            status=$(gh run view 48820659523 --json status --jq .status)
+            if [[ "$status" == completed ]]; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-population-010-shard
+          run-id: 48817352774
+          github-token: ${{ github.token }}
+          path: previous-hosted
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: md011-shard-*
+          run-id: 48820659523
+          github-token: ${{ github.token }}
+          path: successful-shards
+          merge-multiple: true
+      - name: Recover missing shards and verify all pairings
+        env:
+          LAB_NO_FASTPATH: '1'
+          POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+        run: |
+          mkdir matrix-results recovered
+          field=$(realpath "$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)")
+          sha=eb55c36638896e781283f024146abdb8e90f39aee80712e25f98803551512fc9
+          printf '%s  %s\n' "$sha" "$field" | sha256sum -c -
+          tar -xzf audit/010/round-robin-shards.tar.gz -C successful-shards
+          tar -xzf audit/011/early-shards.tar.gz -C successful-shards
+          previous=$(find previous-hosted -type f -name '*-1284-321.json')
+          test -f "$previous"
+          cp --no-clobber "$previous" successful-shards/
+          cp research/md/population-010/pairs.mjs research/md/population-recovery-011/recover.ts champions-lab/scripts/
+          for ((start=4494; start<23005; start+=1024)); do
+            n=$((23005-start)); ((n<=1024)) || n=1024
+            if [[ ! -f "successful-shards/$sha-$start-$n.json" ]]; then
+              (cd champions-lab && node scripts/recover.ts "$field" ../recovered "$start" "$n")
+            fi
+          done
+          shopt -s nullglob
+          shards=(successful-shards/*.json recovered/*.json)
+          node research/md/population-010/aggregate.mjs "$field" matrix-results/ratings.json "${shards[@]}"
+          jq -e '.games == 46010 and .pairings == .target and ([.ratings[].opponents] | min) == 214' matrix-results/ratings.json
+          node research/md/population-011/stability.mjs "$field" matrix-results/stability.json "${shards[@]}"
+          printf '::notice title=Rank stability::%s\n' "$(jq -c '{spearman,top10Overlap}' matrix-results/stability.json)"
+          printf '::notice title=Population verification::%s\n' "$(jq -c '{games,pairings,leader:.ratings[0],wallSeconds:([.footprints[].wallMs]|add/1000),cpuSeconds:([.footprints[]|.cpu.user+.cpu.system]|add/1000000),peakRssKiB:([.footprints[].maxRssKiB]|max)}' matrix-results/ratings.json)"
+      - name: Evaluate both Kaede tracks on the complete-rating panel
+        run: |
+          field=$(realpath "$(find predecessor -type f -path '*/observed-009/field.json' -print -quit)")
+          mkdir parents
+          tar -xzf audit/010/frozen-checkpoints.tar.gz -C parents
+          cp research/md/population-011/continue.ts champions-lab/scripts/continue-011.ts
+          cp research/md/persistent-evolution/core.mjs champions-lab/scripts/
+          (cd champions-lab && node scripts/continue-011.ts .. ../parents "$field" ../matrix-results/ratings.json ../rated-panels)
+          for track in discovery-competitive discovery-exploration; do
+            python3 research/md/population-011/advance.py "rated-panels/$track" --budget 240 --max-steps 1
+            checkpoint=$(jq -r .directory "rated-panels/$track-status.json")
+            printf '::notice title=%s rated panel::%s\n' "$track" "$(jq -c '{games:(.payload.selection.rows|length),ranking:.payload.selection.ranking}' "$checkpoint/journal/step-000000.json")"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md011-recovery-and-ratings
+          path: |
+            recovered/
+            matrix-results/
+            rated-panels/
+          if-no-files-found: error

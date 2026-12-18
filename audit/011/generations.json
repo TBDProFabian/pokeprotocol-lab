@@ -1,0 +1,4257 @@
+{
+  "directed-commander": {
+    "status": {
+      "id": "7926978b8e6beff0a5671664ecd012d5f3c25b07e96ee4b6aef2ebaa143fb7b2",
+      "sequence": 10,
+      "phase": "frozen",
+      "generation": 10,
+      "manifest_sha256": "07cd48373c17bcb090c70f0690f996f4035d98e811419c4dff987edd2497a3ee",
+      "directory": "/workspace/md011/campaigns/checkpoint-07cd48373c17bcb090c70f0690f996f4035d98e811419c4dff987edd2497a3ee"
+    },
+    "continuation": {
+      "sealedParent": "461723653e2611ab5e1b55254eb9643be16d650889c53a28754cd919cdf0e101",
+      "frozenHead": "9854b3f60742422f49a616c9e337048fdcf94bfa4d4792b5208d4921357de9fc",
+      "priorPopulation": [
+        "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+        "853731d6ca1354a9f0f9d235ed5d8694b3f48dc849c48fb5ddaba3c7eb257645",
+        "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+        "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7"
+      ],
+      "generationOffset": 2,
+      "retiredHoldout": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+      "ratingCoverage": 2568,
+      "ratingDigest": "a679a03fd049e637b49f7b083346fda4aa3043ed7caec3559a447904cb0fbfd0",
+      "independentConfirmation": "pending new tournament events"
+    },
+    "steps": [
+      {
+        "id": "59e997bc5ab845a1546e3398b30baeef8baadfacb710580f3d3d957479cea844",
+        "phase": "trained",
+        "generation": 3,
+        "games": 144,
+        "elapsedSeconds": 19.009,
+        "ranking": [
+          {
+            "id": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "total": 10
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "total": 9
+          },
+          {
+            "id": "d02a7b6e784c9e6201fec4dc4d329e1e7303c811f26fce237302d9957db1503d",
+            "total": 9
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "total": 8
+          },
+          {
+            "id": "3d0463ccd4d8105f1d29f25ca97c375046263f55bb95d99cd826a4d74faa6afd",
+            "total": 8
+          },
+          {
+            "id": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+            "total": 7
+          },
+          {
+            "id": "58c5e649316d25b54a10c214dbc2fc41dd8f68052bedd6343092edd2d0ce5c57",
+            "total": 6
+          },
+          {
+            "id": "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+            "total": 6
+          },
+          {
+            "id": "b8f715dd459952f2b8b4de169193733258f522dd6babc84c1b2e8fb8e82f3574",
+            "total": 6
+          }
+        ],
+        "lineage": [
+          {
+            "id": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "b8f715dd459952f2b8b4de169193733258f522dd6babc84c1b2e8fb8e82f3574",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "58c5e649316d25b54a10c214dbc2fc41dd8f68052bedd6343092edd2d0ce5c57",
+            "parent": "aa1346abb90fab5180c967d2322fe72b54fba0e24f818fbc8da2503243a52d8f",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Regirock"
+            }
+          },
+          {
+            "id": "3d0463ccd4d8105f1d29f25ca97c375046263f55bb95d99cd826a4d74faa6afd",
+            "parent": "b8f715dd459952f2b8b4de169193733258f522dd6babc84c1b2e8fb8e82f3574",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Ninetales-Alola"
+            }
+          },
+          {
+            "id": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "d02a7b6e784c9e6201fec4dc4d329e1e7303c811f26fce237302d9957db1503d",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Incineroar"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Whimsicott",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "d02a7b6e784c9e6201fec4dc4d329e1e7303c811f26fce237302d9957db1503d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "3d0463ccd4d8105f1d29f25ca97c375046263f55bb95d99cd826a4d74faa6afd",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Ninetales-Alola",
+              "Incineroar",
+              "Sneasler",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 9
+      },
+      {
+        "id": "414571c04b0068f4282137494e19f5b8fedc46fb16ef7076f6a1d6fd4f725afd",
+        "phase": "trained",
+        "generation": 4,
+        "games": 160,
+        "elapsedSeconds": 28.789,
+        "ranking": [
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "total": 11
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "total": 11
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "total": 11
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "total": 10
+          },
+          {
+            "id": "70b1f08fca5b030ccfbda1c45c97c983859f41869722f0507f68dd2c700aba5d",
+            "total": 10
+          },
+          {
+            "id": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "total": 10
+          },
+          {
+            "id": "d02a7b6e784c9e6201fec4dc4d329e1e7303c811f26fce237302d9957db1503d",
+            "total": 10
+          },
+          {
+            "id": "3d0463ccd4d8105f1d29f25ca97c375046263f55bb95d99cd826a4d74faa6afd",
+            "total": 9
+          },
+          {
+            "id": "fafe25d4911c9a1a5055a83776bf2dab75bbf390cab59df6195dc4816fe7a43b",
+            "total": 9
+          },
+          {
+            "id": "77bdd37825dfeafb0d15834a7e76d47560857efee7d773399dd1fb12d43e09be",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "d02a7b6e784c9e6201fec4dc4d329e1e7303c811f26fce237302d9957db1503d",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Incineroar"
+            }
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "3d0463ccd4d8105f1d29f25ca97c375046263f55bb95d99cd826a4d74faa6afd",
+            "parent": "b8f715dd459952f2b8b4de169193733258f522dd6babc84c1b2e8fb8e82f3574",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Ninetales-Alola"
+            }
+          },
+          {
+            "id": "70b1f08fca5b030ccfbda1c45c97c983859f41869722f0507f68dd2c700aba5d",
+            "parent": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Sylveon"
+            }
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 1,
+              "from": "Tatsugiri",
+              "to": "Tatsugiri"
+            }
+          },
+          {
+            "id": "fafe25d4911c9a1a5055a83776bf2dab75bbf390cab59df6195dc4816fe7a43b",
+            "parent": "d02a7b6e784c9e6201fec4dc4d329e1e7303c811f26fce237302d9957db1503d",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "77bdd37825dfeafb0d15834a7e76d47560857efee7d773399dd1fb12d43e09be",
+            "parent": "3d0463ccd4d8105f1d29f25ca97c375046263f55bb95d99cd826a4d74faa6afd",
+            "mutation": {
+              "slot": 4,
+              "from": "Sneasler",
+              "to": "Typhlosion-Hisui"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "70b1f08fca5b030ccfbda1c45c97c983859f41869722f0507f68dd2c700aba5d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Sylveon",
+              "Whimsicott",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 9
+      },
+      {
+        "id": "94e4eb14da1767a0aa13929f1ae3ec5da4b1eef9002df8a248e9a614ec42d837",
+        "phase": "trained",
+        "generation": 5,
+        "games": 160,
+        "elapsedSeconds": 20.953,
+        "ranking": [
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "total": 10
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "total": 10
+          },
+          {
+            "id": "d6be7b88ab60f09f1d9ba13456998bd562dc6b3fe98e087e6c597e73c5fd7d90",
+            "total": 10
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "total": 9
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "total": 6
+          },
+          {
+            "id": "70b1f08fca5b030ccfbda1c45c97c983859f41869722f0507f68dd2c700aba5d",
+            "total": 6
+          },
+          {
+            "id": "87cd76170bce90908aac3937f9efcf6b8e9fca75e6dcaf9586b33ffd90f1a52c",
+            "total": 6
+          },
+          {
+            "id": "0e0a4cefa459876f904ddc209f11c1c4fb8b5bbe82335bd27477903c97876e1f",
+            "total": 5
+          },
+          {
+            "id": "6c728668837662a72898c409e30f5a7b002c6b10cf23d5aa4018bf1a52d6d59d",
+            "total": 5
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 1,
+              "from": "Tatsugiri",
+              "to": "Tatsugiri"
+            }
+          },
+          {
+            "id": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "70b1f08fca5b030ccfbda1c45c97c983859f41869722f0507f68dd2c700aba5d",
+            "parent": "ad7568cf9908f14c0ff2157f4da15fc542288d8fbeac79db8f7ff48198e1a0d7",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Sylveon"
+            }
+          },
+          {
+            "id": "87cd76170bce90908aac3937f9efcf6b8e9fca75e6dcaf9586b33ffd90f1a52c",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Basculegion"
+            }
+          },
+          {
+            "id": "d6be7b88ab60f09f1d9ba13456998bd562dc6b3fe98e087e6c597e73c5fd7d90",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Kingambit"
+            }
+          },
+          {
+            "id": "0e0a4cefa459876f904ddc209f11c1c4fb8b5bbe82335bd27477903c97876e1f",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Heatran"
+            }
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "6c728668837662a72898c409e30f5a7b002c6b10cf23d5aa4018bf1a52d6d59d",
+            "parent": "70b1f08fca5b030ccfbda1c45c97c983859f41869722f0507f68dd2c700aba5d",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Heatran"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "d6be7b88ab60f09f1d9ba13456998bd562dc6b3fe98e087e6c597e73c5fd7d90",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Kingambit",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "d52cbd0501782e14f3d97958bd85bae36cb2ad02da7ff03e0c29643f4cf7b07d",
+        "phase": "trained",
+        "generation": 6,
+        "games": 160,
+        "elapsedSeconds": 19.973,
+        "ranking": [
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "total": 12
+          },
+          {
+            "id": "b45a3cd40ffd1066bd861a2bfd04785a307a6604adaa0c4fe252c7832f750455",
+            "total": 12
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "total": 11
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "total": 10
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "total": 10
+          },
+          {
+            "id": "815e2b6622dd544da54f7915cebc7a2d8265c157a278c921d524a3e763caa63a",
+            "total": 8
+          },
+          {
+            "id": "0b743f96253a763b26ae55cc5bdb8cdc4bc49b886cdc04a0478ef2187f094df3",
+            "total": 7
+          },
+          {
+            "id": "d6be7b88ab60f09f1d9ba13456998bd562dc6b3fe98e087e6c597e73c5fd7d90",
+            "total": 7
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "total": 6
+          },
+          {
+            "id": "5372e8f20271793af95b2a55df7b2feb5944303bfc810cb06b7aac830a5d93b8",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "d6be7b88ab60f09f1d9ba13456998bd562dc6b3fe98e087e6c597e73c5fd7d90",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Kingambit"
+            }
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 1,
+              "from": "Tatsugiri",
+              "to": "Tatsugiri"
+            }
+          },
+          {
+            "id": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "0b743f96253a763b26ae55cc5bdb8cdc4bc49b886cdc04a0478ef2187f094df3",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Garchomp"
+            }
+          },
+          {
+            "id": "b45a3cd40ffd1066bd861a2bfd04785a307a6604adaa0c4fe252c7832f750455",
+            "parent": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "mutation": {
+              "slot": 3,
+              "from": "Annihilape",
+              "to": "Incineroar"
+            }
+          },
+          {
+            "id": "815e2b6622dd544da54f7915cebc7a2d8265c157a278c921d524a3e763caa63a",
+            "parent": "d6be7b88ab60f09f1d9ba13456998bd562dc6b3fe98e087e6c597e73c5fd7d90",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Primarina"
+            }
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "5372e8f20271793af95b2a55df7b2feb5944303bfc810cb06b7aac830a5d93b8",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Abomasnow"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "b45a3cd40ffd1066bd861a2bfd04785a307a6604adaa0c4fe252c7832f750455",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "dd80981ebc138b92a694ff6b63b62669b2961667752c87974d95130b5281e37f",
+        "phase": "trained",
+        "generation": 7,
+        "games": 160,
+        "elapsedSeconds": 20.229,
+        "ranking": [
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "total": 13
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "total": 11
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "total": 11
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "total": 11
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "total": 10
+          },
+          {
+            "id": "7c3760d04608e624755a174cbc5e841094322eb493e3a131a37994d35aab23ae",
+            "total": 10
+          },
+          {
+            "id": "b45a3cd40ffd1066bd861a2bfd04785a307a6604adaa0c4fe252c7832f750455",
+            "total": 10
+          },
+          {
+            "id": "3a0e30ef09e3d2d1decfd03cb40898519c4b85e8a77512670b3e6c4da273532f",
+            "total": 8
+          },
+          {
+            "id": "9595387c2c5dbbc0eaf250a18411c7a0ddecb63f6e5adfca4ec7fa0bb903f01e",
+            "total": 8
+          },
+          {
+            "id": "c63a20c8db6d09f3df2724c50b83c3c8fc07217f30dd4b6579a40ca5e6c9fb93",
+            "total": 8
+          }
+        ],
+        "lineage": [
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 1,
+              "from": "Tatsugiri",
+              "to": "Tatsugiri"
+            }
+          },
+          {
+            "id": "b45a3cd40ffd1066bd861a2bfd04785a307a6604adaa0c4fe252c7832f750455",
+            "parent": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "mutation": {
+              "slot": 3,
+              "from": "Annihilape",
+              "to": "Incineroar"
+            }
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "3a0e30ef09e3d2d1decfd03cb40898519c4b85e8a77512670b3e6c4da273532f",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Kangaskhan"
+            }
+          },
+          {
+            "id": "c63a20c8db6d09f3df2724c50b83c3c8fc07217f30dd4b6579a40ca5e6c9fb93",
+            "parent": "b45a3cd40ffd1066bd861a2bfd04785a307a6604adaa0c4fe252c7832f750455",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Latios"
+            }
+          },
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "7c3760d04608e624755a174cbc5e841094322eb493e3a131a37994d35aab23ae",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 3,
+              "from": "Annihilape",
+              "to": "Sneasler"
+            }
+          },
+          {
+            "id": "9595387c2c5dbbc0eaf250a18411c7a0ddecb63f6e5adfca4ec7fa0bb903f01e",
+            "parent": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Vileplume"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "6e4686b9bf7fc2ac26923e7f3e948f55a96bea02985e47a8ad8fac98a31fe455",
+        "phase": "trained",
+        "generation": 8,
+        "games": 160,
+        "elapsedSeconds": 21.733,
+        "ranking": [
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "total": 11
+          },
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "total": 11
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "total": 11
+          },
+          {
+            "id": "34deafa1f854391617275f2965226c1a7e44f4009056672176aa4d78cb75a1ba",
+            "total": 10
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "total": 9
+          },
+          {
+            "id": "baf3dc3376e686cf1419e22ecf159e1d05c7e8ab8e69892b999c696fb2457cc0",
+            "total": 9
+          },
+          {
+            "id": "c9ec71b1af345c70abf0835330623d91d5385aa931a89fc8faf67b96608c8e5e",
+            "total": 9
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "total": 9
+          },
+          {
+            "id": "ac99b875430386ceee56598391b1277b5b2678be0ca53e730f0bcae25f9dce02",
+            "total": 8
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "total": 7
+          }
+        ],
+        "lineage": [
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "parent": "91465e4a52cb61c2dd48a14b540c048ee4bf4171ccfb6743560921582ba0ee19",
+            "mutation": {
+              "slot": 1,
+              "from": "Tatsugiri",
+              "to": "Tatsugiri"
+            }
+          },
+          {
+            "id": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "parent": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "c9ec71b1af345c70abf0835330623d91d5385aa931a89fc8faf67b96608c8e5e",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Raichu"
+            }
+          },
+          {
+            "id": "34deafa1f854391617275f2965226c1a7e44f4009056672176aa4d78cb75a1ba",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Latias"
+            }
+          },
+          {
+            "id": "baf3dc3376e686cf1419e22ecf159e1d05c7e8ab8e69892b999c696fb2457cc0",
+            "parent": "cdd12dfb97a2db6d8404511a4d2fdac5f0aede405ee130d7086b084bc3f364ff",
+            "mutation": {
+              "slot": 3,
+              "from": "Annihilape",
+              "to": "Talonflame"
+            }
+          },
+          {
+            "id": "ac99b875430386ceee56598391b1277b5b2678be0ca53e730f0bcae25f9dce02",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Staraptor"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "34deafa1f854391617275f2965226c1a7e44f4009056672176aa4d78cb75a1ba",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Latias",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Annihilape",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "3e7230e34dd163b0b1f3a73c2e166e69b66d74a794c82ad2988a60fd3f62405f",
+        "phase": "trained",
+        "generation": 9,
+        "games": 160,
+        "elapsedSeconds": 22.701,
+        "ranking": [
+          {
+            "id": "8e29f181e13ec75a00a458072de7cf8d6866c666ac5cc865c539ba91af27d026",
+            "total": 12
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "total": 11
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "total": 10
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "total": 10
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "total": 9
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "total": 9
+          },
+          {
+            "id": "fd282a1074faea645b7688287d3d292973e5d046e98a8514fd8fc063d95bfa46",
+            "total": 9
+          },
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "total": 8
+          },
+          {
+            "id": "fbc1556aa208610f0edced86ec547b2a5c9bd915fdaf88b30ecbaacd53d74224",
+            "total": 7
+          },
+          {
+            "id": "34deafa1f854391617275f2965226c1a7e44f4009056672176aa4d78cb75a1ba",
+            "total": 4
+          }
+        ],
+        "lineage": [
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "parent": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "34deafa1f854391617275f2965226c1a7e44f4009056672176aa4d78cb75a1ba",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Latias"
+            }
+          },
+          {
+            "id": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "parent": "399e2939c5419660cfd7370f9ebda46bbcf76ef3489ccce9e48983a34484ef2d",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "8e29f181e13ec75a00a458072de7cf8d6866c666ac5cc865c539ba91af27d026",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Farigiraf"
+            }
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "parent": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Sneasler"
+            }
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "parent": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "fbc1556aa208610f0edced86ec547b2a5c9bd915fdaf88b30ecbaacd53d74224",
+            "parent": "34deafa1f854391617275f2965226c1a7e44f4009056672176aa4d78cb75a1ba",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Basculegion"
+            }
+          },
+          {
+            "id": "fd282a1074faea645b7688287d3d292973e5d046e98a8514fd8fc063d95bfa46",
+            "parent": "56be200150c37f33063882952a40716f63909ef492c44b6819a3e08d4933c0ee",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Charizard"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "8e29f181e13ec75a00a458072de7cf8d6866c666ac5cc865c539ba91af27d026",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Sneasler",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Whimsicott",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 9
+      },
+      {
+        "id": "a079bd6ee01fe85cca1e911d5c1e481eb8c93b978d93e9c21a73af03dfbf7afc",
+        "phase": "trained",
+        "generation": 10,
+        "games": 160,
+        "elapsedSeconds": 23.411,
+        "ranking": [
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "total": 12
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "total": 12
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "total": 10
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "total": 10
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "total": 10
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "total": 10
+          },
+          {
+            "id": "c12929a07d03aad83ba4ad4fee1a76725c0aa088b4ab397d411d96cfbbc3cbdf",
+            "total": 10
+          },
+          {
+            "id": "c4765b3e69f5b354e7603016940ce5d19a944e30553361eca1eeacefc6694414",
+            "total": 9
+          },
+          {
+            "id": "6d6d1d4185c5d9996fb50249843c9bdc9a1a6691d5b8884ba3b8f0457b008981",
+            "total": 8
+          },
+          {
+            "id": "8e29f181e13ec75a00a458072de7cf8d6866c666ac5cc865c539ba91af27d026",
+            "total": 7
+          }
+        ],
+        "lineage": [
+          {
+            "id": "8e29f181e13ec75a00a458072de7cf8d6866c666ac5cc865c539ba91af27d026",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Farigiraf"
+            }
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "parent": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Sneasler"
+            }
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "parent": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "parent": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "c4765b3e69f5b354e7603016940ce5d19a944e30553361eca1eeacefc6694414",
+            "parent": "8e29f181e13ec75a00a458072de7cf8d6866c666ac5cc865c539ba91af27d026",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "parent": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "6d6d1d4185c5d9996fb50249843c9bdc9a1a6691d5b8884ba3b8f0457b008981",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Primarina"
+            }
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "parent": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Farigiraf"
+            }
+          },
+          {
+            "id": "c12929a07d03aad83ba4ad4fee1a76725c0aa088b4ab397d411d96cfbbc3cbdf",
+            "parent": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Garchomp"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Sneasler",
+              "Rillaboom",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Sneasler",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Whimsicott",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 9
+      },
+      {
+        "id": "c9a13a6d5868f6d231bb331935c092237015e52e4b6fe5bc6d2bcabf61bd20c6",
+        "phase": "trained",
+        "generation": 11,
+        "games": 160,
+        "elapsedSeconds": 19.528,
+        "ranking": [
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "total": 13
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "total": 12
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "total": 11
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "total": 11
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "total": 11
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "total": 10
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "total": 10
+          },
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "total": 10
+          },
+          {
+            "id": "43964a70baa115752aeee2298d6593da0d0e53cda975cd0489050e2b94ff82a1",
+            "total": 9
+          },
+          {
+            "id": "b080650990b606ed29a3b6e2aae0d55b8b9640892360cbc1bb76df7d8dea9763",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "parent": "6cb2385a7f8420372b9c7318add832caa045c88e3f0b69fd7bfd822ba8916b69",
+            "mutation": {
+              "slot": 5,
+              "from": "Regidrago",
+              "to": "Regidrago"
+            }
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "parent": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "parent": "67242abe549759d578341464d4642728e950f36091fb053b2d0d3022615a7fbd",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Sneasler"
+            }
+          },
+          {
+            "id": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "parent": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "parent": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Farigiraf"
+            }
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "b080650990b606ed29a3b6e2aae0d55b8b9640892360cbc1bb76df7d8dea9763",
+            "parent": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "mutation": {
+              "slot": 2,
+              "from": "Sneasler",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "43964a70baa115752aeee2298d6593da0d0e53cda975cd0489050e2b94ff82a1",
+            "parent": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "mutation": {
+              "slot": 2,
+              "from": "Sneasler",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "parent": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Basculegion"
+            }
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "parent": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Camerupt"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Whimsicott",
+              "Basculegion",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Camerupt",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Sneasler",
+              "Rillaboom",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Regieleki",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 12
+      },
+      {
+        "id": "e0755e9e5698fde491bbf36dabf823cb0e71b2a7a84d800c84108153bb974df5",
+        "phase": "trained",
+        "generation": 12,
+        "games": 160,
+        "elapsedSeconds": 20.78,
+        "ranking": [
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "total": 13
+          },
+          {
+            "id": "ba455e7b0bea9f02f060d1549df3b07a924c21aba67082322e146db2bf34dc87",
+            "total": 12
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "total": 11
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "total": 11
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "total": 10
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "total": 9
+          },
+          {
+            "id": "6b02ac9f1996ebc4f28e23ae30c691057c2d982bd80ceea16ef69d4a333d4c70",
+            "total": 9
+          },
+          {
+            "id": "a8f7e64b00f853210fde71755b992d369ef15209a8b2eb627100c75e04244efb",
+            "total": 9
+          },
+          {
+            "id": "71122106dbe1ad5ffc847f76769e635958a00ebe8cc11fda606b479d73cbadb4",
+            "total": 8
+          },
+          {
+            "id": "9aaa5bf5476dc83f688710af69f05a9f2685d2fa9eab6e823d591d0507363860",
+            "total": 7
+          }
+        ],
+        "lineage": [
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "parent": "0ea923bc0dfde6cfc540eb223d9d487adc48df1db374bcd6e1cf14439e90c250",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Basculegion"
+            }
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "parent": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Camerupt"
+            }
+          },
+          {
+            "id": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "parent": "009572d1804e98c313b33800c07bb45a8c80ae72d70e59ce1c56d4437c4b17d7",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "parent": "9f1bf81b2f134a37ee0ad57af9452fecaefab0c62d597475d3a1fa931a3cf07e",
+            "mutation": {
+              "slot": 3,
+              "from": "Incineroar",
+              "to": "Farigiraf"
+            }
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "parent": "1b65acb1b3273356d98ba3d31e114ae161155f776c596506954b0d0a7eb631aa",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "ba455e7b0bea9f02f060d1549df3b07a924c21aba67082322e146db2bf34dc87",
+            "parent": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "mutation": {
+              "slot": 2,
+              "from": "Whimsicott",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "71122106dbe1ad5ffc847f76769e635958a00ebe8cc11fda606b479d73cbadb4",
+            "parent": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "mutation": {
+              "slot": 2,
+              "from": "Rillaboom",
+              "to": "Incineroar"
+            }
+          },
+          {
+            "id": "a8f7e64b00f853210fde71755b992d369ef15209a8b2eb627100c75e04244efb",
+            "parent": "67b63e0f25435cc3c022cc1de771c19033de235d91256c51c5cf2f244b24ac7d",
+            "mutation": {
+              "slot": 2,
+              "from": "Sneasler",
+              "to": "Tyranitar"
+            }
+          },
+          {
+            "id": "6b02ac9f1996ebc4f28e23ae30c691057c2d982bd80ceea16ef69d4a333d4c70",
+            "parent": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "mutation": {
+              "slot": 3,
+              "from": "Farigiraf",
+              "to": "Staraptor"
+            }
+          },
+          {
+            "id": "9aaa5bf5476dc83f688710af69f05a9f2685d2fa9eab6e823d591d0507363860",
+            "parent": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "mutation": {
+              "slot": 4,
+              "from": "Corviknight",
+              "to": "Annihilape"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Whimsicott",
+              "Basculegion",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "ba455e7b0bea9f02f060d1549df3b07a924c21aba67082322e146db2bf34dc87",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Basculegion",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Regieleki",
+              "Incineroar",
+              "Corviknight",
+              "Regidrago"
+            ]
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Camerupt",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 11
+      },
+      {
+        "id": "7926978b8e6beff0a5671664ecd012d5f3c25b07e96ee4b6aef2ebaa143fb7b2",
+        "phase": "frozen",
+        "generation": 12,
+        "games": 80,
+        "elapsedSeconds": 10.567,
+        "ranking": [
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "total": 9
+          },
+          {
+            "id": "ba455e7b0bea9f02f060d1549df3b07a924c21aba67082322e146db2bf34dc87",
+            "total": 8
+          },
+          {
+            "id": "b3bc25acdadc0f793f340010335f2bfcfd8e9c05d12395f997f0966f44ae0402",
+            "total": 7
+          },
+          {
+            "id": "f41c0b87881869fbcee91b9675e58f26caaf64a0c2e9db66749158e40eded9b5",
+            "total": 6
+          },
+          {
+            "id": "f0ed479f768df531b7d81e918da40b52d6a2a3e361dddc63e6f59a8d2e44edd7",
+            "total": 5
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "bdb67bb06d8e415888d5cab182620374a2425860e6527d4adaf4d1be1e2f151b",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Incineroar",
+              "Sneasler",
+              "Heatran"
+            ]
+          },
+          {
+            "id": "9b1619774213f5ff5362fbf8e455903b60e3b04341d80256fad927f80341ac64",
+            "species": [
+              "Dondozo",
+              "Tatsugiri",
+              "Rillaboom",
+              "Farigiraf",
+              "Corviknight",
+              "Regidrago"
+            ]
+          }
+        ],
+        "speciesDiversity": 9
+      }
+    ]
+  },
+  "discovery-competitive": {
+    "status": {
+      "id": "019b9bf30f13247461f680661196c06057c61210b509abef7b934776da6af902",
+      "sequence": 10,
+      "phase": "frozen",
+      "generation": 10,
+      "manifest_sha256": "0343f674ad309225787b82c569875f0e34e1f18550f27e43d658d9884c5d69ff",
+      "directory": "/workspace/md011/campaigns/checkpoint-0343f674ad309225787b82c569875f0e34e1f18550f27e43d658d9884c5d69ff"
+    },
+    "continuation": {
+      "sealedParent": "7f37f051ce57a7d6e02528fd7704b314d928830f859db3dab4b997c8127352b5",
+      "frozenHead": "606f6531dcada91266bf21c570776255bd69b4caf121efb8b4f0c3a737331c79",
+      "priorPopulation": [
+        "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+        "8d9948d352f0c064fb0f8da60f4fe7585bbec241f37275f1cc37376d87b3f63f"
+      ],
+      "generationOffset": 2,
+      "retiredHoldout": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+      "ratingCoverage": 2568,
+      "ratingDigest": "a679a03fd049e637b49f7b083346fda4aa3043ed7caec3559a447904cb0fbfd0",
+      "independentConfirmation": "pending new tournament events"
+    },
+    "steps": [
+      {
+        "id": "30ef2c9647ba4dec048752a1bfc24fad2185e5d6d78fd6ad4b4359912f4415f0",
+        "phase": "trained",
+        "generation": 3,
+        "games": 64,
+        "elapsedSeconds": 7.411,
+        "ranking": [
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "total": 12
+          },
+          {
+            "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "total": 11
+          },
+          {
+            "id": "b078c51d382db230f876c04fc358d2e80ca08cf11e43aba62b9f37fe8a7c166b",
+            "total": 9
+          },
+          {
+            "id": "0011c3fb7f3669baeb28b79221738fc4f1943fa906ccbf64b11038dcc2da2932",
+            "total": 6
+          }
+        ],
+        "lineage": [
+          {
+            "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "0011c3fb7f3669baeb28b79221738fc4f1943fa906ccbf64b11038dcc2da2932",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "parent": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "b078c51d382db230f876c04fc358d2e80ca08cf11e43aba62b9f37fe8a7c166b",
+            "parent": "0011c3fb7f3669baeb28b79221738fc4f1943fa906ccbf64b11038dcc2da2932",
+            "mutation": {
+              "slot": 4,
+              "from": "Sneasler",
+              "to": "Sneasler"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "species": [
+              "Regieleki",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "species": [
+              "Froslass",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "248e013467cf207b9472c4a1a71f20f3fb663bb9a3c493d5273a324c2e87efcb",
+        "phase": "trained",
+        "generation": 4,
+        "games": 64,
+        "elapsedSeconds": 7.424,
+        "ranking": [
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "total": 9
+          },
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "total": 9
+          },
+          {
+            "id": "bea6d384cff8473894eea4bed068f2f991727d2383ec32fc4028ced7dc744b8e",
+            "total": 8
+          },
+          {
+            "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "total": 7
+          }
+        ],
+        "lineage": [
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "parent": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Grimmsnarl"
+            }
+          },
+          {
+            "id": "bea6d384cff8473894eea4bed068f2f991727d2383ec32fc4028ced7dc744b8e",
+            "parent": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "mutation": {
+              "slot": 1,
+              "from": "Salamence",
+              "to": "Annihilape"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "species": [
+              "Grimmsnarl",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "species": [
+              "Regieleki",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "dbb0045ad01695a0009d624988699e979846092abf9fadbd13847df934c13389",
+        "phase": "trained",
+        "generation": 5,
+        "games": 64,
+        "elapsedSeconds": 7.382,
+        "ranking": [
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "total": 11
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "total": 10
+          },
+          {
+            "id": "e4b9e65572c15299850fd5a58b36dca9fbbb431288824b7657a342a949d1f22d",
+            "total": 8
+          },
+          {
+            "id": "01ac6b418565a2f98d84536c60446bef8b1faf4569336fba6bcb95a18813a176",
+            "total": 4
+          }
+        ],
+        "lineage": [
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Grimmsnarl"
+            }
+          },
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "parent": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "e4b9e65572c15299850fd5a58b36dca9fbbb431288824b7657a342a949d1f22d",
+            "parent": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "mutation": {
+              "slot": 0,
+              "from": "Grimmsnarl",
+              "to": "Kingambit"
+            }
+          },
+          {
+            "id": "01ac6b418565a2f98d84536c60446bef8b1faf4569336fba6bcb95a18813a176",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 1,
+              "from": "Salamence",
+              "to": "Indeedee"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "species": [
+              "Regieleki",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "species": [
+              "Grimmsnarl",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "693cecba4581e0dd483b87d78eb4003ccf0a413ad597f8bdfbc4d6fcb8890b81",
+        "phase": "trained",
+        "generation": 6,
+        "games": 64,
+        "elapsedSeconds": 7.59,
+        "ranking": [
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "total": 11
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "total": 10
+          },
+          {
+            "id": "82aad7b4c4bdaf2d852675e9fcc93dba904d47aba209684e80e437750c12323c",
+            "total": 10
+          },
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "total": 9
+          }
+        ],
+        "lineage": [
+          {
+            "id": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "parent": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Grimmsnarl"
+            }
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "82aad7b4c4bdaf2d852675e9fcc93dba904d47aba209684e80e437750c12323c",
+            "parent": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "mutation": {
+              "slot": 1,
+              "from": "Salamence",
+              "to": "Dragapult"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "species": [
+              "Grimmsnarl",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "1d3c9298fc295a658682ccae6116ab02b8c1e3bd6d0754557e44b003e389f986",
+        "phase": "trained",
+        "generation": 7,
+        "games": 64,
+        "elapsedSeconds": 7.288,
+        "ranking": [
+          {
+            "id": "981a32b133425a7d81d581f381c96755716889c6e3f9d8614b666ce1e088f2b4",
+            "total": 13
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "total": 12
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "total": 9
+          },
+          {
+            "id": "c0c6c2adf0bb8f1aec94f409061dee94e4cc36643aa06381feaf627751fa3d3e",
+            "total": 4
+          }
+        ],
+        "lineage": [
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Grimmsnarl"
+            }
+          },
+          {
+            "id": "981a32b133425a7d81d581f381c96755716889c6e3f9d8614b666ce1e088f2b4",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 0,
+              "from": "Whimsicott",
+              "to": "Pelipper"
+            }
+          },
+          {
+            "id": "c0c6c2adf0bb8f1aec94f409061dee94e4cc36643aa06381feaf627751fa3d3e",
+            "parent": "1123db5045c389522a84b03c35d1c2b547d499e0ec161bad032652e1fdea87ba",
+            "mutation": {
+              "slot": 1,
+              "from": "Salamence",
+              "to": "Regieleki"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "981a32b133425a7d81d581f381c96755716889c6e3f9d8614b666ce1e088f2b4",
+            "species": [
+              "Pelipper",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "f6c1f170dde58572746eec33f9778f874cb9f941b091ece66b7ae95dcc3fc716",
+        "phase": "trained",
+        "generation": 8,
+        "games": 64,
+        "elapsedSeconds": 7.763,
+        "ranking": [
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "total": 12
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "total": 11
+          },
+          {
+            "id": "981a32b133425a7d81d581f381c96755716889c6e3f9d8614b666ce1e088f2b4",
+            "total": 11
+          },
+          {
+            "id": "8c1b298e65053365a02e5b1d09112d3ef56860bb20220116a0ace6476d9c34a1",
+            "total": 10
+          }
+        ],
+        "lineage": [
+          {
+            "id": "981a32b133425a7d81d581f381c96755716889c6e3f9d8614b666ce1e088f2b4",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 0,
+              "from": "Whimsicott",
+              "to": "Pelipper"
+            }
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "8c1b298e65053365a02e5b1d09112d3ef56860bb20220116a0ace6476d9c34a1",
+            "parent": "981a32b133425a7d81d581f381c96755716889c6e3f9d8614b666ce1e088f2b4",
+            "mutation": {
+              "slot": 5,
+              "from": "Basculegion",
+              "to": "Basculegion"
+            }
+          },
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 2,
+              "from": "Heatran",
+              "to": "Blaziken"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "6668d1814a7e1f2068ea614ec389203db7e56a0212f22a68fa2181c1b7694047",
+        "phase": "trained",
+        "generation": 9,
+        "games": 64,
+        "elapsedSeconds": 7.916,
+        "ranking": [
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "total": 11
+          },
+          {
+            "id": "12b581f020270eef6513e5c7c3c3d71d023b095e5599834768f039cab0232ff9",
+            "total": 11
+          },
+          {
+            "id": "75bb82e352e898bf2d68eeb841dc7e51ce83ba665ffa577f54d1c44474e1d5bc",
+            "total": 10
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "total": 8
+          }
+        ],
+        "lineage": [
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 2,
+              "from": "Heatran",
+              "to": "Blaziken"
+            }
+          },
+          {
+            "id": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "parent": "38f0f74edd7b33c14808d3560df7394aea9256f6adca02850dfac5eb64ba9457",
+            "mutation": {
+              "slot": 0,
+              "from": "Regieleki",
+              "to": "Whimsicott"
+            }
+          },
+          {
+            "id": "12b581f020270eef6513e5c7c3c3d71d023b095e5599834768f039cab0232ff9",
+            "parent": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "mutation": {
+              "slot": 5,
+              "from": "Basculegion",
+              "to": "Terrakion"
+            }
+          },
+          {
+            "id": "75bb82e352e898bf2d68eeb841dc7e51ce83ba665ffa577f54d1c44474e1d5bc",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 2,
+              "from": "Heatran",
+              "to": "Terrakion"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "12b581f020270eef6513e5c7c3c3d71d023b095e5599834768f039cab0232ff9",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Terrakion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "e4824a7ff8d74b7e283f9e61dab65420584586b2941f4c1161a1cb413c67e255",
+        "phase": "trained",
+        "generation": 10,
+        "games": 64,
+        "elapsedSeconds": 8.161,
+        "ranking": [
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "total": 13
+          },
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "total": 12
+          },
+          {
+            "id": "4f5b3a0df666c533f1e8ab712713775bbd1aedba02f6d4de9fbd92b98be4b5d8",
+            "total": 12
+          },
+          {
+            "id": "12b581f020270eef6513e5c7c3c3d71d023b095e5599834768f039cab0232ff9",
+            "total": 11
+          }
+        ],
+        "lineage": [
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 2,
+              "from": "Heatran",
+              "to": "Blaziken"
+            }
+          },
+          {
+            "id": "12b581f020270eef6513e5c7c3c3d71d023b095e5599834768f039cab0232ff9",
+            "parent": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "mutation": {
+              "slot": 5,
+              "from": "Basculegion",
+              "to": "Terrakion"
+            }
+          },
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "parent": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "mutation": {
+              "slot": 0,
+              "from": "Whimsicott",
+              "to": "Froslass"
+            }
+          },
+          {
+            "id": "4f5b3a0df666c533f1e8ab712713775bbd1aedba02f6d4de9fbd92b98be4b5d8",
+            "parent": "12b581f020270eef6513e5c7c3c3d71d023b095e5599834768f039cab0232ff9",
+            "mutation": {
+              "slot": 1,
+              "from": "Salamence",
+              "to": "Gholdengo"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "species": [
+              "Froslass",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "species": [
+              "Whimsicott",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "aa466c817c2b6684ffd17ce80b7ada9e2addad2bfe29b3d99e0940a12e8f1f71",
+        "phase": "trained",
+        "generation": 11,
+        "games": 64,
+        "elapsedSeconds": 8.842,
+        "ranking": [
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "total": 13
+          },
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "total": 12
+          },
+          {
+            "id": "be4213430548710d23b985103a5697cde03ffb5c0e9fdad8357bc743662bef11",
+            "total": 12
+          },
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "total": 11
+          }
+        ],
+        "lineage": [
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "parent": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "mutation": {
+              "slot": 0,
+              "from": "Whimsicott",
+              "to": "Froslass"
+            }
+          },
+          {
+            "id": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "parent": "2a848aee12ca29daa4ea8a8ddea01f68b6b800c4ea6185780542ff91fb639edc",
+            "mutation": {
+              "slot": 2,
+              "from": "Heatran",
+              "to": "Blaziken"
+            }
+          },
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "parent": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Heatran"
+            }
+          },
+          {
+            "id": "be4213430548710d23b985103a5697cde03ffb5c0e9fdad8357bc743662bef11",
+            "parent": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "mutation": {
+              "slot": 3,
+              "from": "Rillaboom",
+              "to": "Kingambit"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "species": [
+              "Froslass",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "species": [
+              "Heatran",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "d01c4ab425c27677f7c687cd3e107f5b8238beb1f09682606c15f95207f85028",
+        "phase": "trained",
+        "generation": 12,
+        "games": 64,
+        "elapsedSeconds": 8.629,
+        "ranking": [
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "total": 11
+          },
+          {
+            "id": "2c211cc2bcc1916299b0d263975d1381ac1493af6ede01001249357154c817c1",
+            "total": 11
+          },
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "total": 9
+          },
+          {
+            "id": "82fb8672ea6f841fdfcb9eb5da369d722c5064e31fbbcabb732457fa3de01a2e",
+            "total": 7
+          }
+        ],
+        "lineage": [
+          {
+            "id": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "parent": "00b1c0926f4ed9b1475774fbe3d2aee7001a15fd675bf6a2d5e675cf5a494324",
+            "mutation": {
+              "slot": 0,
+              "from": "Whimsicott",
+              "to": "Froslass"
+            }
+          },
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "parent": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Heatran"
+            }
+          },
+          {
+            "id": "82fb8672ea6f841fdfcb9eb5da369d722c5064e31fbbcabb732457fa3de01a2e",
+            "parent": "a83c3756704d4f3af794a84cd4ec6e166d98c5066aa66b95b6d4311b2fe0d456",
+            "mutation": {
+              "slot": 0,
+              "from": "Froslass",
+              "to": "Garchomp"
+            }
+          },
+          {
+            "id": "2c211cc2bcc1916299b0d263975d1381ac1493af6ede01001249357154c817c1",
+            "parent": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "mutation": {
+              "slot": 4,
+              "from": "Sneasler",
+              "to": "Primarina"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "species": [
+              "Heatran",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "2c211cc2bcc1916299b0d263975d1381ac1493af6ede01001249357154c817c1",
+            "species": [
+              "Heatran",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Primarina",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "019b9bf30f13247461f680661196c06057c61210b509abef7b934776da6af902",
+        "phase": "frozen",
+        "generation": 12,
+        "games": 32,
+        "elapsedSeconds": 4.779,
+        "ranking": [
+          {
+            "id": "2c211cc2bcc1916299b0d263975d1381ac1493af6ede01001249357154c817c1",
+            "total": 13
+          },
+          {
+            "id": "29d6664cf89216522e2cbe17dbea6d74763c5d8fe8b7ebc9cc14d7203942a954",
+            "total": 12
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "85b127a06716a377e555a72de845abee0905a316611d8601e5f3a2feb92628c1",
+            "species": [
+              "Froslass",
+              "Salamence",
+              "Heatran",
+              "Rillaboom",
+              "Sneasler",
+              "Basculegion"
+            ]
+          },
+          {
+            "id": "2c211cc2bcc1916299b0d263975d1381ac1493af6ede01001249357154c817c1",
+            "species": [
+              "Heatran",
+              "Salamence",
+              "Blaziken",
+              "Rillaboom",
+              "Primarina",
+              "Basculegion"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      }
+    ]
+  },
+  "discovery-exploration": {
+    "status": {
+      "id": "fa29973f1efd43439ccd1107ba71065ca51b00012613c6ae3e3e461f10174c1d",
+      "sequence": 10,
+      "phase": "frozen",
+      "generation": 10,
+      "manifest_sha256": "fd3e948da651e6393943359dcecc76a2f5b955e1eca864bb4c65532b188f6561",
+      "directory": "/workspace/md011/campaigns/checkpoint-fd3e948da651e6393943359dcecc76a2f5b955e1eca864bb4c65532b188f6561"
+    },
+    "continuation": {
+      "sealedParent": "d12341c34969b787dcdb004976bf6975c13e1c43b492432f2df094788be7063c",
+      "frozenHead": "c0419522830a43aeef27e80e7e007e07612c2c7bef851d9a4d2e509d2304f37a",
+      "priorPopulation": [
+        "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+        "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+        "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e"
+      ],
+      "generationOffset": 2,
+      "retiredHoldout": "3c10577a280b564339e144703e2b48f747ac54a2d5de910488b86faf3cab9ab4",
+      "ratingCoverage": 2568,
+      "ratingDigest": "a679a03fd049e637b49f7b083346fda4aa3043ed7caec3559a447904cb0fbfd0",
+      "independentConfirmation": "pending new tournament events"
+    },
+    "steps": [
+      {
+        "id": "2d56d166719e605874ea0d6659d2a1797eb1a5cb039a0fc2869f22632364adfd",
+        "phase": "trained",
+        "generation": 3,
+        "games": 96,
+        "elapsedSeconds": 13.563,
+        "ranking": [
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "total": 9
+          },
+          {
+            "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "total": 7
+          },
+          {
+            "id": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "total": 7
+          },
+          {
+            "id": "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+            "total": 4
+          },
+          {
+            "id": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "total": 4
+          },
+          {
+            "id": "05205f2cceacae70b9edb8471d1ded531e07e302221441555ab238212328d933",
+            "total": 3
+          }
+        ],
+        "lineage": [
+          {
+            "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "7668c310c7553ee21b9b9046a5d6edf457654c169329f64fd7e4599638a142de",
+            "parent": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "mutation": {
+              "slot": 0,
+              "from": "Garchomp",
+              "to": "Heatran"
+            }
+          },
+          {
+            "id": "05205f2cceacae70b9edb8471d1ded531e07e302221441555ab238212328d933",
+            "parent": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "mutation": {
+              "slot": 5,
+              "from": "Primarina",
+              "to": "Sylveon"
+            }
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "parent": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Garchomp"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "species": [
+              "Heatran",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "species": [
+              "Garchomp",
+              "Regidrago",
+              "Tatsugiri",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "species": [
+              "Garchomp",
+              "Regidrago",
+              "Tatsugiri",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 7
+      },
+      {
+        "id": "0bfc5207f569361462575fcc2ead59d461f6ed0b96f0e05597a208f632d6e9f0",
+        "phase": "trained",
+        "generation": 4,
+        "games": 96,
+        "elapsedSeconds": 13.769,
+        "ranking": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 12
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "total": 8
+          },
+          {
+            "id": "327b8204bf7c872b87acb0fe32ac32e86ab64d59c7004532975dd79e0a7b8977",
+            "total": 6
+          },
+          {
+            "id": "82bd37dd4f2ce173243e0d086a4682be2c4c6bfb5c42ec06ff408b935b291884",
+            "total": 6
+          },
+          {
+            "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "total": 6
+          },
+          {
+            "id": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "total": 6
+          }
+        ],
+        "lineage": [
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "parent": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Garchomp"
+            }
+          },
+          {
+            "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "82bd37dd4f2ce173243e0d086a4682be2c4c6bfb5c42ec06ff408b935b291884",
+            "parent": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "327b8204bf7c872b87acb0fe32ac32e86ab64d59c7004532975dd79e0a7b8977",
+            "parent": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Froslass"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "species": [
+              "Heatran",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "327b8204bf7c872b87acb0fe32ac32e86ab64d59c7004532975dd79e0a7b8977",
+            "species": [
+              "Garchomp",
+              "Regidrago",
+              "Froslass",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "6687efa92dab8ab33eb9c64dfdd5de19bdd8f94cf65a6e6ab854db56853476a6",
+        "phase": "trained",
+        "generation": 5,
+        "games": 96,
+        "elapsedSeconds": 13.691,
+        "ranking": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 8
+          },
+          {
+            "id": "8ba188af8f6b9be7ca482abb0d2659b7f9b101c96dd6c13d65bf794295c87b1f",
+            "total": 8
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "total": 7
+          },
+          {
+            "id": "327b8204bf7c872b87acb0fe32ac32e86ab64d59c7004532975dd79e0a7b8977",
+            "total": 5
+          },
+          {
+            "id": "ab240551565cfed4185fec9dec3d52f04d8754ac7db76963d8e103ad011179f8",
+            "total": 5
+          },
+          {
+            "id": "e68318fd6eddc7a10399ae98a123c00eff8de9932503cac584cf36c72ae9f41a",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "parent": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Garchomp"
+            }
+          },
+          {
+            "id": "327b8204bf7c872b87acb0fe32ac32e86ab64d59c7004532975dd79e0a7b8977",
+            "parent": "d93c5a97fc28322df999b0cf9894c23f976fec8783d12f1760ea66ac9de493e7",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Froslass"
+            }
+          },
+          {
+            "id": "8ba188af8f6b9be7ca482abb0d2659b7f9b101c96dd6c13d65bf794295c87b1f",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "e68318fd6eddc7a10399ae98a123c00eff8de9932503cac584cf36c72ae9f41a",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Aggron"
+            }
+          },
+          {
+            "id": "ab240551565cfed4185fec9dec3d52f04d8754ac7db76963d8e103ad011179f8",
+            "parent": "327b8204bf7c872b87acb0fe32ac32e86ab64d59c7004532975dd79e0a7b8977",
+            "mutation": {
+              "slot": 2,
+              "from": "Froslass",
+              "to": "Gallade"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "8ba188af8f6b9be7ca482abb0d2659b7f9b101c96dd6c13d65bf794295c87b1f",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Regieleki",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "species": [
+              "Heatran",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "30c24f1e948c16bb77595148a5bcd97fc9a20678a760da52daea9f901f1b8f38",
+        "phase": "trained",
+        "generation": 6,
+        "games": 96,
+        "elapsedSeconds": 12.441,
+        "ranking": [
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "total": 10
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "total": 8
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 7
+          },
+          {
+            "id": "d6afe47eca58ad2bc890f22428f4549b2fa53e4125a08e5520f12060a11fe2d0",
+            "total": 7
+          },
+          {
+            "id": "8ba188af8f6b9be7ca482abb0d2659b7f9b101c96dd6c13d65bf794295c87b1f",
+            "total": 6
+          },
+          {
+            "id": "fce641a3e8f65c2940da49199866228967da7031a85c01579a217d249421debc",
+            "total": 4
+          }
+        ],
+        "lineage": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "8ba188af8f6b9be7ca482abb0d2659b7f9b101c96dd6c13d65bf794295c87b1f",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "parent": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Garchomp"
+            }
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Camerupt"
+            }
+          },
+          {
+            "id": "d6afe47eca58ad2bc890f22428f4549b2fa53e4125a08e5520f12060a11fe2d0",
+            "parent": "8ba188af8f6b9be7ca482abb0d2659b7f9b101c96dd6c13d65bf794295c87b1f",
+            "mutation": {
+              "slot": 3,
+              "from": "Charizard",
+              "to": "Charizard"
+            }
+          },
+          {
+            "id": "fce641a3e8f65c2940da49199866228967da7031a85c01579a217d249421debc",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Milotic"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "species": [
+              "Heatran",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "species": [
+              "Camerupt",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "2d6197ebdbc1cf208f651fe9c7edfca499def30f04454f38c9d3926aea837171",
+        "phase": "trained",
+        "generation": 7,
+        "games": 96,
+        "elapsedSeconds": 12.311,
+        "ranking": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 10
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "total": 9
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "total": 7
+          },
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "total": 6
+          },
+          {
+            "id": "a812e17d55653b332f7dbbf4dd08e17e2c388ce99a4d512205ccb9677629f4b1",
+            "total": 6
+          },
+          {
+            "id": "a34f9dea103833692de8afe1cbd64b86b06433b2e42f5f992c174040f2117acf",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "parent": "7a477a165cfbb508c8535ecbaf4feb821746c06ccd6ab9de9602d4b909408f2e",
+            "mutation": {
+              "slot": 2,
+              "from": "Tatsugiri",
+              "to": "Garchomp"
+            }
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Camerupt"
+            }
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "a34f9dea103833692de8afe1cbd64b86b06433b2e42f5f992c174040f2117acf",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 5,
+              "from": "Primarina",
+              "to": "Gholdengo"
+            }
+          },
+          {
+            "id": "a812e17d55653b332f7dbbf4dd08e17e2c388ce99a4d512205ccb9677629f4b1",
+            "parent": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Gholdengo"
+            }
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 4,
+              "from": "Archaludon",
+              "to": "Indeedee"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "species": [
+              "Camerupt",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "e7109bcc1b0874b4590f35f36103fef195c3f4adc648b1328b40c32211cdc155",
+        "phase": "trained",
+        "generation": 8,
+        "games": 96,
+        "elapsedSeconds": 13.786,
+        "ranking": [
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "total": 11
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 10
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "total": 10
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "total": 9
+          },
+          {
+            "id": "efdd958984fb4c391c2f3dff8dd396109dac758f223b00a92a04845602fe9592",
+            "total": 9
+          },
+          {
+            "id": "a735dabcf2d201400455f562a8441992a968562d8efb5ceabeedb613591ee949",
+            "total": 2
+          }
+        ],
+        "lineage": [
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 4,
+              "from": "Archaludon",
+              "to": "Indeedee"
+            }
+          },
+          {
+            "id": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Camerupt"
+            }
+          },
+          {
+            "id": "efdd958984fb4c391c2f3dff8dd396109dac758f223b00a92a04845602fe9592",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Rillaboom"
+            }
+          },
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "parent": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "a735dabcf2d201400455f562a8441992a968562d8efb5ceabeedb613591ee949",
+            "parent": "567a6b468b9c66f341f36484196dd10d4ae8800cebf211ef415a7fe23e84d9a9",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Regieleki"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "species": [
+              "Salamence",
+              "Regieleki",
+              "Garchomp",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      },
+      {
+        "id": "5ae3e23f53095b85a207fdf5ac9829f1ceddbd5b755353066b452af65ae6ab22",
+        "phase": "trained",
+        "generation": 9,
+        "games": 96,
+        "elapsedSeconds": 15.061,
+        "ranking": [
+          {
+            "id": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "total": 11
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 11
+          },
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "total": 10
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "total": 9
+          },
+          {
+            "id": "e2421af49fbd34a27b1be77b2cbd7b7fd34bc1e43f10c4c60d6505877db6a0f9",
+            "total": 9
+          },
+          {
+            "id": "0615113a5d8f287823c2dbbb9b9bd160d2f8db5fd0b9f6422cdf2bb8607f36dd",
+            "total": 5
+          }
+        ],
+        "lineage": [
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "parent": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 4,
+              "from": "Archaludon",
+              "to": "Indeedee"
+            }
+          },
+          {
+            "id": "e2421af49fbd34a27b1be77b2cbd7b7fd34bc1e43f10c4c60d6505877db6a0f9",
+            "parent": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Dragapult"
+            }
+          },
+          {
+            "id": "0615113a5d8f287823c2dbbb9b9bd160d2f8db5fd0b9f6422cdf2bb8607f36dd",
+            "parent": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "mutation": {
+              "slot": 5,
+              "from": "Primarina",
+              "to": "Primarina"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "species": [
+              "Salamence",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "species": [
+              "Salamence",
+              "Regieleki",
+              "Garchomp",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 9
+      },
+      {
+        "id": "b773ba1085368fa1799caf7dc28e55b53e2c2488975f55a8b9a0d5f33ebeed0f",
+        "phase": "trained",
+        "generation": 10,
+        "games": 96,
+        "elapsedSeconds": 14.661,
+        "ranking": [
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "total": 12
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 10
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "total": 9
+          },
+          {
+            "id": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "total": 9
+          },
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "total": 9
+          },
+          {
+            "id": "3162aa40b4143723124ae1affe7049f271de33bc0704f7ef2cbc0a5dd99131d1",
+            "total": 8
+          }
+        ],
+        "lineage": [
+          {
+            "id": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Dragapult"
+            }
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "parent": "990f65fffd3fb08d861c87cdd417019c60b212187b56e8ac71aed7f1dd229dc4",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Regieleki"
+            }
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "parent": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "3162aa40b4143723124ae1affe7049f271de33bc0704f7ef2cbc0a5dd99131d1",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Farigiraf"
+            }
+          },
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "parent": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Kingambit"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "species": [
+              "Salamence",
+              "Regieleki",
+              "Kingambit",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "species": [
+              "Salamence",
+              "Regidrago",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "species": [
+              "Annihilape",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 11
+      },
+      {
+        "id": "a7dad5eebbe3a6a83270a30a0fd953100c70851541da5cc4bd361371226ca82f",
+        "phase": "trained",
+        "generation": 11,
+        "games": 96,
+        "elapsedSeconds": 15.383,
+        "ranking": [
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "total": 11
+          },
+          {
+            "id": "1964a3d3c7d85867f7c10fffcce05f699875047ce969cba02ff79cd28ad0cf0c",
+            "total": 9
+          },
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "total": 9
+          },
+          {
+            "id": "f66a011ed10651c042524279deab29176748c32bf743c59e92fcdb76555be33e",
+            "total": 8
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "total": 7
+          },
+          {
+            "id": "9b8da0e251dd66ec521adcf867241bbf880d301e6c5f1505be44bf7bb3b57786",
+            "total": 7
+          }
+        ],
+        "lineage": [
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "parent": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Kingambit"
+            }
+          },
+          {
+            "id": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "parent": "4fd2de932eb952f70e9ac5e1f7be25562ed521326482c0d9b6801d8ab9853ed6",
+            "mutation": {
+              "slot": 0,
+              "from": "Heatran",
+              "to": "Salamence"
+            }
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "parent": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "9b8da0e251dd66ec521adcf867241bbf880d301e6c5f1505be44bf7bb3b57786",
+            "parent": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "f66a011ed10651c042524279deab29176748c32bf743c59e92fcdb76555be33e",
+            "parent": "5aa34d4d31f1575aafac0c0b0a522aeb2daf8886a8d8f6e7835c7c2b7a0d0dde",
+            "mutation": {
+              "slot": 1,
+              "from": "Regidrago",
+              "to": "Heatran"
+            }
+          },
+          {
+            "id": "1964a3d3c7d85867f7c10fffcce05f699875047ce969cba02ff79cd28ad0cf0c",
+            "parent": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "mutation": {
+              "slot": 4,
+              "from": "Archaludon",
+              "to": "Archaludon"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "species": [
+              "Annihilape",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "1964a3d3c7d85867f7c10fffcce05f699875047ce969cba02ff79cd28ad0cf0c",
+            "species": [
+              "Annihilape",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "species": [
+              "Salamence",
+              "Regieleki",
+              "Kingambit",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 10
+      },
+      {
+        "id": "c82fd073fc49acf1c70f26a2ab4bffd165e8b943976a0e6770bf7a6a0b7b77bd",
+        "phase": "trained",
+        "generation": 12,
+        "games": 96,
+        "elapsedSeconds": 14.754,
+        "ranking": [
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "total": 10
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "total": 9
+          },
+          {
+            "id": "5e4c4baa194d122eb6bd5e0f462060d58b685eccdedf3e62787031a11341fa8e",
+            "total": 7
+          },
+          {
+            "id": "1964a3d3c7d85867f7c10fffcce05f699875047ce969cba02ff79cd28ad0cf0c",
+            "total": 6
+          },
+          {
+            "id": "1a3d360ecf0a7b7383c97b9ac9dbafcc9b968c95736bbae80bb1f1aa591d6b97",
+            "total": 6
+          },
+          {
+            "id": "76681e9a94d5a78d5da7929d8b5554514ac1504c9678763f845ab5e0b0965b0f",
+            "total": 4
+          }
+        ],
+        "lineage": [
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "parent": "41f1a251acacf919cd81eaef3fc3c71f5280290cfbd7799928d220c64dac11ea",
+            "mutation": {
+              "slot": 0,
+              "from": "Salamence",
+              "to": "Annihilape"
+            }
+          },
+          {
+            "id": "1964a3d3c7d85867f7c10fffcce05f699875047ce969cba02ff79cd28ad0cf0c",
+            "parent": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "mutation": {
+              "slot": 4,
+              "from": "Archaludon",
+              "to": "Archaludon"
+            }
+          },
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "parent": "c26a43884fd7f6296f0fe5399e419a3b69da3334df2b636942efc9031d5f82c0",
+            "mutation": {
+              "slot": 2,
+              "from": "Garchomp",
+              "to": "Kingambit"
+            }
+          },
+          {
+            "id": "5e4c4baa194d122eb6bd5e0f462060d58b685eccdedf3e62787031a11341fa8e",
+            "parent": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "mutation": {
+              "slot": 0,
+              "from": "Annihilape",
+              "to": "Incineroar"
+            }
+          },
+          {
+            "id": "76681e9a94d5a78d5da7929d8b5554514ac1504c9678763f845ab5e0b0965b0f",
+            "parent": "1964a3d3c7d85867f7c10fffcce05f699875047ce969cba02ff79cd28ad0cf0c",
+            "mutation": {
+              "slot": 1,
+              "from": "Dragapult",
+              "to": "Camerupt"
+            }
+          },
+          {
+            "id": "1a3d360ecf0a7b7383c97b9ac9dbafcc9b968c95736bbae80bb1f1aa591d6b97",
+            "parent": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "mutation": {
+              "slot": 2,
+              "from": "Kingambit",
+              "to": "Rillaboom"
+            }
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "species": [
+              "Salamence",
+              "Regieleki",
+              "Kingambit",
+              "Charizard",
+              "Indeedee",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "species": [
+              "Annihilape",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "5e4c4baa194d122eb6bd5e0f462060d58b685eccdedf3e62787031a11341fa8e",
+            "species": [
+              "Incineroar",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 11
+      },
+      {
+        "id": "fa29973f1efd43439ccd1107ba71065ca51b00012613c6ae3e3e461f10174c1d",
+        "phase": "frozen",
+        "generation": 12,
+        "games": 48,
+        "elapsedSeconds": 7.9,
+        "ranking": [
+          {
+            "id": "5e4c4baa194d122eb6bd5e0f462060d58b685eccdedf3e62787031a11341fa8e",
+            "total": 10
+          },
+          {
+            "id": "1e54d4aaa4982921023ca6250c454c2896399d0200294d73168eb0597b808078",
+            "total": 8
+          },
+          {
+            "id": "662a40d6c0480d17d0350ad966bc90a2bbbd7e71edc216955cad4d7ccfc917d2",
+            "total": 8
+          }
+        ],
+        "selectedBuilds": [
+          {
+            "id": "a700e8b611779038a4f990e9f435dd69dad3d5a60da5c89534604de6b2e084dc",
+            "species": [
+              "Garchomp",
+              "Regidrago",
+              "Tatsugiri",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          },
+          {
+            "id": "5e4c4baa194d122eb6bd5e0f462060d58b685eccdedf3e62787031a11341fa8e",
+            "species": [
+              "Incineroar",
+              "Dragapult",
+              "Garchomp",
+              "Charizard",
+              "Archaludon",
+              "Primarina"
+            ]
+          }
+        ],
+        "speciesDiversity": 8
+      }
+    ]
+  }
+}
