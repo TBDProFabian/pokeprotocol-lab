@@ -14,6 +14,14 @@ export function openCapture(directory, name) {
  assert(path.isAbsolute(directory) && fs.realpathSync(directory)===directory);
  const stat=fs.statSync(directory);
  assert(stat.uid===process.getuid() && !(stat.mode & 0o077) && !fs.readdirSync(directory).length);
+ const root=path.dirname(path.dirname(directory));
+ assert(path.basename(path.dirname(directory))==='sessions');
+ assert(!(fs.statSync(root).mode & 0o077) && fs.statSync(root).uid===process.getuid());
+ assert(fs.readFileSync(path.join(root,'.initialized'),'utf8')==='private-cycle-v1\n');
+ for(let p=root;p!==path.dirname(p);p=path.dirname(p)){
+  const git=path.join(p,'.git');
+  assert(!fs.existsSync(path.join(git,'HEAD')) && !(fs.existsSync(git)&&fs.statSync(git).isFile()));
+ }
  const session=path.basename(directory);
  assert(/^[a-f0-9]{32}$/.test(session));
  const {token,history,checkpoint,revision}=JSON.parse(fs.readFileSync(0,'utf8'));
@@ -25,6 +33,7 @@ export function openCapture(directory, name) {
  for(const file of [events,shadow])fs.writeFileSync(file,'',{flag:'wx',mode:0o600});
  append(shadow,{schema:'local-shadow.v1',session,trainer,revision,checkpoint,historyRooms:history.length});
  const pending=new Map();
+ const matchups=Map.groupBy(history,r=>r.fingerprint);
  let failed=false;
  function warn(){
   if(!failed)console.log('CAPTURE_ERROR');
@@ -42,7 +51,7 @@ export function openCapture(directory, name) {
   const key=fingerprint(info.oppTeam);
   const diagnostics={};
   // An already inventoried room (e.g. replay after reconnect) cannot teach itself.
-  const prior=history.filter(row=>row.room!==room && row.fingerprint===key);
+  const prior=(matchups.get(key)??[]).filter(row=>row.room!==room);
   const proposal=adapt(choice,info,trainer,hash,prior,diagnostics);
   assert(/^team [1-6]{4}$/.test(proposal)&&[...proposal].sort().join('')===[...choice].sort().join(''));
   append(shadow,{...report,side:info.side,rosterFingerprint:key??null,proposal,...diagnostics});
@@ -66,7 +75,7 @@ export function openCapture(directory, name) {
    const {publicState,location,assertion,errorType,...safe}=record;
    try { append(events,safe); } catch { warn(); }
    if(record.event==='decision'&&record.choice.startsWith('team ')){
-    try { diagnose(record); } catch { warn(); }
+    try { diagnose(record); } catch { console.log('SHADOW_ERROR'); }
    }
    if(['SUPERVISED_READY_PAUSED','STOP_NEW_WORK_REQUESTED','OPERATOR_PAUSE_NOW',
        'protocol-failure','TRIAL_STOPPED'].includes(record.event)){

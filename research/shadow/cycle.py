@@ -177,6 +177,7 @@ def run(args):
                   'Session unverified. Confirm owner pause and dashboard, then inspect status. No automatic restart.')
             report = progress(rows)
             report['completedSessionRooms'] = len(batch)
+            report['sessionShadow'] = laptop.shadow_counts(directory)
         return dict(report, scanned=scanned, addedRecords=len(rows)-before,
                     eligibleDelta=len(ledger.classify(rows)[0])-previous)
     finally:

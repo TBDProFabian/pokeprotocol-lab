@@ -19,8 +19,29 @@ ALERTS = {
     'OPERATOR_PAUSE_NOW': 'Pause now. Check the dashboard for outstanding games.',
     'TRIAL_STOPPED': 'Stopped without verified drain. Check owner pause and outstanding games now.',
     'protocol-failure': 'Protocol failure. Pause now and check for outstanding games.',
+    'SHADOW_ERROR': 'Preview diagnostics unavailable. Continue supervision and verify the receipt after drain.',
     'CAPTURE_ERROR': 'Capture failure. Pause now and supervise through drain.',
 }
+
+
+def shadow_counts(directory):
+    # Diagnostics are separate from receipt eligibility. Never echo arbitrary sidecar text.
+    counts = dict(previews=0, recommended=0, unchanged=0, unavailable=0)
+    try:
+        with (directory/'shadow.jsonl').open() as stream:
+            next(stream)
+            for line in stream:
+                row = json.loads(line)
+                counts['previews'] += 1
+                if not row.get('proposal'):
+                    counts['unavailable'] += 1
+                elif row['proposal'] == row['baseline']:
+                    counts['unchanged'] += 1
+                else:
+                    counts['recommended'] += 1
+        return counts
+    except (OSError, ValueError, KeyError, AttributeError, StopIteration):
+        return None
 
 
 def git_head(directory):
