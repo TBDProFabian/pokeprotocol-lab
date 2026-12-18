@@ -16,6 +16,9 @@ SCOPE = 'bounded supervised serial session; no inferred set identity or permanen
 DEX = json.loads((Path(__file__).resolve().parents[1] / 'data/md/dex.json').read_text())
 SPECIES = {s['name'] for s in DEX['species']}
 MOVES = {m['id'] for m in DEX['moves']}
+# Struggle is emitted by the battle engine, not selectable on an OTS roster.
+# Keep this exception scoped to observed events, never roster legality.
+OBSERVED_MOVES = MOVES | {'struggle'}
 TRAINERS = {
     'Zhu Li': ('Reina', dict(current='commander-20261217', control='commander-control',
                             competitive='commander-012')),
@@ -85,7 +88,7 @@ def observation(o):
         require(type(e) is dict and e.get('event') in ('move', 'switch', 'drag', 'commander'), 'invalid event')
         if e['event'] == 'move':
             keys.add('move')
-            require(isinstance(e.get('move'), str) and e['move'] in MOVES, 'invalid move')
+            require(isinstance(e.get('move'), str) and e['move'] in OBSERVED_MOVES, 'invalid move')
         require(set(e) == keys and e['side'] in ('p1', 'p2') and integer(e['position'], 0, 1)
                 and integer(e['turn'], previous, o['turns']) and isinstance(e['species'], str)
                 and e['species'] in SPECIES, 'invalid event fields')
