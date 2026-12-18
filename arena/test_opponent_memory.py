@@ -55,6 +55,12 @@ class Memory(unittest.TestCase):
         with self.assertRaises(m.Excluded):
             m.query(records,KEY)
 
+    def test_battle_generated_struggle(self):
+        self.obs['events'][-1]['move'] = 'struggle'
+        rows = self.ingest()
+        self.assertEqual(len(m.classify(rows)[0]), 1)
+        self.assertEqual(m.query(rows, KEY, 'Reina', HASH)['moves'], {'Dondozo / struggle': 1})
+
     def test_duplicates(self):
         self.rows.insert(1,self.terminal)
         self.ingest()
