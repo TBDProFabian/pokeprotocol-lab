@@ -132,7 +132,10 @@ export function processTrialMessage(frame:string,handleBlock:(block:string)=>voi
  return guard.drained();
 }
 async function main(){
- const name=process.env.ARENA_BOT_NAME,token=process.env.ARENA_BOT_TOKEN;
+ const name=process.env.ARENA_BOT_NAME;
+ const directory=process.env.ARENA_PRIVATE_SESSION;
+ const local=directory?(await import('../../research/shadow/capture.mjs')).openCapture(directory,name):null;
+ const token=local?local.token:process.env.ARENA_BOT_TOKEN;
  assert(process.env.ARENA_SUPERVISED==='true','Explicit supervised trial required');
  assert(name&&token?.startsWith('pka_'));
  const profile=process.env.ARENA_TEAM_PROFILE??'current';
@@ -140,15 +143,19 @@ async function main(){
  const team=importTrialTeam(fs.readFileSync('../arena/'+fixture+'.txt','utf8'));assert(validateTeam(team).ok);
  for(const s of team){assert.equal(Object.values(s.evs).reduce((a,b)=>a+b,0),66);assert.equal(s.moves.length,4);}
  const packed=packTeam(team),dex=loadDex(),hash=createHash('sha256').update(packed).digest('hex');
- fs.mkdirSync('../reports/arena-trial',{recursive:true});
+ if(!local)fs.mkdirSync('../reports/arena-trial',{recursive:true});
  const mode=process.env.ARENA_TRIAL_MODE??'single-set';
  assert(['single-set','consecutive'].includes(mode),'Invalid supervised trial mode');
  const consecutive=mode==='consecutive';
- const note=o=>{const record={at:new Date().toISOString(),name,hash,profile,fixture,mode,...o};console.log(JSON.stringify(record));fs.appendFileSync('../reports/arena-trial/events.jsonl',JSON.stringify(record)+'\n');};
+ const note=o=>{const record={at:new Date().toISOString(),name,hash,profile,fixture,mode,...o};
+  if(local){local.note(record);return;}
+  console.log(JSON.stringify(record));fs.appendFileSync('../reports/arena-trial/events.jsonl',JSON.stringify(record)+'\n');};
  const guard=new TrialGuard(()=>performance.now(),consecutive);let stop=false,attempt=0,lastReason='initial authorization';
  while(!stop&&guard.canConnect){
   guard.begin();attempt++;
-  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));return new Room(room,team,a.assume,a.player,true);});
+  const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));
+   local?.observe(room,a.player);
+   return new Room(room,team,a.assume,a.player,true);});
   const outcome=await new Promise(resolve=>{
    const ws=new WebSocket('wss://vgc.bot/showdown/websocket');
    let failure='',awaiting=false,finished=false,readyAt=0,reminded=false;
@@ -226,6 +233,8 @@ async function main(){
  if(!stop){process.exitCode=1;note({event:'TRIAL_STOPPED',instruction:'Verify owner pause and check for an outstanding battle.'});}
  const result={terminalCount:guard.terminalCount,ownerPauseAndDrain:stop,attempts:attempt,
   reason:stop?lastReason:!guard.remaining?'trial deadline':attempt===4?'reconnect limit':lastReason,mode,scope:'bounded supervised serial session; no inferred set identity or permanent hosting certification'};
- note(result);fs.writeFileSync('../reports/arena-trial/receipt.json',JSON.stringify(result,null,2));
+ note(result);
+ if(local){local.finish(result);return;}
+ fs.writeFileSync('../reports/arena-trial/receipt.json',JSON.stringify(result,null,2));
 }
 if(process.env.ARENA_RUN_TRIAL==='true')await main();
