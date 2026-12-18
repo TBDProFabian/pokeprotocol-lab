@@ -1,0 +1,29 @@
+name: Supervised laptop cycle (synthetic only)
+on:
+  pull_request:
+    paths:
+      - 'research/shadow/**'
+      - 'arena/supervised-trial.ts'
+      - 'arena/live-client.ts'
+      - 'arena/state-adapter.ts'
+      - 'arena/opponent_memory.py'
+      - '.github/workflows/arena-local-cycle.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Pinned native baseline, mock socket and private cycle fixtures
+        run: bash research/shadow/prepare.sh
