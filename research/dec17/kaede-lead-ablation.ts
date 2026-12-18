@@ -9,6 +9,9 @@ import {playBattle} from '../src/engine/battle.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {hash32,rng} from '../src/engine/stats.ts';
 
+import {tracePlayers,audit} from './native-evidence.mjs';
+
+process.env.POKEPROTOCOL_BATTLE_EVIDENCE='1';
 const dex=loadDex(),out='../reports/arena/kaede-lead-ablation';
 fs.mkdirSync(out,{recursive:true});
 const roster=importTeam(fs.readFileSync('../arena/chimera-control.txt','utf8'));
@@ -68,15 +71,16 @@ for(const foe of field)for(const flip of [false,true]){
    return 'team '+submitted.map(n=>n+1).join('');
   };
   const [a,b]=flip?[them,us]:[us,them],side=flip?'p2':'p1';
+  const trace=tracePlayers([a.player,b.player]);
   const result=playBattle({seed,p1:flip?foe.team:roster,p2:flip?roster:foe.team,
-   players:[a.player,b.player],assume:[a.assume,b.assume],maxTurns:180});
+   players:trace.players,assume:[a.assume,b.assume],maxTurns:180});
   assert(submitted&&baseline);
   const own=result[side];
   assert.deepEqual(sorted(own.brought),sorted(submitted),'native brought mismatch');
   assert.deepEqual(sorted(own.leads),sorted(submitted.slice(0,2)),'native lead mismatch');
   const invalid=result.p1.stats.invalid+result.p2.stats.invalid;
   const lead=own.leads.map(i=>roster[i].species).sort();
-  const row={foe:foe.id,seed,side,variant,baseline,submitted,scores,lead,brought:own.brought,
+  const row={audit:audit(result,trace.decisions),foe:foe.id,seed,side,variant,baseline,submitted,scores,lead,brought:own.brought,
    rillaboom:lead.includes('Rillaboom'),win:result.winner===side,
    winner:result.winner??null,terminal:result.endedBy,invalid,turns:result.turns};
   records.push(row);
@@ -86,12 +90,17 @@ for(const foe of field)for(const flip of [false,true]){
  }
 }
 assert.equal(records.length,384);
+const totals=Object.fromEntries(['attempts','rejected','recovered','defaults','fallbacks'].map(k=>
+ [k,records.reduce((sum,r)=>sum+r.audit[k],0)]));
+const evidence={...totals,games:records.length,failed:records.filter(r=>!r.audit.valid).length};
+console.log(JSON.stringify(evidence));
+assert.equal(evidence.failed,0,'missing, incomplete or invalid native evidence');
 const bases=records.filter(r=>r.variant===0);
 const alternatives=records.filter(r=>r.variant!==0);
 const group=rows=>({games:rows.length,wins:rows.filter(r=>r.win).length,
  gains:rows.filter(r=>r.win&&!bases.find(b=>b.seed===r.seed).win).length,
  losses:rows.filter(r=>!r.win&&bases.find(b=>b.seed===r.seed).win).length});
-const summary={scope:'development diagnostic only; forced choices are not an adaptive policy',
+const summary={evidence,scope:'development diagnostic only; forced choices are not an adaptive policy',
  baseline:group(bases),baselineRillaboom:bases.filter(r=>r.rillaboom).length,
  alternativeWithRillaboom:group(alternatives.filter(r=>r.rillaboom)),
  alternativeWithoutRillaboom:group(alternatives.filter(r=>!r.rillaboom)),

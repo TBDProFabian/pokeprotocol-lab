@@ -2,6 +2,7 @@ name: Kaede fixed-roster lead ablation
 on:
   pull_request:
     paths:
+      - 'research/shared/*native-evidence.mjs'
       - 'research/dec17/kaede-lead-ablation.ts'
       - '.github/workflows/md-kaede-lead-ablation.yml'
 permissions:
@@ -18,10 +19,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: node --test research/shared/test-native-evidence.mjs
       - uses: ./.github/actions/md-offline
       - name: Compare all six lead pairs on the same selected four
         run: |
-          cp research/dec17/kaede-lead-ablation.ts champions-lab/scripts/
+          cp research/shared/native-evidence.mjs research/dec17/kaede-lead-ablation.ts champions-lab/scripts/
           (cd champions-lab && node scripts/kaede-lead-ablation.ts)
       - uses: actions/upload-artifact@v4
         if: always()
