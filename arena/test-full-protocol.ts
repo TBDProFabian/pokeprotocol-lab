@@ -8,7 +8,7 @@ import {loadDex} from '../src/engine/load.ts';
 import {importTeam,packTeam,validateTeam} from '../src/engine/sets.ts';
 import {makePlayer} from '../src/engine/players.ts';
 import {buildView} from '../src/engine/view.ts';
-import {Room} from './arena_state_adapter.ts';
+import {Room,Router} from './arena_state_adapter.ts';
 const dex=loadDex();
 const chimera=importTeam(fs.readFileSync('../arena/chimera-control.txt','utf8'));
 const commander=importTeam(fs.readFileSync('../arena/commander-control.txt','utf8'));
@@ -71,7 +71,22 @@ for(const [i,c] of cases.entries()){
    assert(progressed||b.ended,'stalled simulator');
   }
   flush();assert(b.ended,'battle failed to finish');assert(room.ended,'adapter did not receive terminal event');
-  results.push({name:c.name,pass:true,turns:b.turn,decisions,forcedSwitches,megaEvents,commanderEvents,tags:[...seenTags]});
+  const observation=room.publicBattleObservation();
+  assert.equal(observation.ownSide,ourSide);
+  assert.equal(observation.previewObserved,true);
+  assert.equal(observation.turns,b.turn);
+  assert.equal(observation.truncated,false);
+  for(const sid of ['p1','p2']){
+   assert.equal(observation.openings[sid].length,2);
+   assert.deepEqual(observation.openings[sid].map(e=>e.position).sort(),[0,1]);
+   const leadSpecies=observation.openings[sid].map(e=>e.species);
+   assert(leadSpecies.every(sp=>teams[sid].some(mon=>mon.species===sp)));
+   assert(observation.events.some(e=>e.side===sid&&e.event==='move'));
+  }
+  const observedCommander=observation.events.filter(e=>e.event==='commander').length;
+  if(commanderEvents)assert(observedCommander>0,'missing observed Commander activation');
+  assert(observation.events.every(e=>Object.keys(e).every(k=>['turn','side','position','species','event','move'].includes(k))));
+  results.push({name:c.name,pass:true,turns:b.turn,decisions,forcedSwitches,megaEvents,commanderEvents,tags:[...seenTags],observedEvents:observation.events.length,observedCommander});
  }catch(e){
   results.push({name:c.name,pass:false,turn,decisions,forcedSwitches,megaEvents,commanderEvents,error:String(e),tags:[...seenTags],lastPublicLines:trace.slice(-20)});
  }
@@ -82,3 +97,18 @@ fs.mkdirSync('../reports/arena',{recursive:true});
 fs.writeFileSync('../reports/arena/full-protocol.json',JSON.stringify(receipt,null,2));console.log(JSON.stringify(receipt));
 assert.equal(ok.length,cases.length,'full protocol pilot failed');
 assert(receipt.forcedSwitches>0&&receipt.megaEvents>0&&receipt.commanderEvents>0,'mechanics coverage missing');
+
+// Router retains only the current terminal summary, including on partial history.
+const partialRoom='>battle-gen9championsvgc2026regmdots-partial';
+const partialRouter=new Router(name=>{const a=makePlayer({type:'heuristic'},dex,901);return new Room(name,chimera,a.assume,a.player);});
+partialRouter.feed(partialRoom+'\n|init|battle\n|showteam|p1|'+ots(chimera)+'\n|switch|p1a: PrivateNickname|'+chimera[0].species+', L50|100/100');
+partialRouter.feed(partialRoom+'\n|win|PrivateWinner');
+const partial=partialRouter.lastTerminalObservation;
+assert(partial);
+assert.equal(partial.previewObserved,false);
+assert.equal(partial.ownSide,null);
+assert.equal(partial.openings.p1[0].species,chimera[0].species);
+assert(!JSON.stringify(partial).includes('Private'));
+assert.equal(partialRouter.rooms.size,0);
+partialRouter.feed('>battle-gen9championsvgc2026regmdots-next\n|init|battle');
+assert.equal(partialRouter.lastTerminalObservation,null);

@@ -91,3 +91,15 @@ for(const [i,[terminal,expected]] of outcomes.entries()){
 }
 assert(!JSON.stringify(outcomeEvents).includes('Private Opponent Label'));
 assert(!JSON.stringify(outcomeEvents).includes('fake-test-token'));
+
+// Optional sanitized summary is attached only on the terminal for this room.
+const sampleObservation={schema:'pokeprotocol.public-battle-observation.v1',ownSide:'p1',previewObserved:true,truncated:false,turns:1,openings:{p1:[],p2:[]},events:[]};
+const summaryEvents=[];
+const summaryRouter={lastTerminalObservation:null,feed(frame){this.lastTerminalObservation=frame.includes('|win|')?sampleObservation:null;return [];}};
+const summarySession=new Session({name:'test',token:'fake-test-token',team:'fake-team',router:summaryRouter,
+ send:()=>{},note:e=>summaryEvents.push(e),supervisedAdmission:true});
+summarySession.receive('|updateuser| test|1|1|{}');
+summarySession.receive(room+'\n|init|battle');
+summarySession.receive(room+'\n|win|test');
+summarySession.receive(room+'\n|win|test');
+assert.deepEqual(summaryEvents,[{event:'terminal',room:room.slice(1),outcome:'win',observation:sampleObservation}]);

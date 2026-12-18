@@ -53,7 +53,9 @@ export class Session {
     const terminal=results.length===1?results[0].split('|'):[];
     const winner=terminal[1]==='win'&&terminal.length===3?normalize(terminal[2]):'';
     const outcome=terminal[1]==='tie'&&terminal.length<=3&&!terminal[2]?'tie':winner?(winner===normalize(this.name)?'win':'loss'):'unknown';
-    this.terminalRooms.add(room);this.activeRoom=null;this.note({event:'terminal',room,outcome});
+    this.terminalRooms.add(room);this.activeRoom=null;
+    const observation=this.router.lastTerminalObservation;
+    this.note({event:'terminal',room,outcome,...(observation?{observation}:{})});
    }
    return;
   }

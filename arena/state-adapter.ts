@@ -26,6 +26,8 @@ export const PUBLIC_DECISION_SCHEMA='pokeprotocol.public-decision.v1';
 const weatherExtender:Record<string,string>={raindance:'damprock',sunnyday:'heatrock',sandstorm:'smoothrock',snow:'icyrock',snowscape:'icyrock',hail:'icyrock'};
 const screens=new Set(['reflect','lightscreen','auroraveil']);
 type EffectWindow={start:number,min:number,max:number|null};
+type BattleObservation={turn:number,side:'p1'|'p2',position:number,species:string,event:'switch'|'drag'|'move'|'commander',move?:string};
+const MAX_OBSERVATIONS=512;
 
 export class Room {
  ownSide=''; turn=0; ended=false; seen=new Map<string,any>(); sheets=new Map<string,any[]>();
@@ -33,6 +35,25 @@ export class Room {
  field={weather:'',weatherTurns:0,terrain:'',terrainTurns:0,trickRoom:0,gravity:0};
  private durationWindows=new Map<string,EffectWindow>();
  private unhandledTags=new Set<string>();
+ private observed:BattleObservation[]=[];
+ private observationTruncated=false;
+ private previewObserved=false;
+ private observe(m:any,tag:BattleObservation['event'],move?:string){
+  const side=sideOf(m.key);
+  if((side!=='p1'&&side!=='p2')||m.position<0||m.position>1)return;
+  if(this.observed.length>=MAX_OBSERVATIONS){this.observationTruncated=true;return;}
+  this.observed.push({turn:this.turn,side,position:m.position,species:m.species,event:tag,...(move?{move}:{})});
+ }
+ // No names, requests, hidden stats, raw protocol lines or private bench data.
+ // A reconnect may reconstruct only part of a battle; never label it complete
+ // simply because a terminal arrived.
+ publicBattleObservation(){
+  return {schema:'pokeprotocol.public-battle-observation.v1',ownSide:this.ownSide||null,
+   previewObserved:this.previewObserved,truncated:this.observationTruncated,
+   turns:this.turn,
+   openings:Object.fromEntries(['p1','p2'].map(side=>[side,[0,1].flatMap(position=>{const first=this.observed.find(e=>e.side===side&&e.event==='switch'&&e.turn===0&&e.position===position);return first?[{position,species:first.species}]:[];})])),
+   events:this.observed.map(e=>({...e}))};
+ }
  issues=new Set<string>(); answered=new Set<number>(); pending:any=null;
  room:string; ownTeam:any[]; assume:any; player:any; private verifyOwnSheet:boolean;
  constructor(room:string,ownTeam:any[],assume:any,player:any,verifyOwnSheet=false){this.room=room;this.ownTeam=ownTeam;this.assume=assume;this.player=player;this.verifyOwnSheet=verifyOwnSheet;}
@@ -96,13 +117,16 @@ export class Room {
     m=mon(key,sp,set,[...this.seen.values()].filter(x=>x.key.startsWith(sid+':')).length);
     this.seen.set(key,m);
    }
-   m.active=true;m.position=p;m.activeTurns=0;m.moveActions=0;m.lastMove='';m.protectStreak=0;this.applyHp(m,a[2]);return;
+   m.active=true;m.position=p;m.activeTurns=0;m.moveActions=0;m.lastMove='';m.protectStreak=0;this.applyHp(m,a[2]);this.observe(m,tag);return;
   }
   const m=this.get(a[0]||'');
   if(tag==='-damage'||tag==='-heal'||tag==='-status'||tag==='-curestatus'||tag==='faint'){
    if(m){if(tag==='-damage'||tag==='-heal')this.applyHp(m,a[1]);else if(tag==='-status')m.status=a[1];else if(tag==='-curestatus')m.status='';else{m.fainted=true;m.hpPct=0;}}return;
   }
-  if(tag==='move'&&m){m.moveActions++;m.lastMove=id(a[1]);if(!protect.has(m.lastMove))m.protectStreak=0;return;}
+  if(tag==='move'&&m){m.moveActions++;m.lastMove=id(a[1]);if(!protect.has(m.lastMove))m.protectStreak=0;
+   const move=dex().moves.get(m.lastMove);if(move.exists)this.observe(m,'move',move.id);return;}
+  if(tag==='-activate'&&m&&effect(a[1])==='commander')this.observe(m,'commander');
+  if(tag==='-start'&&m&&effect(a[1])==='commander')this.observe(m,'commander');
   if(tag==='-boost'||tag==='-unboost'||tag==='-setboost'){if(m){const k=a[1],v=Number(a[2]);m.boosts[k]=tag==='-setboost'?v:Math.max(-6,Math.min(6,(m.boosts[k]||0)+(tag==='-boost'?v:-v)));}return;}
   if(tag==='-clearnegativeboost'){
    // Clear only negative stages on the identified Pokemon; positive stages survive.
@@ -167,6 +191,7 @@ export class Room {
   const foe=sid==='p1'?'p2':'p1',sheet=this.sheets.get(foe);assert(sheet?.length===6,'Complete OTS required');
   let choice:string;
   if(req.teamPreview){
+   this.previewObserved=true;
    if(this.verifyOwnSheet){
     const ownSheet=this.sheets.get(sid);assert(ownSheet?.length===6&&this.ownTeam.length===6,'Complete own OTS required');
     const identity=s=>JSON.stringify([id(s.species),id(s.item),id(s.ability),s.moves.map(id)]);
@@ -219,9 +244,11 @@ export class Room {
 }
 export class Router {
  rooms=new Map<string,Room>();
+ lastTerminalObservation:ReturnType<Room['publicBattleObservation']>|null=null;
  make:(room:string)=>Room;
  constructor(make:(room:string)=>Room){this.make=make;}
  feed(frame:string){
+  this.lastTerminalObservation=null;
   const lines=frame.split('\n');const header=lines.shift()||'';
   if(!/^>battle-gen9championsvgc2026regmdots-[\w-]+$/.test(header))return [];
   const name=header.slice(1);
@@ -229,7 +256,7 @@ export class Router {
   const room=this.rooms.get(name)!;
   for(const line of lines)room.ingest(line);
   const result=room.decide();
-  if(room.ended)this.rooms.delete(name);
+  if(room.ended){this.lastTerminalObservation=room.publicBattleObservation();this.rooms.delete(name);}
   return result?[result]:[];
  }
 }
