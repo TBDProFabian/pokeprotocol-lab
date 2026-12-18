@@ -1,6 +1,6 @@
 # Owner runbook · local shadow preview
 
-This is an offline laptop workflow. It has no Arena client, submission, socket, live dispatch or trainer control. Use the [frozen policy](../adaptive/protocol.md) from #85. #86 is a separate replication. No cloud persistence is configured.
+The init, sync, status and shadow commands are offline. Only the separate [supervised launch procedure](LAPTOP.md) can start the existing Arena runner. Use the [frozen policy](../adaptive/protocol.md) from #85. #86 is a separate replication. No cloud persistence is configured.
 
 ## Prepare once
 
@@ -11,6 +11,8 @@ umask 077
 # Set PRIVATE to an absolute path on the approved volume first.
 mkdir -p "${PRIVATE:?}/inbox"
 chmod 700 "$PRIVATE"
+# Once, for new storage or to adopt an intact #87 ledger
+python -B research/shadow/cycle.py "$PRIVATE" init
 ```
 
 ## After each completed session
@@ -36,7 +38,7 @@ python -B research/shadow/cycle.py "$PRIVATE" sync
 python -B research/shadow/cycle.py "$PRIVATE" status
 ```
 
-Sync rescans staged folders and atomically adds only new evidence to `ledger.json` (the #84 format). It can resume with an existing trusted 0600 checkpoint. Keep one writer. A repeat should add zero records. After checking the summary, archive staged folders privately outside the inbox to bound future scans. Moving a folder never retracts history. Keep verified backups on approved storage. On checksum failure stop, restore a verified backup and replay archived inputs. Never silently start over.
+Sync rescans staged folders and atomically adds only new evidence to `ledger.json` (the #84 format). It requires an initialized 0600 checkpoint. Never run init as a recovery shortcut. Keep .initialized with your backup. Keep one writer. A repeat should add zero records. After checking the summary, archive staged folders privately outside the inbox to bound future scans. Moving a folder never retracts history. Keep verified backups on approved storage. On checksum failure stop, restore a verified backup and replay archived inputs. Never silently start over.
 
 Check `eligibleDelta`, diagnostic reasons and both trainers' fingerprinted rooms, versions and largest matchup. Different sources can describe the same room. Exact copies add no weight. Conflicts remove all variants from eligibility and can make the delta negative. Reconnects, interrupted or incomplete sessions and unknown results do not teach the policy. Original inputs and any diagnostic records remain private. Keep all outputs out of Git, CI, caches and shared logs.
 
