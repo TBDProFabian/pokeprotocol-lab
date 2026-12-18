@@ -1,0 +1,81 @@
+{
+  "schema": "pokeprotocol.adaptive-replication.v1",
+  "base": "ec422650e5ef8039c6974e5b3e6bca8ca6c670b1",
+  "sourceBlobs": {
+    "field": "36a0022f621ce9546648faaf15b53587fafb973c",
+    "check": "68621dbc45f4d5c7c05bc6617238babab18899c8"
+  },
+  "excludedV1": [
+    "2651-8",
+    "2610-4",
+    "2610-6",
+    "2612-6",
+    "2679-2",
+    "2679-3",
+    "2679-4",
+    "2679-6",
+    "2647-1",
+    "2647-2",
+    "2647-3",
+    "2647-4"
+  ],
+  "panel": [
+    [
+      "hard",
+      "2679-5"
+    ],
+    [
+      "hard",
+      "2646-7"
+    ],
+    [
+      "ordinary",
+      "2692-1"
+    ],
+    [
+      "ordinary",
+      "2692-2"
+    ],
+    [
+      "ordinary",
+      "2692-3"
+    ],
+    [
+      "ordinary",
+      "2692-4"
+    ],
+    [
+      "ordinary",
+      "2692-6"
+    ],
+    [
+      "ordinary",
+      "2692-7"
+    ],
+    [
+      "unseen",
+      "2614-1"
+    ],
+    [
+      "unseen",
+      "2614-2"
+    ],
+    [
+      "unseen",
+      "2614-3"
+    ],
+    [
+      "unseen",
+      "2614-5"
+    ]
+  ],
+  "historyPerRoster": 12,
+  "testPairsPerRoster": 16,
+  "seedPrefix": "adaptive-replication-v1",
+  "expected": {
+    "history": 192,
+    "pairs": 384,
+    "totalGames": 960
+  },
+  "criteria": "Frozen v1 adaptation thresholds and selection only. Same native audit, paired seeds and sides; fail on any rejection/recovery/default/fallback, unseen decision change, identical-choice outcome mismatch, overlap or nondecisive battle. Report per-trainer and per-roster paired gains/losses, including negative and unchanged outcomes. No promotion. Previously archived tournament sheets, roster-disjoint from v1; not independent participants or newly sourced tournament data. Only two additional unique Haze/Clear Smog rosters in this archive; do not claim broad counter coverage."
+}
