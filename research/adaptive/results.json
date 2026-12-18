@@ -1,0 +1,301 @@
+{
+  "scope": "synthetic adaptive-v1",
+  "panel": [
+    [
+      "hard",
+      "2651-8"
+    ],
+    [
+      "hard",
+      "2610-4"
+    ],
+    [
+      "hard",
+      "2610-6"
+    ],
+    [
+      "hard",
+      "2612-6"
+    ],
+    [
+      "ordinary",
+      "2679-2"
+    ],
+    [
+      "ordinary",
+      "2679-3"
+    ],
+    [
+      "ordinary",
+      "2679-4"
+    ],
+    [
+      "ordinary",
+      "2679-6"
+    ],
+    [
+      "unseen",
+      "2647-1"
+    ],
+    [
+      "unseen",
+      "2647-2"
+    ],
+    [
+      "unseen",
+      "2647-3"
+    ],
+    [
+      "unseen",
+      "2647-4"
+    ]
+  ],
+  "historyGames": 192,
+  "evaluationPairs": 192,
+  "verifiedAttempts": {
+    "history": 4099,
+    "baseline": 4356,
+    "adaptive": 4215
+  },
+  "invalid": 0,
+  "rejected": 0,
+  "recovered": 0,
+  "defaults": 0,
+  "fallbacks": 0,
+  "historyMs": 32138.068077,
+  "elapsedMs": 89245.631012,
+  "results": {
+    "Reina": {
+      "repeated": {
+        "pairs": 64,
+        "changed": 8,
+        "gains": 4,
+        "losses": 0,
+        "baseline": {
+          "wins": 24,
+          "top": [
+            "Dondozo/Tatsugiri-Droopy",
+            32
+          ],
+          "rillaboom": 32,
+          "commander": {
+            "opening": 32,
+            "later": 24,
+            "absent": 8
+          },
+          "meanGameMs": 181.4122,
+          "meanPreviewMs": 33.231,
+          "meanAdaptMs": 0
+        },
+        "adaptive": {
+          "wins": 28,
+          "top": [
+            "Gholdengo/Rillaboom",
+            26
+          ],
+          "rillaboom": 40,
+          "commander": {
+            "opening": 24,
+            "later": 31,
+            "absent": 9
+          },
+          "meanGameMs": 174.5995,
+          "meanPreviewMs": 35.8207,
+          "meanAdaptMs": 0.6346
+        }
+      },
+      "hard": {
+        "pairs": 32,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "baseline": {
+          "wins": 11,
+          "top": [
+            "Gholdengo/Rillaboom",
+            26
+          ],
+          "rillaboom": 32,
+          "commander": {
+            "opening": 0,
+            "later": 24,
+            "absent": 8
+          },
+          "meanGameMs": 148.0403,
+          "meanPreviewMs": 30.3992,
+          "meanAdaptMs": 0
+        },
+        "adaptive": {
+          "wins": 11,
+          "top": [
+            "Gholdengo/Rillaboom",
+            26
+          ],
+          "rillaboom": 32,
+          "commander": {
+            "opening": 0,
+            "later": 24,
+            "absent": 8
+          },
+          "meanGameMs": 144.5598,
+          "meanPreviewMs": 28.5634,
+          "meanAdaptMs": 0.3499
+        }
+      },
+      "unseen": {
+        "pairs": 32,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "baseline": {
+          "wins": 15,
+          "top": [
+            "Dondozo/Tatsugiri-Droopy",
+            32
+          ],
+          "rillaboom": 0,
+          "commander": {
+            "opening": 32,
+            "later": 0,
+            "absent": 0
+          },
+          "meanGameMs": 160.3346,
+          "meanPreviewMs": 35.8164,
+          "meanAdaptMs": 0
+        },
+        "adaptive": {
+          "wins": 15,
+          "top": [
+            "Dondozo/Tatsugiri-Droopy",
+            32
+          ],
+          "rillaboom": 0,
+          "commander": {
+            "opening": 32,
+            "later": 0,
+            "absent": 0
+          },
+          "meanGameMs": 158.6,
+          "meanPreviewMs": 32.691,
+          "meanAdaptMs": 0.2685
+        }
+      }
+    },
+    "Kaede": {
+      "repeated": {
+        "pairs": 64,
+        "changed": 11,
+        "gains": 3,
+        "losses": 0,
+        "baseline": {
+          "wins": 48,
+          "top": [
+            "Regieleki/Rillaboom",
+            35
+          ],
+          "rillaboom": 54,
+          "commander": {
+            "opening": 0,
+            "later": 0,
+            "absent": 64
+          },
+          "meanGameMs": 119.5797,
+          "meanPreviewMs": 30.5061,
+          "meanAdaptMs": 0
+        },
+        "adaptive": {
+          "wins": 51,
+          "top": [
+            "Regieleki/Rillaboom",
+            24
+          ],
+          "rillaboom": 43,
+          "commander": {
+            "opening": 0,
+            "later": 0,
+            "absent": 64
+          },
+          "meanGameMs": 117.4919,
+          "meanPreviewMs": 31.2519,
+          "meanAdaptMs": 0.3353
+        }
+      },
+      "hard": {
+        "pairs": 32,
+        "changed": 11,
+        "gains": 3,
+        "losses": 0,
+        "baseline": {
+          "wins": 21,
+          "top": [
+            "Regieleki/Rillaboom",
+            27
+          ],
+          "rillaboom": 27,
+          "commander": {
+            "opening": 0,
+            "later": 0,
+            "absent": 32
+          },
+          "meanGameMs": 121.121,
+          "meanPreviewMs": 29.6824,
+          "meanAdaptMs": 0
+        },
+        "adaptive": {
+          "wins": 24,
+          "top": [
+            "Regieleki/Rillaboom",
+            16
+          ],
+          "rillaboom": 16,
+          "commander": {
+            "opening": 0,
+            "later": 0,
+            "absent": 32
+          },
+          "meanGameMs": 119.9037,
+          "meanPreviewMs": 30.9075,
+          "meanAdaptMs": 0.4089
+        }
+      },
+      "unseen": {
+        "pairs": 32,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "baseline": {
+          "wins": 21,
+          "top": [
+            "Heatran/Rillaboom",
+            16
+          ],
+          "rillaboom": 32,
+          "commander": {
+            "opening": 0,
+            "later": 0,
+            "absent": 32
+          },
+          "meanGameMs": 141.4098,
+          "meanPreviewMs": 32.1173,
+          "meanAdaptMs": 0
+        },
+        "adaptive": {
+          "wins": 21,
+          "top": [
+            "Heatran/Rillaboom",
+            16
+          ],
+          "rillaboom": 32,
+          "commander": {
+            "opening": 0,
+            "later": 0,
+            "absent": 32
+          },
+          "meanGameMs": 135.8802,
+          "meanPreviewMs": 29.0361,
+          "meanAdaptMs": 0.3022
+        }
+      }
+    }
+  }
+}

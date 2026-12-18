@@ -40,3 +40,22 @@ cp research/adaptive/experiment.ts champions-lab/scripts/
 
 3. The optional sheet is a locally held, nickname-free six-set Showdown paste of known public OTS fields. Supply more distinct paste paths as additional arguments or omit all pastes to probe the 12 research sheets. A digest cannot reconstruct a sheet. Never invent missing OTS from leads. No identity lookup is required. The dry run reports matching rooms and changed previews by trainer at one fixed seed per sheet. Each current fixture's packed version includes the supervised shiny flags. Unknown versions, incompatible evidence and missing fingerprints cannot trigger changes. Reconnect diagnostics and conflicting rooms are excluded by the ledger. A corrupt checkpoint stops the dry run.
 4. This checks availability and decisions only. For prospective testing, freeze the ledger before the first evaluation room, reserve later receipts separately and exclude any room shared across splits. Do not estimate hypothetical wins from observed outcomes. For counterfactual comparisons use a separately preregistered paired native simulation, disclose assumptions about hidden spreads and label the evidence synthetic. No automatic updates, deployment or promotion.
+
+## Recorded development result
+
+[Local aggregate evidence](results.json) follows protocol commit 06428ed. The synthetic run used 192 historical games and 192 test pairs (384 evaluation games). History, baseline and adaptive traces contained 4,099, 4,356 and 4,215 native submissions respectively. All 576 games finished decisively. All 12,670 submissions matched the independent trace. No invalid, rejected, recovered, default or fallback actions were observed.
+
+| Trainer and panel | Pairs | Baseline W–L | Adaptive W–L | Changed | Gains | Losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Reina repeated | 64 | 24–40 | 28–36 | 8 | 4 | 0 |
+| Reina Haze/Clear Smog subset | 32 | 11–21 | 11–21 | 0 | 0 | 0 |
+| Reina unseen | 32 | 15–17 | 15–17 | 0 | 0 | 0 |
+| Kaede repeated | 64 | 48–16 | 51–13 | 11 | 3 | 0 |
+| Kaede Haze/Clear Smog subset | 32 | 21–11 | 24–8 | 11 | 3 | 0 |
+| Kaede unseen | 32 | 21–11 | 21–11 | 0 | 0 | 0 |
+
+The subset is included in repeated totals. On repeated sheets Reina's first own Commander activation was at opening, later or absent in 32/24/8 baseline games and 24/31/9 adaptive games. Her difficult subset showed no benefit. Kaede's most common pair Regieleki/Rillaboom fell from 35 to 24 openings and all Rillaboom openings from 54 to 43. Her changes were confined to the Haze/Clear Smog subset. All unseen decisions and outcomes matched.
+
+Local elapsed time was 89.25 s including 32.14 s for history. Mean repeated preview time was 33.23 to 35.82 ms for Reina and 30.51 to 31.25 ms for Kaede. The adaptive logic itself averaged 0.635 and 0.335 ms respectively with memory already loaded. Timing varies by host and load.
+
+The net gains are exploratory. Only eight repeated rosters were tested, history included deliberate lead interventions and unseen sheets all came from one event. Real supervised history may lack comparative lead coverage. The experiment says nothing about improvement against new participants or causal effects of a specific lead. Keep the original baselines and test a fresh panel under a separate freeze.
