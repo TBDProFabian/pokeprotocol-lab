@@ -1,5 +1,6 @@
 // End-to-end offline test: only native public log and our side's request feed the adapter.
 // Private native state is used solely for oracle assertions and opponent simulation.
+import {fingerprint} from '../../arena/roster.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {PS} from '../src/engine/vendor.ts';
@@ -73,6 +74,8 @@ for(const [i,c] of cases.entries()){
   flush();assert(b.ended,'battle failed to finish');assert(room.ended,'adapter did not receive terminal event');
   const observation=room.publicBattleObservation();
   assert.equal(observation.ownSide,ourSide);
+  assert(observation.rosterFingerprint);
+  assert.equal(observation.rosterFingerprint,fingerprint(c.foe));
   assert.equal(observation.previewObserved,true);
   assert.equal(observation.turns,b.turn);
   assert.equal(observation.truncated,false);
@@ -107,6 +110,7 @@ const partial=partialRouter.lastTerminalObservation;
 assert(partial);
 assert.equal(partial.previewObserved,false);
 assert.equal(partial.ownSide,null);
+assert.equal(partial.rosterFingerprint,undefined);
 assert.equal(partial.openings.p1[0].species,chimera[0].species);
 assert(!JSON.stringify(partial).includes('Private'));
 assert.equal(partialRouter.rooms.size,0);

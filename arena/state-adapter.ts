@@ -1,5 +1,6 @@
 // Offline protocol adapter, deliberately not a live client.
 // Only own request data and public battle messages are inputs.
+import {fingerprint} from '../../arena/roster.mjs';
 import assert from 'node:assert/strict';
 import {PS} from '../src/engine/vendor.ts';
 import {FORMAT_ID} from '../src/engine/pins.ts';
@@ -48,7 +49,10 @@ export class Room {
  // A reconnect may reconstruct only part of a battle; never label it complete
  // simply because a terminal arrived.
  publicBattleObservation(){
+  const foe=this.ownSide==='p1'?'p2':this.ownSide==='p2'?'p1':null;
+  const rosterFingerprint=foe?fingerprint(this.sheets.get(foe)):undefined;
   return {schema:'pokeprotocol.public-battle-observation.v1',ownSide:this.ownSide||null,
+   ...(rosterFingerprint?{rosterFingerprint}:{}),
    previewObserved:this.previewObserved,truncated:this.observationTruncated,
    turns:this.turn,
    openings:Object.fromEntries(['p1','p2'].map(side=>[side,[0,1].flatMap(position=>{const first=this.observed.find(e=>e.side===side&&e.event==='switch'&&e.turn===0&&e.position===position);return first?[{position,species:first.species}]:[];})])),
