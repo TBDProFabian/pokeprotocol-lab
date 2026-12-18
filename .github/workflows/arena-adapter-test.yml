@@ -1,8 +1,11 @@
 name: VGC Arena offline adapter certification pilot
 on:
+  pull_request:
+    branches: [main]
+    paths: ['arena/opponent_memory.py','arena/test_opponent_memory.py','arena/*roster.mjs','arena/state-adapter.ts','arena/test-full-protocol.ts','.github/workflows/arena-adapter-test.yml']
   push:
     branches: [main]
-    paths: ['arena/state-adapter.ts','arena/test-adapter.ts','arena/live-client.ts','arena/test-live-client.ts','arena/test-full-protocol.ts','arena/commander-control.txt','.github/workflows/arena-adapter-test.yml']
+    paths: ['arena/opponent_memory.py','arena/test_opponent_memory.py','arena/*roster.mjs','arena/state-adapter.ts','arena/test-adapter.ts','arena/live-client.ts','arena/test-live-client.ts','arena/test-full-protocol.ts','arena/commander-control.txt','.github/workflows/arena-adapter-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +24,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Offline opponent memory contracts
+        run: |
+          node --test arena/test-roster.mjs
+          python -B -m unittest discover -s arena -p 'test_opponent_memory.py'
       - name: Certify pinned M-D engine offline
         uses: ./.github/actions/md-offline
       - name: Native simulator and offline protocol contract smoke
