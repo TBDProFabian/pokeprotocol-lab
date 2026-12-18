@@ -14,15 +14,21 @@ sys.path.insert(0, str(HERE.parent / 'adaptive'))
 from memory import ledger, project
 
 
+class WorkflowError(ValueError):
+    """Only fixed messages suitable for local display."""
+
+
 def check(ok, message):
     if not ok:
-        raise ValueError(message)
+        raise WorkflowError(message)
 
 
 def private_root(root):
     check(root.is_absolute() and not root.is_symlink() and root.is_dir(), 'need absolute private directory')
     root = root.resolve(strict=True)
-    check(not any((p / '.git').exists() for p in (root, *root.parents)), 'storage inside Git')
+    for parent in (root, *root.parents):
+        git = parent / '.git'
+        check(not (git.is_file() or (git / 'HEAD').exists()), 'storage inside Git')
     info = root.stat()
     check(info.st_uid == os.getuid() and not info.st_mode & 0o077, 'require owner-only directory (0700)')
     return root
@@ -129,6 +135,8 @@ def main():
         raise SystemExit('Private CLI disabled on CI')
     try:
         print(ledger.encode(run(args)))
+    except WorkflowError as error:
+        raise SystemExit(str(error))
     except BlockingIOError:
         raise SystemExit('Private ledger busy. Retry later.')
     except ledger.Excluded:

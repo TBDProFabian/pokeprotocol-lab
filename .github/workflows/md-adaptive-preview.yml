@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/adaptive/**'
+      - 'research/shadow/**'
       - 'research/shared/*native-evidence.mjs'
       - 'arena/opponent_memory.py'
       - 'arena/roster.mjs'
@@ -32,6 +33,10 @@ jobs:
           python -B -m unittest discover -s arena -p 'test_opponent_memory.py'
           python -B -m unittest discover -s research/adaptive -p 'test_memory.py'
       - uses: ./.github/actions/md-offline
+      - name: Synthetic local checkpoint and native shadow cycle
+        run: |
+          node --test research/shadow/test-reasons.mjs
+          python -B -m unittest discover -s research/shadow -p 'test_cycle.py' -v
       - name: Run fixed historical and evaluation schedule
         run: |
           cp research/adaptive/experiment.ts champions-lab/scripts/
