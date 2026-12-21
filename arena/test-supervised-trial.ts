@@ -144,6 +144,7 @@ assert(packTeam(challenger).length<=4096);
 assert.deepEqual(PS.Teams.unpack(packTeam(challenger)).map(s=>s.species),challenger.map(s=>s.species));
 const fixtures=[
  ['Zhu Li','current','commander-20261217'],['Zhu Li ZhuLChimera','current','chimera-control'],
+ ['Zhu Li','antimeta','commander-20261221-antimeta'],
  ['Zhu Li','control','commander-control'],['Zhu Li','competitive','commander-012'],
  ['Zhu Li ZhuLChimera','control','chimera-control'],['Zhu Li ZhuLChimera','competitive','chimera-012-liquid-voice'],
  ['Zhu Li ZhuLChimera','exploration','chimera-012-exploration']
@@ -168,6 +169,7 @@ for(const [i,mon] of restored.entries()){
  for(const key of ['item','ability','nature','moves','evs'])assert.deepEqual(mon[key],current[i][key]);
 }
 assert.throws(()=>selectTrialFixture('Zhu Li','exploration'),/Unregistered/);
+assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','antimeta'),/Unregistered/);
 assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','../commander-control'),/Unregistered/);
 assert.throws(()=>selectTrialFixture('constructor','control'),/Unknown trainer/);
 assert.throws(()=>selectTrialFixture('Zhu Li','constructor'),/Unregistered/);

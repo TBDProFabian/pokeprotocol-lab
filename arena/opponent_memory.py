@@ -20,7 +20,7 @@ MOVES = {m['id'] for m in DEX['moves']}
 # Keep this exception scoped to observed events, never roster legality.
 OBSERVED_MOVES = MOVES | {'struggle'}
 TRAINERS = {
-    'Zhu Li': ('Reina', dict(current='commander-20261217', control='commander-control',
+    'Zhu Li': ('Reina', dict(current='commander-20261217', antimeta='commander-20261221-antimeta', control='commander-control',
                             competitive='commander-012')),
     'Zhu Li ZhuLChimera': ('Kaede', dict(current='chimera-control', control='chimera-control',
                                       competitive='chimera-012-liquid-voice', exploration='chimera-012-exploration'))

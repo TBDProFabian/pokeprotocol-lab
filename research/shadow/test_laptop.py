@@ -22,7 +22,7 @@ class Laptop(unittest.TestCase):
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
 
-    def session(self,trainer,mode,repeated=False):
+    def session(self,trainer,mode,repeated=False,profile='current'):
         f=self.fixture
         for i in range(1,9):
             f.receipt(i,trainer,alternate=i>4,outcome='loss' if i<=4 else 'win')
@@ -32,20 +32,26 @@ class Laptop(unittest.TestCase):
             log.write_text(log.read_text().replace('regmdots-19','regmdots-700'))
         args=f.command('launch',trainer)
         args.mode=mode
+        args.profile=profile
         popen=subprocess.Popen
         def offline(argv,**kw):
             self.assertEqual(argv,['node','scripts/arena_supervised_trial.ts'])
             self.assertNotIn('ARENA_BOT_TOKEN',kw['env'])
             self.assertNotIn('ARENA_RUN_CLIENT',kw['env'])
+            self.assertEqual(kw['env']['ARENA_TEAM_PROFILE'],profile)
             return popen(['node',str(cycle.HERE/'mock-session.mjs')],**kw)
         output=io.StringIO()
+        confirmation=f'PAUSED {trainer} {mode}' if profile=='current' else f'PAUSED {trainer} {profile} {mode}'
         with patch.object(laptop,'preflight',return_value='a'*40), \
              patch.object(laptop.getpass,'getpass',return_value='pka_synthetic'), \
-             patch('builtins.input',return_value=f'PAUSED {trainer} {mode}'), \
+             patch('builtins.input',return_value=confirmation), \
              patch.object(subprocess,'Popen',side_effect=offline),contextlib.redirect_stdout(output):
             report=cycle.run(args)
         self.assertEqual(report['completedSessionRooms'],1)
-        self.assertEqual(report['sessionShadow']['recommended'],1)
+        self.assertEqual(report['sessionShadow']['recommended'],1 if profile=='current' else 0)
+        if profile=='antimeta':
+            self.assertEqual(report['sessionShadow']['unchanged'],1)
+            self.assertEqual(report['trainers'][trainer]['versions'],2)
         self.assertEqual(report['trainers'][trainer]['eligibleRooms'],8 if repeated else 9)
         self.assertIn('READY PAUSED',output.getvalue())
         self.assertIn('Pause now',output.getvalue())
@@ -54,14 +60,20 @@ class Laptop(unittest.TestCase):
         self.assertEqual({x.name for x in directory.iterdir()},{'receipt.json','events.jsonl','shadow.jsonl'})
         meta,preview=map(json.loads,(directory/'shadow.jsonl').read_text().splitlines())
         self.assertEqual(meta['historyRooms'],9 if repeated else 8)
-        self.assertEqual(preview['matchingRooms'],8)
+        self.assertEqual(preview['matchingRooms'],8 if profile=='current' else 0)
         self.assertEqual(preview['side'],'p1' if trainer=='Reina' else 'p2')
-        self.assertEqual(preview['reason'],'recommended')
-        self.assertNotEqual(preview['baseline'],preview['proposal'])
+        if profile=='current':
+            self.assertEqual(preview['reason'],'recommended')
+            self.assertNotEqual(preview['baseline'],preview['proposal'])
+        else:
+            self.assertEqual(preview['reason'],'unmatched-team-version')
+            self.assertEqual(preview['otherVersionRooms'],8)
+            self.assertEqual(preview['baseline'],preview['proposal'])
         events=list(map(json.loads,(directory/'events.jsonl').read_text().splitlines()))
         sent=[x['choice'] for x in events if x.get('event')=='decision']
         self.assertEqual(sent[0],preview['baseline'])
-        self.assertNotIn(preview['proposal'],sent)
+        if profile=='current':
+            self.assertNotIn(preview['proposal'],sent)
         self.assertTrue(events[-1]['ownerPauseAndDrain'])
         self.assertNotIn('proposal',str(events))
         for private in ('PrivateOpponent','NeverCapture','pka_synthetic','|request|'):
@@ -69,6 +81,9 @@ class Laptop(unittest.TestCase):
         row,=cycle.local_batch(directory)
         self.assertEqual(row['source'],dict(kind='local-supervised',session=directory.name))
         self.assertEqual(row['observation']['rosterFingerprint'],preview['rosterFingerprint'])
+        if profile=='antimeta':
+            self.assertEqual(row['fixture'],'commander-20261221-antimeta')
+            self.assertNotEqual(row['teamHash'],f.teams[trainer]['teamHash'])
         self.assertEqual(f.sync()['addedRecords'],0)
         # Simulate recovery from the pre-session checkpoint after receipt publication.
         original=f.path.read_bytes()
@@ -82,6 +97,18 @@ class Laptop(unittest.TestCase):
 
     def test_current_room_cannot_teach_itself(self):
         self.session('Reina','single-set',repeated=True)
+
+    def test_reina_antimeta_version_isolation(self):
+        self.session('Reina','single-set',profile='antimeta')
+
+    def test_kaede_rejects_antimeta_profile_before_authentication(self):
+        f=self.fixture
+        args=f.command('launch','Kaede')
+        args.mode='single-set'
+        args.profile='antimeta'
+        with patch.object(laptop,'preflight') as preflight, self.assertRaises(cycle.WorkflowError):
+            cycle.run(args)
+        preflight.assert_not_called()
 
     def test_kaede(self):
         self.session('Kaede','consecutive')
