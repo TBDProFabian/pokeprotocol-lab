@@ -55,5 +55,5 @@ EVs: 32 HP / 10 Def / 24 SpD
 Careful Nature
 - Fake Out
 - Flare Blitz
-- Knock Off
+- Snarl
 - Parting Shot
