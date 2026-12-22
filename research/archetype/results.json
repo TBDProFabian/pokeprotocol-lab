@@ -1,0 +1,1038 @@
+[
+  {
+    "schema": "md-archetype-v1",
+    "seedAmendment": 1,
+    "trainer": "Reina",
+    "profile": "current",
+    "source": "synthetic-native-v1",
+    "totals": {
+      "games": 652,
+      "attempts": 17453
+    },
+    "invalid": 0,
+    "rejected": 0,
+    "recovered": 0,
+    "fallbacks": 0,
+    "defaults": 0,
+    "evidence": [
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "cb5467612992041cd087798714404c1f1abc558234a2f2a88932fb55dbce1435",
+        "plan": "room",
+        "role": "24",
+        "fit": {
+          "role": "24",
+          "pairs": 12,
+          "gains": 4,
+          "losses": 1
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 2
+          },
+          {
+            "role": "14",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 2
+          },
+          {
+            "role": "23",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 3
+          },
+          {
+            "role": "24",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 1
+          },
+          {
+            "role": "34",
+            "pairs": 12,
+            "gains": 3,
+            "losses": 1
+          }
+        ],
+        "validation": {
+          "pairs": 6,
+          "gains": 1,
+          "losses": 0
+        },
+        "gate": "qualified"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "cb5467612992041cd087798714404c1f1abc558234a2f2a88932fb55dbce1435",
+        "plan": "wind",
+        "role": "24",
+        "fit": {
+          "role": "24",
+          "pairs": 18,
+          "gains": 4,
+          "losses": 1
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 18,
+            "gains": 2,
+            "losses": 7
+          },
+          {
+            "role": "14",
+            "pairs": 18,
+            "gains": 3,
+            "losses": 5
+          },
+          {
+            "role": "23",
+            "pairs": 18,
+            "gains": 4,
+            "losses": 4
+          },
+          {
+            "role": "24",
+            "pairs": 18,
+            "gains": 4,
+            "losses": 1
+          },
+          {
+            "role": "34",
+            "pairs": 18,
+            "gains": 3,
+            "losses": 6
+          }
+        ],
+        "validation": {
+          "pairs": 8,
+          "gains": 0,
+          "losses": 4
+        },
+        "gate": "validation-veto"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "cb5467612992041cd087798714404c1f1abc558234a2f2a88932fb55dbce1435",
+        "plan": "reduction",
+        "role": "23",
+        "fit": {
+          "role": "23",
+          "pairs": 2,
+          "gains": 1,
+          "losses": 0
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          },
+          {
+            "role": "14",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          },
+          {
+            "role": "23",
+            "pairs": 2,
+            "gains": 1,
+            "losses": 0
+          },
+          {
+            "role": "24",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          },
+          {
+            "role": "34",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          }
+        ],
+        "validation": {
+          "pairs": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "gate": "need-fit-rosters"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "cb5467612992041cd087798714404c1f1abc558234a2f2a88932fb55dbce1435",
+        "plan": "other",
+        "role": "23",
+        "fit": {
+          "role": "23",
+          "pairs": 12,
+          "gains": 4,
+          "losses": 4
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 5
+          },
+          {
+            "role": "14",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 6
+          },
+          {
+            "role": "23",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 4
+          },
+          {
+            "role": "24",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 7
+          },
+          {
+            "role": "34",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 3
+          }
+        ],
+        "validation": {
+          "pairs": 4,
+          "gains": 0,
+          "losses": 1
+        },
+        "gate": "weak-fit"
+      }
+    ],
+    "holdout": {
+      "pairs": 140,
+      "existingWins": 70,
+      "experimentalWins": 69,
+      "changed": 32,
+      "gains": 7,
+      "losses": 8,
+      "net": -1,
+      "reasons": {
+        "validation-veto": 52,
+        "need-fit-rosters": 28,
+        "qualified": 32,
+        "weak-fit": 28
+      }
+    },
+    "groups": {
+      "room": {
+        "pairs": 32,
+        "existingWins": 18,
+        "experimentalWins": 17,
+        "changed": 32,
+        "gains": 7,
+        "losses": 8,
+        "net": -1,
+        "reasons": {
+          "qualified": 32
+        }
+      },
+      "wind": {
+        "pairs": 52,
+        "existingWins": 26,
+        "experimentalWins": 26,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 52
+        }
+      },
+      "reduction": {
+        "pairs": 28,
+        "existingWins": 11,
+        "experimentalWins": 11,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "need-fit-rosters": 28
+        }
+      },
+      "other": {
+        "pairs": 28,
+        "existingWins": 15,
+        "experimentalWins": 15,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "weak-fit": 28
+        }
+      }
+    },
+    "difficult": {
+      "reset": {
+        "pairs": 8,
+        "existingWins": 1,
+        "experimentalWins": 1,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 4,
+          "weak-fit": 4
+        }
+      },
+      "commanderCheck": {
+        "pairs": 24,
+        "existingWins": 11,
+        "experimentalWins": 11,
+        "changed": 8,
+        "gains": 2,
+        "losses": 2,
+        "net": 0,
+        "reasons": {
+          "qualified": 8,
+          "validation-veto": 8,
+          "need-fit-rosters": 4,
+          "weak-fit": 4
+        }
+      },
+      "trickRoom": {
+        "pairs": 32,
+        "existingWins": 18,
+        "experimentalWins": 17,
+        "changed": 32,
+        "gains": 7,
+        "losses": 8,
+        "net": -1,
+        "reasons": {
+          "qualified": 32
+        }
+      },
+      "trapResistance": {
+        "pairs": 16,
+        "existingWins": 8,
+        "experimentalWins": 10,
+        "changed": 4,
+        "gains": 3,
+        "losses": 1,
+        "net": 2,
+        "reasons": {
+          "need-fit-rosters": 4,
+          "weak-fit": 8,
+          "qualified": 4
+        }
+      }
+    },
+    "elapsedSeconds": 89.1
+  },
+  {
+    "schema": "md-archetype-v1",
+    "seedAmendment": 1,
+    "trainer": "Reina",
+    "profile": "antimeta",
+    "source": "synthetic-native-v1",
+    "totals": {
+      "games": 652,
+      "attempts": 19497
+    },
+    "invalid": 0,
+    "rejected": 0,
+    "recovered": 0,
+    "fallbacks": 0,
+    "defaults": 0,
+    "evidence": [
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "4ee05a1ac014644c799713d45030c530094e9fcde35d63e2a9b0c5756842c384",
+        "plan": "room",
+        "role": "34",
+        "fit": {
+          "role": "34",
+          "pairs": 12,
+          "gains": 2,
+          "losses": 2
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 3
+          },
+          {
+            "role": "14",
+            "pairs": 12,
+            "gains": 0,
+            "losses": 4
+          },
+          {
+            "role": "23",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 3
+          },
+          {
+            "role": "24",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 6
+          },
+          {
+            "role": "34",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 2
+          }
+        ],
+        "validation": {
+          "pairs": 6,
+          "gains": 1,
+          "losses": 0
+        },
+        "gate": "weak-fit"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "4ee05a1ac014644c799713d45030c530094e9fcde35d63e2a9b0c5756842c384",
+        "plan": "wind",
+        "role": "34",
+        "fit": {
+          "role": "34",
+          "pairs": 18,
+          "gains": 5,
+          "losses": 6
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 18,
+            "gains": 3,
+            "losses": 7
+          },
+          {
+            "role": "14",
+            "pairs": 18,
+            "gains": 2,
+            "losses": 7
+          },
+          {
+            "role": "23",
+            "pairs": 18,
+            "gains": 3,
+            "losses": 8
+          },
+          {
+            "role": "24",
+            "pairs": 18,
+            "gains": 2,
+            "losses": 6
+          },
+          {
+            "role": "34",
+            "pairs": 18,
+            "gains": 5,
+            "losses": 6
+          }
+        ],
+        "validation": {
+          "pairs": 8,
+          "gains": 2,
+          "losses": 1
+        },
+        "gate": "weak-fit"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "4ee05a1ac014644c799713d45030c530094e9fcde35d63e2a9b0c5756842c384",
+        "plan": "reduction",
+        "role": "23",
+        "fit": {
+          "role": "23",
+          "pairs": 2,
+          "gains": 1,
+          "losses": 0
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 1
+          },
+          {
+            "role": "14",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 1
+          },
+          {
+            "role": "23",
+            "pairs": 2,
+            "gains": 1,
+            "losses": 0
+          },
+          {
+            "role": "24",
+            "pairs": 2,
+            "gains": 1,
+            "losses": 0
+          },
+          {
+            "role": "34",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 1
+          }
+        ],
+        "validation": {
+          "pairs": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "gate": "need-fit-rosters"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Reina",
+        "teamHash": "4ee05a1ac014644c799713d45030c530094e9fcde35d63e2a9b0c5756842c384",
+        "plan": "other",
+        "role": "23",
+        "fit": {
+          "role": "23",
+          "pairs": 12,
+          "gains": 3,
+          "losses": 0
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 5
+          },
+          {
+            "role": "14",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 2
+          },
+          {
+            "role": "23",
+            "pairs": 12,
+            "gains": 3,
+            "losses": 0
+          },
+          {
+            "role": "24",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 0
+          },
+          {
+            "role": "34",
+            "pairs": 12,
+            "gains": 3,
+            "losses": 2
+          }
+        ],
+        "validation": {
+          "pairs": 4,
+          "gains": 2,
+          "losses": 1
+        },
+        "gate": "qualified"
+      }
+    ],
+    "holdout": {
+      "pairs": 140,
+      "existingWins": 60,
+      "experimentalWins": 61,
+      "changed": 28,
+      "gains": 4,
+      "losses": 3,
+      "net": 1,
+      "reasons": {
+        "weak-fit": 84,
+        "need-fit-rosters": 28,
+        "qualified": 28
+      }
+    },
+    "groups": {
+      "room": {
+        "pairs": 32,
+        "existingWins": 19,
+        "experimentalWins": 19,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "weak-fit": 32
+        }
+      },
+      "wind": {
+        "pairs": 52,
+        "existingWins": 23,
+        "experimentalWins": 23,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "weak-fit": 52
+        }
+      },
+      "reduction": {
+        "pairs": 28,
+        "existingWins": 9,
+        "experimentalWins": 9,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "need-fit-rosters": 28
+        }
+      },
+      "other": {
+        "pairs": 28,
+        "existingWins": 9,
+        "experimentalWins": 10,
+        "changed": 28,
+        "gains": 4,
+        "losses": 3,
+        "net": 1,
+        "reasons": {
+          "qualified": 28
+        }
+      }
+    },
+    "difficult": {
+      "reset": {
+        "pairs": 8,
+        "existingWins": 3,
+        "experimentalWins": 2,
+        "changed": 4,
+        "gains": 0,
+        "losses": 1,
+        "net": -1,
+        "reasons": {
+          "weak-fit": 4,
+          "qualified": 4
+        }
+      },
+      "commanderCheck": {
+        "pairs": 24,
+        "existingWins": 13,
+        "experimentalWins": 12,
+        "changed": 4,
+        "gains": 0,
+        "losses": 1,
+        "net": -1,
+        "reasons": {
+          "weak-fit": 16,
+          "need-fit-rosters": 4,
+          "qualified": 4
+        }
+      },
+      "trickRoom": {
+        "pairs": 32,
+        "existingWins": 19,
+        "experimentalWins": 19,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "weak-fit": 32
+        }
+      },
+      "trapResistance": {
+        "pairs": 16,
+        "existingWins": 5,
+        "experimentalWins": 7,
+        "changed": 8,
+        "gains": 2,
+        "losses": 0,
+        "net": 2,
+        "reasons": {
+          "need-fit-rosters": 4,
+          "qualified": 8,
+          "weak-fit": 4
+        }
+      }
+    },
+    "elapsedSeconds": 93
+  },
+  {
+    "schema": "md-archetype-v1",
+    "seedAmendment": 1,
+    "trainer": "Kaede",
+    "profile": "current",
+    "source": "synthetic-native-v1",
+    "totals": {
+      "games": 652,
+      "attempts": 12197
+    },
+    "invalid": 0,
+    "rejected": 0,
+    "recovered": 0,
+    "fallbacks": 0,
+    "defaults": 0,
+    "evidence": [
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Kaede",
+        "teamHash": "23b4147a6b26715c565d6e53fc64ec57edb0541d70e034b1a4ac1da812a19b80",
+        "plan": "room",
+        "role": "23",
+        "fit": {
+          "role": "23",
+          "pairs": 12,
+          "gains": 4,
+          "losses": 2
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 1
+          },
+          {
+            "role": "14",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 6
+          },
+          {
+            "role": "23",
+            "pairs": 12,
+            "gains": 4,
+            "losses": 2
+          },
+          {
+            "role": "24",
+            "pairs": 12,
+            "gains": 3,
+            "losses": 3
+          },
+          {
+            "role": "34",
+            "pairs": 12,
+            "gains": 3,
+            "losses": 1
+          }
+        ],
+        "validation": {
+          "pairs": 6,
+          "gains": 1,
+          "losses": 1
+        },
+        "gate": "validation-veto"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Kaede",
+        "teamHash": "23b4147a6b26715c565d6e53fc64ec57edb0541d70e034b1a4ac1da812a19b80",
+        "plan": "wind",
+        "role": "13",
+        "fit": {
+          "role": "13",
+          "pairs": 18,
+          "gains": 6,
+          "losses": 2
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 18,
+            "gains": 6,
+            "losses": 2
+          },
+          {
+            "role": "14",
+            "pairs": 18,
+            "gains": 7,
+            "losses": 5
+          },
+          {
+            "role": "23",
+            "pairs": 18,
+            "gains": 7,
+            "losses": 5
+          },
+          {
+            "role": "24",
+            "pairs": 18,
+            "gains": 5,
+            "losses": 4
+          },
+          {
+            "role": "34",
+            "pairs": 18,
+            "gains": 5,
+            "losses": 5
+          }
+        ],
+        "validation": {
+          "pairs": 8,
+          "gains": 1,
+          "losses": 1
+        },
+        "gate": "validation-veto"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Kaede",
+        "teamHash": "23b4147a6b26715c565d6e53fc64ec57edb0541d70e034b1a4ac1da812a19b80",
+        "plan": "reduction",
+        "role": "14",
+        "fit": {
+          "role": "14",
+          "pairs": 2,
+          "gains": 0,
+          "losses": 0
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 2
+          },
+          {
+            "role": "14",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          },
+          {
+            "role": "23",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          },
+          {
+            "role": "24",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 1
+          },
+          {
+            "role": "34",
+            "pairs": 2,
+            "gains": 0,
+            "losses": 0
+          }
+        ],
+        "validation": {
+          "pairs": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "gate": "need-fit-rosters"
+      },
+      {
+        "schema": "md-archetype-v1",
+        "source": "synthetic-native-v1",
+        "trainer": "Kaede",
+        "teamHash": "23b4147a6b26715c565d6e53fc64ec57edb0541d70e034b1a4ac1da812a19b80",
+        "plan": "other",
+        "role": "13",
+        "fit": {
+          "role": "13",
+          "pairs": 12,
+          "gains": 2,
+          "losses": 0
+        },
+        "comparisons": [
+          {
+            "role": "13",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 0
+          },
+          {
+            "role": "14",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 1
+          },
+          {
+            "role": "23",
+            "pairs": 12,
+            "gains": 2,
+            "losses": 2
+          },
+          {
+            "role": "24",
+            "pairs": 12,
+            "gains": 3,
+            "losses": 3
+          },
+          {
+            "role": "34",
+            "pairs": 12,
+            "gains": 1,
+            "losses": 2
+          }
+        ],
+        "validation": {
+          "pairs": 4,
+          "gains": 1,
+          "losses": 1
+        },
+        "gate": "validation-veto"
+      }
+    ],
+    "holdout": {
+      "pairs": 140,
+      "existingWins": 82,
+      "experimentalWins": 82,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "net": 0,
+      "reasons": {
+        "validation-veto": 112,
+        "need-fit-rosters": 28
+      }
+    },
+    "groups": {
+      "room": {
+        "pairs": 32,
+        "existingWins": 22,
+        "experimentalWins": 22,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 32
+        }
+      },
+      "wind": {
+        "pairs": 52,
+        "existingWins": 32,
+        "experimentalWins": 32,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 52
+        }
+      },
+      "reduction": {
+        "pairs": 28,
+        "existingWins": 14,
+        "experimentalWins": 14,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "need-fit-rosters": 28
+        }
+      },
+      "other": {
+        "pairs": 28,
+        "existingWins": 14,
+        "experimentalWins": 14,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 28
+        }
+      }
+    },
+    "difficult": {
+      "reset": {
+        "pairs": 8,
+        "existingWins": 4,
+        "experimentalWins": 4,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 8
+        }
+      },
+      "commanderCheck": {
+        "pairs": 24,
+        "existingWins": 18,
+        "experimentalWins": 18,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 20,
+          "need-fit-rosters": 4
+        }
+      },
+      "trickRoom": {
+        "pairs": 32,
+        "existingWins": 22,
+        "experimentalWins": 22,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "validation-veto": 32
+        }
+      },
+      "trapResistance": {
+        "pairs": 16,
+        "existingWins": 13,
+        "experimentalWins": 13,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "reasons": {
+          "need-fit-rosters": 4,
+          "validation-veto": 12
+        }
+      }
+    },
+    "elapsedSeconds": 73.1
+  }
+]
