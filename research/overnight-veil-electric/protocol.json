@@ -1,0 +1,141 @@
+{
+  "schema": "pokeprotocol.overnight-electric-veil.v1",
+  "base": "150706b41e683479d2154c60b7ff5f5c2aa07c3e",
+  "sourceSha256": "98a52c4aff425c045e8d99f89b59bc9b8153e0b48576d57fa5c75b06c0fd8cf0",
+  "teams": {
+    "froslass__heatran": {
+      "ice": "froslass",
+      "flex": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "froslass__primarina": {
+      "ice": "froslass",
+      "flex": "primarina",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nPrimarina @ Mystic Water\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n"
+    },
+    "froslass__sneasler": {
+      "ice": "froslass",
+      "flex": "sneasler",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "ninetales__heatran": {
+      "ice": "ninetales",
+      "flex": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "ninetales__metagross": {
+      "ice": "ninetales",
+      "flex": "metagross",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Iron Head\n- Psychic Fangs\n- Stomping Tantrum\n- Protect\n"
+    },
+    "froslass__garchomp": {
+      "ice": "froslass",
+      "flex": "garchomp",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Stomping Tantrum\n- Dragon Claw\n- Rock Slide\n- Protect\n"
+    },
+    "froslass__gliscor": {
+      "ice": "froslass",
+      "flex": "gliscor",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGliscor @ Toxic Orb\nAbility: Poison Heal\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- High Horsepower\n- Knock Off\n- Facade\n- Protect\n"
+    },
+    "froslass__camerupt": {
+      "ice": "froslass",
+      "flex": "camerupt",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nCamerupt @ Passho Berry\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "froslass__rhyperior": {
+      "ice": "froslass",
+      "flex": "rhyperior",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRhyperior @ Passho Berry\nAbility: Lightning Rod\nLevel: 50\nEVs: 20 HP / 22 Atk / 24 SpD\nAdamant Nature\n- High Horsepower\n- Rock Slide\n- Ice Punch\n- Protect\n"
+    },
+    "froslass__mamoswine": {
+      "ice": "froslass",
+      "flex": "mamoswine",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nMamoswine @ Life Orb\nAbility: Thick Fat\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- High Horsepower\n- Icicle Crash\n- Ice Shard\n- Protect\n"
+    },
+    "froslass__excadrill": {
+      "ice": "froslass",
+      "flex": "excadrill",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nExcadrill @ Life Orb\nAbility: Mold Breaker\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- High Horsepower\n- Iron Head\n- Rock Slide\n- Protect\n"
+    },
+    "froslass__krookodile": {
+      "ice": "froslass",
+      "flex": "krookodile",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nKrookodile @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- High Horsepower\n- Knock Off\n- Rock Slide\n- Protect\n"
+    },
+    "froslass__raichu": {
+      "ice": "froslass",
+      "flex": "raichu",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRaichu @ Shuca Berry\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Nuzzle\n- Volt Switch\n- Fake Out\n- Encore\n"
+    },
+    "ninetales__garchomp": {
+      "ice": "ninetales",
+      "flex": "garchomp",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Stomping Tantrum\n- Dragon Claw\n- Rock Slide\n- Protect\n"
+    },
+    "ninetales__gliscor": {
+      "ice": "ninetales",
+      "flex": "gliscor",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGliscor @ Toxic Orb\nAbility: Poison Heal\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- High Horsepower\n- Knock Off\n- Facade\n- Protect\n"
+    },
+    "ninetales__camerupt": {
+      "ice": "ninetales",
+      "flex": "camerupt",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nCamerupt @ Passho Berry\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "ninetales__rhyperior": {
+      "ice": "ninetales",
+      "flex": "rhyperior",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRhyperior @ Passho Berry\nAbility: Lightning Rod\nLevel: 50\nEVs: 20 HP / 22 Atk / 24 SpD\nAdamant Nature\n- High Horsepower\n- Rock Slide\n- Ice Punch\n- Protect\n"
+    },
+    "ninetales__mamoswine": {
+      "ice": "ninetales",
+      "flex": "mamoswine",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nMamoswine @ Life Orb\nAbility: Thick Fat\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- High Horsepower\n- Icicle Crash\n- Ice Shard\n- Protect\n"
+    },
+    "ninetales__excadrill": {
+      "ice": "ninetales",
+      "flex": "excadrill",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nExcadrill @ Life Orb\nAbility: Mold Breaker\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- High Horsepower\n- Iron Head\n- Rock Slide\n- Protect\n"
+    },
+    "ninetales__krookodile": {
+      "ice": "ninetales",
+      "flex": "krookodile",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nKrookodile @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- High Horsepower\n- Knock Off\n- Rock Slide\n- Protect\n"
+    },
+    "ninetales__raichu": {
+      "ice": "ninetales",
+      "flex": "raichu",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRaichu @ Shuca Berry\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Nuzzle\n- Volt Switch\n- Fake Out\n- Encore\n"
+    }
+  },
+  "referenceIds": [
+    "froslass__heatran",
+    "froslass__primarina",
+    "froslass__sneasler",
+    "ninetales__heatran",
+    "ninetales__metagross"
+  ],
+  "kaede": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nHeatran @ Leftovers\nAbility: Flash Fire\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Heat Wave\n- Earth Power\n- Protect\n- Substitute\n\nRegieleki @ Choice Specs\nAbility: Transistor\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Ancient Power\n- Thunderbolt\n- Volt Switch\n- Electroweb\n\nRegidrago @ Choice Scarf\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Earth Power\n- Dragon Pulse\n- Draco Meteor\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gunk Shot\n- Protect\n- Acrobatics\n- Close Combat\n",
+  "profiles": [
+    "baseline",
+    "veil_timing",
+    "veil_context"
+  ],
+  "electricPerSplit": 10,
+  "generalPerSplit": 6,
+  "minElectricPerSplit": 6,
+  "minGeneralPerSplit": 4,
+  "finalistsPerIce": 3,
+  "leadSentinelsPerStratum": 4,
+  "headlineReplicates": 8,
+  "profileMinimumGain": 0.02,
+  "maximumRosterRegression": 0.15,
+  "leadProfiles": [
+    "baseline",
+    "veil_lead",
+    "electric_lead",
+    "combined"
+  ],
+  "leadMinimumGain": 0.02
+}
