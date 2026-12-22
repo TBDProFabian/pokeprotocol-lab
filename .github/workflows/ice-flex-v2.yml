@@ -1,0 +1,55 @@
+name: Ice flex and action scoring offline research
+on:
+  push:
+    branches: [research/ice-flex-scoring-v2]
+    paths:
+      - '.github/workflows/ice-flex-v2.yml'
+      - 'research/ice-flex-v2/**'
+permissions:
+  contents: read
+concurrency:
+  group: ice-flex-scoring-v2
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LAB_NO_FASTPATH: '1'
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test native and coverage gates
+        run: |
+          node --test research/scoring-foundation/test-coverage-gate.mjs research/shared/test-native-evidence.mjs
+          python -m py_compile research/scoring-foundation/install_trial.py research/ice-flex-v2/install_turn_trial.py
+      - name: Certify original pinned engine
+        uses: ./.github/actions/md-offline
+      - name: Install experimental preview and turn scoring overlays
+        run: |
+          python research/scoring-foundation/install_trial.py champions-lab
+          python research/ice-flex-v2/install_turn_trial.py champions-lab
+      - name: Execute frozen ice and flex study
+        run: |
+          cp research/shared/native-evidence.mjs champions-lab/scripts/native-evidence.mjs
+          cp research/scoring-foundation/coverage_gate.mjs champions-lab/scripts/coverage_gate.mjs
+          cp research/ice-flex-v2/study.ts champions-lab/scripts/ice_flex_v2.ts
+          cd champions-lab
+          node scripts/ice_flex_v2.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ice-flex-scoring-v2
+          path: |
+            reports/ice-flex-v2/
+            reports/scoring-foundation/overlay.json
+            reports/md/
+          if-no-files-found: warn
+          retention-days: 14
