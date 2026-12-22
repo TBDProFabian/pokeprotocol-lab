@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {allBrings,verifyCells} from './coverage_gate.mjs';
+const job={id:'x',phase:'independent',team:'a',foe:'b',side:'p1',profile:'baseline',seed:'same',force:[2,3,4,5],noCommander:true};
+const row={...job,audit:{valid:true},win:true,commander:false,submitted:[4,3,2,5],brought:[2,3,4,5],leads:[3,4]};
+test('all fifteen legal selections',()=>{let b=allBrings();assert.equal(b.length,15);assert.equal(new Set(b.map(x=>x.join())).size,15);assert(b.every(x=>x.length===4&&new Set(x).size===4));});
+test('valid paired evidence passes',()=>assert(verifyCells([job],[row]).passed));
+test('missing and duplicate cells fail',()=>{assert.throws(()=>verifyCells([job],[]));assert.throws(()=>verifyCells([job,job],[row,row]));});
+test('native rejection and absent Commander evidence fail',()=>{assert.throws(()=>verifyCells([job],[{...row,audit:{valid:false}}]));assert.throws(()=>verifyCells([job],[{...row,commander:null}]));});
+test('wrong lead or force does not pass',()=>{assert.throws(()=>verifyCells([job],[{...row,leads:[2,3]}]));assert.throws(()=>verifyCells([job],[{...row,submitted:[0,1,2,3],brought:[0,1,2,3],leads:[0,1]}]));});
+test('activation in alternate mode is rejected',()=>assert.throws(()=>verifyCells([job],[{...row,commander:true}])));
+test('mismatched seed fails',()=>assert.throws(()=>verifyCells([job],[{...row,seed:'other'}])));

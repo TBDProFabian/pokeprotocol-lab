@@ -1,0 +1,52 @@
+name: Scoring foundation offline research
+on:
+  push:
+    branches: [research/scoring-foundation-20261221]
+    paths:
+      - '.github/workflows/scoring-foundation.yml'
+      - 'research/scoring-foundation/**'
+permissions:
+  contents: read
+concurrency:
+  group: scoring-foundation-20261221
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      LAB_NO_FASTPATH: '1'
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test generic coverage and native evidence gates
+        run: |
+          node --test research/scoring-foundation/test-coverage-gate.mjs research/shared/test-native-evidence.mjs
+          python -m py_compile research/scoring-foundation/install_trial.py
+      - name: Certify pinned baseline engine
+        uses: ./.github/actions/md-offline
+      - name: Install trial-only weights
+        run: python research/scoring-foundation/install_trial.py champions-lab
+      - name: Execute frozen scoring study
+        run: |
+          cp research/shared/native-evidence.mjs champions-lab/scripts/native-evidence.mjs
+          cp research/scoring-foundation/coverage_gate.mjs champions-lab/scripts/coverage_gate.mjs
+          cp research/scoring-foundation/study.ts champions-lab/scripts/scoring_foundation.ts
+          cd champions-lab
+          node scripts/scoring_foundation.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoring-foundation-research
+          path: |
+            reports/scoring-foundation/
+            reports/md/
+          if-no-files-found: warn
+          retention-days: 14
