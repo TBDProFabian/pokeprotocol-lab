@@ -1,0 +1,52 @@
+name: Sneasler items and abilities offline diagnostic
+on:
+  push:
+    branches: [research/sneasler-item-ability]
+    paths:
+      - '.github/workflows/sneasler-items.yml'
+      - 'research/sneasler-items/**'
+permissions:
+  contents: read
+concurrency:
+  group: sneasler-item-ability
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LAB_NO_FASTPATH: '1'
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test coverage and telemetry gates
+        run: node --test research/scoring-foundation/test-coverage-gate.mjs research/shared/test-native-evidence.mjs research/overnight-veil-electric/test-parse-log.mjs
+      - name: Certify native M-D baseline
+        uses: ./.github/actions/md-offline
+      - name: Install conditional preview helper
+        run: python research/scoring-foundation/install_trial.py champions-lab
+      - name: Execute frozen item and ability comparison
+        run: |
+          cp research/shared/native-evidence.mjs champions-lab/scripts/native-evidence.mjs
+          cp research/scoring-foundation/coverage_gate.mjs champions-lab/scripts/coverage_gate.mjs
+          cp research/overnight-veil-electric/parse-log.mjs champions-lab/scripts/parse-log.mjs
+          cp research/sneasler-items/study.ts champions-lab/scripts/sneasler_items.ts
+          cd champions-lab
+          node scripts/sneasler_items.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sneasler-items-native-diagnostic
+          path: |
+            reports/sneasler-items/
+            reports/scoring-foundation/overlay.json
+            reports/md/
+          if-no-files-found: warn
+          retention-days: 14
