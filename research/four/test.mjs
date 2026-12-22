@@ -14,7 +14,7 @@ test('35 new distinct sixes',()=>{
  assert.equal(new Set(holdout().map(f=>f.features.baseKey)).size,35);
 });
 test('pinned priority mirror defect',()=>{
- const u=unitOf(dex,info.myTeam[2],false);
+ const u=unitOf(dex,{...info.myTeam[0],moves:['Aqua Jet']},false);
  assert(u.tags.has('priority'));
  assert(duel(dex,u,u,new Map())>0);
 });
