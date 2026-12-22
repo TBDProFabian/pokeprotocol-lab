@@ -1,0 +1,47 @@
+name: Commander snow weekend offline diagnostic
+on:
+  push:
+    branches: [research/commander-snow-20261221]
+    paths:
+      - '.github/workflows/commander-snow-weekend.yml'
+      - 'research/dec21-commander-snow/**'
+permissions:
+  contents: read
+concurrency:
+  group: commander-snow-20261221
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      LAB_NO_FASTPATH: '1'
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Certify pinned offline engine
+        uses: ./.github/actions/md-offline
+      - name: Verify native evidence auditor
+        run: node --test research/shared/test-native-evidence.mjs
+      - name: Stage and compare frozen builds
+        run: |
+          cp research/shared/native-evidence.mjs champions-lab/scripts/native-evidence.mjs
+          cp research/dec21-commander-snow/compare.ts champions-lab/scripts/commander_snow_compare.ts
+          cd champions-lab
+          node scripts/commander_snow_compare.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commander-snow-weekend-diagnostic
+          path: |
+            reports/commander-snow/
+            reports/md/
+          if-no-files-found: warn
+          retention-days: 14
