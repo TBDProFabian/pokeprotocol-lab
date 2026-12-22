@@ -1,0 +1,20 @@
+[
+  {
+    "trainer": "Reina",
+    "profile": "current",
+    "commander": 56,
+    "fakeOut": 14
+  },
+  {
+    "trainer": "Reina",
+    "profile": "antimeta",
+    "commander": 60,
+    "fakeOut": 10
+  },
+  {
+    "trainer": "Kaede",
+    "profile": "current",
+    "commander": 0,
+    "fakeOut": 63
+  }
+]

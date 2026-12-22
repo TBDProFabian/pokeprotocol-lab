@@ -1,0 +1,6612 @@
+[
+ {
+  "trainer": "Reina",
+  "profile": "current",
+  "teamHash": "cb5467612992041cd087798714404c1f1abc558234a2f2a88932fb55dbce1435",
+  "slots": [
+   "Dondozo",
+   "Tatsugiri-Droopy",
+   "Rillaboom",
+   "Gholdengo",
+   "Glimmora",
+   "Gliscor"
+  ],
+  "attempts": 6184,
+  "overall": {
+   "n": 70,
+   "A": {
+    "wins": 38,
+    "losses": 32,
+    "omissions": 22,
+    "gamesMissingCounter": 18
+   },
+   "B": {
+    "wins": 40,
+    "losses": 30,
+    "omissions": 6,
+    "gamesMissingCounter": 4
+   },
+   "C": {
+    "wins": 38,
+    "losses": 32,
+    "omissions": 6,
+    "gamesMissingCounter": 4
+   },
+   "AB": {
+    "gains": 6,
+    "regressions": 4,
+    "net": 2,
+    "fourChanges": 35,
+    "leadChanges": 8,
+    "sign": {
+     "positive": 5,
+     "negative": 3,
+     "tied": 27,
+     "p": 0.7265625
+    }
+   },
+   "AC": {
+    "gains": 7,
+    "regressions": 7,
+    "net": 0,
+    "fourChanges": 35,
+    "leadChanges": 18,
+    "sign": {
+     "positive": 6,
+     "negative": 5,
+     "tied": 24,
+     "p": 1
+    }
+   },
+   "BC": {
+    "gains": 3,
+    "regressions": 5,
+    "net": -2,
+    "fourChanges": 0,
+    "leadChanges": 16,
+    "sign": {
+     "positive": 2,
+     "negative": 3,
+     "tied": 30,
+     "p": 1
+    }
+   }
+  },
+  "recommend": [],
+  "leadFrequency": {
+   "A": {
+    "12": {
+     "games": 56,
+     "wins": 34
+    },
+    "34": {
+     "games": 12,
+     "wins": 4
+    },
+    "36": {
+     "games": 2,
+     "wins": 0
+    }
+   },
+   "B": {
+    "12": {
+     "games": 56,
+     "wins": 33
+    },
+    "23": {
+     "games": 4,
+     "wins": 4
+    },
+    "34": {
+     "games": 4,
+     "wins": 1
+    },
+    "36": {
+     "games": 6,
+     "wins": 2
+    }
+   },
+   "C": {
+    "12": {
+     "games": 46,
+     "wins": 27
+    },
+    "23": {
+     "games": 2,
+     "wins": 2
+    },
+    "24": {
+     "games": 2,
+     "wins": 1
+    },
+    "34": {
+     "games": 12,
+     "wins": 6
+    },
+    "36": {
+     "games": 8,
+     "wins": 2
+    }
+   }
+  },
+  "sameFourDifferentLead": {
+   "AB": {
+    "gains": 1,
+    "regressions": 0,
+    "net": 1,
+    "fourChanges": 0,
+    "leadChanges": 4
+   },
+   "AC": {
+    "gains": 2,
+    "regressions": 3,
+    "net": -1,
+    "fourChanges": 0,
+    "leadChanges": 10
+   },
+   "BC": {
+    "gains": 3,
+    "regressions": 5,
+    "net": -2,
+    "fourChanges": 0,
+    "leadChanges": 16
+   }
+  },
+  "byPlan": {
+   "wind": {
+    "n": 26,
+    "A": {
+     "wins": 16,
+     "losses": 10,
+     "omissions": 3,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 16,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 17,
+     "losses": 9,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 11,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 11,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 12,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 12,
+      "p": 1
+     }
+    }
+   },
+   "other": {
+    "n": 16,
+    "A": {
+     "wins": 9,
+     "losses": 7,
+     "omissions": 9,
+     "gamesMissingCounter": 7
+    },
+    "B": {
+     "wins": 9,
+     "losses": 7,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 9,
+     "losses": 7,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 6,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 6,
+      "p": 1
+     }
+    }
+   },
+   "room": {
+    "n": 18,
+    "A": {
+     "wins": 7,
+     "losses": 11,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 8,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 7,
+     "losses": 11,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 14,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 6,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 14,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 8,
+      "p": 1
+     }
+    }
+   },
+   "reduction": {
+    "n": 10,
+    "A": {
+     "wins": 6,
+     "losses": 4,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 7,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 4,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   }
+  },
+  "byTag": {
+   "commander": {
+    "n": 8,
+    "A": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 2,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 2,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 2,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   },
+   "disruption": {
+    "n": 30,
+    "A": {
+     "wins": 13,
+     "losses": 17,
+     "omissions": 7,
+     "gamesMissingCounter": 7
+    },
+    "B": {
+     "wins": 14,
+     "losses": 16,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 13,
+     "losses": 17,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 18,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 12,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 3,
+     "net": 0,
+     "fourChanges": 18,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 14,
+      "p": 1
+     }
+    }
+   },
+   "dual-speed": {
+    "n": 4,
+    "A": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "fake-out": {
+    "n": 56,
+    "A": {
+     "wins": 31,
+     "losses": 25,
+     "omissions": 20,
+     "gamesMissingCounter": 16
+    },
+    "B": {
+     "wins": 31,
+     "losses": 25,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 30,
+     "losses": 26,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 4,
+     "regressions": 4,
+     "net": 0,
+     "fourChanges": 27,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 3,
+      "negative": 3,
+      "tied": 22,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 6,
+     "net": -1,
+     "fourChanges": 27,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 4,
+      "negative": 4,
+      "tied": 20,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 4,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 24,
+      "p": 1
+     }
+    }
+   },
+   "fast-offense": {
+    "n": 32,
+    "A": {
+     "wins": 21,
+     "losses": 11,
+     "omissions": 10,
+     "gamesMissingCounter": 8
+    },
+    "B": {
+     "wins": 21,
+     "losses": 11,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 19,
+     "losses": 13,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 14,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 14,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 4,
+     "net": -2,
+     "fourChanges": 14,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 13,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 15,
+      "p": 1
+     }
+    }
+   },
+   "intimidate": {
+    "n": 24,
+    "A": {
+     "wins": 12,
+     "losses": 12,
+     "omissions": 7,
+     "gamesMissingCounter": 7
+    },
+    "B": {
+     "wins": 13,
+     "losses": 11,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 14,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 13,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 7,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 13,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 3,
+      "negative": 1,
+      "tied": 8,
+      "p": 0.625
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 11,
+      "p": 1
+     }
+    }
+   },
+   "mega-sand": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 3,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 3,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "mega-snow": {
+    "n": 16,
+    "A": {
+     "wins": 13,
+     "losses": 3,
+     "omissions": 5,
+     "gamesMissingCounter": 5
+    },
+    "B": {
+     "wins": 13,
+     "losses": 3,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 11,
+     "losses": 5,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 6,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 7,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 7,
+      "p": 1
+     }
+    }
+   },
+   "mega-sun": {
+    "n": 8,
+    "A": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "mega-trapping": {
+    "n": 2,
+    "A": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 0,
+      "p": 1
+     }
+    }
+   },
+   "offensive-priority": {
+    "n": 60,
+    "A": {
+     "wins": 32,
+     "losses": 28,
+     "omissions": 22,
+     "gamesMissingCounter": 18
+    },
+    "B": {
+     "wins": 32,
+     "losses": 28,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 31,
+     "losses": 29,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 4,
+     "regressions": 4,
+     "net": 0,
+     "fourChanges": 31,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 3,
+      "negative": 3,
+      "tied": 24,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 6,
+     "net": -1,
+     "fourChanges": 31,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 4,
+      "negative": 4,
+      "tied": 22,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 4,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 26,
+      "p": 1
+     }
+    }
+   },
+   "perish-opportunity": {
+    "n": 60,
+    "A": {
+     "wins": 32,
+     "losses": 28,
+     "omissions": 18,
+     "gamesMissingCounter": 14
+    },
+    "B": {
+     "wins": 35,
+     "losses": 25,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 32,
+     "losses": 28,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 6,
+     "regressions": 3,
+     "net": 3,
+     "fourChanges": 28,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 5,
+      "negative": 2,
+      "tied": 23,
+      "p": 0.453125
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 7,
+     "net": 0,
+     "fourChanges": 28,
+     "leadChanges": 16,
+     "sign": {
+      "positive": 6,
+      "negative": 5,
+      "tied": 19,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 5,
+     "net": -3,
+     "fourChanges": 0,
+     "leadChanges": 14,
+     "sign": {
+      "positive": 1,
+      "negative": 3,
+      "tied": 26,
+      "p": 0.625
+     }
+    }
+   },
+   "perish-song": {
+    "n": 4,
+    "A": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 0,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "perish-trap": {
+    "n": 2,
+    "A": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 0,
+      "p": 1
+     }
+    }
+   },
+   "priority-block": {
+    "n": 10,
+    "A": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 6,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "rain": {
+    "n": 4,
+    "A": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "redirection": {
+    "n": 14,
+    "A": {
+     "wins": 5,
+     "losses": 9,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 6,
+     "losses": 8,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 6,
+     "losses": 8,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 12,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 6,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 12,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 6,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 7,
+      "p": 1
+     }
+    }
+   },
+   "sand": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 3,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 3,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "setup": {
+    "n": 24,
+    "A": {
+     "wins": 18,
+     "losses": 6,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 17,
+     "losses": 7,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 18,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 8,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 9,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 8,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 9,
+      "p": 1
+     }
+    }
+   },
+   "slow-core": {
+    "n": 6,
+    "A": {
+     "wins": 2,
+     "losses": 4,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "snow": {
+    "n": 8,
+    "A": {
+     "wins": 1,
+     "losses": 7,
+     "omissions": 5,
+     "gamesMissingCounter": 5
+    },
+    "B": {
+     "wins": 2,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 5,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 5,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "speed-drop": {
+    "n": 26,
+    "A": {
+     "wins": 15,
+     "losses": 11,
+     "omissions": 8,
+     "gamesMissingCounter": 6
+    },
+    "B": {
+     "wins": 19,
+     "losses": 7,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 16,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 4,
+     "regressions": 0,
+     "net": 4,
+     "fourChanges": 13,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 4,
+      "negative": 0,
+      "tied": 9,
+      "p": 0.125
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 13,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 4,
+      "negative": 2,
+      "tied": 7,
+      "p": 0.6875
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 3,
+     "net": -3,
+     "fourChanges": 0,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 11,
+      "p": 0.5
+     }
+    }
+   },
+   "spread-pressure": {
+    "n": 70,
+    "A": {
+     "wins": 38,
+     "losses": 32,
+     "omissions": 22,
+     "gamesMissingCounter": 18
+    },
+    "B": {
+     "wins": 40,
+     "losses": 30,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 38,
+     "losses": 32,
+     "omissions": 6,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 6,
+     "regressions": 4,
+     "net": 2,
+     "fourChanges": 35,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 5,
+      "negative": 3,
+      "tied": 27,
+      "p": 0.7265625
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 7,
+     "net": 0,
+     "fourChanges": 35,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 6,
+      "negative": 5,
+      "tied": 24,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 5,
+     "net": -2,
+     "fourChanges": 0,
+     "leadChanges": 16,
+     "sign": {
+      "positive": 2,
+      "negative": 3,
+      "tied": 30,
+      "p": 1
+     }
+    }
+   },
+   "stat-drop-punish": {
+    "n": 12,
+    "A": {
+     "wins": 6,
+     "losses": 6,
+     "omissions": 3,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 7,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 7,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 7,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 7,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 6,
+      "p": 1
+     }
+    }
+   },
+   "stat-reset": {
+    "n": 6,
+    "A": {
+     "wins": 0,
+     "losses": 6,
+     "omissions": 4,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 1,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 1,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 6,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 6,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   },
+   "sun": {
+    "n": 6,
+    "A": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "tailwind": {
+    "n": 30,
+    "A": {
+     "wins": 17,
+     "losses": 13,
+     "omissions": 3,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 18,
+     "losses": 12,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 19,
+     "losses": 11,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 15,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 12,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 15,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 13,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 14,
+      "p": 1
+     }
+    }
+   },
+   "terrain": {
+    "n": 40,
+    "A": {
+     "wins": 19,
+     "losses": 21,
+     "omissions": 13,
+     "gamesMissingCounter": 11
+    },
+    "B": {
+     "wins": 19,
+     "losses": 21,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 18,
+     "losses": 22,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 4,
+     "regressions": 4,
+     "net": 0,
+     "fourChanges": 22,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 3,
+      "negative": 3,
+      "tied": 14,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 6,
+     "net": -1,
+     "fourChanges": 22,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 4,
+      "negative": 4,
+      "tied": 12,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 4,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 16,
+      "p": 1
+     }
+    }
+   },
+   "trick-room": {
+    "n": 18,
+    "A": {
+     "wins": 7,
+     "losses": 11,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 8,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 7,
+     "losses": 11,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 14,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 6,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 14,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 8,
+      "p": 1
+     }
+    }
+   },
+   "unaware": {
+    "n": 8,
+    "A": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 2,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 2,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 2,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "trainer": "Reina",
+  "profile": "antimeta",
+  "teamHash": "4ee05a1ac014644c799713d45030c530094e9fcde35d63e2a9b0c5756842c384",
+  "slots": [
+   "Dondozo",
+   "Tatsugiri-Droopy",
+   "Rillaboom",
+   "Gengar",
+   "Kommo-o",
+   "Incineroar"
+  ],
+  "attempts": 6427,
+  "overall": {
+   "n": 70,
+   "A": {
+    "wins": 34,
+    "losses": 36,
+    "omissions": 51,
+    "gamesMissingCounter": 36
+   },
+   "B": {
+    "wins": 28,
+    "losses": 42,
+    "omissions": 28,
+    "gamesMissingCounter": 26
+   },
+   "C": {
+    "wins": 34,
+    "losses": 36,
+    "omissions": 32,
+    "gamesMissingCounter": 24
+   },
+   "AB": {
+    "gains": 3,
+    "regressions": 9,
+    "net": -6,
+    "fourChanges": 36,
+    "leadChanges": 4,
+    "sign": {
+     "positive": 2,
+     "negative": 6,
+     "tied": 27,
+     "p": 0.2890625
+    }
+   },
+   "AC": {
+    "gains": 9,
+    "regressions": 9,
+    "net": 0,
+    "fourChanges": 34,
+    "leadChanges": 33,
+    "sign": {
+     "positive": 7,
+     "negative": 6,
+     "tied": 22,
+     "p": 1
+    }
+   },
+   "BC": {
+    "gains": 12,
+    "regressions": 6,
+    "net": 6,
+    "fourChanges": 20,
+    "leadChanges": 32,
+    "sign": {
+     "positive": 7,
+     "negative": 3,
+     "tied": 25,
+     "p": 0.34375
+    }
+   }
+  },
+  "recommend": [],
+  "leadFrequency": {
+   "A": {
+    "12": {
+     "games": 60,
+     "wins": 33
+    },
+    "16": {
+     "games": 1,
+     "wins": 0
+    },
+    "23": {
+     "games": 2,
+     "wins": 0
+    },
+    "34": {
+     "games": 6,
+     "wins": 1
+    },
+    "36": {
+     "games": 1,
+     "wins": 0
+    }
+   },
+   "B": {
+    "12": {
+     "games": 62,
+     "wins": 27
+    },
+    "34": {
+     "games": 6,
+     "wins": 1
+    },
+    "35": {
+     "games": 2,
+     "wins": 0
+    }
+   },
+   "C": {
+    "12": {
+     "games": 36,
+     "wins": 16
+    },
+    "13": {
+     "games": 2,
+     "wins": 2
+    },
+    "26": {
+     "games": 2,
+     "wins": 2
+    },
+    "34": {
+     "games": 4,
+     "wins": 2
+    },
+    "35": {
+     "games": 4,
+     "wins": 2
+    },
+    "36": {
+     "games": 10,
+     "wins": 2
+    },
+    "46": {
+     "games": 2,
+     "wins": 2
+    },
+    "56": {
+     "games": 10,
+     "wins": 6
+    }
+   }
+  },
+  "sameFourDifferentLead": {
+   "AB": {
+    "gains": 0,
+    "regressions": 0,
+    "net": 0,
+    "fourChanges": 0,
+    "leadChanges": 0
+   },
+   "AC": {
+    "gains": 5,
+    "regressions": 4,
+    "net": 1,
+    "fourChanges": 0,
+    "leadChanges": 19
+   },
+   "BC": {
+    "gains": 5,
+    "regressions": 1,
+    "net": 4,
+    "fourChanges": 0,
+    "leadChanges": 12
+   }
+  },
+  "byPlan": {
+   "wind": {
+    "n": 26,
+    "A": {
+     "wins": 12,
+     "losses": 14,
+     "omissions": 7,
+     "gamesMissingCounter": 5
+    },
+    "B": {
+     "wins": 11,
+     "losses": 15,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 13,
+     "losses": 13,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 7,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 10,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 10,
+      "p": 1
+     }
+    }
+   },
+   "other": {
+    "n": 16,
+    "A": {
+     "wins": 8,
+     "losses": 8,
+     "omissions": 18,
+     "gamesMissingCounter": 12
+    },
+    "B": {
+     "wins": 5,
+     "losses": 11,
+     "omissions": 8,
+     "gamesMissingCounter": 8
+    },
+    "C": {
+     "wins": 5,
+     "losses": 11,
+     "omissions": 10,
+     "gamesMissingCounter": 8
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 3,
+     "net": -3,
+     "fourChanges": 14,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 6,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 4,
+     "net": -3,
+     "fourChanges": 10,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 6,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 3,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 6,
+      "p": 1
+     }
+    }
+   },
+   "room": {
+    "n": 18,
+    "A": {
+     "wins": 12,
+     "losses": 6,
+     "omissions": 16,
+     "gamesMissingCounter": 13
+    },
+    "B": {
+     "wins": 10,
+     "losses": 8,
+     "omissions": 12,
+     "gamesMissingCounter": 10
+    },
+    "C": {
+     "wins": 12,
+     "losses": 6,
+     "omissions": 12,
+     "gamesMissingCounter": 10
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 3,
+     "net": -2,
+     "fourChanges": 8,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 7,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 8,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 7,
+      "p": 0.5
+     }
+    }
+   },
+   "reduction": {
+    "n": 10,
+    "A": {
+     "wins": 2,
+     "losses": 8,
+     "omissions": 10,
+     "gamesMissingCounter": 6
+    },
+    "B": {
+     "wins": 2,
+     "losses": 8,
+     "omissions": 6,
+     "gamesMissingCounter": 6
+    },
+    "C": {
+     "wins": 4,
+     "losses": 6,
+     "omissions": 8,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 7,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 6,
+     "leadChanges": 9,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 3,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 8,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   }
+  },
+  "byTag": {
+   "commander": {
+    "n": 8,
+    "A": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   },
+   "disruption": {
+    "n": 30,
+    "A": {
+     "wins": 15,
+     "losses": 15,
+     "omissions": 19,
+     "gamesMissingCounter": 16
+    },
+    "B": {
+     "wins": 13,
+     "losses": 17,
+     "omissions": 10,
+     "gamesMissingCounter": 10
+    },
+    "C": {
+     "wins": 15,
+     "losses": 15,
+     "omissions": 10,
+     "gamesMissingCounter": 10
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 4,
+     "net": -2,
+     "fourChanges": 14,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 12,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 5,
+     "net": 0,
+     "fourChanges": 14,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 4,
+      "negative": 3,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 4,
+     "regressions": 2,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 3,
+      "negative": 1,
+      "tied": 11,
+      "p": 0.625
+     }
+    }
+   },
+   "dual-speed": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 2,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 1,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 1,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "fake-out": {
+    "n": 56,
+    "A": {
+     "wins": 28,
+     "losses": 28,
+     "omissions": 47,
+     "gamesMissingCounter": 32
+    },
+    "B": {
+     "wins": 20,
+     "losses": 36,
+     "omissions": 24,
+     "gamesMissingCounter": 22
+    },
+    "C": {
+     "wins": 26,
+     "losses": 30,
+     "omissions": 30,
+     "gamesMissingCounter": 22
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 9,
+     "net": -8,
+     "fourChanges": 33,
+     "leadChanges": 3,
+     "sign": {
+      "positive": 0,
+      "negative": 6,
+      "tied": 22,
+      "p": 0.03125
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 9,
+     "net": -2,
+     "fourChanges": 27,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 5,
+      "negative": 6,
+      "tied": 17,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 11,
+     "regressions": 5,
+     "net": 6,
+     "fourChanges": 14,
+     "leadChanges": 22,
+     "sign": {
+      "positive": 6,
+      "negative": 2,
+      "tied": 20,
+      "p": 0.2890625
+     }
+    }
+   },
+   "fast-offense": {
+    "n": 32,
+    "A": {
+     "wins": 15,
+     "losses": 17,
+     "omissions": 27,
+     "gamesMissingCounter": 19
+    },
+    "B": {
+     "wins": 13,
+     "losses": 19,
+     "omissions": 16,
+     "gamesMissingCounter": 14
+    },
+    "C": {
+     "wins": 16,
+     "losses": 16,
+     "omissions": 18,
+     "gamesMissingCounter": 12
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 4,
+     "net": -2,
+     "fourChanges": 16,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 2,
+      "negative": 3,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 15,
+     "leadChanges": 9,
+     "sign": {
+      "positive": 4,
+      "negative": 2,
+      "tied": 10,
+      "p": 0.6875
+     }
+    },
+    "BC": {
+     "gains": 4,
+     "regressions": 1,
+     "net": 3,
+     "fourChanges": 8,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 3,
+      "negative": 1,
+      "tied": 12,
+      "p": 0.625
+     }
+    }
+   },
+   "intimidate": {
+    "n": 24,
+    "A": {
+     "wins": 13,
+     "losses": 11,
+     "omissions": 16,
+     "gamesMissingCounter": 11
+    },
+    "B": {
+     "wins": 10,
+     "losses": 14,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 9,
+     "losses": 15,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 3,
+     "net": -3,
+     "fourChanges": 12,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 10,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 6,
+     "net": -4,
+     "fourChanges": 11,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 4,
+      "tied": 7,
+      "p": 0.375
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 3,
+     "net": -1,
+     "fourChanges": 4,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 9,
+      "p": 1
+     }
+    }
+   },
+   "mega-sand": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 1,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "mega-snow": {
+    "n": 16,
+    "A": {
+     "wins": 8,
+     "losses": 8,
+     "omissions": 19,
+     "gamesMissingCounter": 14
+    },
+    "B": {
+     "wins": 7,
+     "losses": 9,
+     "omissions": 14,
+     "gamesMissingCounter": 12
+    },
+    "C": {
+     "wins": 9,
+     "losses": 7,
+     "omissions": 16,
+     "gamesMissingCounter": 10
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 3,
+     "net": -1,
+     "fourChanges": 12,
+     "leadChanges": 1,
+     "sign": {
+      "positive": 2,
+      "negative": 3,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 8,
+     "leadChanges": 7,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 4,
+     "regressions": 2,
+     "net": 2,
+     "fourChanges": 8,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    }
+   },
+   "mega-sun": {
+    "n": 8,
+    "A": {
+     "wins": 2,
+     "losses": 6,
+     "omissions": 3,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 3,
+     "losses": 5,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 3,
+     "losses": 5,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 3,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 3,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "mega-trapping": {
+    "n": 2,
+    "A": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "offensive-priority": {
+    "n": 60,
+    "A": {
+     "wins": 29,
+     "losses": 31,
+     "omissions": 48,
+     "gamesMissingCounter": 33
+    },
+    "B": {
+     "wins": 22,
+     "losses": 38,
+     "omissions": 26,
+     "gamesMissingCounter": 24
+    },
+    "C": {
+     "wins": 27,
+     "losses": 33,
+     "omissions": 30,
+     "gamesMissingCounter": 22
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 9,
+     "net": -7,
+     "fourChanges": 34,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 6,
+      "tied": 23,
+      "p": 0.125
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 9,
+     "net": -2,
+     "fourChanges": 30,
+     "leadChanges": 27,
+     "sign": {
+      "positive": 5,
+      "negative": 6,
+      "tied": 19,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 11,
+     "regressions": 6,
+     "net": 5,
+     "fourChanges": 18,
+     "leadChanges": 26,
+     "sign": {
+      "positive": 6,
+      "negative": 3,
+      "tied": 21,
+      "p": 0.5078125
+     }
+    }
+   },
+   "perish-opportunity": {
+    "n": 60,
+    "A": {
+     "wins": 28,
+     "losses": 32,
+     "omissions": 43,
+     "gamesMissingCounter": 30
+    },
+    "B": {
+     "wins": 23,
+     "losses": 37,
+     "omissions": 22,
+     "gamesMissingCounter": 20
+    },
+    "C": {
+     "wins": 29,
+     "losses": 31,
+     "omissions": 26,
+     "gamesMissingCounter": 20
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 7,
+     "net": -5,
+     "fourChanges": 30,
+     "leadChanges": 3,
+     "sign": {
+      "positive": 1,
+      "negative": 4,
+      "tied": 25,
+      "p": 0.375
+     }
+    },
+    "AC": {
+     "gains": 8,
+     "regressions": 7,
+     "net": 1,
+     "fourChanges": 29,
+     "leadChanges": 26,
+     "sign": {
+      "positive": 6,
+      "negative": 4,
+      "tied": 20,
+      "p": 0.75390625
+     }
+    },
+    "BC": {
+     "gains": 9,
+     "regressions": 3,
+     "net": 6,
+     "fourChanges": 12,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 6,
+      "negative": 1,
+      "tied": 23,
+      "p": 0.125
+     }
+    }
+   },
+   "perish-song": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 3,
+     "net": -2,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 3,
+     "net": -2,
+     "fourChanges": 2,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "perish-trap": {
+    "n": 2,
+    "A": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "priority-block": {
+    "n": 10,
+    "A": {
+     "wins": 7,
+     "losses": 3,
+     "omissions": 12,
+     "gamesMissingCounter": 10
+    },
+    "B": {
+     "wins": 6,
+     "losses": 4,
+     "omissions": 10,
+     "gamesMissingCounter": 8
+    },
+    "C": {
+     "wins": 7,
+     "losses": 3,
+     "omissions": 10,
+     "gamesMissingCounter": 8
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 5,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 5,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "rain": {
+    "n": 4,
+    "A": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "redirection": {
+    "n": 14,
+    "A": {
+     "wins": 7,
+     "losses": 7,
+     "omissions": 7,
+     "gamesMissingCounter": 6
+    },
+    "B": {
+     "wins": 6,
+     "losses": 8,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 8,
+     "losses": 6,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 7,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 7,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 5,
+      "p": 0.5
+     }
+    }
+   },
+   "sand": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 1,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "setup": {
+    "n": 24,
+    "A": {
+     "wins": 13,
+     "losses": 11,
+     "omissions": 17,
+     "gamesMissingCounter": 10
+    },
+    "B": {
+     "wins": 11,
+     "losses": 13,
+     "omissions": 8,
+     "gamesMissingCounter": 6
+    },
+    "C": {
+     "wins": 14,
+     "losses": 10,
+     "omissions": 10,
+     "gamesMissingCounter": 6
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 10,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 10,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 11,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 5,
+     "regressions": 2,
+     "net": 3,
+     "fourChanges": 4,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 9,
+      "p": 1
+     }
+    }
+   },
+   "slow-core": {
+    "n": 6,
+    "A": {
+     "wins": 4,
+     "losses": 2,
+     "omissions": 6,
+     "gamesMissingCounter": 6
+    },
+    "B": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 4,
+     "losses": 2,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 4,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "snow": {
+    "n": 8,
+    "A": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 10,
+     "gamesMissingCounter": 8
+    },
+    "B": {
+     "wins": 2,
+     "losses": 6,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 0,
+     "losses": 8,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 3,
+     "net": -3,
+     "fourChanges": 8,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 2,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 5,
+     "net": -5,
+     "fourChanges": 6,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 3,
+      "tied": 1,
+      "p": 0.25
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   },
+   "speed-drop": {
+    "n": 26,
+    "A": {
+     "wins": 13,
+     "losses": 13,
+     "omissions": 20,
+     "gamesMissingCounter": 14
+    },
+    "B": {
+     "wins": 12,
+     "losses": 14,
+     "omissions": 16,
+     "gamesMissingCounter": 14
+    },
+    "C": {
+     "wins": 16,
+     "losses": 10,
+     "omissions": 18,
+     "gamesMissingCounter": 12
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 3,
+     "net": -1,
+     "fourChanges": 11,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "tied": 10,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 1,
+     "net": 3,
+     "fourChanges": 10,
+     "leadChanges": 19,
+     "sign": {
+      "positive": 4,
+      "negative": 1,
+      "tied": 8,
+      "p": 0.375
+     }
+    },
+    "BC": {
+     "gains": 6,
+     "regressions": 2,
+     "net": 4,
+     "fourChanges": 12,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 4,
+      "negative": 1,
+      "tied": 8,
+      "p": 0.375
+     }
+    }
+   },
+   "spread-pressure": {
+    "n": 70,
+    "A": {
+     "wins": 34,
+     "losses": 36,
+     "omissions": 51,
+     "gamesMissingCounter": 36
+    },
+    "B": {
+     "wins": 28,
+     "losses": 42,
+     "omissions": 28,
+     "gamesMissingCounter": 26
+    },
+    "C": {
+     "wins": 34,
+     "losses": 36,
+     "omissions": 32,
+     "gamesMissingCounter": 24
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 9,
+     "net": -6,
+     "fourChanges": 36,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 6,
+      "tied": 27,
+      "p": 0.2890625
+     }
+    },
+    "AC": {
+     "gains": 9,
+     "regressions": 9,
+     "net": 0,
+     "fourChanges": 34,
+     "leadChanges": 33,
+     "sign": {
+      "positive": 7,
+      "negative": 6,
+      "tied": 22,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 12,
+     "regressions": 6,
+     "net": 6,
+     "fourChanges": 20,
+     "leadChanges": 32,
+     "sign": {
+      "positive": 7,
+      "negative": 3,
+      "tied": 25,
+      "p": 0.34375
+     }
+    }
+   },
+   "stat-drop-punish": {
+    "n": 12,
+    "A": {
+     "wins": 9,
+     "losses": 3,
+     "omissions": 10,
+     "gamesMissingCounter": 5
+    },
+    "B": {
+     "wins": 7,
+     "losses": 5,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 7,
+     "losses": 5,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 5,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 5,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 6,
+      "p": 1
+     }
+    }
+   },
+   "stat-reset": {
+    "n": 6,
+    "A": {
+     "wins": 0,
+     "losses": 6,
+     "omissions": 2,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 0,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 1,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 1,
+     "leadChanges": 1,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 6,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 6,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "sun": {
+    "n": 6,
+    "A": {
+     "wins": 4,
+     "losses": 2,
+     "omissions": 4,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 4,
+     "losses": 2,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 5,
+     "losses": 1,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 1,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 1,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "tailwind": {
+    "n": 30,
+    "A": {
+     "wins": 15,
+     "losses": 15,
+     "omissions": 9,
+     "gamesMissingCounter": 6
+    },
+    "B": {
+     "wins": 14,
+     "losses": 16,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "C": {
+     "wins": 16,
+     "losses": 14,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 8,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 13,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 11,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 10,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 12,
+      "p": 1
+     }
+    }
+   },
+   "terrain": {
+    "n": 40,
+    "A": {
+     "wins": 14,
+     "losses": 26,
+     "omissions": 32,
+     "gamesMissingCounter": 24
+    },
+    "B": {
+     "wins": 11,
+     "losses": 29,
+     "omissions": 14,
+     "gamesMissingCounter": 14
+    },
+    "C": {
+     "wins": 13,
+     "losses": 27,
+     "omissions": 16,
+     "gamesMissingCounter": 14
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 4,
+     "net": -3,
+     "fourChanges": 28,
+     "leadChanges": 3,
+     "sign": {
+      "positive": 0,
+      "negative": 3,
+      "tied": 17,
+      "p": 0.25
+     }
+    },
+    "AC": {
+     "gains": 6,
+     "regressions": 7,
+     "net": -1,
+     "fourChanges": 24,
+     "leadChanges": 20,
+     "sign": {
+      "positive": 4,
+      "negative": 5,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 7,
+     "regressions": 5,
+     "net": 2,
+     "fourChanges": 10,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 4,
+      "negative": 2,
+      "tied": 14,
+      "p": 0.6875
+     }
+    }
+   },
+   "trick-room": {
+    "n": 18,
+    "A": {
+     "wins": 12,
+     "losses": 6,
+     "omissions": 16,
+     "gamesMissingCounter": 13
+    },
+    "B": {
+     "wins": 10,
+     "losses": 8,
+     "omissions": 12,
+     "gamesMissingCounter": 10
+    },
+    "C": {
+     "wins": 12,
+     "losses": 6,
+     "omissions": 12,
+     "gamesMissingCounter": 10
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 3,
+     "net": -2,
+     "fourChanges": 8,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 7,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 8,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 7,
+      "p": 0.5
+     }
+    }
+   },
+   "unaware": {
+    "n": 8,
+    "A": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "C": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 4,
+     "gamesMissingCounter": 4
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "trainer": "Kaede",
+  "profile": "current",
+  "teamHash": "23b4147a6b26715c565d6e53fc64ec57edb0541d70e034b1a4ac1da812a19b80",
+  "slots": [
+   "Froslass",
+   "Heatran",
+   "Regieleki",
+   "Regidrago",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "attempts": 4076,
+  "overall": {
+   "n": 70,
+   "A": {
+    "wins": 40,
+    "losses": 30,
+    "omissions": 8,
+    "gamesMissingCounter": 7
+   },
+   "B": {
+    "wins": 40,
+    "losses": 30,
+    "omissions": 0,
+    "gamesMissingCounter": 0
+   },
+   "C": {
+    "wins": 48,
+    "losses": 22,
+    "omissions": 0,
+    "gamesMissingCounter": 0
+   },
+   "AB": {
+    "gains": 7,
+    "regressions": 7,
+    "net": 0,
+    "fourChanges": 46,
+    "leadChanges": 14,
+    "sign": {
+     "positive": 5,
+     "negative": 6,
+     "tied": 24,
+     "p": 1
+    }
+   },
+   "AC": {
+    "gains": 18,
+    "regressions": 10,
+    "net": 8,
+    "fourChanges": 50,
+    "leadChanges": 68,
+    "sign": {
+     "positive": 12,
+     "negative": 5,
+     "tied": 18,
+     "p": 0.143463134765625
+    }
+   },
+   "BC": {
+    "gains": 19,
+    "regressions": 11,
+    "net": 8,
+    "fourChanges": 4,
+    "leadChanges": 68,
+    "sign": {
+     "positive": 14,
+     "negative": 8,
+     "tied": 13,
+     "p": 0.28627872467041016
+    }
+   }
+  },
+  "recommend": [],
+  "leadFrequency": {
+   "A": {
+    "14": {
+     "games": 4,
+     "wins": 1
+    },
+    "15": {
+     "games": 6,
+     "wins": 3
+    },
+    "24": {
+     "games": 2,
+     "wins": 2
+    },
+    "25": {
+     "games": 12,
+     "wins": 8
+    },
+    "35": {
+     "games": 18,
+     "wins": 11
+    },
+    "45": {
+     "games": 28,
+     "wins": 15
+    }
+   },
+   "B": {
+    "15": {
+     "games": 8,
+     "wins": 5
+    },
+    "25": {
+     "games": 8,
+     "wins": 5
+    },
+    "35": {
+     "games": 22,
+     "wins": 14
+    },
+    "45": {
+     "games": 32,
+     "wins": 16
+    }
+   },
+   "C": {
+    "35": {
+     "games": 2,
+     "wins": 2
+    },
+    "56": {
+     "games": 68,
+     "wins": 46
+    }
+   }
+  },
+  "sameFourDifferentLead": {
+   "AB": {
+    "gains": 0,
+    "regressions": 0,
+    "net": 0,
+    "fourChanges": 0,
+    "leadChanges": 0
+   },
+   "AC": {
+    "gains": 6,
+    "regressions": 1,
+    "net": 5,
+    "fourChanges": 0,
+    "leadChanges": 18
+   },
+   "BC": {
+    "gains": 18,
+    "regressions": 11,
+    "net": 7,
+    "fourChanges": 0,
+    "leadChanges": 64
+   }
+  },
+  "byPlan": {
+   "wind": {
+    "n": 26,
+    "A": {
+     "wins": 14,
+     "losses": 12,
+     "omissions": 5,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 15,
+     "losses": 11,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 17,
+     "losses": 9,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 13,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 4,
+     "net": 3,
+     "fourChanges": 15,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 5,
+      "negative": 3,
+      "tied": 5,
+      "p": 0.7265625
+     }
+    },
+    "BC": {
+     "gains": 7,
+     "regressions": 5,
+     "net": 2,
+     "fourChanges": 2,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 5,
+      "negative": 4,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "other": {
+    "n": 16,
+    "A": {
+     "wins": 11,
+     "losses": 5,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 12,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 12,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 14,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 14,
+     "leadChanges": 16,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 7,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 3,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 16,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "room": {
+    "n": 18,
+    "A": {
+     "wins": 10,
+     "losses": 8,
+     "omissions": 1,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 8,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 13,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 4,
+     "net": -2,
+     "fourChanges": 13,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 4,
+      "tied": 3,
+      "p": 0.6875
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 2,
+     "net": 3,
+     "fourChanges": 15,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 4,
+      "negative": 1,
+      "tied": 4,
+      "p": 0.375
+     }
+    },
+    "BC": {
+     "gains": 6,
+     "regressions": 1,
+     "net": 5,
+     "fourChanges": 2,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 5,
+      "negative": 1,
+      "tied": 3,
+      "p": 0.21875
+     }
+    }
+   },
+   "reduction": {
+    "n": 10,
+    "A": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 6,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 6,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   }
+  },
+  "byTag": {
+   "commander": {
+    "n": 8,
+    "A": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 7,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "disruption": {
+    "n": 30,
+    "A": {
+     "wins": 17,
+     "losses": 13,
+     "omissions": 4,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 18,
+     "losses": 12,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 21,
+     "losses": 9,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 17,
+     "leadChanges": 7,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 3,
+     "net": 4,
+     "fourChanges": 21,
+     "leadChanges": 30,
+     "sign": {
+      "positive": 6,
+      "negative": 2,
+      "tied": 7,
+      "p": 0.2890625
+     }
+    },
+    "BC": {
+     "gains": 7,
+     "regressions": 4,
+     "net": 3,
+     "fourChanges": 4,
+     "leadChanges": 30,
+     "sign": {
+      "positive": 6,
+      "negative": 3,
+      "tied": 6,
+      "p": 0.5078125
+     }
+    }
+   },
+   "dual-speed": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "fake-out": {
+    "n": 56,
+    "A": {
+     "wins": 33,
+     "losses": 23,
+     "omissions": 5,
+     "gamesMissingCounter": 5
+    },
+    "B": {
+     "wins": 34,
+     "losses": 22,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 38,
+     "losses": 18,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 6,
+     "regressions": 5,
+     "net": 1,
+     "fourChanges": 40,
+     "leadChanges": 11,
+     "sign": {
+      "positive": 5,
+      "negative": 5,
+      "tied": 18,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 13,
+     "regressions": 8,
+     "net": 5,
+     "fourChanges": 42,
+     "leadChanges": 56,
+     "sign": {
+      "positive": 8,
+      "negative": 3,
+      "tied": 17,
+      "p": 0.2265625
+     }
+    },
+    "BC": {
+     "gains": 14,
+     "regressions": 10,
+     "net": 4,
+     "fourChanges": 2,
+     "leadChanges": 56,
+     "sign": {
+      "positive": 10,
+      "negative": 7,
+      "tied": 11,
+      "p": 0.629058837890625
+     }
+    }
+   },
+   "fast-offense": {
+    "n": 32,
+    "A": {
+     "wins": 16,
+     "losses": 16,
+     "omissions": 5,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 18,
+     "losses": 14,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 19,
+     "losses": 13,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 5,
+     "regressions": 3,
+     "net": 2,
+     "fourChanges": 23,
+     "leadChanges": 9,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 11,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 4,
+     "net": 3,
+     "fourChanges": 23,
+     "leadChanges": 32,
+     "sign": {
+      "positive": 5,
+      "negative": 3,
+      "tied": 8,
+      "p": 0.7265625
+     }
+    },
+    "BC": {
+     "gains": 7,
+     "regressions": 6,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 32,
+     "sign": {
+      "positive": 6,
+      "negative": 6,
+      "tied": 4,
+      "p": 1
+     }
+    }
+   },
+   "intimidate": {
+    "n": 24,
+    "A": {
+     "wins": 16,
+     "losses": 8,
+     "omissions": 3,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 14,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 19,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 2,
+     "net": -2,
+     "fourChanges": 11,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 10,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 2,
+     "net": 3,
+     "fourChanges": 13,
+     "leadChanges": 22,
+     "sign": {
+      "positive": 3,
+      "negative": 1,
+      "tied": 8,
+      "p": 0.625
+     }
+    },
+    "BC": {
+     "gains": 7,
+     "regressions": 2,
+     "net": 5,
+     "fourChanges": 2,
+     "leadChanges": 22,
+     "sign": {
+      "positive": 5,
+      "negative": 1,
+      "tied": 6,
+      "p": 0.21875
+     }
+    }
+   },
+   "mega-sand": {
+    "n": 4,
+    "A": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 0,
+     "net": 3,
+     "fourChanges": 2,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 0,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 0,
+     "net": 3,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 0,
+      "p": 0.5
+     }
+    }
+   },
+   "mega-snow": {
+    "n": 16,
+    "A": {
+     "wins": 8,
+     "losses": 8,
+     "omissions": 3,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 9,
+     "losses": 7,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 10,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 12,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 4,
+     "regressions": 2,
+     "net": 2,
+     "fourChanges": 12,
+     "leadChanges": 16,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 4,
+     "regressions": 3,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 16,
+     "sign": {
+      "positive": 2,
+      "negative": 3,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   },
+   "mega-sun": {
+    "n": 8,
+    "A": {
+     "wins": 3,
+     "losses": 5,
+     "omissions": 5,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 1,
+     "losses": 7,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 3,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 3,
+     "net": -2,
+     "fourChanges": 7,
+     "leadChanges": 3,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "tied": 2,
+      "p": 0.5
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 7,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 0,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 3,
+      "negative": 1,
+      "tied": 0,
+      "p": 0.625
+     }
+    }
+   },
+   "mega-trapping": {
+    "n": 2,
+    "A": {
+     "wins": 2,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 0,
+      "p": 1
+     }
+    }
+   },
+   "offensive-priority": {
+    "n": 60,
+    "A": {
+     "wins": 34,
+     "losses": 26,
+     "omissions": 5,
+     "gamesMissingCounter": 5
+    },
+    "B": {
+     "wins": 35,
+     "losses": 25,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 42,
+     "losses": 18,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 6,
+     "regressions": 5,
+     "net": 1,
+     "fourChanges": 41,
+     "leadChanges": 11,
+     "sign": {
+      "positive": 5,
+      "negative": 5,
+      "tied": 20,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 16,
+     "regressions": 8,
+     "net": 8,
+     "fourChanges": 43,
+     "leadChanges": 60,
+     "sign": {
+      "positive": 10,
+      "negative": 3,
+      "tied": 17,
+      "p": 0.09228515625
+     }
+    },
+    "BC": {
+     "gains": 17,
+     "regressions": 10,
+     "net": 7,
+     "fourChanges": 2,
+     "leadChanges": 60,
+     "sign": {
+      "positive": 12,
+      "negative": 7,
+      "tied": 11,
+      "p": 0.359283447265625
+     }
+    }
+   },
+   "perish-opportunity": {
+    "n": 60,
+    "A": {
+     "wins": 35,
+     "losses": 25,
+     "omissions": 8,
+     "gamesMissingCounter": 7
+    },
+    "B": {
+     "wins": 36,
+     "losses": 24,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 38,
+     "losses": 22,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 7,
+     "regressions": 6,
+     "net": 1,
+     "fourChanges": 40,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 5,
+      "negative": 5,
+      "tied": 20,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 13,
+     "regressions": 10,
+     "net": 3,
+     "fourChanges": 44,
+     "leadChanges": 58,
+     "sign": {
+      "positive": 9,
+      "negative": 5,
+      "tied": 16,
+      "p": 0.4239501953125
+     }
+    },
+    "BC": {
+     "gains": 13,
+     "regressions": 11,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 58,
+     "sign": {
+      "positive": 11,
+      "negative": 8,
+      "tied": 11,
+      "p": 0.6476058959960938
+     }
+    }
+   },
+   "perish-song": {
+    "n": 4,
+    "A": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 4,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 4,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "perish-trap": {
+    "n": 2,
+    "A": {
+     "wins": 2,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 2,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 0,
+      "p": 1
+     }
+    }
+   },
+   "priority-block": {
+    "n": 10,
+    "A": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 1,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 5,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 7,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 1,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 8,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 3,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 1,
+     "net": 2,
+     "fourChanges": 2,
+     "leadChanges": 10,
+     "sign": {
+      "positive": 3,
+      "negative": 1,
+      "tied": 1,
+      "p": 0.625
+     }
+    }
+   },
+   "rain": {
+    "n": 4,
+    "A": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 3,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "redirection": {
+    "n": 14,
+    "A": {
+     "wins": 7,
+     "losses": 7,
+     "omissions": 4,
+     "gamesMissingCounter": 3
+    },
+    "B": {
+     "wins": 6,
+     "losses": 8,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 8,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 4,
+     "net": -1,
+     "fourChanges": 12,
+     "leadChanges": 7,
+     "sign": {
+      "positive": 1,
+      "negative": 3,
+      "tied": 3,
+      "p": 0.625
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 12,
+     "leadChanges": 14,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 4,
+     "regressions": 2,
+     "net": 2,
+     "fourChanges": 0,
+     "leadChanges": 14,
+     "sign": {
+      "positive": 3,
+      "negative": 2,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   },
+   "sand": {
+    "n": 4,
+    "A": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 1,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 0,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 0,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 3,
+     "regressions": 0,
+     "net": 3,
+     "fourChanges": 2,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 0,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 0,
+     "net": 3,
+     "fourChanges": 0,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 0,
+      "p": 0.5
+     }
+    }
+   },
+   "setup": {
+    "n": 24,
+    "A": {
+     "wins": 14,
+     "losses": 10,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 14,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 18,
+     "losses": 6,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 16,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 7,
+     "regressions": 3,
+     "net": 4,
+     "fourChanges": 18,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 3,
+      "negative": 0,
+      "tied": 9,
+      "p": 0.25
+     }
+    },
+    "BC": {
+     "gains": 8,
+     "regressions": 4,
+     "net": 4,
+     "fourChanges": 2,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 5,
+      "negative": 2,
+      "tied": 5,
+      "p": 0.453125
+     }
+    }
+   },
+   "slow-core": {
+    "n": 6,
+    "A": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 1,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 3,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 5,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 1,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 2,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 1,
+      "p": 0.5
+     }
+    }
+   },
+   "snow": {
+    "n": 8,
+    "A": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 1,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 4,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 5,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 5,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "speed-drop": {
+    "n": 26,
+    "A": {
+     "wins": 14,
+     "losses": 12,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 13,
+     "losses": 13,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 18,
+     "losses": 8,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 3,
+     "net": -1,
+     "fourChanges": 17,
+     "leadChanges": 1,
+     "sign": {
+      "positive": 2,
+      "negative": 3,
+      "tied": 8,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 8,
+     "regressions": 4,
+     "net": 4,
+     "fourChanges": 19,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 6,
+      "negative": 2,
+      "tied": 5,
+      "p": 0.2890625
+     }
+    },
+    "BC": {
+     "gains": 8,
+     "regressions": 3,
+     "net": 5,
+     "fourChanges": 2,
+     "leadChanges": 24,
+     "sign": {
+      "positive": 6,
+      "negative": 2,
+      "tied": 5,
+      "p": 0.2890625
+     }
+    }
+   },
+   "spread-pressure": {
+    "n": 70,
+    "A": {
+     "wins": 40,
+     "losses": 30,
+     "omissions": 8,
+     "gamesMissingCounter": 7
+    },
+    "B": {
+     "wins": 40,
+     "losses": 30,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 48,
+     "losses": 22,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 7,
+     "regressions": 7,
+     "net": 0,
+     "fourChanges": 46,
+     "leadChanges": 14,
+     "sign": {
+      "positive": 5,
+      "negative": 6,
+      "tied": 24,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 18,
+     "regressions": 10,
+     "net": 8,
+     "fourChanges": 50,
+     "leadChanges": 68,
+     "sign": {
+      "positive": 12,
+      "negative": 5,
+      "tied": 18,
+      "p": 0.143463134765625
+     }
+    },
+    "BC": {
+     "gains": 19,
+     "regressions": 11,
+     "net": 8,
+     "fourChanges": 4,
+     "leadChanges": 68,
+     "sign": {
+      "positive": 14,
+      "negative": 8,
+      "tied": 13,
+      "p": 0.28627872467041016
+     }
+    }
+   },
+   "stat-drop-punish": {
+    "n": 12,
+    "A": {
+     "wins": 8,
+     "losses": 4,
+     "omissions": 2,
+     "gamesMissingCounter": 2
+    },
+    "B": {
+     "wins": 7,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 8,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 10,
+     "leadChanges": 2,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 5,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 10,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 4,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 0,
+     "leadChanges": 12,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 3,
+      "p": 1
+     }
+    }
+   },
+   "stat-reset": {
+    "n": 6,
+    "A": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 2,
+     "losses": 4,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 4,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 0,
+     "regressions": 1,
+     "net": -1,
+     "fourChanges": 4,
+     "leadChanges": 1,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 1,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 0,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 0,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 1,
+      "p": 0.5
+     }
+    }
+   },
+   "sun": {
+    "n": 6,
+    "A": {
+     "wins": 3,
+     "losses": 3,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 5,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 5,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 4,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 2,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 0,
+     "net": 2,
+     "fourChanges": 6,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "tied": 1,
+      "p": 0.5
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 1,
+     "net": 0,
+     "fourChanges": 2,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    }
+   },
+   "tailwind": {
+    "n": 30,
+    "A": {
+     "wins": 17,
+     "losses": 13,
+     "omissions": 5,
+     "gamesMissingCounter": 4
+    },
+    "B": {
+     "wins": 18,
+     "losses": 12,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 21,
+     "losses": 9,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 3,
+     "regressions": 2,
+     "net": 1,
+     "fourChanges": 17,
+     "leadChanges": 8,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 13,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 8,
+     "regressions": 4,
+     "net": 4,
+     "fourChanges": 19,
+     "leadChanges": 28,
+     "sign": {
+      "positive": 6,
+      "negative": 3,
+      "tied": 6,
+      "p": 0.5078125
+     }
+    },
+    "BC": {
+     "gains": 8,
+     "regressions": 5,
+     "net": 3,
+     "fourChanges": 2,
+     "leadChanges": 28,
+     "sign": {
+      "positive": 6,
+      "negative": 4,
+      "tied": 5,
+      "p": 0.75390625
+     }
+    }
+   },
+   "terrain": {
+    "n": 40,
+    "A": {
+     "wins": 22,
+     "losses": 18,
+     "omissions": 1,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 22,
+     "losses": 18,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 29,
+     "losses": 11,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 4,
+     "regressions": 4,
+     "net": 0,
+     "fourChanges": 28,
+     "leadChanges": 7,
+     "sign": {
+      "positive": 3,
+      "negative": 4,
+      "tied": 13,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 10,
+     "regressions": 3,
+     "net": 7,
+     "fourChanges": 30,
+     "leadChanges": 40,
+     "sign": {
+      "positive": 8,
+      "negative": 1,
+      "tied": 11,
+      "p": 0.0390625
+     }
+    },
+    "BC": {
+     "gains": 12,
+     "regressions": 5,
+     "net": 7,
+     "fourChanges": 2,
+     "leadChanges": 40,
+     "sign": {
+      "positive": 9,
+      "negative": 3,
+      "tied": 8,
+      "p": 0.14599609375
+     }
+    }
+   },
+   "trick-room": {
+    "n": 18,
+    "A": {
+     "wins": 10,
+     "losses": 8,
+     "omissions": 1,
+     "gamesMissingCounter": 1
+    },
+    "B": {
+     "wins": 8,
+     "losses": 10,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 13,
+     "losses": 5,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 2,
+     "regressions": 4,
+     "net": -2,
+     "fourChanges": 13,
+     "leadChanges": 4,
+     "sign": {
+      "positive": 2,
+      "negative": 4,
+      "tied": 3,
+      "p": 0.6875
+     }
+    },
+    "AC": {
+     "gains": 5,
+     "regressions": 2,
+     "net": 3,
+     "fourChanges": 15,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 4,
+      "negative": 1,
+      "tied": 4,
+      "p": 0.375
+     }
+    },
+    "BC": {
+     "gains": 6,
+     "regressions": 1,
+     "net": 5,
+     "fourChanges": 2,
+     "leadChanges": 18,
+     "sign": {
+      "positive": 5,
+      "negative": 1,
+      "tied": 3,
+      "p": 0.21875
+     }
+    }
+   },
+   "unaware": {
+    "n": 8,
+    "A": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "B": {
+     "wins": 7,
+     "losses": 1,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "C": {
+     "wins": 6,
+     "losses": 2,
+     "omissions": 0,
+     "gamesMissingCounter": 0
+    },
+    "AB": {
+     "gains": 1,
+     "regressions": 0,
+     "net": 1,
+     "fourChanges": 4,
+     "leadChanges": 0,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "tied": 3,
+      "p": 1
+     }
+    },
+    "AC": {
+     "gains": 2,
+     "regressions": 2,
+     "net": 0,
+     "fourChanges": 6,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 2,
+      "negative": 1,
+      "tied": 1,
+      "p": 1
+     }
+    },
+    "BC": {
+     "gains": 1,
+     "regressions": 2,
+     "net": -1,
+     "fourChanges": 2,
+     "leadChanges": 6,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "tied": 2,
+      "p": 1
+     }
+    }
+   }
+  }
+ }
+]
