@@ -17,8 +17,8 @@ replace("function commanderPair(units: Unit[]): boolean {", """type TrialWeights
 const defaultTrialWeights: TrialWeights = {commanderBring:1,commanderLead:1,roles:1,duels:1,leadMatchup:1};
 let trialWeights = defaultTrialWeights;
 function commanderPair(units: Unit[]): boolean {""")
-replace("s += commanderValue(units, vs);", "")
-replace("return s;\n}\n\nfunction bringValue", "return s * trialWeights.roles + commanderValue(units, vs) * trialWeights.commanderBring;\n}\n\nfunction bringValue")
+replace("s += commanderValue(units, vs);", "s += commanderValue(units, vs) * trialWeights.commanderBring;")
+replace("return s;\n}\n\nfunction bringValue", "return trialWeights.roles === 1 ? s : s * trialWeights.roles + commanderValue(units, vs) * trialWeights.commanderBring * (1 - trialWeights.roles);\n}\n\nfunction bringValue")
 replace("return s / (mine.length * theirs.length) + roleScore(mine, theirs) - roleScore(theirs, mine);",
         "return trialWeights.duels * s / (mine.length * theirs.length) + roleScore(mine, theirs) - roleScore(theirs, mine);")
 replace("let s = commanderPair([a,b]) ? commanderValue([a,b],theirs)*1.7 : 0;",
