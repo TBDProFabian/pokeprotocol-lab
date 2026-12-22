@@ -9,6 +9,19 @@ function append(file, entry) {
  fs.appendFileSync(file, JSON.stringify(entry)+'\n', {mode:0o600,flush:true});
 }
 
+export function captureEvent(record) {
+ const {publicState,location,assertion,errorType,...safe}=record;
+ if(record.event!=='adapter-failure')return safe;
+ // Only retain fixed diagnostic categories and a bounded source coordinate.
+ const {at,name,hash,profile,fixture,mode,event,room,attempt}=safe;
+ const result={at,name,hash,profile,fixture,mode,event,room,attempt};
+ const known=['Own request not matched to team','Active order differs from native request','Active position not confirmed','Missing or ambiguous opponent state','Policy choice outside enumerated legal choices','Switch cannot be matched to OTS','Missing sheet for switch','Complete OTS required'];
+ result.errorType=['Error','AssertionError','TypeError','RangeError','SyntaxError','ReferenceError'].includes(errorType)?errorType:'unknown';
+ if(known.includes(assertion))result.assertion=assertion;
+ if(typeof location==='string' && /^(?:arena_state_adapter|arena_live_client|arena_supervised_trial|actions|heuristic)\.ts:[1-9]\d{0,5}:[1-9]\d{0,5}$/.test(location))result.location=location;
+ return result;
+}
+
 export function openCapture(directory, name) {
  assert(!process.env.CI && !process.env.GITHUB_ACTIONS && process.env.ARENA_OWNER_PAUSED==='true');
  assert(path.isAbsolute(directory) && fs.realpathSync(directory)===directory);
@@ -72,8 +85,7 @@ export function openCapture(directory, name) {
   },
   note(record){
    // Suppress diagnostic state and arbitrary error text on failed sessions.
-   const {publicState,location,assertion,errorType,...safe}=record;
-   try { append(events,safe); } catch { warn(); }
+   try { append(events,captureEvent(record)); } catch { warn(); }
    if(record.event==='decision'&&record.choice.startsWith('team ')){
     try { diagnose(record); } catch { console.log('SHADOW_ERROR'); }
    }
