@@ -193,7 +193,7 @@ def main():
     commands.add_parser('status')
     launch = commands.add_parser('launch')
     launch.add_argument('trainer',choices=['Reina','Kaede'])
-    launch.add_argument('--mode',choices=['single-set','consecutive'],required=True)
+    launch.add_argument('--mode',choices=['single-set','consecutive','consecutive-30'],required=True)
     launch.add_argument('--profile',choices=['current','antimeta'],default='current')
     shadow = commands.add_parser('shadow')
     shadow.add_argument('trainer', choices=['Reina', 'Kaede'])

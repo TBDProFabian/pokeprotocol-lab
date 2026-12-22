@@ -116,7 +116,7 @@ def read_run(directory):
     legacy = set(r) == RECEIPT - {'mode'}
     if legacy:
         r['mode'] = 'legacy'
-    require(set(r) == RECEIPT and r['scope'] == SCOPE and (legacy or r['mode'] in ('single-set', 'consecutive'))
+    require(set(r) == RECEIPT and r['scope'] == SCOPE and (legacy or r['mode'] in ('single-set', 'consecutive', 'consecutive-30'))
             and integer(r['attempts'], 1, 4) and integer(r['terminalCount']), 'invalid receipt')
     require(r['ownerPauseAndDrain'] is True and r['reason'] == CLEAN, 'unclean receipt')
     raw = (directory / 'events.jsonl').read_text()

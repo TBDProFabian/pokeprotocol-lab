@@ -231,3 +231,39 @@ noStart.begin();noStart.logged=true;noStart.pendingTeam='packed';
 noStart.observe(paused+'\n'+noGames);noStart.uploaded();noStart.observe(unpaused);noStart.observe(paused);
 assert(noStart.needsCancel);assert.throws(()=>noStart.begin(),/Fresh supervised start required/);
 console.log(JSON.stringify({pass:true,scope:'bounded supervised consecutive serial rooms; owner pause, five-minute admission cap, immutable fixture and drain-only reconnect'}));
+
+function extendedSession(){
+ tick=0;
+ const guard=new TrialGuard(()=>tick,'consecutive-30');
+ assert.equal(guard.remaining,120000);
+ tick=35000;
+ guard.begin();guard.logged=true;guard.pendingTeam='packed';
+ guard.observe(paused+'\n'+noGames);guard.uploaded();guard.observe(unpaused);
+ guard.observe(room+init);
+ return guard;
+}
+const extended=extendedSession();
+tick+=1799999;
+assert(!extended.needsCancel);
+tick++;
+assert(extended.needsCancel);
+assert.equal(extended.remaining,600000);
+extended.requestedCancel();
+extended.observe(CANCEL_NOTICE+'\n'+active);
+extended.observe(room+win);
+extended.observe(noGames);
+assert(!extended.drained());
+extended.observe(paused+'\n'+noGames);
+assert(extended.drained());
+tick+=600000;
+assert(!extended.canConnect && !extended.drained());
+
+const earlyPause=extendedSession();
+earlyPause.observe(paused);
+assert(earlyPause.needsCancel);
+const interruptedLong=extendedSession();
+tick+=610000;
+interruptedLong.begin();interruptedLong.logged=true;interruptedLong.reconnectUploaded();
+assert(interruptedLong.needsCancel);
+assert.equal(interruptedLong.remaining,1790000);
+console.log('Extended laptop timer, early pause and drain-only reconnect passed');

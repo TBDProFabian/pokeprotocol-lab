@@ -78,6 +78,8 @@ def start(root, fd, rows, args, ledger, project, check):
         if row['trainer']==args.trainer:
             history.extend(dict(item, room=row['room']) for item in project([row]))
     frozen = hashlib.sha256(ledger.checkpoint(rows).encode()).hexdigest()
+    if args.mode == 'consecutive-30':
+        print('30 minutes from readiness, then up to 10 minutes to drain. Stay present and pause on request.')
     prompt = f'PAUSED {args.trainer} {args.mode}' if profile=='current' else f'PAUSED {args.trainer} {profile} {args.mode}'
     print(f'Verify owner pause, no games, no other client, selected OTS roster ({profile}) and continuous supervision.')
     check(input(f'Type {prompt} to authorize this session: ') == prompt, 'No authorization')
