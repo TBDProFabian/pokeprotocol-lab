@@ -88,7 +88,7 @@ class Mock extends EventEmitter {
   flush();
   assert(battle.ended&&expected.ended&&count>1);
   this.receive(OWNER_PAUSE_NOTICE);
-  if(process.env.ARENA_TRIAL_MODE==='consecutive')assert.equal(this.sent.shift(),'|/cancelsearch');
+  if(['consecutive','consecutive-30'].includes(process.env.ARENA_TRIAL_MODE))assert.equal(this.sent.shift(),'|/cancelsearch');
   this.receive(empty);
   assert.equal(this.readyState,1);
   this.receive(cancel);

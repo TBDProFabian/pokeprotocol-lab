@@ -74,6 +74,7 @@ class Laptop(unittest.TestCase):
         self.assertEqual(sent[0],preview['baseline'])
         if profile=='current':
             self.assertNotIn(preview['proposal'],sent)
+        self.assertEqual(events[-1]['mode'],mode)
         self.assertTrue(events[-1]['ownerPauseAndDrain'])
         self.assertNotIn('proposal',str(events))
         for private in ('PrivateOpponent','NeverCapture','pka_synthetic','|request|'):
@@ -112,6 +113,12 @@ class Laptop(unittest.TestCase):
 
     def test_kaede(self):
         self.session('Kaede','consecutive')
+
+    def test_kaede_long_session(self):
+        self.session('Kaede','consecutive-30')
+
+    def test_reina_long_session(self):
+        self.session('Reina','consecutive-30',profile='antimeta')
 
     def test_incomplete_and_missing_ledger(self):
         f=self.fixture

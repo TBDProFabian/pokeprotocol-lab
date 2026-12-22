@@ -51,8 +51,12 @@ export class TrialGuard {
  private pauseAt:number|null=null;
  private cancelConfirmed=false;
  private cancelSent=false;
- private readonly consecutive:boolean;
- constructor(clock=()=>performance.now(),consecutive=false){this.clock=clock;this.started=clock();this.consecutive=consecutive;}
+ readonly admissionMs:number;
+ constructor(clock=()=>performance.now(),mode:boolean|'consecutive-30'=false){
+  this.clock=clock;
+  this.started=clock();
+  this.admissionMs=mode==='consecutive-30' ? 1800000 : mode ? 300000 : 0;
+ }
  private readonly clock:()=>number;
  get terminalCount(){return this.completed.size;}
  get paused(){return this.pauseAt!==null&&(this.authorized||this.clock()-this.pauseAt<45000);}
@@ -60,9 +64,14 @@ export class TrialGuard {
  get drainRoom(){return this.battle;}
  // A disconnected pregame authorization is not permission to start again.
  get requiresFreshSupervision(){return this.authorized&&!this.battle&&!this.completed.size;}
- get needsCancel(){return this.logged&&this.authorized&&!this.cancelSent&&(this.consecutive?this.stopNewWork||(this.authorizedAt!==null&&this.clock()-this.authorizedAt>=300000):(this.battle!==null||this.completed.size>0));}
+ get needsCancel(){return this.logged&&this.authorized&&!this.cancelSent&&(this.admissionMs>0?this.stopNewWork||(this.authorizedAt!==null&&this.clock()-this.authorizedAt>=this.admissionMs):(this.battle!==null||this.completed.size>0));}
  get stopping(){return this.stopNewWork;}
- get remaining(){return Math.max(0,this.started+(this.authorized?900000:120000)-this.clock());}
+ get remaining(){
+  if(this.authorizedAt===null)return Math.max(0,this.started+120000-this.clock());
+  // The laptop-only extension reserves ten minutes for existing rooms.
+  const deadline=this.admissionMs===1800000 ? this.authorizedAt+this.admissionMs+600000 : this.started+900000;
+  return Math.max(0,deadline-this.clock());
+ }
  get canConnect(){return this.attempts<4&&this.remaining>0;}
  begin(){
   assert(this.canConnect,'Trial deadline or reconnect limit reached');
@@ -145,12 +154,13 @@ async function main(){
  const packed=packTeam(team),dex=loadDex(),hash=createHash('sha256').update(packed).digest('hex');
  if(!local)fs.mkdirSync('../reports/arena-trial',{recursive:true});
  const mode=process.env.ARENA_TRIAL_MODE??'single-set';
- assert(['single-set','consecutive'].includes(mode),'Invalid supervised trial mode');
- const consecutive=mode==='consecutive';
+ const extended=mode==='consecutive-30';
+ assert(mode==='single-set'||mode==='consecutive'||(extended&&local),'Invalid supervised trial mode');
+ const consecutive=mode==='consecutive'||extended;
  const note=o=>{const record={at:new Date().toISOString(),name,hash,profile,fixture,mode,...o};
   if(local){local.note(record);return;}
   console.log(JSON.stringify(record));fs.appendFileSync('../reports/arena-trial/events.jsonl',JSON.stringify(record)+'\n');};
- const guard=new TrialGuard(()=>performance.now(),consecutive);let stop=false,attempt=0,lastReason='initial authorization';
+ const guard=new TrialGuard(()=>performance.now(),extended ? 'consecutive-30' : consecutive);let stop=false,attempt=0,lastReason='initial authorization';
  while(!stop&&guard.canConnect){
   guard.begin();attempt++;
   const router=new Router(room=>{const a=makePlayer({type:'heuristic'},dex,hash32(room));
@@ -174,7 +184,7 @@ async function main(){
     if(ws.readyState!==WebSocket.OPEN)return;
     if(awaiting){failure='heartbeat timeout';ws.terminate();return;}
     awaiting=true;ws.ping();maybeCancel();
-    if(readyAt&&!reminded&&Date.now()-readyAt>600000){reminded=true;note({event:'OPERATOR_PAUSE_NOW',instruction:'Pause on account page, drain entire set, then stop only after dashboard confirms no games'});}
+    if(readyAt&&!reminded&&Date.now()-readyAt>(extended ? guard.admissionMs : 600000)){reminded=true;note({event:'OPERATOR_PAUSE_NOW',instruction:'Pause on account page, drain entire set, then stop only after dashboard confirms no games'});}
     if(guard.drained())finish('owner-paused and drained');
    },30000);
    ws.on('pong',()=>awaiting=false);
@@ -209,8 +219,8 @@ async function main(){
       if(guard.authorizeTeam()){
        ws.send(guard.pendingTeam);guard.uploaded();clearTimeout(startup);clearTimeout(deadline);
        deadline=setTimeout(()=>finish('trial deadline'),guard.remaining);readyAt=Date.now();
-       if(consecutive)admissionTimer=setTimeout(()=>maybeCancel(),300000);
-       note({event:'SUPERVISED_READY_PAUSED',instruction:consecutive?'Owner may resume while supervising. Pause whenever ready to end; after five minutes client requests stop-new-work. Stay until pause and drain confirmed.':'Owner may resume only while supervising. Pause immediately after the first battle begins; the client will stop new work and play all remaining rooms.'});
+       if(consecutive)admissionTimer=setTimeout(()=>maybeCancel(),guard.admissionMs);
+       note({event:'SUPERVISED_READY_PAUSED',instruction:consecutive?'Owner may resume while supervising. Pause whenever ready to end. Client requests stop-new-work after '+guard.admissionMs/60000+' minutes. Stay until pause and drain confirmed.':'Owner may resume only while supervising. Pause immediately after the first battle begins; the client will stop new work and play all remaining rooms.'});
       }
      },guard);
      if(drained){finish('owner-paused and drained');return;}

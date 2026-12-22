@@ -67,7 +67,15 @@ Type the requested phrase (for example, `PAUSED Reina single-set`) and enter onl
 
 * Wait for **READY PAUSED** and verify the dashboard. No readiness notice means no permission to resume. Only the present owner may resume on the account page under the approved procedure. For single-set mode pause immediately when the first battle starts.
 * Only if separately approved, substitute `--mode consecutive` and use the matching confirmation phrase. This preserves the runner's five-minute admission window. Pause whenever ready to end and immediately on any stop or failure notice.
-* Do not terminate the process to end a session. Keep supervising remaining games. The guard requires owner pause, stop-new-work acknowledgement and fresh empty search after the terminal. The existing 15-minute authorized deadline and four-attempt ceiling remain. A disconnect is never fresh authorization. Verify paused and no outstanding games on the dashboard even after a successful exit.
+* Do not terminate the process to end a session. Keep supervising remaining games. The guard requires owner pause, stop-new-work acknowledgement and fresh empty search after the terminal. Single-set and five-minute consecutive trials have a 15-minute total deadline. All modes allow at most four connection attempts. A disconnect is never fresh authorization. Verify paused and no outstanding games on the dashboard even after a successful exit.
+
+### Extended laptop sessions
+
+After separate owner approval for a specific session, select `--mode consecutive-30` in the private laptop launcher. Check the exact trainer and profile in the confirmation prompt. Keep the laptop open, watch the dashboard and stay present throughout. The shared vault permits one session at a time.
+
+The two-minute startup limit applies before authorization. The 30-minute window starts at team upload while paused, including any time spent waiting to resume. Pause earlier to end early. At the cutoff the client requests cancellation of new work. Pause on the account page immediately and supervise the remaining rooms. The hard deadline is 40 minutes from upload. Reconnecting only permits draining and never resets the clock. A deadline or a failed drain requires checking the account and outstanding games before another session.
+
+Use this version of the ledger reader for extended receipts. Older readers may classify the new mode as invalid. History is frozen during play and refreshed after exit. Shadow proposals are diagnostic only.
 
 ## 4. Review and restart recovery
 
