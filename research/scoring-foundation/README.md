@@ -1,0 +1,27 @@
+# Scoring foundation research (offline, December 21, 2026)
+## Problem
+Native mechanics and legal actions are necessary but not sufficient. The December 21 comparison completed 2,064 audited decisive games, but all eight policies selected Tatsugiri in every game and Dondozo in 257/258 per roster. Its log retention omitted Commander telemetry. The M-D overlay supplies a flat +0.48 Commander bring bonus, or +0.22 when any reset/counter is present, and 1.7x that amount for a paired lead. The underlying preview's duel matrix uses individual best hits and role heuristics, not proof of a route's winning probability. Repeated selections can be correct, but the default alone cannot validate its own choices.
+
+## Frozen Phase 1
+- Source: pinned December 21 tournament snapshot, SHA-256 in protocol.json; complete legal public sets with deterministic inferred stat points; deduplicate species compositions across forms. Filter standard events and within-top-half placements. Use composition-hash order for 12 fitting rosters and 12 validation rosters, reserve the headline Victory Road winner for validation. These are disjoint **internal** panels from an already consulted field, not independent unseen human data.
+- Roster scope: five frozen Commander configurations (including the Perish control, not a prospective promotion) and Kaede's existing Chimera control. No team construction changes.
+- Two sides per opponent, shared seeds and identical baseline opponent; only respective trial preview changes. Native default is reconstructed exactly before each submission and default weights remain the unmodified default for opponents. Joint turn decisions unchanged. Experimental clone overlay is installed only after native certification.
+- Seven prespecified profiles: baseline, half Commander, no Commander bonus, no Commander lead bonus, half non-Commander role bonus, half pairwise duel weights, double lead matchup term. These are probes, **not** tuned solutions.
+- Select one fitting challenger only if paired gain >=2 percentage points, and no roster loses >12.5 points. Tie broken by manifest order; otherwise retain baseline. Validate selected profile versus baseline on the frozen 12-roster panel; no post-hoc winner switching.
+- All five Commander configurations also play their four supporting slots against both panels. Separately all fifteen legal bring-four combinations per roster must play the two fitting sentinels with conditional matchup-aware lead choice and both sides. This is exploration, not a requirement to diversify live decisions. All six lead orders/pairs are not exhausted in phase 1.
+- A reusable coverage gate rejects absent/duplicate cells, mismatched participant/seed/profile, missing native activation evidence, unintended bring or lead, invalid native actions, and unexpected Commander activation in no-Commander trials. A successful run records exact frozen teams and field, score strategies, planned cells, per-game evidence, activation lines and separate outcome summaries. A failing run still uploads diagnostics; it cannot claim validated rankings.
+
+## Inventory and subsequent phases
+| Component | Inherited/added | Research question |
+|---|---|---|
+| Bring-four duel and role score | inherited, weather/Commander/Mega overlay | Are individual duel values and role bonuses calibrated against actual doubles outcomes? |
+| Lead scoring | inherited plus Commander overlay | Are selected pairs high-performing relative to every credible alternative? |
+| Opponent expectation | inherited | Fake Out 0.70 when eligible; Protect, Tailwind, Trick Room, setup and redirection priors are hand-coded, conditional, not empirical. Fit with provenance and hold out rosters/trainer histories. |
+| Damage, KO, denial and board | inherited | 0.65/0.35 damage/KO scoring, board weight 0.15, offensive/defensive/support terms and setup value: check sensitivity and longer-horizon choices. |
+| Candidate pruning and action selection | inherited | Six actions per slot by default plus reserved protect/switch; top-eight sampling temperature 0.03 (doubled when behind). Verify promising combos are not pruned before testing. |
+| M-D boost reset/Commander, weather and Mega routes | our overlay | Ensure feature response is context-dependent and not double-counted; retain mechanical tests. |
+
+Phase 2: lead alternatives within fixed four, then controlled opponent-prior and turn-scoring perturbations, with distinct opponent policies (not self-play only), near-tie ranking, paired native regression and longer rollouts. Phase 3: compare predictions against privacy-preserving human battle receipts, frozen chronological and composition-disjoint holdouts; avoid private evidence leaving owner vault. A live policy change requires independently certified improvement and owner launch authority. No default changes, Arena launches, learning-state changes, or main merge from this branch.
+
+## Integration gate
+The new diagnostic is fail-closed for its own expected cells. Other legacy tournament entrypoints are not retrofitted yet. Before competitive promotion, require an explicit experiment coverage manifest, verified native selected four and lead, per-mode counterfactual outcomes, and source/field separation. Existing simulator migration certification remains a mechanics gate, not a proof of strategy. Do not enforce artificial lead diversity: keep repeated selections when comparative results support them.
