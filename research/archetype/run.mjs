@@ -29,18 +29,42 @@ const scopes=[['Reina','current'],['Reina','antimeta'],['Kaede','current']].map(
  ({trainer,profile,...fixture(trainer,profile)}));
 assert.equal(new Set(scopes.map(s=>s.teamHash)).size,3);
 
-const seeds=new Set(),players=new Set();
-function reserve(scope,foe,i){
- const seed=['md-arch-v1',scope.trainer,scope.profile,foe.phase,foe.index,i].join('|');
- const battle=seedFrom(seed).join(',');
- assert(!seeds.has(battle),'native seed collision');
- seeds.add(battle);
- for(const suffix of ['us','them']){
-  const n=hash32(seed+suffix);
-  assert(!players.has(n),'player seed collision');
-  players.add(n);
+// Resolve the entire schedule before any outcomes. See seed-amendment.md.
+const seeds = new Set(), players = new Set(), schedule = new Map();
+const coordinate = (scope,foe,i) =>
+ ['md-arch-v1',scope.trainer,scope.profile,foe.phase,foe.index,i].join('|');
+let repaired = 0;
+for (const scope of scopes) {
+ for (const foe of Object.values(folds).flat()) {
+  const count = foe.phase === 'test' ? 4 : 2;
+  for (let i = 0; i < count; i++) {
+   const key = coordinate(scope,foe,i);
+   let seed = key;
+   let retry = 0;
+   while (seeds.has(seedFrom(seed).join(','))) {
+    assert(retry < 100,'seed retries exhausted');
+    seed = key + '|retry|' + (++retry);
+   }
+   if (retry) repaired++;
+   seeds.add(seedFrom(seed).join(','));
+   for (const suffix of ['us','them']) {
+    const value = hash32(seed + suffix);
+    assert(!players.has(value),'player seed collision');
+    players.add(value);
+   }
+   schedule.set(key,{seed,flip:i%2===1});
+  }
  }
- return {seed,flip:i%2===1};
+}
+assert.equal(repaired,12);
+assert.equal(seeds.size,606);
+assert.equal(players.size,1212);
+console.log('Schedule verified',seeds.size,players.size,repaired);
+function reserve(scope,foe,i) {
+ const key = coordinate(scope,foe,i);
+ const spec = schedule.get(key);
+ assert(schedule.delete(key),'unknown or repeated coordinate');
+ return spec;
 }
 const originalOrder=s=>Array.from(s.slice(5),x=>Number(x)-1);
 function play(scope,foe,{seed,flip},policy,totals){
@@ -133,11 +157,11 @@ for(const scope of scopes){
  const groups=Object.fromEntries(plans.map(plan=>[plan,summarize(pairs.filter(r=>r.features.plan===plan))]));
  const difficult=Object.fromEntries(Object.keys(folds.test[0].features.difficult).map(k=>
   [k,summarize(pairs.filter(r=>r.features.difficult[k]))]));
- const result={schema,trainer,profile,source:'synthetic-native-v1',totals,
+ const result={schema,seedAmendment:1,trainer,profile,source:'synthetic-native-v1',totals,
   invalid:0,rejected:0,recovered:0,fallbacks:0,defaults:0,
   evidence:model.map(({sources,...entry})=>entry),holdout:summarize(pairs),groups,difficult,
   elapsedSeconds:Math.round((performance.now()-start)/100)/10};
  fs.writeFileSync(out+'/'+trainer+'-'+profile+'.json',JSON.stringify(result,null,2)+'\n');
  console.log(trainer,profile,JSON.stringify(result.holdout),totals);
 }
-assert.equal(seeds.size,606);
+assert.equal(schedule.size,0);
