@@ -1,0 +1,862 @@
+{
+  "schema": "pokeprotocol.scoring-foundation.flex-v2",
+  "base": "562a9098f43c3fd0c12c9bf1c498facfceba7d8a",
+  "sourceSha256": "98a52c4aff425c045e8d99f89b59bc9b8153e0b48576d57fa5c75b06c0fd8cf0",
+  "fitCount": 16,
+  "validationCount": 16,
+  "leadSentinelCount": 4,
+  "turnFitCount": 6,
+  "turnValidationCount": 6,
+  "headlineReplicates": 8,
+  "finalistsPerIce": 3,
+  "actionFinalistsPerIce": 2,
+  "selection": {
+    "rank": "mean natural and independent rate, then minimum rate, then frozen roster order",
+    "minimumFitGain": 0.02,
+    "maximumModeFitRegression": 0.125
+  },
+  "profiles": {
+    "baseline": {},
+    "position_zero": {
+      "position": 0
+    },
+    "position_double": {
+      "position": 0.3
+    },
+    "wider_prune": {
+      "pruneTo": 10
+    },
+    "equal_damage_ko": {
+      "hp": 0.5,
+      "ko": 0.5
+    },
+    "damage_heavy": {
+      "hp": 0.8,
+      "ko": 0.2
+    }
+  },
+  "teams": {
+    "froslass__heatran": {
+      "ice": "froslass",
+      "flex": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "froslass__incineroar": {
+      "ice": "froslass",
+      "flex": "incineroar",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 10 Def / 24 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Snarl\n- Parting Shot\n"
+    },
+    "froslass__sneasler": {
+      "ice": "froslass",
+      "flex": "sneasler",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "froslass__regieleki": {
+      "ice": "froslass",
+      "flex": "regieleki",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRegieleki @ Magnet\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunderbolt\n- Electroweb\n- Volt Switch\n- Protect\n"
+    },
+    "froslass__rotom_wash": {
+      "ice": "froslass",
+      "flex": "rotom_wash",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRotom-Wash @ Rindo Berry\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 16 Def / 18 SpA\nBold Nature\n- Hydro Pump\n- Thunderbolt\n- Will-O-Wisp\n- Protect\n"
+    },
+    "froslass__primarina": {
+      "ice": "froslass",
+      "flex": "primarina",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nPrimarina @ Mystic Water\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n"
+    },
+    "froslass__regice": {
+      "ice": "froslass",
+      "flex": "regice",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRegice @ Weakness Policy\nAbility: Ice Body\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Blizzard\n- Thunderbolt\n- Ice Beam\n- Protect\n"
+    },
+    "froslass__archaludon": {
+      "ice": "froslass",
+      "flex": "archaludon",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nArchaludon @ Shuca Berry\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Dragon Pulse\n- Flash Cannon\n- Aura Sphere\n- Protect\n"
+    },
+    "froslass__gholdengo": {
+      "ice": "froslass",
+      "flex": "gholdengo",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Nasty Plot\n- Protect\n"
+    },
+    "ninetales__heatran": {
+      "ice": "ninetales",
+      "flex": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "ninetales__incineroar": {
+      "ice": "ninetales",
+      "flex": "incineroar",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 10 Def / 24 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Snarl\n- Parting Shot\n"
+    },
+    "ninetales__sneasler": {
+      "ice": "ninetales",
+      "flex": "sneasler",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "ninetales__regieleki": {
+      "ice": "ninetales",
+      "flex": "regieleki",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRegieleki @ Magnet\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunderbolt\n- Electroweb\n- Volt Switch\n- Protect\n"
+    },
+    "ninetales__rotom_wash": {
+      "ice": "ninetales",
+      "flex": "rotom_wash",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRotom-Wash @ Rindo Berry\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 16 Def / 18 SpA\nBold Nature\n- Hydro Pump\n- Thunderbolt\n- Will-O-Wisp\n- Protect\n"
+    },
+    "ninetales__primarina": {
+      "ice": "ninetales",
+      "flex": "primarina",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nPrimarina @ Mystic Water\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n"
+    },
+    "ninetales__regice": {
+      "ice": "ninetales",
+      "flex": "regice",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRegice @ Weakness Policy\nAbility: Ice Body\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Blizzard\n- Thunderbolt\n- Ice Beam\n- Protect\n"
+    },
+    "ninetales__archaludon": {
+      "ice": "ninetales",
+      "flex": "archaludon",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nArchaludon @ Shuca Berry\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Def\nModest Nature\n- Dragon Pulse\n- Flash Cannon\n- Aura Sphere\n- Protect\n"
+    },
+    "ninetales__gholdengo": {
+      "ice": "ninetales",
+      "flex": "gholdengo",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Nasty Plot\n- Protect\n"
+    },
+    "ninetales__metagross": {
+      "ice": "ninetales",
+      "flex": "metagross",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Iron Head\n- Psychic Fangs\n- Stomping Tantrum\n- Protect\n"
+    },
+    "ninetales__raichu_y": {
+      "ice": "ninetales",
+      "flex": "raichu_y",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Thunder\n- Focus Blast\n- Volt Switch\n- Protect\n"
+    },
+    "ninetales__raichu_x": {
+      "ice": "ninetales",
+      "flex": "raichu_x",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nRaichu @ Raichunite X\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Volt Tackle\n- Volt Switch\n- Feint\n- Fake Out\n"
+    },
+    "ninetales__golisopod": {
+      "ice": "ninetales",
+      "flex": "golisopod",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Iron Head\n- Leech Life\n- Sucker Punch\n- Protect\n"
+    }
+  },
+  "kaede": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nHeatran @ Leftovers\nAbility: Flash Fire\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Heat Wave\n- Earth Power\n- Protect\n- Substitute\n\nRegieleki @ Choice Specs\nAbility: Transistor\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Ancient Power\n- Thunderbolt\n- Volt Switch\n- Electroweb\n\nRegidrago @ Choice Scarf\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Earth Power\n- Dragon Pulse\n- Draco Meteor\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gunk Shot\n- Protect\n- Acrobatics\n- Close Combat\n",
+  "staticDiagnostic": {
+    "source": "157 complete standard top-cut sheets, moves present on at least 1% of sheets, type effectiveness only (selected Mega forms and direct immunities); not damage predictions",
+    "rows": [
+      {
+        "id": "froslass__heatran",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "froslass__incineroar",
+        "team": [
+          "Freeze-Dry",
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "support": [
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0.5
+        ]
+      },
+      {
+        "id": "froslass__sneasler",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "froslass__regieleki",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "froslass__rotom_wash",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0.5
+        ]
+      },
+      {
+        "id": "froslass__primarina",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Electro Ball",
+          "Electro Shot",
+          "Electroweb",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Thunder",
+          "Thunderbolt",
+          "Volt Switch",
+          "Volt Tackle",
+          "Zap Cannon"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0.5
+        ]
+      },
+      {
+        "id": "froslass__regice",
+        "team": [
+          "Freeze-Dry",
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "support": [
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "froslass__archaludon",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "froslass__gholdengo",
+        "team": [
+          "Freeze-Dry",
+          "Rage Fist",
+          "Shadow Claw",
+          "Armor Cannon",
+          "Darkest Lariat",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Knock Off",
+          "Kowtow Cleave",
+          "Last Respects",
+          "Magma Storm",
+          "Overheat",
+          "Phantom Force",
+          "Poltergeist",
+          "Shadow Ball",
+          "Shadow Sneak",
+          "Snarl",
+          "Sucker Punch",
+          "Throat Chop"
+        ],
+        "support": [
+          "Rage Fist",
+          "Shadow Claw",
+          "Armor Cannon",
+          "Darkest Lariat",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Knock Off",
+          "Kowtow Cleave",
+          "Last Respects",
+          "Magma Storm",
+          "Overheat",
+          "Phantom Force",
+          "Poltergeist",
+          "Shadow Ball",
+          "Shadow Sneak",
+          "Snarl",
+          "Sucker Punch",
+          "Throat Chop"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "ninetales__heatran",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "ninetales__incineroar",
+        "team": [
+          "Freeze-Dry",
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "support": [
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0.5
+        ]
+      },
+      {
+        "id": "ninetales__sneasler",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "ninetales__regieleki",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "ninetales__rotom_wash",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0.5
+        ]
+      },
+      {
+        "id": "ninetales__primarina",
+        "team": [
+          "Dire Claw",
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Electro Ball",
+          "Electro Shot",
+          "Electroweb",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Gunk Shot",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Poison Jab",
+          "Sludge Bomb",
+          "Thunder",
+          "Thunderbolt",
+          "Volt Switch",
+          "Volt Tackle",
+          "Zap Cannon"
+        ],
+        "support": [
+          "Dire Claw",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Gunk Shot",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Poison Jab",
+          "Sludge Bomb"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          0.5
+        ]
+      },
+      {
+        "id": "ninetales__regice",
+        "team": [
+          "Freeze-Dry",
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "support": [
+          "Rock Slide",
+          "Ancient Power",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Head Smash",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat",
+          "Power Gem",
+          "Rock Tomb"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "ninetales__archaludon",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "ninetales__gholdengo",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "ninetales__metagross",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "ninetales__raichu_y",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "ninetales__raichu_x",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "ninetales__golisopod",
+        "team": [
+          "Freeze-Dry",
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "support": [
+          "Armor Cannon",
+          "Fiery Dance",
+          "Flamethrower",
+          "Flare Blitz",
+          "Heat Wave",
+          "Magma Storm",
+          "Overheat"
+        ],
+        "fire": [
+          2,
+          2,
+          2,
+          4
+        ]
+      }
+    ]
+  }
+}
