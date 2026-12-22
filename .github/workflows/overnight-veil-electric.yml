@@ -1,0 +1,61 @@
+name: Overnight Veil and Electric pressure research
+on:
+  push:
+    branches: [research/overnight-veil-electric]
+    paths:
+      - '.github/workflows/overnight-veil-electric.yml'
+      - 'research/overnight-veil-electric/**'
+permissions:
+  contents: read
+concurrency:
+  group: overnight-veil-electric
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LAB_NO_FASTPATH: '1'
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_BATTLE_EVIDENCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test telemetry and evidence gates
+        run: |
+          node --test research/overnight-veil-electric/test-parse-log.mjs research/scoring-foundation/test-coverage-gate.mjs research/shared/test-native-evidence.mjs
+          python -m py_compile research/overnight-veil-electric/install_veil_trial.py research/scoring-foundation/install_trial.py
+      - name: Certify original engine
+        uses: ./.github/actions/md-offline
+      - name: Prove native turn-one Aurora Veil and telemetry
+        run: |
+          cp research/shared/native-evidence.mjs champions-lab/scripts/native-evidence.mjs
+          cp research/overnight-veil-electric/parse-log.mjs champions-lab/scripts/parse-log.mjs
+          cp research/overnight-veil-electric/smoke.ts champions-lab/scripts/overnight_veil_smoke.ts
+          cd champions-lab
+          node scripts/overnight_veil_smoke.ts
+      - name: Install isolated experimental Veil profiles
+        run: |
+          python research/scoring-foundation/install_trial.py champions-lab
+          python research/overnight-veil-electric/install_veil_trial.py champions-lab
+      - name: Execute unattended fit and validation stages
+        run: |
+          cp research/scoring-foundation/coverage_gate.mjs champions-lab/scripts/coverage_gate.mjs
+          cp research/overnight-veil-electric/study.ts champions-lab/scripts/overnight_veil_electric.ts
+          cd champions-lab
+          node scripts/overnight_veil_electric.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overnight-veil-electric-research
+          path: |
+            reports/overnight-veil-electric/
+            reports/scoring-foundation/overlay.json
+            reports/md/
+          if-no-files-found: warn
+          retention-days: 14

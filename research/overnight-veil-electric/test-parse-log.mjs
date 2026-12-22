@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseBattleLog} from './parse-log.mjs';
+test('multiline protocol and side attribution',()=>{const x=parseBattleLog(['|turn|1\n|-sidestart|p1: Player|move: Aurora Veil','|-sidestart|p2: Other|move: Aurora Veil','|turn|2\n|move|p2a: Raichu|Thunderbolt|p1a: Dondozo','|-activate|p1b: Tatsugiri|ability: Commander'],'p1');assert.equal(x.firstVeil,1);assert.equal(x.veil.length,1);assert.equal(x.electricMoves,1);assert.equal(x.commander.length,1)});
+test('missing native log fails closed',()=>assert.throws(()=>parseBattleLog(null,'p1')));
