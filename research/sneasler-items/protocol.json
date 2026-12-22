@@ -1,0 +1,91 @@
+{
+  "schema": "pokeprotocol.sneasler-items.v1",
+  "base": "a6f1d4d26ac583fcd81d5fa85618b6866a0303f7",
+  "sourceSha256": "98a52c4aff425c045e8d99f89b59bc9b8153e0b48576d57fa5c75b06c0fd8cf0",
+  "teams": {
+    "froslass__heatran": {
+      "ice": "froslass",
+      "variant": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "froslass__white_unburden": {
+      "ice": "froslass",
+      "variant": "white_unburden",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "froslass__white_poison": {
+      "ice": "froslass",
+      "variant": "white_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "froslass__scarf_poison": {
+      "ice": "froslass",
+      "variant": "scarf_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ Choice Scarf\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop\n"
+    },
+    "froslass__band_poison": {
+      "ice": "froslass",
+      "variant": "band_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ Choice Band\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop\n"
+    },
+    "ninetales__heatran": {
+      "ice": "ninetales",
+      "variant": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "ninetales__white_unburden": {
+      "ice": "ninetales",
+      "variant": "white_unburden",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "ninetales__white_poison": {
+      "ice": "ninetales",
+      "variant": "white_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "ninetales__scarf_poison": {
+      "ice": "ninetales",
+      "variant": "scarf_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ Choice Scarf\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop\n"
+    },
+    "ninetales__band_poison": {
+      "ice": "ninetales",
+      "variant": "band_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Encore\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ Choice Band\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop\n"
+    },
+    "ninetales_fd__heatran": {
+      "ice": "ninetales_fd",
+      "variant": "heatran",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+    },
+    "ninetales_fd__white_unburden": {
+      "ice": "ninetales_fd",
+      "variant": "white_unburden",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "ninetales_fd__white_poison": {
+      "ice": "ninetales_fd",
+      "variant": "white_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ White Herb\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n"
+    },
+    "ninetales_fd__scarf_poison": {
+      "ice": "ninetales_fd",
+      "variant": "scarf_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ Choice Scarf\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop\n"
+    },
+    "ninetales_fd__band_poison": {
+      "ice": "ninetales_fd",
+      "variant": "band_poison",
+      "paste": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nSneasler @ Choice Band\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop\n"
+    }
+  },
+  "variants": {
+    "white_unburden": "Sneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect",
+    "white_poison": "Sneasler @ White Herb\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect",
+    "scarf_poison": "Sneasler @ Choice Scarf\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop",
+    "band_poison": "Sneasler @ Choice Band\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- U-turn\n- Throat Chop"
+  },
+  "primarinaStressCount": 8,
+  "primarinaStressReplicates": 2,
+  "minimumRemainingRosters": 24
+}
