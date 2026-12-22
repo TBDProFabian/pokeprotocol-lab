@@ -120,9 +120,16 @@ function run(batch){
   try{
    const result=playBattle({seed:job.seed,p1:flip?foe.sets:team.sets,p2:flip?team.sets:foe.sets,players:trace.players,assume:[a.assume,b.assume],keepLog:true,maxTurns:180});
    const own=result[job.side],proof=audit(result,trace.decisions);
+   let turn=0,veilEvents=[];
+   if(Array.isArray(result.log))for(const line of result.log){
+    const fields=line.split('|');
+    if(fields[1]==='turn')turn=Number(fields[2]);
+    if(['-sidestart','-sideend'].includes(fields[1])&&fields[2]?.startsWith(job.side)&&fields[3]?.includes('Aurora Veil'))
+      veilEvents.push({turn,kind:fields[1],line});
+   }
    const activationLines=Array.isArray(result.log)?result.log.filter(l=>l.includes('|-activate|')&&l.includes('Commander')&&l.split('|')[2]?.startsWith(job.side)):null;
    Object.assign(row,{audit:proof,submitted,brought:own.brought,leads:own.leads,preview,win:proof.valid?result.winner===job.side:null,
-    commander:activationLines===null?null:activationLines.length>0,activationLines,megaTurn:own.stats.megaTurn,turns:result.turns,
+    commander:activationLines===null?null:activationLines.length>0,activationLines,veilEvents,veil:veilEvents.some(v=>v.kind==='-sidestart'),firstVeilTurn:veilEvents.find(v=>v.kind==='-sidestart')?.turn??null,megaTurn:own.stats.megaTurn,turns:result.turns,
     termination:result.endedBy});
    if(job.lead)assert.equal(slotKey(own.leads),slotKey(job.lead));
   }catch(err){Object.assign(row,{audit:{valid:false},win:null,commander:null,error:String(err.stack??err)})}
@@ -134,7 +141,7 @@ function run(batch){
 }
 const key=r=>[r.team,r.foe,r.mode,r.side,r.rep].join('|');
 const metric=rs=>({games:rs.length,wins:rs.filter(r=>r.win).length,rate:rs.length?rs.filter(r=>r.win).length/rs.length:null,
- commander:rs.filter(r=>r.commander).length,mega:rs.filter(r=>r.megaTurn!=null).length});
+ commander:rs.filter(r=>r.commander).length,mega:rs.filter(r=>r.megaTurn!=null).length,veil:rs.filter(r=>r.veil).length,turnOneVeil:rs.filter(r=>r.firstVeilTurn===1).length});
 function teamsummary(rs,ts){
  return ts.map(t=>{
   let natural=metric(rs.filter(r=>r.team===t.id&&r.mode==='natural')),independent=metric(rs.filter(r=>r.team===t.id&&r.mode==='independent'));
