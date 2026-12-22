@@ -1,0 +1,46 @@
+{
+  "schema": "pokeprotocol.scoring-foundation.v1",
+  "base": "6e10f5282ce1ce8af1ae46b12bfc87237a0ec871",
+  "upstream": "09d59984631dd2a45fb21700970c65ee24cf7d0f",
+  "field": "observations/md/2026-12-21-weekend-tournaments.json",
+  "fieldSha256": "98a52c4aff425c045e8d99f89b59bc9b8153e0b48576d57fa5c75b06c0fd8cf0",
+  "fitCount": 12,
+  "validationCount": 12,
+  "sentinelCount": 2,
+  "profiles": {
+    "baseline": {},
+    "commander_half": {
+      "commanderBring": 0.5,
+      "commanderLead": 0.5
+    },
+    "commander_off": {
+      "commanderBring": 0,
+      "commanderLead": 0
+    },
+    "commander_lead_off": {
+      "commanderLead": 0
+    },
+    "roles_half": {
+      "roles": 0.5
+    },
+    "duels_half": {
+      "duels": 0.5
+    },
+    "lead_matchup_double": {
+      "leadMatchup": 2
+    }
+  },
+  "selection": {
+    "minimumFitGain": 0.02,
+    "maximumRosterFitRegression": 0.125,
+    "tieBreak": "manifest order; baseline on no eligible improvement"
+  },
+  "teams": {
+    "perish_control": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Sludge Bomb\n- Psychic\n- Perish Song\n- Protect\n\nKommo-o @ Sitrus Berry\nAbility: Soundproof\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Clanging Scales\n- Aura Sphere\n- Clangorous Soul\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 10 Def / 24 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Snarl\n- Parting Shot\n",
+    "metagross_kommo": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Iron Head\n- Psychic Fangs\n- Stomping Tantrum\n- Protect\n\nKommo-o @ Sitrus Berry\nAbility: Soundproof\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Clanging Scales\n- Aura Sphere\n- Clangorous Soul\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 10 Def / 24 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Snarl\n- Parting Shot\n",
+    "froslass_heat_sneasler": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n",
+    "froslass_heat_corv": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 16 HP / 32 SpA / 18 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n",
+    "froslass_corv_incin": "Dondozo @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 31 HP / 5 Def / 30 SpD\nImpish Nature\n- Order Up\n- Wave Crash\n- Body Press\n- Protect\n\nTatsugiri-Droopy @ Focus Sash\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Muddy Water\n- Icy Wind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 19 SpD\nSassy Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nCorviknight @ Sitrus Berry\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 16 Atk / 18 SpD\nCareful Nature\n- Brave Bird\n- Iron Head\n- Tailwind\n- Roost\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 10 Def / 24 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Snarl\n- Parting Shot\n",
+    "kaede": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nHeatran @ Leftovers\nAbility: Flash Fire\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Heat Wave\n- Earth Power\n- Protect\n- Substitute\n\nRegieleki @ Choice Specs\nAbility: Transistor\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Ancient Power\n- Thunderbolt\n- Volt Switch\n- Electroweb\n\nRegidrago @ Choice Scarf\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Earth Power\n- Dragon Pulse\n- Draco Meteor\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gunk Shot\n- Protect\n- Acrobatics\n- Close Combat\n"
+  }
+}
