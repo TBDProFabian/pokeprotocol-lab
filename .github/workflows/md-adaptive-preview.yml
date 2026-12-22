@@ -1,0 +1,45 @@
+name: Offline adaptive preview comparison
+on:
+  pull_request:
+    paths:
+      - 'research/adaptive/**'
+      - 'research/shared/*native-evidence.mjs'
+      - 'arena/opponent_memory.py'
+      - 'arena/roster.mjs'
+      - '.github/workflows/md-adaptive-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: offline-adaptive-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic evidence and preview contracts
+        run: |
+          node --test research/shared/test-native-evidence.mjs research/adaptive/test-preview.mjs arena/test-roster.mjs
+          python -B -m unittest discover -s arena -p 'test_opponent_memory.py'
+          python -B -m unittest discover -s research/adaptive -p 'test_memory.py'
+      - uses: ./.github/actions/md-offline
+      - name: Run fixed historical and evaluation schedule
+        run: |
+          cp research/adaptive/experiment.ts champions-lab/scripts/
+          cd champions-lab
+          node scripts/experiment.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-preview-synthetic-summary
+          path: reports/adaptive/summary.json
+          if-no-files-found: error
+          retention-days: 7
