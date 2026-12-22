@@ -1,30 +1,12 @@
 name: Offline bring four study
 on:
-  push:
-    branches: [research/96-four]
-    paths: ['research/four/**', '.github/workflows/four96.yml']
+  pull_request:
+    paths: ['research/four/select.mjs', 'research/four/run.mjs', 'research/four/panel.mjs']
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
-  compare:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51133146110
-          github-token: ${{ github.token }}
-          pattern: four-*
-          merge-multiple: true
-          path: reports/four
-      - run: diff -qr research/four/checkpoints reports/four
   native:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -46,6 +28,10 @@ jobs:
           sha256sum -c research/archetype/inputs.sha256
           node --test research/four/test.mjs research/archetype/test*.mjs research/shared/test-native-evidence.mjs research/adaptive/test-preview.mjs
           node research/four/run.mjs ${{ matrix.scope }}
+          for i in {0..34}; do
+            file="${{ matrix.scope }}-$i.json"
+            cmp "research/four/checkpoints/$file" "reports/four/$file"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
