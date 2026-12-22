@@ -4,6 +4,8 @@ on:
     paths:
       - 'research/shadow/**'
       - 'arena/supervised-trial.ts'
+      - 'arena/test-supervised-trial.ts'
+      - 'arena/commander-20261221-antimeta.txt'
       - 'arena/live-client.ts'
       - 'arena/state-adapter.ts'
       - 'arena/opponent_memory.py'

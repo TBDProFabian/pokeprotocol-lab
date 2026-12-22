@@ -23,7 +23,7 @@ const FORMAT='battle-gen9championsvgc2026regmdots-';
 // Session selection is immutable; only registered trainer-specific fixtures may run.
 export function selectTrialFixture(name:string|undefined,profile:string|undefined){
  const byTrainer:Record<string,Record<string,string>>={
-  'Zhu Li':{current:'commander-20261217',control:'commander-control',competitive:'commander-012'},
+  'Zhu Li':{current:'commander-20261217',antimeta:'commander-20261221-antimeta',control:'commander-control',competitive:'commander-012'},
   'Zhu Li ZhuLChimera':{current:'chimera-control',control:'chimera-control',competitive:'chimera-012-liquid-voice',exploration:'chimera-012-exploration'}
  };
  assert(name&&Object.hasOwn(byTrainer,name),'Unknown trainer');

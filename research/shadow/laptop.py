@@ -69,6 +69,8 @@ def preflight(check):
 
 
 def start(root, fd, rows, args, ledger, project, check):
+    profile = getattr(args,'profile','current')
+    check(profile=='current' or (profile=='antimeta' and args.trainer=='Reina'), 'Unsupported trainer/profile')
     revision = preflight(check)
     eligible, _ = ledger.classify(rows)
     history = []
@@ -76,8 +78,8 @@ def start(root, fd, rows, args, ledger, project, check):
         if row['trainer']==args.trainer:
             history.extend(dict(item, room=row['room']) for item in project([row]))
     frozen = hashlib.sha256(ledger.checkpoint(rows).encode()).hexdigest()
-    prompt = f'PAUSED {args.trainer} {args.mode}'
-    print('Verify owner pause, no games, no other client, current OTS roster and continuous supervision.')
+    prompt = f'PAUSED {args.trainer} {args.mode}' if profile=='current' else f'PAUSED {args.trainer} {profile} {args.mode}'
+    print(f'Verify owner pause, no games, no other client, selected OTS roster ({profile}) and continuous supervision.')
     check(input(f'Type {prompt} to authorize this session: ') == prompt, 'No authorization')
     with warnings.catch_warnings():
         warnings.simplefilter('error',getpass.GetPassWarning)
@@ -96,7 +98,7 @@ def start(root, fd, rows, args, ledger, project, check):
         os.close(parent)
     env=dict(PATH=os.environ['PATH'], ARENA_RUN_TRIAL='true', ARENA_SUPERVISED='true',
              ARENA_OWNER_PAUSED='true', ARENA_PRIVATE_SESSION=str(directory),
-             ARENA_TEAM_PROFILE='current', ARENA_TRIAL_MODE=args.mode,
+             ARENA_TEAM_PROFILE=profile, ARENA_TRIAL_MODE=args.mode,
              ARENA_BOT_NAME=NAMES[args.trainer])
     data=json.dumps(dict(token=token,history=history,checkpoint=frozen,revision=revision))
     # Keep the lock in the runner too if the parent exits unexpectedly.

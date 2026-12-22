@@ -144,6 +144,7 @@ assert(packTeam(challenger).length<=4096);
 assert.deepEqual(PS.Teams.unpack(packTeam(challenger)).map(s=>s.species),challenger.map(s=>s.species));
 const fixtures=[
  ['Zhu Li','current','commander-20261217'],['Zhu Li ZhuLChimera','current','chimera-control'],
+ ['Zhu Li','antimeta','commander-20261221-antimeta'],
  ['Zhu Li','control','commander-control'],['Zhu Li','competitive','commander-012'],
  ['Zhu Li ZhuLChimera','control','chimera-control'],['Zhu Li ZhuLChimera','competitive','chimera-012-liquid-voice'],
  ['Zhu Li ZhuLChimera','exploration','chimera-012-exploration']
@@ -152,7 +153,8 @@ for(const [trainer,profile,expected] of fixtures){
  assert.equal(selectTrialFixture(trainer,profile),expected);
  const team=importTrialTeam(fs.readFileSync('../arena/'+expected+'.txt','utf8'));
  assert.equal(team.length,6);
- assert(validateTeam(team).ok,'Native legality: '+expected);
+ const legality=validateTeam(team);
+ assert(legality.ok,'Native legality: '+expected+' '+JSON.stringify(legality));
  for(const mon of team){assert.equal(mon.moves.length,4);assert.equal(Object.values(mon.evs).reduce((a,b)=>a+b,0),66);}
  assert(packTeam(team).length<=4096,'Arena upload limit');
  if(trainer==='Zhu Li'){assert(team.some(mon=>mon.species==='Dondozo'));assert(team.some(mon=>mon.species.startsWith('Tatsugiri')));}
@@ -168,6 +170,7 @@ for(const [i,mon] of restored.entries()){
  for(const key of ['item','ability','nature','moves','evs'])assert.deepEqual(mon[key],current[i][key]);
 }
 assert.throws(()=>selectTrialFixture('Zhu Li','exploration'),/Unregistered/);
+assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','antimeta'),/Unregistered/);
 assert.throws(()=>selectTrialFixture('Zhu Li ZhuLChimera','../commander-control'),/Unregistered/);
 assert.throws(()=>selectTrialFixture('constructor','control'),/Unknown trainer/);
 assert.throws(()=>selectTrialFixture('Zhu Li','constructor'),/Unregistered/);

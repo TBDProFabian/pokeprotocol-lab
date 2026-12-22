@@ -15,7 +15,7 @@ import {OWNER_PAUSE_NOTICE} from '../../arena/owner-state.mjs';
 import {fixture} from './shadow.mjs';
 
 const trainer=process.env.ARENA_BOT_NAME==='Zhu Li'?'Reina':'Kaede';
-const dex=loadDex(),us=fixture(trainer).myTeam;
+const dex=loadDex(),us=fixture(trainer,process.env.ARENA_TEAM_PROFILE??'current').myTeam;
 const foe=importTeam(fs.readFileSync('../arena/'+(trainer==='Reina'?'chimera':'commander')+'-control.txt','utf8'));
 const empty='|updatesearch|{"games":{}}';
 const zero={hp:0,atk:0,def:0,spa:0,spd:0,spe:0};

@@ -9,9 +9,10 @@ import {makePlayer} from '../../champions-lab/src/engine/players.ts';
 import {adapt} from '../adaptive/preview.mjs';
 import {fingerprint} from '../../arena/roster.mjs';
 
-export function fixture(trainer) {
- const filename=new Map([['Reina','commander-20261217'],['Kaede','chimera-control']]).get(trainer);
- if(!filename)throw Error('unsupported trainer');
+export function fixture(trainer,profile='current') {
+ const filename=profile==='current'?new Map([['Reina','commander-20261217'],['Kaede','chimera-control']]).get(trainer):
+   trainer==='Reina'&&profile==='antimeta'?'commander-20261221-antimeta':undefined;
+ if(!filename)throw Error('unsupported trainer/profile');
  const paste=readFileSync(new URL('../../arena/'+filename+'.txt',import.meta.url),'utf8');
  // Same packing as supervised-trial.ts, including Reina's shiny flags.
  const raw=PS.Teams.import(paste);
@@ -21,8 +22,8 @@ export function fixture(trainer) {
  return {myTeam,teamHash};
 }
 
-export function shadow({trainer,seed,side,paste,history}) {
- const {myTeam,teamHash}=fixture(trainer);
+export function shadow({trainer,seed,side,paste,history,profile='current'}) {
+ const {myTeam,teamHash}=fixture(trainer,profile);
  let oppTeam;
  try {
   oppTeam=importTeam(paste).map(({species,item,ability,moves,nature})=>({

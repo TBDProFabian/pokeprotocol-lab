@@ -61,7 +61,9 @@ For Kaede instead use the following.
 python -B research/shadow/cycle.py "$PRIVATE" launch Kaede --mode single-set
 ```
 
-Type the requested phrase (for example, `PAUSED Reina single-set`) and enter only that trainer's token when prompted. The launcher preserves the supervised flags and current fixture, checks the original guard and passes credentials and the frozen snapshot through an anonymous pipe. No credentials are written by the launcher. The registered trainer name in the private receipt is needed by #84.
+For the owner-selected Dec 21 Anti-Meta Commander roster, after exact-revision review, use `python -B research/shadow/cycle.py "$PRIVATE" launch Reina --profile antimeta --mode single-set` and the explicit confirmation `PAUSED Reina antimeta single-set`. This is a distinct immutable fixture; the old `current` profile and old memories remain intact. Existing memory cannot cross the new packed-team hash. Use `--profile antimeta` with `shadow Reina` for offline diagnostics of this roster. Kaede cannot select this profile.
+
+Type the requested phrase (for example, `PAUSED Reina single-set`) and enter only that trainer's token when prompted. The launcher preserves the supervised flags and selected registered fixture, checks the original guard and passes credentials and the frozen snapshot through an anonymous pipe. No credentials are written by the launcher. The registered trainer name in the private receipt is needed by #84.
 
 * Wait for **READY PAUSED** and verify the dashboard. No readiness notice means no permission to resume. Only the present owner may resume on the account page under the approved procedure. For single-set mode pause immediately when the first battle starts.
 * Only if separately approved, substitute `--mode consecutive` and use the matching confirmation phrase. This preserves the runner's five-minute admission window. Pause whenever ready to end and immediately on any stop or failure notice.

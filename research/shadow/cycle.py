@@ -127,7 +127,7 @@ def inspect(rows, args, root):
     check(sheet.parent == root and not sheet.is_symlink() and sheet.is_file()
           and sheet.suffix == '.txt', 'expected public sheet directly in private directory')
     history = [r for r in project(rows) if r['trainer'] == args.trainer]
-    payload = dict(trainer=args.trainer, side=args.side, seed=args.seed,
+    payload = dict(trainer=args.trainer, side=args.side, seed=args.seed, profile=getattr(args,'profile','current'),
                    paste=sheet.read_text(), history=history)
     result = subprocess.run(['node', str(HERE / 'shadow.mjs')], input=json.dumps(payload),
                             text=True, capture_output=True, timeout=60, check=False)
@@ -194,9 +194,11 @@ def main():
     launch = commands.add_parser('launch')
     launch.add_argument('trainer',choices=['Reina','Kaede'])
     launch.add_argument('--mode',choices=['single-set','consecutive'],required=True)
+    launch.add_argument('--profile',choices=['current','antimeta'],default='current')
     shadow = commands.add_parser('shadow')
     shadow.add_argument('trainer', choices=['Reina', 'Kaede'])
     shadow.add_argument('sheet')
+    shadow.add_argument('--profile',choices=['current','antimeta'],default='current')
     shadow.add_argument('--side', choices=['p1', 'p2'], default='p1')
     shadow.add_argument('--seed', type=int, default=1)
     args = parser.parse_args()
