@@ -12,6 +12,23 @@ import laptop
 import test_cycle
 
 
+class CapturePrivacy(unittest.TestCase):
+    def test_failure_fields(self):
+        subprocess.run(['node', '--input-type=module', '-e', """
+import assert from 'node:assert/strict';
+import {captureEvent} from './research/shadow/capture.mjs';
+const event='adapter-failure';
+const base={event,attempt:1,publicState:'private',message:'private',stack:'private'};
+const good=captureEvent({...base,errorType:'AssertionError',assertion:'Active position not confirmed',location:'arena_state_adapter.ts:42:1'});
+assert.deepEqual(JSON.parse(JSON.stringify(good)),{event,attempt:1,errorType:'AssertionError',assertion:'Active position not confirmed',location:'arena_state_adapter.ts:42:1'});
+for(const location of ['/private/actions.ts:1:2','actions.ts:1:2 private','other.ts:1:2','actions.ts:1234567:1',null]){
+ const bad=captureEvent({...base,location,errorType:'private',assertion:'private'});
+ assert.deepEqual(JSON.parse(JSON.stringify(bad)),{event,attempt:1,errorType:'unknown'});
+}
+assert.deepEqual(captureEvent({event:'decision',choice:'team 1234',publicState:'private'}),{event:'decision',choice:'team 1234'});
+"""], check=True, cwd=os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+
+
 class Laptop(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
