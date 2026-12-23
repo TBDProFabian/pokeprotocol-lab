@@ -29,14 +29,14 @@ const changed=teams.tuned.trim().split('\n\n');
 assert.equal(original.length,6);assert.equal(changed.length,6);
 const entries={control};
 for(let m=1;m<16;m++){
- const paste=original.map((s,i)=>m&(1<<[0,1,4,5].indexOf(i))?changed[i]:s).join('\n\n');
+ const paste=original.map((s,i)=>([0,1,4,5].includes(i) && (m&(1<<[0,1,4,5].indexOf(i))))?changed[i]:s).join('\n\n');
  entries['m'+m]={myTeam:importTeam(paste),paste};
 }
 for(const [name,paste] of Object.entries({...prior.teams,guard:teams.guard}))entries[name]={myTeam:importTeam(paste),paste};
 for(const e of Object.values(entries))assert(validateTeam(e.myTeam).ok);
 const seen=new Set([...Object.values(panel()).flat(),...holdout()].map(f=>f.features.baseKey));
 for(const t of Object.values(entries))seen.add(classify(t.myTeam).baseKey);
-const sources=[],field=[];
+const excluded=[],sources=[],field=[];
 for(const {id,rows,url} of [...prior.pool,...pool]){
  const paste=rows.map(([mon,item,ability,nature,moves])=>
   mon+' @ '+item+'\nAbility: '+ability+'\nLevel: 50\n'+nature+' Nature\n- '+moves.join('\n- ')).join('\n\n');
