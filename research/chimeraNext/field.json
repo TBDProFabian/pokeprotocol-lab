@@ -1,0 +1,2426 @@
+{
+ "teams": {
+  "tuned": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 8 Def / 26 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 19 HP / 28 SpA / 17 SpD / 2 Spe\nModest Nature\n- Heat Wave\n- Earth Power\n- Protect\n- Flash Cannon\n\nRegieleki @ Choice Specs\nAbility: Transistor\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Ancient Power\n- Thunderbolt\n- Volt Switch\n- Electroweb\n\nRegidrago @ Choice Scarf\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Earth Power\n- Dragon Pulse\n- Draco Meteor\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 10 HP / 24 Atk / 30 SpD / 2 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 5 SpD / 29 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Protect\n- Fake Out",
+  "guard": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 8 Def / 26 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nFarigiraf @ Rocky Helmet\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 24 Def / 10 SpD\nCalm Nature\n- Psyshock\n- Helping Hand\n- Protect\n- Trick Room\n\nRegieleki @ Choice Specs\nAbility: Transistor\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Ancient Power\n- Thunderbolt\n- Volt Switch\n- Electroweb\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Liquidation\n- Aqua Jet\n- Last Respects\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 10 HP / 24 Atk / 30 SpD / 2 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 5 SpD / 29 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Protect\n- Fake Out"
+ },
+ "pool": [
+  {
+   "id": 54,
+   "url": "https://champforge.app/en/tournaments/cmxwy7rzq0000lh076nl0gdgo",
+   "rows": [
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Timid",
+     [
+      "Draco Meteor",
+      "Hyper Voice",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Magma Storm",
+      "Earth Power",
+      "Substitute",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Dire Claw",
+      "Close Combat",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Aqua Jet",
+      "Last Respects",
+      "Flip Turn"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Life Orb",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Swords Dance",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 55,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s0g0001lh07uozy14i6",
+   "rows": [
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Moonblast",
+      "Protect",
+      "Dazzling Gleam",
+      "Calm Mind"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Last Respects",
+      "Flip Turn",
+      "Aqua Jet"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "High Horsepower",
+      "Grassy Glide",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Flare Blitz",
+      "Fake Out",
+      "Throat Chop",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Volcarona",
+     "Leftovers",
+     "Flame Body",
+     "Modest",
+     [
+      "Heat Wave",
+      "Protect",
+      "Struggle Bug",
+      "Quiver Dance"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 56,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s0v0002lh076aentotn",
+   "rows": [
+    [
+     "Sinistcha",
+     "Colbur Berry",
+     "Hospitality",
+     "Bold",
+     [
+      "Matcha Gotcha",
+      "Rage Powder",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Delphox",
+     "Delphoxite",
+     "Blaze",
+     "Timid",
+     [
+      "Heat Wave",
+      "Psyshock",
+      "Nasty Plot",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Fake Out",
+      "Flare Blitz",
+      "Snarl",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Life Orb",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Swords Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Focus Sash",
+     "Poison Touch",
+     "Jolly",
+     [
+      "Fake Out",
+      "Poison Jab",
+      "Close Combat",
+      "Quick Guard"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Draining Kiss",
+      "Moonblast",
+      "Protect",
+      "Calm Mind"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 57,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s1b0003lh07kf4k2kc5",
+   "rows": [
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Close Combat",
+      "Brave Bird",
+      "Roost",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Helping Hand",
+      "Encore"
+     ]
+    ],
+    [
+     "Glimmora",
+     "Glimmoranite",
+     "Toxic Debris",
+     "Modest",
+     [
+      "Power Gem",
+      "Sludge Bomb",
+      "Earth Power",
+      "Spiky Shield"
+     ]
+    ],
+    [
+     "Dragapult",
+     "Life Orb",
+     "Clear Body",
+     "Modest",
+     [
+      "Draco Meteor",
+      "Shadow Ball",
+      "Will-O-Wisp",
+      "Protect"
+     ]
+    ],
+    [
+     "Dondozo",
+     "Leftovers",
+     "Unaware",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Order Up",
+      "Earthquake",
+      "Protect"
+     ]
+    ],
+    [
+     "Tatsugiri",
+     "Choice Scarf",
+     "Commander",
+     "Timid",
+     [
+      "Muddy Water",
+      "Draco Meteor",
+      "Icy Wind",
+      "Helping Hand"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 58,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s1r0004lh076hwzqx34",
+   "rows": [
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Naive",
+     [
+      "Hyper Voice",
+      "Double-Edge",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Protect",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Substitute",
+      "Protect"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Focus Sash",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Iron Head",
+      "Low Kick"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 59,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s260005lh0766rw68us",
+   "rows": [
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Timid",
+     [
+      "Hyper Voice",
+      "Draco Meteor",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Dazzling Gleam",
+      "Moonblast",
+      "Protect",
+      "Calm Mind"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Focus Sash",
+     "Adaptability",
+     "Adamant",
+     [
+      "Liquidation",
+      "Aqua Jet",
+      "Last Respects",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Gunk Shot",
+      "Acrobatics",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 60,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s2l0006lh07nuk1izkh",
+   "rows": [
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Fake Out",
+      "Zap Cannon",
+      "Focus Blast",
+      "Protect"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Moonblast",
+      "Dazzling Gleam",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Volcarona",
+     "Leftovers",
+     "Flame Body",
+     "Modest",
+     [
+      "Heat Wave",
+      "Struggle Bug",
+      "Quiver Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Aqua Jet",
+      "Flip Turn",
+      "Last Respects"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Fake Out",
+      "Throat Chop",
+      "Flare Blitz",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 61,
+   "url": "https://champforge.app/en/tournaments/cmxwy7s300007lh07c2xy79xs",
+   "rows": [
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Timid",
+     [
+      "Hyper Voice",
+      "Draco Meteor",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Tyranitar",
+     "Tyranitarite",
+     "Sand Stream",
+     "Jolly",
+     [
+      "Rock Slide",
+      "Knock Off",
+      "Dragon Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Excadrill",
+     "Focus Sash",
+     "Sand Rush",
+     "Adamant",
+     [
+      "High Horsepower",
+      "Iron Head",
+      "Rock Slide",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Volcarona",
+     "Rocky Helmet",
+     "Flame Body",
+     "Timid",
+     [
+      "Overheat",
+      "Struggle Bug",
+      "Tailwind",
+      "Rage Powder"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 63,
+   "url": "https://champforge.app/en/tournaments/cmxvirwzw0000ji08p3ebuz8o",
+   "rows": [
+    [
+     "Tyranitar",
+     "Tyranitarite",
+     "Sand Stream",
+     "Jolly",
+     [
+      "Rock Slide",
+      "Knock Off",
+      "Dragon Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Excadrill",
+     "Focus Sash",
+     "Sand Rush",
+     "Jolly",
+     [
+      "High Horsepower",
+      "Iron Head",
+      "Rock Slide",
+      "Protect"
+     ]
+    ],
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Close Combat",
+      "Brave Bird",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Milotic",
+     "Sitrus Berry",
+     "Competitive",
+     "Modest",
+     [
+      "Scald",
+      "Ice Beam",
+      "Icy Wind",
+      "Protect"
+     ]
+    ],
+    [
+     "Gholdengo",
+     "Life Orb",
+     "Good as Gold",
+     "Modest",
+     [
+      "Make It Rain",
+      "Shadow Ball",
+      "Nasty Plot",
+      "Protect"
+     ]
+    ],
+    [
+     "Sinistcha",
+     "Rocky Helmet",
+     "Hospitality",
+     "Bold",
+     [
+      "Matcha Gotcha",
+      "Strength Sap",
+      "Rage Powder",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 64,
+   "url": "https://champforge.app/en/tournaments/cmxvirx0g0001ji08h186c50b",
+   "rows": [
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Adamant",
+     [
+      "Close Combat",
+      "Brave Bird",
+      "Protect",
+      "Roost"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Protect",
+      "Fake Out",
+      "Zap Cannon",
+      "Focus Blast"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Tailwind",
+      "Moonblast",
+      "Protect",
+      "Encore"
+     ]
+    ],
+    [
+     "Gholdengo",
+     "Life Orb",
+     "Good as Gold",
+     "Timid",
+     [
+      "Make It Rain",
+      "Shadow Ball",
+      "Protect",
+      "Nasty Plot"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Last Respects",
+      "Aqua Jet",
+      "Wave Crash",
+      "Flip Turn"
+     ]
+    ],
+    [
+     "Baxcalibur",
+     "Choice Band",
+     "Thermal Exchange",
+     "Adamant",
+     [
+      "Glaive Rush",
+      "Ice Shard",
+      "Icicle Crash",
+      "High Horsepower"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 65,
+   "url": "https://champforge.app/en/tournaments/cmxvirx0p0002ji08b2a12rpc",
+   "rows": [
+    [
+     "Basculegion",
+     "Focus Sash",
+     "Adaptability",
+     "Adamant",
+     [
+      "Last Respects",
+      "Liquidation",
+      "Aqua Jet",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Assault Vest",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Flash Cannon",
+      "Earth Power",
+      "Power Gem"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Psychic Seed",
+     "Psychic Surge",
+     "Relaxed",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Trick Room",
+      "Follow Me"
+     ]
+    ],
+    [
+     "Metagross",
+     "Metagrossite",
+     "Clear Body",
+     "Adamant",
+     [
+      "Steel Roller",
+      "Stomping Tantrum",
+      "Psychic Fangs",
+      "Protect"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Modest",
+     [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Fairy Feather",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Encore",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 66,
+   "url": "https://champforge.app/en/tournaments/cmxvirx0x0003ji08g1nijuo2",
+   "rows": [
+    [
+     "Raichu",
+     "Raichunite X",
+     "Lightning Rod",
+     "Jolly",
+     [
+      "Volt Tackle",
+      "Volt Switch",
+      "Feint",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Electric Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Protect",
+      "Dire Claw",
+      "Close Combat",
+      "Swords Dance"
+     ]
+    ],
+    [
+     "Pelipper",
+     "Damp Rock",
+     "Drizzle",
+     "Bold",
+     [
+      "Tailwind",
+      "Weather Ball",
+      "Hurricane",
+      "Wide Guard"
+     ]
+    ],
+    [
+     "Golisopod",
+     "Golisopite",
+     "Emergency Exit",
+     "Adamant",
+     [
+      "Protect",
+      "Iron Head",
+      "Leech Life",
+      "Sucker Punch"
+     ]
+    ],
+    [
+     "Basculegion-F",
+     "Focus Sash",
+     "Swift Swim",
+     "Modest",
+     [
+      "Protect",
+      "Muddy Water",
+      "Shadow Ball",
+      "Ice Beam"
+     ]
+    ],
+    [
+     "Archaludon",
+     "Leftovers",
+     "Stamina",
+     "Calm",
+     [
+      "Protect",
+      "Draco Meteor",
+      "Electro Shot",
+      "Snarl"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 67,
+   "url": "https://champforge.app/en/tournaments/cmxvirx150004ji081ilcaymz",
+   "rows": [
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Focus Blast",
+      "Zap Cannon",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Metagross",
+     "Metagrossite",
+     "Clear Body",
+     "Jolly",
+     [
+      "Iron Head",
+      "Psychic Fangs",
+      "Stomping Tantrum",
+      "Protect"
+     ]
+    ],
+    [
+     "Annihilape",
+     "Sitrus Berry",
+     "Defiant",
+     "Adamant",
+     [
+      "Rage Fist",
+      "Drain Punch",
+      "Bulk Up",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Power Gem",
+      "Protect"
+     ]
+    ],
+    [
+     "Ninetales-Alola",
+     "Light Clay",
+     "Snow Warning",
+     "Timid",
+     [
+      "Blizzard",
+      "Encore",
+      "Aurora Veil",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 68,
+   "url": "https://champforge.app/en/tournaments/cmxvirx1e0005ji081sqgtlxt",
+   "rows": [
+    [
+     "Incineroar",
+     "Charcoal",
+     "Intimidate",
+     "Brave",
+     [
+      "Flare Blitz",
+      "Throat Chop",
+      "Fake Out",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Camerupt",
+     "Cameruptite",
+     "Solid Rock",
+     "Quiet",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Ancient Power",
+      "Protect"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Calm",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "Fake Out",
+      "U-turn"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 69,
+   "url": "https://champforge.app/en/tournaments/cmxvirx1n0006ji08ncuevw9c",
+   "rows": [
+    [
+     "Gyarados",
+     "Gyaradosite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Waterfall",
+      "Dragon Dance",
+      "Lash Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Timid",
+     [
+      "Dazzling Gleam",
+      "Light of Ruin",
+      "Moonblast",
+      "Protect"
+     ]
+    ],
+    [
+     "Sinistcha",
+     "Sitrus Berry",
+     "Hospitality",
+     "Calm",
+     [
+      "Trick Room",
+      "Matcha Gotcha",
+      "Rage Powder",
+      "Protect"
+     ]
+    ],
+    [
+     "Latias",
+     "Haban Berry",
+     "Levitate",
+     "Timid",
+     [
+      "Tailwind",
+      "Mist Ball",
+      "Draco Meteor",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Jolly",
+     [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Protect",
+      "Flash Cannon",
+      "Heat Wave",
+      "Earth Power"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 70,
+   "url": "https://champforge.app/en/tournaments/cmxvirx1v0007ji08kz9k89qw",
+   "rows": [
+    [
+     "Dondozo",
+     "Leftovers",
+     "Unaware",
+     "Impish",
+     [
+      "Wave Crash",
+      "Order Up",
+      "Body Press",
+      "Protect"
+     ]
+    ],
+    [
+     "Tatsugiri-Droopy",
+     "Tatsugirinite",
+     "Commander",
+     "Timid",
+     [
+      "Draco Meteor",
+      "Muddy Water",
+      "Nasty Plot",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Fake Out",
+      "High Horsepower",
+      "Grassy Glide"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Chople Berry",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Swords Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Gunk Shot",
+      "Fake Out",
+      "Quick Guard"
+     ]
+    ],
+    [
+     "Delphox",
+     "Delphoxite",
+     "Blaze",
+     "Timid",
+     [
+      "Heat Wave",
+      "Psychic",
+      "Nasty Plot",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 72,
+   "url": "https://champforge.app/en/tournaments/cmxw8hud90000l008j8ky90mm",
+   "rows": [
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Protect",
+      "Acrobatics"
+     ]
+    ],
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Blizzard",
+      "Shadow Ball",
+      "Protect",
+      "Aurora Veil"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Heat Wave",
+      "Earth Power",
+      "Protect",
+      "Flash Cannon"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Moonblast",
+      "Hyper Voice",
+      "Protect",
+      "Calm Mind"
+     ]
+    ],
+    [
+     "Regieleki",
+     "Focus Sash",
+     "Transistor",
+     "Modest",
+     [
+      "Thunderbolt",
+      "Volt Switch",
+      "Electroweb",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "High Horsepower",
+      "Grassy Glide",
+      "Fake Out"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 73,
+   "url": "https://champforge.app/en/tournaments/cmxw8hudu0001l008st19kwkj",
+   "rows": [
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Moonblast",
+      "Dazzling Gleam",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Rough Skin",
+     "Modest",
+     [
+      "Dragon Pulse",
+      "Earth Power",
+      "Power Gem",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Fake Out",
+      "Flare Blitz",
+      "Throat Chop",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Fake Out",
+      "Close Combat",
+      "Gunk Shot",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Aqua Jet",
+      "Flip Turn",
+      "Last Respects"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 74,
+   "url": "https://champforge.app/en/tournaments/cmxw8hue30002l008mv6vz0jx",
+   "rows": [
+    [
+     "Ninetales-Alola",
+     "Light Clay",
+     "Snow Warning",
+     "Timid",
+     [
+      "Protect",
+      "Blizzard",
+      "Aurora Veil",
+      "Encore"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Heatran",
+     "Heatranite",
+     "Flash Fire",
+     "Modest",
+     [
+      "Protect",
+      "Heat Wave",
+      "Earth Power",
+      "Substitute"
+     ]
+    ],
+    [
+     "Vivillon",
+     "Focus Sash",
+     "Compound Eyes",
+     "Timid",
+     [
+      "Protect",
+      "Pollen Puff",
+      "Sleep Powder",
+      "Rage Powder"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Rough Skin",
+     "Timid",
+     [
+      "Protect",
+      "Dragon Pulse",
+      "Earth Power",
+      "Substitute"
+     ]
+    ],
+    [
+     "Goodra-Hisui",
+     "Leftovers",
+     "Shell Armor",
+     "Careful",
+     [
+      "Protect",
+      "Body Press",
+      "Knock Off",
+      "Shelter"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 75,
+   "url": "https://champforge.app/en/tournaments/cmxw8hued0003l008gs6tzqrn",
+   "rows": [
+    [
+     "Froslass",
+     "Froslassite",
+     "Cursed Body",
+     "Timid",
+     [
+      "Protect",
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Life Orb",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Heatran",
+     "Shuca Berry",
+     "Flash Fire",
+     "Modest",
+     [
+      "Protect",
+      "Heat Wave",
+      "Earth Power",
+      "Flash Cannon"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Protect",
+      "Gunk Shot",
+      "Close Combat",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Gliscor",
+     "Grassy Seed",
+     "Hyper Cutter",
+     "Jolly",
+     [
+      "Protect",
+      "High Horsepower",
+      "Acrobatics",
+      "Tailwind"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Protect",
+      "Moonblast",
+      "Dazzling Gleam",
+      "Calm Mind"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 76,
+   "url": "https://champforge.app/en/tournaments/cmxw8huem0004l008y4evtwzt",
+   "rows": [
+    [
+     "Rhyperior",
+     "Weakness Policy",
+     "Solid Rock",
+     "Brave",
+     [
+      "Rock Slide",
+      "High Horsepower",
+      "Fire Punch",
+      "Protect"
+     ]
+    ],
+    [
+     "Altaria",
+     "Altarianite",
+     "Cloud Nine",
+     "Quiet",
+     [
+      "Hyper Voice",
+      "Protect",
+      "Haze",
+      "Perish Song"
+     ]
+    ],
+    [
+     "Torkoal",
+     "Charcoal",
+     "Drought",
+     "Quiet",
+     [
+      "Eruption",
+      "Weather Ball",
+      "Solar Beam",
+      "Protect"
+     ]
+    ],
+    [
+     "Venusaur",
+     "Venusaurite",
+     "Chlorophyll",
+     "Quiet",
+     [
+      "Sludge Bomb",
+      "Earth Power",
+      "Energy Ball",
+      "Protect"
+     ]
+    ],
+    [
+     "Mr. Mime",
+     "Focus Sash",
+     "Soundproof",
+     "Bold",
+     [
+      "Trick Room",
+      "Fake Out",
+      "Wide Guard",
+      "Dazzling Gleam"
+     ]
+    ],
+    [
+     "Azumarill",
+     "Life Orb",
+     "Sap Sipper",
+     "Brave",
+     [
+      "Aqua Jet",
+      "Play Rough",
+      "Belly Drum",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 77,
+   "url": "https://champforge.app/en/tournaments/cmxw8huev0005l0080cun95wt",
+   "rows": [
+    [
+     "Dragonite",
+     "Dragoninite",
+     "Multiscale",
+     "Modest",
+     [
+      "Dragon Pulse",
+      "Heat Wave",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Golisopod",
+     "Golisopite",
+     "Emergency Exit",
+     "Brave",
+     [
+      "Iron Head",
+      "Leech Life",
+      "Sucker Punch",
+      "Protect"
+     ]
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry",
+     "Armor Tail",
+     "Quiet",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Trick Room",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Jolly",
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "Fake Out",
+      "High Horsepower"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 78,
+   "url": "https://champforge.app/en/tournaments/cmxw8huf50006l008blrfigdl",
+   "rows": [
+    [
+     "Tatsugiri-Droopy",
+     "Tatsugirinite",
+     "Storm Drain",
+     "Timid",
+     [
+      "Draco Meteor",
+      "Muddy Water",
+      "Dragon Pulse",
+      "Protect"
+     ]
+    ],
+    [
+     "Registeel",
+     "Leftovers",
+     "Clear Body",
+     "Impish",
+     [
+      "Iron Head",
+      "Body Press",
+      "Iron Defense",
+      "Protect"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Careful",
+     [
+      "Flare Blitz",
+      "Throat Chop",
+      "Parting Shot",
+      "Fake Out"
+     ]
+    ],
+    [
+     "Mimikyu",
+     "Life Orb",
+     "Disguise",
+     "Adamant",
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Swords Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower",
+      "Fake Out"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 81,
+   "url": "https://champforge.app/en/tournaments/cmxug711z0000jk087p2c8kjn",
+   "rows": [
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    ],
+    [
+     "Salamence",
+     "Salamencite",
+     "Intimidate",
+     "Timid",
+     [
+      "Hyper Voice",
+      "Draco Meteor",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Kingambit",
+     "Life Orb",
+     "Defiant",
+     "Adamant",
+     [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Iron Head",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Wood Hammer",
+      "Grassy Glide",
+      "Fake Out",
+      "U-turn"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Grassy Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Acrobatics",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Focus Sash",
+     "Adaptability",
+     "Adamant",
+     [
+      "Liquidation",
+      "Aqua Jet",
+      "Last Respects",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 82,
+   "url": "https://champforge.app/en/tournaments/cmxug718c0001jk08d9wnp68i",
+   "rows": [
+    [
+     "Pelipper",
+     "Sitrus Berry",
+     "Drizzle",
+     "Bold",
+     [
+      "Wide Guard",
+      "Tailwind",
+      "Weather Ball",
+      "Hurricane"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Band",
+     "Swift Swim",
+     "Adamant",
+     [
+      "Wave Crash",
+      "Aqua Jet",
+      "Flip Turn",
+      "Last Respects"
+     ]
+    ],
+    [
+     "Archaludon",
+     "Assault Vest",
+     "Stamina",
+     "Bold",
+     [
+      "Electro Shot",
+      "Draco Meteor",
+      "Snarl",
+      "Flash Cannon"
+     ]
+    ],
+    [
+     "Grimmsnarl",
+     "Light Clay",
+     "Prankster",
+     "Careful",
+     [
+      "Spirit Break",
+      "Reflect",
+      "Light Screen",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Metagross",
+     "Metagrossite",
+     "Clear Body",
+     "Jolly",
+     [
+      "Protect",
+      "Psychic Fangs",
+      "Iron Head",
+      "Body Press"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Choice Scarf",
+     "Rough Skin",
+     "Adamant",
+     [
+      "Stomping Tantrum",
+      "Earthquake",
+      "Rock Tomb",
+      "Dragon Claw"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 83,
+   "url": "https://champforge.app/en/tournaments/cmxug71cl0002jk08n6j6iz0b",
+   "rows": [
+    [
+     "Gallade",
+     "Iron Ball",
+     "Sharpness",
+     "Brave",
+     [
+      "Trick Room",
+      "Wide Guard",
+      "Psycho Cut",
+      "Sacred Sword"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Psychic Seed",
+     "Psychic Surge",
+     "Relaxed",
+     [
+      "Follow Me",
+      "Helping Hand",
+      "Trick Room",
+      "Psychic"
+     ]
+    ],
+    [
+     "Gardevoir",
+     "Gardevoirite",
+     "Trace",
+     "Modest",
+     [
+      "Protect",
+      "Trick Room",
+      "Hyper Voice",
+      "Expanding Force"
+     ]
+    ],
+    [
+     "Maushold",
+     "Wide Lens",
+     "Technician",
+     "Jolly",
+     [
+      "Protect",
+      "Follow Me",
+      "Taunt",
+      "Population Bomb"
+     ]
+    ],
+    [
+     "Torkoal",
+     "Choice Specs",
+     "Drought",
+     "Quiet",
+     [
+      "Weather Ball",
+      "Eruption",
+      "Solar Beam",
+      "Earth Power"
+     ]
+    ],
+    [
+     "Rhyperior",
+     "Life Orb",
+     "Lightning Rod",
+     "Brave",
+     [
+      "Protect",
+      "Ice Punch",
+      "Rock Slide",
+      "High Horsepower"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 84,
+   "url": "https://champforge.app/en/tournaments/cmxug71d20003jk08e9tgt5fy",
+   "rows": [
+    [
+     "Charizard",
+     "Charizardite Y",
+     "Blaze",
+     "Modest",
+     [
+      "Heat Wave",
+      "Weather Ball",
+      "Scorching Sands",
+      "Protect"
+     ]
+    ],
+    [
+     "Metagross",
+     "Metagrossite",
+     "Clear Body",
+     "Jolly",
+     [
+      "Steel Roller",
+      "Stomping Tantrum",
+      "Psychic Fangs",
+      "Protect"
+     ]
+    ],
+    [
+     "Regidrago",
+     "Life Orb",
+     "Dragon's Maw",
+     "Timid",
+     [
+      "Dragon Energy",
+      "Earth Power",
+      "Draco Meteor",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "Psychic Seed",
+     "Unburden",
+     "Adamant",
+     [
+      "Close Combat",
+      "Rock Tomb",
+      "Dire Claw",
+      "Protect"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Rocky Helmet",
+     "Psychic Surge",
+     "Bold",
+     [
+      "Psychic",
+      "Helping Hand",
+      "Follow Me",
+      "Protect"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Timid",
+     [
+      "Moonblast",
+      "Tailwind",
+      "Encore",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 85,
+   "url": "https://champforge.app/en/tournaments/cmxug71dh0004jk085rj5ipiq",
+   "rows": [
+    [
+     "Excadrill",
+     "Focus Sash",
+     "Sand Rush",
+     "Adamant",
+     [
+      "Iron Head",
+      "High Horsepower",
+      "Rock Slide",
+      "Protect"
+     ]
+    ],
+    [
+     "Tyranitar",
+     "Tyranitarite",
+     "Sand Stream",
+     "Jolly",
+     [
+      "Rock Slide",
+      "Knock Off",
+      "Dragon Dance",
+      "Protect"
+     ]
+    ],
+    [
+     "Primarina",
+     "Leftovers",
+     "Liquid Voice",
+     "Modest",
+     [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "U-turn"
+     ]
+    ],
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Jolly",
+     [
+      "Brave Bird",
+      "Close Combat",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Gholdengo",
+     "Life Orb",
+     "Good as Gold",
+     "Modest",
+     [
+      "Make It Rain",
+      "Shadow Ball",
+      "Nasty Plot",
+      "Protect"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 86,
+   "url": "https://champforge.app/en/tournaments/cmxug71dz0005jk08sqpmlo45",
+   "rows": [
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Sassy",
+     [
+      "Fake Out",
+      "Flare Blitz",
+      "Darkest Lariat",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Rillaboom",
+     "Assault Vest",
+     "Grassy Surge",
+     "Adamant",
+     [
+      "Fake Out",
+      "Wood Hammer",
+      "Grassy Glide",
+      "High Horsepower"
+     ]
+    ],
+    [
+     "Floette-Eternal",
+     "Floettite",
+     "Flower Veil",
+     "Modest",
+     [
+      "Dazzling Gleam",
+      "Draining Kiss",
+      "Calm Mind",
+      "Protect"
+     ]
+    ],
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ]
+    ],
+    [
+     "Basculegion",
+     "Choice Scarf",
+     "Adaptability",
+     "Jolly",
+     [
+      "Wave Crash",
+      "Flip Turn",
+      "Aqua Jet",
+      "Last Respects"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Garchompite Z",
+     "Rough Skin",
+     "Modest",
+     [
+      "Draco Meteor",
+      "Earth Power",
+      "Protect",
+      "Power Gem"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 87,
+   "url": "https://champforge.app/en/tournaments/cmxug71eg0006jk08g9mnyjyj",
+   "rows": [
+    [
+     "Sneasler",
+     "White Herb",
+     "Unburden",
+     "Adamant",
+     [
+      "Dire Claw",
+      "Fake Out",
+      "Coaching",
+      "Close Combat"
+     ]
+    ],
+    [
+     "Sinistcha",
+     "Wide Lens",
+     "Hospitality",
+     "Bold",
+     [
+      "Protect",
+      "Matcha Gotcha",
+      "Trick Room",
+      "Rage Powder"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Charcoal",
+     "Intimidate",
+     "Adamant",
+     [
+      "Flare Blitz",
+      "Fake Out",
+      "Throat Chop",
+      "Parting Shot"
+     ]
+    ],
+    [
+     "Metagross",
+     "Assault Vest",
+     "Clear Body",
+     "Adamant",
+     [
+      "Bullet Punch",
+      "Psychic Fangs",
+      "Iron Head",
+      "Stomping Tantrum"
+     ]
+    ],
+    [
+     "Indeedee-F",
+     "Psychic Seed",
+     "Psychic Surge",
+     "Bold",
+     [
+      "Helping Hand",
+      "Trick Room",
+      "Follow Me",
+      "Psychic"
+     ]
+    ],
+    [
+     "Gardevoir",
+     "Gardevoirite",
+     "Trace",
+     "Modest",
+     [
+      "Calm Mind",
+      "Protect",
+      "Hyper Voice",
+      "Expanding Force"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": 88,
+   "url": "https://champforge.app/en/tournaments/cmxug71ex0007jk08shzfixlv",
+   "rows": [
+    [
+     "Staraptor",
+     "Staraptite",
+     "Intimidate",
+     "Adamant",
+     [
+      "Close Combat",
+      "Brave Bird",
+      "Roost",
+      "Protect"
+     ]
+    ],
+    [
+     "Garchomp",
+     "Choice Band",
+     "Rough Skin",
+     "Jolly",
+     [
+      "Dragon Claw",
+      "Earthquake",
+      "Stomping Tantrum",
+      "Rock Slide"
+     ]
+    ],
+    [
+     "Raichu",
+     "Raichunite Y",
+     "Lightning Rod",
+     "Timid",
+     [
+      "Fake Out",
+      "Protect",
+      "Zap Cannon",
+      "Focus Blast"
+     ]
+    ],
+    [
+     "Whimsicott",
+     "Focus Sash",
+     "Prankster",
+     "Bold",
+     [
+      "Moonblast",
+      "Encore",
+      "Tailwind",
+      "Protect"
+     ]
+    ],
+    [
+     "Scizor",
+     "Life Orb",
+     "Technician",
+     "Adamant",
+     [
+      "Bug Bite",
+      "Bullet Punch",
+      "Dual Wingbeat",
+      "Protect"
+     ]
+    ],
+    [
+     "Incineroar",
+     "Sitrus Berry",
+     "Intimidate",
+     "Adamant",
+     [
+      "Darkest Lariat",
+      "Fake Out",
+      "Parting Shot",
+      "Flare Blitz"
+     ]
+    ]
+   ]
+  }
+ ]
+}
