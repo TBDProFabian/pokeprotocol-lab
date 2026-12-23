@@ -19,6 +19,9 @@ import assert from 'node:assert/strict';
 import {captureEvent} from './research/shadow/capture.mjs';
 const event='adapter-failure';
 const base={event,attempt:1,publicState:'private',message:'private',stack:'private'};
+const failure=captureEvent({...base,errorType:'AssertionError',publicState:{
+ visible:['private'],unsupportedEffects:['server-error','-transform','private','-transform',null]}});
+assert.deepEqual(JSON.parse(JSON.stringify(failure)),{event,attempt:1,errorType:'AssertionError',issueCodes:['-transform','server-error','unknown']});
 const good=captureEvent({...base,errorType:'AssertionError',assertion:'Active position not confirmed',location:'arena_state_adapter.ts:42:1'});
 assert.deepEqual(JSON.parse(JSON.stringify(good)),{event,attempt:1,errorType:'AssertionError',assertion:'Active position not confirmed',location:'arena_state_adapter.ts:42:1'});
 for(const location of ['/private/actions.ts:1:2','actions.ts:1:2 private','other.ts:1:2','actions.ts:1234567:1',null]){
