@@ -1,0 +1,30 @@
+name: Chimera December offline crossover
+on:
+  pull_request:
+    paths: ['research/chimera23/**', '.github/workflows/chimera23.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - run: |
+          sha256sum -c research/archetype/inputs.sha256
+          node --test research/four/test.mjs research/shared/test-native-evidence.mjs
+          node research/chimera23/run.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chimera23
+          path: reports/chimera23.json
