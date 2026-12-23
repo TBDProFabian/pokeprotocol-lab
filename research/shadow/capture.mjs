@@ -15,6 +15,13 @@ export function captureEvent(record) {
  // Only retain fixed diagnostic categories and a bounded source coordinate.
  const {at,name,hash,profile,fixture,mode,event,room,attempt}=safe;
  const result={at,name,hash,profile,fixture,mode,event,room,attempt};
+ // Never copy the state or server text. Emit only known adapter issue codes.
+ const codes=["replace","-transform","-sethp","-copyboost","-swapboost","-invertboost","-clearpositiveboost","-swapsideconditions","swap","server-error","invalid-clearnegativeboost-target","typechange","typeadd"];
+ const issues=publicState?.unsupportedEffects;
+ if(Array.isArray(issues)&&issues.length){
+  result.issueCodes=codes.filter(code=>issues.includes(code));
+  if(issues.some(code=>!codes.includes(code)))result.issueCodes.push('unknown');
+ }
  const known=['Own request not matched to team','Active order differs from native request','Active position not confirmed','Missing or ambiguous opponent state','Policy choice outside enumerated legal choices','Switch cannot be matched to OTS','Missing sheet for switch','Complete OTS required'];
  result.errorType=['Error','AssertionError','TypeError','RangeError','SyntaxError','ReferenceError'].includes(errorType)?errorType:'unknown';
  if(known.includes(assertion))result.assertion=assertion;
