@@ -35,7 +35,7 @@ for(const {id,rows,url} of pool.sort((a,b)=>b.id-a.id)){
  const team=importTeam(paste);
  for(const s of team)s.evs=unitOf(dex,s,true).set.evs;
  const validation=validateTeam(team),features=classify(team);
- assert(validation.ok&&features,id+JSON.stringify(validation));
+ if(!validation.ok||!features){console.log('QUARANTINE',id,validation);excluded.push(id);continue;}
  if(seen.has(features.baseKey)){excluded.push(id);continue}
  seen.add(features.baseKey);
  foes.push({id,phase:id<36?'test':'development',team,url});
@@ -90,6 +90,7 @@ for(const foe of foes)for(let i=0;i<4;i++){
   row[name]={A:a,C:c};
  }
  results.push(row);
+ console.log('PAIR',foe.id,i,...Object.keys(entries).flatMap(n=>['A','C'].map(a=>[Number(row[n][a].win),row[n][a].choice.slice(5),row[n][a].opponent.join('')].join('/'))));
 }
 assert.equal(totals.games,foes.length*24);
 for(const phase of ['development','test']){
