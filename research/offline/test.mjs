@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {publicSpeciesName} from '../md/persistent-evolution/tournament-source.mjs';
 import {seedPlan,defenseGaps,admission,review,split,independentPanel,priorExposure,usageOf} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const records=JSON.parse(read('research/offline/reviews.json'));
@@ -75,4 +76,17 @@ test('canonical event identities reject rank and label aliases and historical to
  assert.throws(()=>independentPanel([alias],historical,base,'2026-12-24'),/exposed canonical/);
  assert.throws(()=>independentPanel([{...novel,team:alias.team}],historical,base,'2026-12-24'),/reused roster/);
  assert.deepEqual(independentPanel([novel],historical,base,'2026-12-24'),[novel]);
+});
+
+test('recover only the explicit form in the archived top-half Regigigas sheets',()=>{
+ const archive=JSON.parse(read('research/offline/regigigas-archive.json'));
+ assert.equal(archive.fixtures.length,2);
+ for(const fixture of archive.fixtures){
+  assert(fixture.placing<=fixture.topHalfCutoff);
+  const female=fixture.decklist.find(m=>m.name==='Indeedee ♀');
+  assert(female);
+  assert.equal(publicSpeciesName(female),'indeedee-f');
+  assert(female.attacks.includes('Follow Me'));
+ }
+ assert.throws(()=>publicSpeciesName({name:'Indeedee ♀',id:'indeedee'}),/conflicting/);
 });

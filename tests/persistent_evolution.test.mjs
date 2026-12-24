@@ -6,7 +6,7 @@ import path from 'node:path';
 import {buildId,classifyTrack,compositionId,digest,executableId,FORMAT,openJournal,researchSpread,splitTournamentRows}
   from '../research/md/persistent-evolution/core.mjs';
 import {advanceCampaign} from '../research/md/persistent-evolution/campaign.mjs';
-import {mdEvent,topHalf,collectTournaments,completionEvidence,observedProvenance,LIMITLESS} from '../research/md/persistent-evolution/tournament-source.mjs';
+import {mdEvent,topHalf,collectTournaments,completionEvidence,observedProvenance,publicSpeciesName,LIMITLESS} from '../research/md/persistent-evolution/tournament-source.mjs';
 import {assessSet} from '../research/shared/discovery_usage_gate.ts';
 
 const baseSpecies=set=>set.species.split('-')[0];
@@ -241,4 +241,15 @@ test('explicitly incompatible and custom formats cannot borrow an M-D title',()=
   assert(!mdEvent({...event,format:'gen9customgame'},'2026-12-07'));
   assert(!mdEvent({...event,customRules:['!Species Clause']},'2026-12-07'));
   assert(!mdEvent({...event,name:event.name+' custom rules'},'2026-12-07'));
+});
+
+test('public gender symbol is preserved through explicit species form id',()=>{
+ assert.equal(publicSpeciesName({name:'Indeedee ♀',id:'indeedee-f'}),'indeedee-f');
+ assert.equal(publicSpeciesName({name:'Basculegion ♀',id:'basculegion-f'}),'basculegion-f');
+ assert.equal(publicSpeciesName({name:'Meowstic ♀',id:'meowstic-f'}),'meowstic-f');
+ assert.equal(publicSpeciesName({name:'Indeedee ♂',id:'indeedee'}),'indeedee');
+ assert.equal(publicSpeciesName({species:'Indeedee-F',name:'Indeedee ♀',id:'indeedee-f'}),'Indeedee-F');
+ assert.equal(publicSpeciesName({name:'Regigigas',id:'regigigas'}),'Regigigas');
+ assert.throws(()=>publicSpeciesName({name:'Indeedee ♀',id:'indeedee'}),/conflicting/);
+ assert.throws(()=>publicSpeciesName({name:'Indeedee ♀'}),/missing/);
 });
