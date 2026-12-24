@@ -1,0 +1,35 @@
+name: Offline lab verification
+on:
+  pull_request:
+    paths: ['research/offline/**', '.github/workflows/offline-master.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [froslass, discovery, commander]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
+      - uses: ./.github/actions/md-offline
+      - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-${{ matrix.mode }}
+          path: reports/offline/
+          if-no-files-found: warn
+          retention-days: 14
