@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {admission,review,verdict,split,usageOf} from './core.mjs';
+import {defenseGaps,admission,review,verdict,split,usageOf} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const records=JSON.parse(read('research/offline/reviews.json'));
 test('external evidence attached to exact paste and format',()=>{
@@ -34,4 +34,8 @@ test('Commander gate and point limits',()=>{
  const sets=['Dondozo','Tatsugiri','C','D','E','F'].map(species=>({species,ability:'Commander',evs:{hp:2,atk:32,def:0,spa:0,spd:0,spe:32}}));
  const ok=()=>admission('directed-commander',sets,{},()=>({ok:true}),s=>s.species).eligible;
  assert(ok());sets[1].ability='Storm Drain';assert(!ok());sets[1].ability='Commander';sets[0].evs.hp++;assert(!ok());
+});
+test('no type lookup when external evidence is absent',()=>{
+ assert.deepEqual([...defenseGaps(null)],[]);
+ assert.deepEqual([...defenseGaps(records[0])],['Ground','Ghost']);
 });
