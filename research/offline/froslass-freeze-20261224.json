@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "sourceRun": "https://github.com/TBDProFabian/pokeprotocol-lab/actions/runs/51662237103",
+  "frozen": {
+    "policy": "heuristic",
+    "format": "gen9championsvgc2026regmd",
+    "controlHash": "4996252871217ede7da551b7e8b3740406be0e5a07bfd77d60a2a4ba14ae6a8b",
+    "candidateHash": "85bcba054a597f4527a02fad7b97b57f45a646fda6c3c938c302a93eab007816",
+    "selected": "shuca",
+    "challenger": "shuca",
+    "final": [
+      "control",
+      "shuca",
+      "shuca_bulk",
+      "g2_4"
+    ],
+    "build": "a230b12bfaf9fa91f6c5100bf2d472e4048e86804fe9319394cf0e82fef6b979"
+  },
+  "preflight": {
+    "defense": "Ground and Ghost",
+    "threats": [
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Kingambit",
+      "Mega Salamence",
+      "Gholdengo"
+    ]
+  }
+}

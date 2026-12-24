@@ -46,5 +46,29 @@
     "speed": "Heatran 99, Rillaboom 107",
     "partner": "Excluded M-C scores from recommendations. Local fit checks required.",
     "damage": "Adamant AV Rillaboom High Horsepower into Heatran 60.5–71.4%"
+  },
+  {
+    "sha": "85bcba054a597f4527a02fad7b97b57f45a646fda6c3c938c302a93eab007816",
+    "date": "2026-12-24",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-22",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/105",
+    "checked": 20,
+    "threats": [
+      "Rillaboom",
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Gholdengo"
+    ],
+    "mitigated": 13,
+    "defense": "Ground and Ghost",
+    "offense": "All 18 mono-types have super-effective coverage; two team members cover Fairy. Ground hits three and only Rillaboom resists; no Ghost resistance.",
+    "speed": "Mega Froslass 189; Heatran 99; Regieleki 252; Scarf Regidrago 217; Rillaboom 107; Sneasler 140, 280 after Unburden. Electroweb is the only move-based speed control.",
+    "partner": "Analysis displays M-C tournament priors; excluded from M-D partner ratings. Current-build support shows Fake Out, weather, speed control and pivot; no redirection. Rillaboom activates Sneasler Grassy Seed/Unburden; Sneasler and Heatran supply Fairy coverage.",
+    "damage": "M-D Doubles, Optimal on, Speed and Edge Cases off: AV Rillaboom first-use High Horsepower into Shuca Heatran 66%, Wood Hammer into Mega Froslass 93%, into Regieleki 166%. Regigigas Leftovers card (outside top 20) Mitigated: Sneasler Close Combat 106%, Regidrago Dragon Energy 56%; no full roster simulation implied. Counts recorded only after calculation settled; 7 threat, 0 neutral, 13 mitigated, 0 unavailable."
   }
 ]

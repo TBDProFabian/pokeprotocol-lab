@@ -9,6 +9,9 @@ test('external evidence attached to exact paste and format',()=>{
  assert.equal(review(s,records,'2026-12-24').mitigated,12);
  assert.equal(review(read('research/offline/m6.txt'),records,'2026-12-24').mitigated,14);
  assert.equal(review(s+'x',records,'2026-12-24'),null);
+ const renewed={...records[0],date:'2026-12-30'};
+ assert.equal(review(s,[...records,renewed],'2026-12-31').date,'2026-12-30');
+ assert.equal(review(s,[...records,renewed],'2026-12-24').date,'2026-12-23');
  assert.throws(()=>review(s,records,'2027-01-10'));
  assert.throws(()=>review(s,[{...records[0],format:'M-C'}],'2026-12-24'));
 });

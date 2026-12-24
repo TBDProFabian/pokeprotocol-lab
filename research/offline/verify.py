@@ -96,6 +96,9 @@ def fresh_field(opponents, known, as_of):
     except (KeyError, TypeError, ValueError):
         return False
 
+def check_registered_freeze(frozen, registered):
+    require(frozen == registered['frozen'], 'registered Froslass freeze mismatch')
+
 def verify(directory):
     load=lambda key: json.loads((directory/(key+'.json')).read_text())
     report, field, frozen=load('report'),load('field')['field'],load('freeze')
@@ -123,6 +126,9 @@ def verify(directory):
              for row in json.loads(Path(__file__).with_name(filename).read_text())]
     known=archive+field['train']+field['select']
     independent=fresh_field(field['test'],known,report['date'])
+    if report['mode']=='froslass' and (independent or report.get('registeredFreeze') is not None):
+        registered=json.loads(Path(__file__).with_name('froslass-freeze-20261224.json').read_text())
+        check_registered_freeze(frozen,registered)
     baseline=[]
     changes={}
     drops=[]

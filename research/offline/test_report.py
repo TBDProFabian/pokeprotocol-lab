@@ -124,3 +124,14 @@ class ExternalEvidenceTests(TestCase):
             self.assertFalse(fresh_field([dict(row,**change)],known,'2026-12-25'))
         self.assertFalse(fresh_field([],known,'2026-12-25'))
         self.assertFalse(fresh_field([row],known,'2027-01-25'))
+
+
+    def test_registered_froslass_freeze(self):
+        from .verify import check_registered_freeze
+        frozen=dict(candidateHash='frozen',controlHash='control',policy='heuristic')
+        registered=dict(frozen=frozen)
+        check_registered_freeze(dict(frozen),registered)
+        for change in (dict(candidateHash='different'),dict(controlHash='different'),
+                       dict(policy='adaptive')):
+            with self.assertRaises(ValueError):
+                check_registered_freeze(dict(frozen,**change),registered)

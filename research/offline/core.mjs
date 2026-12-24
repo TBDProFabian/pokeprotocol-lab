@@ -4,9 +4,14 @@ import {assessSet,key} from '../shared/discovery_usage_gate.ts';
 import {classifyTrack,researchSpread} from '../md/persistent-evolution/core.mjs';
 export const hash=s=>createHash('sha256').update(s.trim()).digest('hex');
 export function review(paste,records,date){
- const r=records.find(x=>x.sha===hash(paste));
- if(!r)return null;
- const age=(Date.parse(date)-Date.parse(r.date))/86400000;
+ const matching=records.filter(x=>x.sha===hash(paste));
+ if(!matching.length)return null;
+ // A refreshed review supersedes an older exact review, never a future-dated one.
+ const asOf=Date.parse(date);
+ const r=matching.filter(x=>Date.parse(x.date)<=asOf)
+  .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+ assert(r,'invalid or stale external review');
+ const age=(asOf-Date.parse(r.date))/86400000;
  assert(r.source==='https://pokesynergy.app/'&&r.format==='M-D Doubles'&&r.version&&
    Number.isInteger(age)&&age>=0&&age<=7&&r.checked===20&&
    new Set(r.threats).size===r.threats.length&&r.threats.length+r.mitigated===r.checked&&

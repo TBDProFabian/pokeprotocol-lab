@@ -31,11 +31,14 @@ const boss=mode==='commander',track=boss?'directed-commander':'discovery-competi
 const records=json(root+'reviews.json');
 const solar=mode==='charizard',anchor=solar?'Charizard':'Froslass';
 const archive=json(root+'sheets.json');
-const december=(solar||mode==='froslass')&&date==='2026-12-24'&&!process.argv[4];
-if(december)archive.push(...json(root+'dec24.json'));
-const panel=december?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
+const diagnostic=(solar||mode==='froslass')&&date==='2026-12-24'&&!process.argv[4];
+// Preserve the December Froslass search recipe for a genuinely new panel; do not retrain on it.
+const registered=mode==='froslass'&&(diagnostic||process.argv[4])?json(root+'froslass-freeze-20261224.json'):null;
+const december=diagnostic||!!registered;
+if(diagnostic)archive.push(...json(root+'dec24.json'));
+const panel=diagnostic?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
 assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
-assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>(december?22:24)&&f.day<=Number(date.slice(-2))));
+assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>(diagnostic?22:24)&&f.day<=Number(date.slice(-2))));
 const raw=archive.concat(panel);
 const inputs=raw.map(({rows,...meta})=>{
  const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
@@ -60,7 +63,7 @@ const field=split([...past,...unseen],base),sample=usageOf(field.train);
 for(const f of inputs.slice(archive.length))if(!unseen.includes(f))field.excluded.push([f.id,'prior roster']);
 if(panel.length){
  field.test=field.test.filter(f=>panel.some(p=>p.id===f.id));
- if(december)assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size>=5);
+ if(diagnostic)assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size>=5);
  else
  assert(field.test.length===panel.length&&panel.length<=100,'incomplete, repeated or oversized fresh field');
 }
@@ -69,7 +72,8 @@ save('field.json',{field,sample,sourceHash:hash(JSON.stringify(raw))});
 log('ingest',{raw:raw.length,excluded:field.excluded,train:field.train.length,select:field.select.length,test:field.test.length});
 const paste=solar?exportTeam(field.train.find(f=>f.id===48).team):read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt');
 const pre=review(paste,records,date);
-const target=pre?.threats??[];
+const generationPre=registered?.preflight??pre;
+const target=generationPre?.threats??[];
 log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
 fs.writeFileSync(out+'control.txt',paste,{flag:'wx'});
 const all={},ids=new Set(),quarantine={};
@@ -99,7 +103,7 @@ if(!boss&&!solar)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
 const random=rng(hash32((december?'queen-dec24-v2:':'offline-md-1:')+mode));
 const pick=xs=>xs[Math.floor(random()*xs.length)];
 const pool=field.train.flatMap(f=>f.team).filter(s=>!december||!stone(s));
-const gaps=defenseGaps(pre);
+const gaps=defenseGaps(generationPre);
 const partners=pool.filter(s=>[...gaps].some(type=>index.get(key(s.species)).types.reduce((v,t)=>v*data.typeChart[type][t],1)<1));
 const threats=new Set(target.map(t=>key(t.replace(/^Mega /,'').replace('-Male',''))));
 const pressure=field.train.filter(f=>f.team.some(s=>threats.has(key(base(s)))));
@@ -263,6 +267,7 @@ const rank=stage('selection',final,field.select,160);
 const pickName=rank.find(k=>k!=='control');
 const frozen={policy:'heuristic',format:FORMAT,controlHash:hash(paste),candidateHash:hash(all[pickName].text),
  selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
+if(registered)assert.deepEqual(frozen,registered.frozen,'registered Froslass freeze changed; do not open holdout');
 if(december){
  log('candidate',all[pickName].text);
  log('candidate-review',hash(all[pickName].text));
@@ -284,7 +289,7 @@ if(december){
 const selected=all[frozen.selected],post=frozen.selected==='control'?pre:review(selected.text,records,date);
 log('selected',selected.sets.map(s=>[s.species,s.item]));
 const candidateReview=review(all[pickName].text,records,date);
-save('report.json',{mode,date,pre,post,candidateReview,all,summary,total,frozen,quarantine});
+save('report.json',{mode,date,pre,post,candidateReview,all,summary,total,frozen,quarantine,registeredFreeze:registered?.date??null});
 fs.writeFileSync(out+'selected.txt',selected.text,{flag:'wx'});
 fs.writeFileSync(out+'challenger.txt',all[pickName].text,{flag:'wx'});
 log('finish',{mode,total,quarantine,decision:'pending independent verification'});
