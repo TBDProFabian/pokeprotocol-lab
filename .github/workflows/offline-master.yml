@@ -24,8 +24,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
+      - run: python -B -m unittest research.offline.test_report
       - uses: ./.github/actions/md-offline
       - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
+      - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
