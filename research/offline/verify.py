@@ -85,6 +85,12 @@ def reviewed(record, digest, refs, as_of):
     except (KeyError, TypeError, ValueError):
         return False
 
+def prior_exposure(events):
+    return [dict(id=f"historical:{e['url']}:{i}", event='HT'+e['url'].split('/')[-1],
+                 url=e['url'], rows=[[s] for s in six])
+            for e in events for i,six in enumerate(
+                [[row[0] for row in team] for team in e['teams']]+e['topHalf'])]
+
 def fresh_field(opponents, known, as_of, base_species):
     """Weekly snapshot: age does not bar an unseen M-D event; no source/roster reuse."""
     try:
@@ -108,6 +114,11 @@ def fresh_field(opponents, known, as_of, base_species):
         events, urls, ids = ({a['event'] for a in known}, {a['url'] for a in known},
                              {a['id'] for a in known})
         used={roster(a) for a in known}
+        def event_source(url):
+            return url.split('#')[0] if re.fullmatch(
+                r'https://hoohbattletower\.com/tournaments/M-D/online/\d+(?:#rank-[1-8])?', url) else None
+        exposed={event_source(a['url']) for a in known}
+        labels_by_source, sources_by_label = {}, {}
         for f in opponents:
             if (type(f['day']) is not int or not 2<=f['day']<=cutoff.day
                 or not isinstance(f['event'],str) or not f['event'] or f['event'] in events
@@ -115,6 +126,13 @@ def fresh_field(opponents, known, as_of, base_species):
                 or not re.fullmatch(r'https://(?:champforge\.app/en/tournaments/\w+|hoohbattletower\.com/tournaments/M-D/online/\d+#rank-[1-8])',f['url'])
                 or f.get('valid') is not True):
                 return False
+            source=event_source(f['url'])
+            if source is not None:
+                if (source in exposed or labels_by_source.get(source,f['event'])!=f['event']
+                    or sources_by_label.get(f['event'],source)!=source):
+                    return False
+                labels_by_source[source]=f['event']
+                sources_by_label[f['event']]=source
             k=roster(f,True)
             if len(set(k))!=6 or k in used:
                 return False
@@ -151,7 +169,8 @@ def verify(directory):
               reviewed(report['candidateReview'],frozen['candidateHash'],refs,report['date']))
     archive=[row for filename in ('sheets.json','dec24.json','dec24-final.json')
              for row in json.loads(Path(__file__).with_name(filename).read_text())]
-    known=archive+field['train']+field['select']
+    historical=json.loads(Path('research/dec17/field.json').read_text())
+    known=archive+field['train']+field['select']+prior_exposure(historical)
     dex=json.loads(Path('data/md/dex.json').read_text())
     base_species={s['id']:s['baseSpecies'] for s in dex['species']}
     independent=fresh_field(field['test'],known,report['date'],base_species)

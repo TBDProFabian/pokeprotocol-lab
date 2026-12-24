@@ -11,7 +11,7 @@ import {fingerprint} from '../../arena/roster.mjs';
 import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {coherenceAdvisories,key} from '../shared/discovery_usage_gate.ts';
 import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs';
-import {seedPlan,defenseGaps,admission,usageOf,review,split,independentPanel,hash} from './core.mjs';
+import {seedPlan,defenseGaps,admission,usageOf,review,split,independentPanel,priorExposure,hash} from './core.mjs';
 const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const mode=process.argv[2],date=process.argv[3];
 assert(['discovery','commander','froslass','charizard'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
@@ -25,7 +25,13 @@ assert.equal(json('data/md/discovery-mode.json').mode,'competitive');
 process.env.POKEPROTOCOL_BATTLE_EVIDENCE='1';
 const dex=loadDex(),data=json('data/md/dex.json');
 const index=new Map(data.species.map(s=>[s.id,s]));
-const base=s=>index.get(key(s.species)).baseSpecies,move=m=>dex.getMove(m);
+const base=s=>{
+ let k=key(s.species);
+ for(const [prefix,suffix] of [['alolan','alola'],['hisuian','hisui'],['galarian','galar'],['paldean','paldea']]){
+  if(k.startsWith(prefix)&&index.has(k.slice(prefix.length)+suffix)){k=k.slice(prefix.length)+suffix;break;}
+ }
+ return index.get(k).baseSpecies;
+},move=m=>dex.getMove(m);
 const stone=s=>data.items.find(i=>i.id===key(s.item))?.megaStone?.[s.species];
 const boss=mode==='commander',track=boss?'directed-commander':'discovery-competitive';
 const records=json(root+'reviews.json');
@@ -55,7 +61,8 @@ let field;
 if(process.argv[4]){
  // Freeze training and selection from the weekly archive. A pre-existing unexposed event
  // can be a validation event regardless of its day; no panel row enters the search.
- const known=past.concat(...['dec24.json','dec24-final.json'].map(path=>json(root+path).map(parseSheet)));
+ const known=past.concat(...['dec24.json','dec24-final.json'].map(path=>json(root+path).map(parseSheet)),
+  priorExposure(json('research/dec17/field.json')));
  field=split(past,base);
  field.test=independentPanel(inputs.slice(archive.length),known,base,date);
 }else{

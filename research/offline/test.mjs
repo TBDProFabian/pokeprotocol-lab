@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {seedPlan,defenseGaps,admission,review,split,independentPanel,usageOf} from './core.mjs';
+import {seedPlan,defenseGaps,admission,review,split,independentPanel,priorExposure,usageOf} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const records=JSON.parse(read('research/offline/reviews.json'));
 test('external evidence attached to exact paste and format',()=>{
@@ -59,4 +59,20 @@ test('weekly archive accepts older unseen opponents without changing training fo
   assert.throws(()=>independentPanel([{...ancient,...change}],prior,base,'2026-12-24'));
  }
  assert.throws(()=>independentPanel([ancient,{...ancient,id:9,url:row(9,4,'unseen','stuvwx').url}],prior,base,'2026-12-24'));
+});
+
+test('canonical event identities reject rank and label aliases and historical top-half exposure',()=>{
+ const url=(id,rank)=>'https://hoohbattletower.com/tournaments/M-D/online/'+id+'#rank-'+rank;
+ const row=(id,day,event,team,url)=>({id,day,event,team:[...team],valid:true,url});
+ const base=x=>typeof x==='string'?x:x.species;
+ const prior=row(1,10,'old','abcdef',url(2679,1));
+ const alias=row(2,11,'renamed','ghijkl',url(2679,2));
+ const novel=row(3,8,'novel','mnopqr',url(9999,1));
+ const duplicateLabel=row(4,8,'renamed','stuvwx',url(9999,2));
+ assert.throws(()=>independentPanel([alias],[prior],base,'2026-12-24'),/exposed canonical/);
+ assert.throws(()=>independentPanel([novel,duplicateLabel],[],base,'2026-12-24'),/aliased/);
+ const historical=priorExposure([{url:url(2679,1).split('#')[0],teams:[],topHalf:[['g','h','i','j','k','l']]}]);
+ assert.throws(()=>independentPanel([alias],historical,base,'2026-12-24'),/exposed canonical/);
+ assert.throws(()=>independentPanel([{...novel,team:alias.team}],historical,base,'2026-12-24'),/reused roster/);
+ assert.deepEqual(independentPanel([novel],historical,base,'2026-12-24'),[novel]);
 });

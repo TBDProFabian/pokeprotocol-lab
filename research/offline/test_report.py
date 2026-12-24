@@ -137,6 +137,25 @@ class ExternalEvidenceTests(TestCase):
         canonical=dict(panel,team=[dict(species='Ninetales-Alola'),*[dict(species=c) for c in 'bcdef']])
         self.assertFalse(fresh_field([canonical],[alias],'2026-12-24',base))
 
+    def test_canonical_event_exposure(self):
+        from .verify import fresh_field, prior_exposure
+        src=lambda n,r: f'https://hoohbattletower.com/tournaments/M-D/online/{n}#rank-{r}'
+        base={c:c for c in 'abcdefghijklmnopqrstuvwxyz'}
+        row=lambda id,event,six,url: dict(id=id,day=8,event=event,url=url,valid=True,
+                                           team=[dict(species=c) for c in six])
+        known=[row(1,'old','abcdef',src(2679,1))]
+        alias=row(2,'renamed','ghijkl',src(2679,2))
+        novel=row(3,'novel','mnopqr',src(9999,1))
+        duplicate=row(4,'renamed','stuvwx',src(9999,2))
+        chk=lambda panel,archive: fresh_field(panel,archive,'2026-12-24',base)
+        self.assertFalse(chk([alias],known))
+        self.assertFalse(chk([novel,duplicate],[]))
+        historical=prior_exposure([dict(url=src(2679,1).split('#')[0],teams=[],
+                                        topHalf=[list('ghijkl')])])
+        self.assertFalse(chk([alias],historical))
+        self.assertFalse(chk([dict(novel,team=alias['team'])],historical))
+        self.assertTrue(chk([novel],historical))
+
     def test_registered_froslass_freeze(self):
         from .verify import check_registered_freeze
         frozen=dict(candidateHash='frozen',controlHash='control',policy='heuristic')

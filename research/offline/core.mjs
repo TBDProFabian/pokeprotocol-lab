@@ -45,6 +45,13 @@ export function admission(track,sets,usage,validate,baseSpecies,move){
 const validSource=url=>typeof url==='string'&&(
  /^https:\/\/champforge\.app\/en\/tournaments\/\w+$/.test(url)||
  /^https:\/\/hoohbattletower\.com\/tournaments\/M-D\/online\/\d+#rank-[1-8]$/.test(url));
+// A Ho-Oh event identity is the unfragmented tournament URL, not its rank or local label.
+const eventSource=url=>typeof url==='string'&&/^https:\/\/hoohbattletower\.com\/tournaments\/M-D\/online\/\d+(?:#rank-[1-8])?$/.test(url)?url.split('#')[0]:null;
+export function priorExposure(events){
+ return events.flatMap(e=>[...e.teams.map(t=>t.map(row=>row[0])),...e.topHalf].map((six,i)=>({
+  id:'historical:'+e.url+':'+i,event:'HT'+e.url.split('/').at(-1),url:e.url,rows:six.map(s=>[s])
+ })));
+}
 export function independentPanel(inputs,known,base,date){
  // Age is irrelevant within this regulation. The weekly snapshot is frozen; never add the
  // validation panel to training or selection, even when its events predate those folds.
@@ -53,11 +60,19 @@ export function independentPanel(inputs,known,base,date){
  assert(inputs.length>0&&inputs.length<=100,'empty or oversized independent panel');
  const events=new Set(known.map(f=>f.event)),ids=new Set(known.map(f=>f.id)),sources=new Set(known.map(f=>f.url));
  const roster=f=>(f.team??f.rows.map(([species])=>({species}))).map(base).sort().join('|');
- const used=new Set(known.map(roster));
+ const used=new Set(known.map(roster)),priorEventSources=new Set(known.map(f=>eventSource(f.url)).filter(Boolean));
+ const labelsBySource=new Map(),sourcesByLabel=new Map();
  for(const f of inputs){
   assert(Number.isInteger(f.day)&&f.day>=2&&f.day<=cutoff,'outside the active regulation or future dated');
   assert(Number.isInteger(f.id)&&!ids.has(f.id)&&validSource(f.url)&&!sources.has(f.url),'reused or invalid source');
   assert(typeof f.event==='string'&&f.event&&!events.has(f.event),'reused event');
+  const source=eventSource(f.url);
+  if(source){
+   assert(!priorEventSources.has(source),'previously exposed canonical tournament');
+   assert(!labelsBySource.has(source)||labelsBySource.get(source)===f.event,'tournament aliased across labels');
+   assert(!sourcesByLabel.has(f.event)||sourcesByLabel.get(f.event)===source,'event label spans distinct tournaments');
+   labelsBySource.set(source,f.event);sourcesByLabel.set(f.event,source);
+  }
   assert(f.valid===true&&f.team.length===6&&new Set(f.team.map(base)).size===6,'invalid independent sheet');
   const k=roster(f);assert(!used.has(k),'reused roster');
   ids.add(f.id);sources.add(f.url);used.add(k);
@@ -65,7 +80,7 @@ export function independentPanel(inputs,known,base,date){
  return [...inputs].sort((a,b)=>a.day-b.day||a.id-b.id);
 }
 export function split(inputs,base){
- const ids=new Set(),used=new Set(),sources=new Set(),events=new Map(),result={train:[],select:[],test:[],excluded:[]};
+ const ids=new Set(),used=new Set(),sources=new Set(),events=new Map(),canonical=new Map(),sourceForLabel=new Map(),result={train:[],select:[],test:[],excluded:[]};
  for(const f of inputs){
   assert(Number.isInteger(f.id)&&!ids.has(f.id));ids.add(f.id);
   assert(!sources.has(f.url)&&validSource(f.url),'missing or duplicate source');
@@ -73,6 +88,12 @@ export function split(inputs,base){
   assert(Number.isInteger(f.day)&&f.day>=1&&f.day<=31&&f.event);
   const fold=f.day<=20?'train':f.day===21?'select':'test';
   assert(!events.has(f.event)||events.get(f.event)===fold,'event leakage');events.set(f.event,fold);
+  const source=eventSource(f.url);
+  if(source){
+   assert(!canonical.has(source)||canonical.get(source)===f.event,'tournament aliased across labels');
+   assert(!sourceForLabel.has(f.event)||sourceForLabel.get(f.event)===source,'event label spans distinct tournaments');
+   canonical.set(source,f.event);sourceForLabel.set(f.event,source);
+  }
  }
  for(const f of [...inputs].sort((a,b)=>a.day-b.day||a.id-b.id)){
   const k=f.team?.map(base).sort().join('|');
