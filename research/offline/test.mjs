@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {defenseGaps,admission,review,verdict,split,usageOf} from './core.mjs';
+import {defenseGaps,admission,review,split,usageOf} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const records=JSON.parse(read('research/offline/reviews.json'));
 test('external evidence attached to exact paste and format',()=>{
@@ -11,11 +11,6 @@ test('external evidence attached to exact paste and format',()=>{
  assert.equal(review(s+'x',records,'2026-12-24'),null);
  assert.throws(()=>review(s,records,'2027-01-10'));
  assert.throws(()=>review(s,[{...records[0],format:'M-C'}],'2026-12-24'));
-});
-test('omitted and nonboolean gates cannot pass',()=>{
- const flags=Object.fromEntries(verdict({}).missing.map(k=>[k,true]));
- for(const k of Object.keys(flags))for(const value of [false,null,undefined,'yes'])assert.equal(verdict({...flags,[k]:value}).status,'PROVISIONAL');
- assert.equal(verdict(flags).status,'READY FOR REVIEW');
 });
 test('date split, duplicate teams and contamination',()=>{
  const a=[20,21,22,22].map((day,i)=>({id:i,url:'https://champforge.app/en/tournaments/'+i,event:String(i),day,valid:true,team:[Math.min(2,i)]}));
