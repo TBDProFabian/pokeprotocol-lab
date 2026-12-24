@@ -59,3 +59,6 @@ export function verdict({pre,post,replay,independent,usageOK,paired,stress,stand
  const missing=Object.keys(gates).filter(k=>gates[k]!==true);
  return {missing,status:missing.length?'PROVISIONAL':'READY FOR REVIEW'};
 }
+export function defenseGaps(record){
+ return new Set(record ? record.defense.split(' and ').map(s=>s.trim()).filter(Boolean) : []);
+}
