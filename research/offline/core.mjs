@@ -38,8 +38,9 @@ export function admission(track,sets,usage,validate,baseSpecies,move){
  return classifyTrack(track,sets,{validate,baseSpecies,classifyUsage:s=>assessSet(s,usage,move)});
 }
 export function split(inputs,base){
- const used=new Set(),sources=new Set(),events=new Map(),result={train:[],select:[],test:[],excluded:[]};
+ const ids=new Set(),used=new Set(),sources=new Set(),events=new Map(),result={train:[],select:[],test:[],excluded:[]};
  for(const f of inputs){
+  assert(Number.isInteger(f.id)&&!ids.has(f.id));ids.add(f.id);
   assert(!sources.has(f.url)&&/^https:\/\/champforge\.app\/en\/tournaments\/\w+$/.test(f.url),'missing or duplicate source');
   sources.add(f.url);
   assert(Number.isInteger(f.day)&&f.day>=1&&f.day<=31&&f.event);
@@ -53,11 +54,6 @@ export function split(inputs,base){
  }
  for(const name of ['train','select','test'])assert(result[name].length>0,'empty '+name);
  return result;
-}
-export function verdict({pre,post,replay,independent,usageOK,paired,stress,standard}){
- const gates={pre,post,replay,independent,usageOK,paired,stress,standard};
- const missing=Object.keys(gates).filter(k=>gates[k]!==true);
- return {missing,status:missing.length?'PROVISIONAL':'READY FOR REVIEW'};
 }
 export function defenseGaps(record){
  return new Set(record ? record.defense.split(' and ').map(s=>s.trim()).filter(Boolean) : []);
