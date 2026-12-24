@@ -68,6 +68,8 @@ if(!boss)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
 const random=rng(hash32('offline-md-1:'+mode));
 const pick=xs=>xs[Math.floor(random()*xs.length)];
 const pool=field.train.flatMap(f=>f.team);
+const gaps=new Set((pre?.defense||'').split(' and '));
+const partners=pool.filter(s=>[...gaps].some(type=>index.get(key(s.species)).types.reduce((v,t)=>v*data.typeChart[type][t],1)<1));
 const threats=new Set(target.map(t=>key(t.replace(/^Mega /,'').replace('-Male',''))));
 const pressure=field.train.filter(f=>f.team.some(s=>threats.has(key(base(s)))));
 const training=pressure.concat(field.train.filter(f=>!pressure.includes(f)));
@@ -78,6 +80,7 @@ function breed(parent,name,fresh){
   const free=sets.map((s,i)=>pin(s)?-1:i).filter(i=>i>=0);
   if(fresh){
    for(const i of free)sets[i]=structuredClone(pick(pool));
+   if(partners.length&&n%2===0)sets[pick(free)]=structuredClone(pick(partners));
   }else{
    const i=pick(free);
    if(n%2===0)sets[i]=structuredClone(pick(pool));
@@ -92,7 +95,7 @@ function breed(parent,name,fresh){
  }
  throw Error('generation exhausted '+name);
 }
-for(let i=0;i<6;i++)breed('control','g1_'+i,i<3);
+for(let i=0;i<6;i++)breed(i<3?'control':'g1_'+(i-3),'g1_'+i,i<3);
 log('generate',{entries:Object.keys(all),quarantine,targetedRosters:pressure.length});
 const dump=(id,sets)=>({id,sets:sets.map(s=>({...s,moves:s.moves.map(m=>move(m).name)}))});
 function coverage(label,foes){
@@ -157,7 +160,8 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
  return [...names].sort((a,b)=>wins[b]-wins[a]);
 }
 const first=stage('screen',Object.keys(all),training,2*training.length);
-for(let i=0;i<4;i++)breed(first[i%2],'g2_'+i,false);
+const parents=first.filter(n=>all[n].status.eligible);assert(parents.length>=2);
+for(let i=0;i<4;i++)breed(parents[i%2],'g2_'+i,false);
 coverage('evolution',training);
 const second=stage('offspring',Object.keys(all),training,2*training.length);
 const final=['control',...new Set([...first.slice(0,2),...second.slice(0,2)].filter(n=>n!=='control'))];
@@ -171,7 +175,7 @@ stage('alternative-leads',pair,field.test,field.test.length*2,'reserve');
 stage('without-core',pair,field.test,field.test.length*2,'omit');
 stage('featured',pair,[featured],20);
 coverage('validation',field.test);
-const selected=all[frozen.selected],post=review(selected.text,records,date);
+const selected=all[frozen.selected],post=frozen.selected==='control'?pre:review(selected.text,records,date);
 const gates=verdict({pre:!!pre,post:!!post,replay:false,independent:false,usageOK:selected.status.eligible,
  paired:false,stress:summary.length===7,standard:false});
 save('report.json',{mode,date,pre,post,all,summary,total,frozen,gates,quarantine});
