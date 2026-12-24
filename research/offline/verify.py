@@ -45,12 +45,36 @@ def paired(rows, challenger):
         groups[opponent][pair[challenger]-pair['control']] += 1
     return {i:dict(gain=c[1],loss=c[-1],same=c[0]) for i,c in groups.items()}
 
+def check_four(slots):
+    require(len(slots)==4 and all(type(i) is int and 0<=i<6 for i in slots)
+            and len(set(slots))==4,'invalid bring-four')
+
+def coverage_complete(teams, names, mega_slots):
+    from itertools import combinations
+    require(len(teams)==len(names) and {t['id'] for t in teams}==names,'coverage teams')
+    for team in teams:
+        modes=team['modes']
+        expected={None,*mega_slots[team['id']]}
+        require(len(modes)==len(expected) and {m['mega'] for m in modes}==expected,'coverage modes')
+        for m in modes:
+            valid={c for c in combinations(range(6),4) if m['mega'] is None or m['mega'] in c}
+            actual=[tuple(s['slots']) for s in m['selections']]
+            require(len(actual)==len(valid) and set(actual)==valid,'coverage selections')
+
+def schedule(mode,label,i,foes):
+    phase='holdout' if label in ('alternative-leads','without-core') else label
+    return ('|'.join(['master-md-v1',mode,phase,str(i)]),'p2' if i%2 else 'p1',
+            foes[i//2%len(foes)],{'alternative-leads':'reserve','without-core':'omit'}.get(label,'native'))
+
 def verify(directory):
     load=lambda key: json.loads((directory/(key+'.json')).read_text())
     report, field, frozen=load('report'),load('field')['field'],load('freeze')
     require(report['frozen']==frozen,'frozen roster differs')
     require((directory/'selected.txt').read_text()==report['all'][frozen['selected']]['text'],'paste mismatch')
     require([r['label'] for r in report['summary']]==STAGES,'missing or reordered stages')
+    require(sha256((directory/'control.txt').read_text().strip().encode()).hexdigest()==frozen['controlHash'],'control mismatch')
+    training=load('training-order')
+    require(Counter(training)==Counter(f['id'] for f in field['train']),'training field mismatch')
     candidate=frozen['challenger']
     team=report['all'][candidate]
     require(frozen['policy']=='heuristic' and candidate!='control','wrong comparison')
@@ -90,12 +114,10 @@ def verify(directory):
             k=(r['name'],r['seed'])
             require(k not in unique and r['foe'] in allowed,'duplicate or leakage')
             unique.add(k)
-            if label in STAGES[3:]:
-                i=counts[r['name']]
-                phase='featured' if label=='featured' else 'holdout'
-                require(r['seed']=='|'.join(['master-md-v1',report['mode'],phase,str(i)]) and
-                        r['side']==('p2' if i%2 else 'p1') and
-                        (label=='featured' or r['foe']==field['test'][i//2%len(field['test'])]['id']),'schedule mismatch')
+            foes=training if fold=='train' else [54] if label=='featured' else [f['id'] for f in field[fold]]
+            require((r['seed'],r['side'],r['foe'],r['style'])==schedule(report['mode'],label,counts[r['name']],foes),'schedule mismatch')
+            check_four(r['own'])
+            check_four(r['opp'])
             ev=r['evidence']
             require(ev['valid'] and ev['attempts']>0 and not any(ev[x] for x in ('rejected','recovered','defaults','fallbacks')), 'invalid battle')
             require(type(r['win']) is bool and len(set(r['own']))==len(set(r['opp']))==4,'invalid selection')
@@ -110,6 +132,7 @@ def verify(directory):
         if label in STAGES[3:]:
             evidence[label]['pairs']=paired(rows,frozen['challenger'])
             if label=='holdout':
+                require(load('repeats')==[r for r in rows if r['name']=='control'],'repeat mismatch')
                 baseline=rows
                 stats=comparison(evidence[label]['pairs'],field['test'])
                 evidence['comparison']=stats
@@ -121,9 +144,13 @@ def verify(directory):
                 evidence[label][name]=dict(attribution(x for r in sub for x in r['events']),
                     openingPairs=Counter('+'.join(sorted(report['all'][name]['sets'][i]['species'] for i in r['own'][:2])) for r in sub))
     require(report['total']==dict(games=games,attempts=attempts),'totals mismatch')
+    items={item['name']:item.get('megaStone') or {} for item in json.loads(Path('data/md/dex.json').read_text())['items']}
+    routes={name:[i for i,s in enumerate(entry['sets']) if s['species'] in items.get(s['item'],{})] for name,entry in report['all'].items()}
+    require(all(routes.values()),'missing Mega route')
+    require(set(evidence['offspring']['wins'])==set(routes),'offspring omitted')
     for phase in ('generation','evolution','validation'):
         doc=load(phase+'-coverage')
-        require(doc['teams'] and all(t['modes'] and len(t['modes'][0]['selections'])==15 for t in doc['teams']),'incomplete coverage')
+        coverage_complete(doc['teams'],set(evidence['screen']['wins']) if phase=='generation' else set(routes),routes)
     evidence['missingPriority']=doc['missingPriority']
     evidence['interventions']=changes
     evidence['rules']=RULES
@@ -139,6 +166,13 @@ def verify(directory):
         selected=frozen['selected']==candidate,endurance_delta=delta)
     if report['mode'] in ('froslass','charizard'):
         target='Charizard' if report['mode']=='charizard' else 'Froslass'
+        stone='Charizardite Y' if target=='Charizard' else 'Froslassite'
+        for name,idx in routes.items():
+            sets=report['all'][name]['sets']
+            require(len(idx)==1 and sets[idx[0]]['species']==target and sets[idx[0]]['item']==stone,'target Mega mismatch')
+        for r in baseline:
+            if r['mega']:
+                require(routes[r['name']][0] in r['own'] and any(l.startswith('|-mega|'+r['side']) and '|'+target+'|' in l for l in r['events']),'wrong Mega activation')
         subset=[r for r in baseline if r['name']==candidate]
         counts=dict(brought=sum(any(team['sets'][i]['species']==target for i in r['own']) for r in subset),
                     evolved=sum(any(l.startswith('|-mega|'+r['side']) and '|'+target+'|' in l for l in r['events']) for r in subset))
