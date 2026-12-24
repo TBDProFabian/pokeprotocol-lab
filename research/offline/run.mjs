@@ -66,6 +66,7 @@ const control=importTeam(paste);
 function enter(name,sets,parent=null){
  if(!sets.some(stone)||new Set(sets.map(base)).size!==6)return false;
  if(mode==='froslass'&&!sets.some(s=>s.species==='Froslass'&&stone(s)))return false;
+ if(december&&sets.filter(stone).length!==1)return false;
  const status=admission(track,sets,sample.usage,validateTeam,base,move);
  if(!validateTeam(sets).ok||sets.some(s=>!researchSpread(s.evs)))return false;
  if(!status.eligible&&name!=='control'){
@@ -85,7 +86,7 @@ assert(enter('control',control));
 if(!boss)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
 const random=rng(hash32((december?'queen-dec24-v2:':'offline-md-1:')+mode));
 const pick=xs=>xs[Math.floor(random()*xs.length)];
-const pool=field.train.flatMap(f=>f.team);
+const pool=field.train.flatMap(f=>f.team).filter(s=>!december||!stone(s));
 const gaps=defenseGaps(pre);
 const partners=pool.filter(s=>[...gaps].some(type=>index.get(key(s.species)).types.reduce((v,t)=>v*data.typeChart[type][t],1)<1));
 const threats=new Set(target.map(t=>key(t.replace(/^Mega /,'').replace('-Male',''))));
@@ -121,6 +122,19 @@ if(december){
   const f=variant.find(pin);
   f.evs={hp:0,atk:0,def:8,spa:26,spd:0,spe:32};
   assert(enter('bulk_'+i,variant,'fresh_'+i));
+ }
+ for(const [label,source] of [['shuca',read(root+'m6.txt')],['leftovers',paste]]){
+  const v=importTeam(source);
+  const eleki=v.find(s=>s.species==='Regieleki');
+  eleki.moves=['Thunderbolt','Volt Switch','Electroweb','Protect'];
+  eleki.item='Focus Sash';eleki.evs={hp:0,atk:0,def:2,spa:32,spd:0,spe:32};
+  v.find(s=>s.species==='Heatran').nature='Modest';
+  v.find(s=>s.species==='Sneasler').moves=['Dire Claw','Protect','Acrobatics','Close Combat'];
+  if(enter(label,v,'control')){
+   const alt=structuredClone(v);
+   alt.find(pin).evs={hp:0,atk:0,def:8,spa:26,spd:0,spe:32};
+   assert(enter(label+'_bulk',alt,label));
+  }
  }
  log('admission',{control:all.control.status.eligible,reviewed:!!all.reviewed});
 }
@@ -205,6 +219,10 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
  summary.push(stat);log('stage',stat);
  return [...names].sort((a,b)=>wins[b]-wins[a]);
 }
+if(december){
+ const audit=json(out+'generation-coverage.json');
+ for(const t of audit.teams)log('training-risk',{name:t.id,exposed:Object.keys(t.modes[1].flaggedMoves).length});
+}
 const first=stage('screen',Object.keys(all),training,2*training.length);
 const parents=first.filter(n=>all[n].status.eligible);assert(parents.length>=2);
 for(let i=0;i<(december?8:4);i++)breed(parents[i%(december?3:2)],'g2_'+i,false);
@@ -215,7 +233,10 @@ const rank=stage('selection',final,field.select,160);
 const pickName=rank.find(k=>k!=='control');
 const frozen={policy:'heuristic',format:FORMAT,controlHash:hash(paste),candidateHash:hash(all[pickName].text),
  selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
-if(december)log('candidate',all[pickName].text);
+if(december){
+ log('candidate',all[pickName].text);
+ log('candidate-review',hash(all[pickName].text));
+}
 save('freeze.json',frozen);log('freeze',frozen);
 const pair=['control',pickName];
 stage('holdout',pair,field.test,200,'native',true);
