@@ -62,3 +62,36 @@ class DecisionTests(TestCase):
                  '|turn|2','|faint|p1a: Dondozo','|turn|3'])
         self.assertEqual(endurance([r])['c']['observedTurns'],2)
         self.assertIsNone(endurance([dict(r,side='p2')])['c']['observedTurns'])
+
+class IntegrityTests(TestCase):
+    def test_slot_validation(self):
+        from .verify import check_four
+        check_four([0,5,1,2])
+        for bad in ([0,1,2,3,3],[0,1,2,-1],[0,1,2,6],[0,1,1,2],[True,2,3,4]):
+            with self.assertRaises(ValueError):
+                check_four(bad)
+
+    def test_duplicate_coverage(self):
+        from .verify import coverage_complete
+        from itertools import combinations
+        def mode(i):
+            return dict(mega=i,selections=[dict(slots=list(s)) for s in combinations(range(6),4) if i is None or i in s])
+        teams=[dict(id='x',modes=[mode(None),mode(4)])]
+        check=lambda:coverage_complete(teams,{'x'},{'x':[4]})
+        check()
+        rows=teams[0]['modes'][1]['selections']
+        rows[0]=rows[1]
+        with self.assertRaises(ValueError):
+            check()
+        teams[0]['modes'].pop()
+        with self.assertRaises(ValueError):
+            check()
+
+    def test_paired_seeds(self):
+        from .verify import schedule
+        def plan(phase):return schedule('charizard',phase,3,[12,14])
+        self.assertEqual(plan('holdout')[1:],('p2',14,'native'))
+        for label in ('alternative-leads','without-core'):
+            self.assertEqual(plan(label)[:3],plan('holdout')[:3])
+            self.assertNotEqual(plan(label)[3],plan('holdout')[3])
+        self.assertNotEqual(plan('screen')[0],plan('selection')[0])
