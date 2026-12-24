@@ -11,7 +11,7 @@ import {fingerprint} from '../../arena/roster.mjs';
 import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {coherenceAdvisories,key} from '../shared/discovery_usage_gate.ts';
 import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs';
-import {defenseGaps,admission,usageOf,review,split,hash} from './core.mjs';
+import {seedPlan,defenseGaps,admission,usageOf,review,split,hash} from './core.mjs';
 const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const mode=process.argv[2],date=process.argv[3];
 assert(['discovery','commander','froslass','charizard'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
@@ -168,6 +168,9 @@ function coverage(label,foes){
  log('coverage',{label,teams:rows.length});
 }
 coverage('generation',training);
+const plan=seedPlan(mode,2*training.length,seedFrom);
+save('seeds.json',plan);
+log('seeds',{unique:Object.keys(plan.schedule).length,collisions:plan.collisions});
 const seeds=new Set(),summary=[],total={games:0,attempts:0};
 function play(name,foe,seed,flip,style){
  const team=all[name].sets;
@@ -207,7 +210,10 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
  for(let i=0;i<count;i++){
   const foe=opponents[Math.floor(i/2)%opponents.length],flip=i%2===1;
   const matched=style==='reserve'||style==='omit';
-  const seed=['master-md-v1',mode,matched?'holdout':label,i].join('|'),token=style+':'+seedFrom(seed).join();
+  const keyName=['master-md-v1',mode,matched?'holdout':label,i].join('|');
+  const {seed,token:nativeToken}=plan.schedule[keyName];
+  assert.equal(seedFrom(seed).join(),nativeToken);
+  const token=style+':'+nativeToken;
   assert(!seeds.has(token));seeds.add(token);
   for(const name of names){
    const r=play(name,foe,seed,flip,style);
