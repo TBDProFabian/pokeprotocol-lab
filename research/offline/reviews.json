@@ -1,0 +1,50 @@
+[
+  {
+    "sha": "4996252871217ede7da551b7e8b3740406be0e5a07bfd77d60a2a4ba14ae6a8b",
+    "date": "2026-12-23",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-22",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/103",
+    "checked": 20,
+    "threats": [
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Kingambit",
+      "Mega Salamence",
+      "Gholdengo"
+    ],
+    "mitigated": 12,
+    "defense": "Ground and Ghost",
+    "offense": "One Fairy answer",
+    "speed": "Heatran 141, Rillaboom 105",
+    "partner": "Excluded M-C scores from recommendations. Local fit checks required.",
+    "damage": "Adamant AV Rillaboom High Horsepower into Heatran 132.5–156.6%"
+  },
+  {
+    "sha": "660315cf1c0f860952736fe55f2c7ee447bd59625fd8d65a04a125e0a6f1d8e2",
+    "date": "2026-12-23",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-22",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/103",
+    "checked": 20,
+    "threats": [
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Kingambit"
+    ],
+    "mitigated": 14,
+    "defense": "Ground and Ghost",
+    "offense": "Two Fairy answers",
+    "speed": "Heatran 99, Rillaboom 107",
+    "partner": "Excluded M-C scores from recommendations. Local fit checks required.",
+    "damage": "Adamant AV Rillaboom High Horsepower into Heatran 60.5–71.4%"
+  }
+]
