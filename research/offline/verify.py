@@ -75,6 +75,12 @@ def verify(directory):
     require(sha256((directory/'control.txt').read_text().strip().encode()).hexdigest()==frozen['controlHash'],'control mismatch')
     training=load('training-order')
     require(Counter(training)==Counter(f['id'] for f in field['train']),'training field mismatch')
+    plan=load('seeds')['schedule']
+    expected={f"master-md-v1|{report['mode']}|{phase}|{i}" for phase,n in
+              [('screen',len(training)*2),('offspring',len(training)*2),('selection',160),('holdout',200),('featured',20)] for i in range(n)}
+    require(set(plan)==expected and len({p['token'] for p in plan.values()})==len(expected),'native seed reuse')
+    for label,entry in plan.items():
+        require(entry['seed']==label or entry['seed'] in {label+'|retry-'+str(i) for i in range(1,128)},'seed label mismatch')
     candidate=frozen['challenger']
     team=report['all'][candidate]
     require(frozen['policy']=='heuristic' and candidate!='control','wrong comparison')
@@ -115,7 +121,8 @@ def verify(directory):
             require(k not in unique and r['foe'] in allowed,'duplicate or leakage')
             unique.add(k)
             foes=training if fold=='train' else [54] if label=='featured' else [f['id'] for f in field[fold]]
-            require((r['seed'],r['side'],r['foe'],r['style'])==schedule(report['mode'],label,counts[r['name']],foes),'schedule mismatch')
+            seed_key,side,foe,style=schedule(report['mode'],label,counts[r['name']],foes)
+            require((r['seed'],r['side'],r['foe'],r['style'])==(plan[seed_key]['seed'],side,foe,style),'schedule mismatch')
             check_four(r['own'])
             check_four(r['opp'])
             ev=r['evidence']
