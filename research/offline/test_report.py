@@ -95,3 +95,32 @@ class IntegrityTests(TestCase):
             self.assertEqual(plan(label)[:3],plan('holdout')[:3])
             self.assertNotEqual(plan(label)[3],plan('holdout')[3])
         self.assertNotEqual(plan('screen')[0],plan('selection')[0])
+
+
+class ExternalEvidenceTests(TestCase):
+    def test_exact_review(self):
+        from .verify import reviewed
+        r=dict(sha='hash',date='2026-12-24',source='https://pokesynergy.app/',
+               format='M-D Doubles',version='M-9',checked=20,mitigated=19,
+               threats=['Heatran'],defense='Ground weakness',offense='Fairy coverage',
+               speed='Speed plan',partner='Partner fit',damage='Damage ranges')
+        self.assertTrue(reviewed(r,'hash',[r],'2026-12-31'))
+        self.assertFalse(reviewed(r,'hash',[r],'2026-12-23'))
+        self.assertFalse(reviewed(r,'hash',[r],'2027-01-01'))
+        self.assertFalse(reviewed(r,'another',[r],'2026-12-24'))
+        self.assertFalse(reviewed(r,'hash',[],'2026-12-24'))
+        for change in (dict(source='https://example.com/'),dict(checked=21),
+                       dict(threats=['Heatran','Heatran'],mitigated=18),dict(speed='')):
+            bad=dict(r,**change)
+            self.assertFalse(reviewed(bad,'hash',[bad],'2026-12-24'))
+
+    def test_fresh_field(self):
+        from .verify import fresh_field
+        known=[dict(event='archive',url='old'),dict(event='diagnostic',url='diagnostic-url')]
+        row=dict(day=25,event='new',url='new-url')
+        self.assertTrue(fresh_field([row],known,'2026-12-25'))
+        for change in (dict(day=24),dict(day=26),dict(event='diagnostic'),
+                       dict(url='diagnostic-url'),dict(event='archive')):
+            self.assertFalse(fresh_field([dict(row,**change)],known,'2026-12-25'))
+        self.assertFalse(fresh_field([],known,'2026-12-25'))
+        self.assertFalse(fresh_field([row],known,'2027-01-25'))

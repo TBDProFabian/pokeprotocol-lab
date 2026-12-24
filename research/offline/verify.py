@@ -1,5 +1,6 @@
 """Recompute the offline report from native receipts. No network or live inputs."""
 from collections import Counter, defaultdict
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -66,6 +67,35 @@ def schedule(mode,label,i,foes):
     return ('|'.join(['master-md-v1',mode,phase,str(i)]),'p2' if i%2 else 'p1',
             foes[i//2%len(foes)],{'alternative-leads':'reserve','without-core':'omit'}.get(label,'native'))
 
+def reviewed(record, digest, refs, as_of):
+    """Revalidate exact external evidence without trusting the runner's preflight."""
+    if not isinstance(record, dict) or record not in refs or record.get('sha') != digest:
+        return False
+    try:
+        age = (date.fromisoformat(as_of) - date.fromisoformat(record['date'])).days
+        threats = record['threats']
+        return (0 <= age <= 7 and record['source'] == 'https://pokesynergy.app/'
+                and record['format'] == 'M-D Doubles' and bool(record['version'])
+                and record['checked'] == 20 and isinstance(threats, list)
+                and len(set(threats)) == len(threats)
+                and len(threats) + record['mitigated'] == record['checked']
+                and all(isinstance(record[k], str) and len(record[k].strip()) > 5
+                        for k in ('defense','offense','speed','partner','damage')))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+def fresh_field(opponents, known, as_of):
+    """December freeze: reject prior events, prior sources and future sheets."""
+    try:
+        cutoff = date.fromisoformat(as_of)
+        events, urls = {a['event'] for a in known}, {a['url'] for a in known}
+        return bool(opponents) and (cutoff.year, cutoff.month) == (2026, 12) and all(
+            type(f['day']) is int and 24 < f['day'] <= cutoff.day
+            and f['event'] not in events and f['url'] not in urls
+            for f in opponents)
+    except (KeyError, TypeError, ValueError):
+        return False
+
 def verify(directory):
     load=lambda key: json.loads((directory/(key+'.json')).read_text())
     report, field, frozen=load('report'),load('field')['field'],load('freeze')
@@ -87,18 +117,18 @@ def verify(directory):
     require((directory/'challenger.txt').read_text()==team['text'] and
             sha256(team['text'].strip().encode()).hexdigest()==frozen['candidateHash'],'challenger mismatch')
     refs=json.loads(Path(__file__).with_name('reviews.json').read_text())
-    def reviewed(record, digest):
-        return bool(record and record in refs and record['sha']==digest)
-    external=reviewed(report['pre'],frozen['controlHash']) and reviewed(report['candidateReview'],frozen['candidateHash'])
-    archive=json.loads(Path(__file__).with_name('sheets.json').read_text())
+    external=(reviewed(report['pre'],frozen['controlHash'],refs,report['date']) and
+              reviewed(report['candidateReview'],frozen['candidateHash'],refs,report['date']))
+    archive=[row for filename in ('sheets.json','dec24.json','dec24-final.json')
+             for row in json.loads(Path(__file__).with_name(filename).read_text())]
     known=archive+field['train']+field['select']
-    independent=all(f['day']>24 and all(f['event']!=a['event'] and f['url']!=a['url'] for a in known) for f in field['test'])
+    independent=fresh_field(field['test'],known,report['date'])
     baseline=[]
     changes={}
     drops=[]
     require(report['mode'] in ('froslass','commander','discovery','charizard'),'unknown track')
     evidence={}
-    games=attempts=0
+    games=attempts=scored_games=control_repeat_games=0
     for s in report['summary']:
         label=s['label']
         rows=load(label)
@@ -135,7 +165,13 @@ def verify(directory):
             attempts+=weight*ev['attempts']
             games+=weight
         require(dict(wins)==s['wins'] and set(counts.values())=={s['count']},'score mismatch')
-        evidence[label]={'wins':dict(wins),'count':s['count']}
+        replay_count=s['count'] if s['duplicate'] else 0
+        execution=dict(scoredGames=len(rows),controlRepeatGames=replay_count,nativeGames=len(rows)+replay_count)
+        for key,value in execution.items():
+            if key in s: require(s[key]==value,'execution count mismatch')
+        scored_games+=len(rows)
+        control_repeat_games+=replay_count
+        evidence[label]={'wins':dict(wins),'count':s['count'],**execution}
         if label in STAGES[3:]:
             evidence[label]['pairs']=paired(rows,frozen['challenger'])
             if label=='holdout':
@@ -189,6 +225,7 @@ def verify(directory):
             evidence['gates']['gaps'].append('no target Mega deployment')
             evidence['gates'].update(competitive='MISSING',promotion='RETAIN CONTROL')
     evidence['total']=report['total']
+    evidence['execution']=dict(scoredGames=scored_games,controlRepeatGames=control_repeat_games,nativeGames=games)
     return evidence
 
 if __name__=='__main__':

@@ -154,7 +154,7 @@ if(december){
  }
  log('admission',{control:all.control.status.eligible,reviewed:!!all.reviewed});
 }
-log('generate',{entries:Object.keys(all),quarantine,targetedRosters:pressure.length});
+log('generate',{entries:Object.keys(all),quarantine,targetedOpponents:pressure.length});
 const dump=(id,sets)=>({id,sets:sets.map(s=>({...s,moves:s.moves.map(m=>move(m).name)}))});
 function coverage(label,foes){
  save(label+'-teams.json',Object.entries(all).map(([n,x])=>dump(n,x.sets)));
@@ -205,7 +205,7 @@ function play(name,foe,seed,flip,style){
   own:result[side].brought,opp:result[other].brought,events,evidence,
   mega:events.some(l=>l.startsWith('|-mega|'+side)),commander:events.some(l=>l.startsWith('|-activate|'+side)&&l.includes('Commander'))};
 }
-function stage(label,names,opponents,count,style='native',duplicate=false){
+function stage(label,names,opponents,count,style='native',repeatControl=false){
  const rows=[],repeats=[],wins=Object.fromEntries(names.map(k=>[k,0]));
  for(let i=0;i<count;i++){
   const foe=opponents[Math.floor(i/2)%opponents.length],flip=i%2===1;
@@ -217,7 +217,7 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
   assert(!seeds.has(token));seeds.add(token);
   for(const name of names){
    const r=play(name,foe,seed,flip,style);
-   if(duplicate&&name==='control'){
+   if(repeatControl&&name==='control'){
     const check=play(name,foe,seed,flip,style);
     assert.deepEqual(check,r);repeats.push(check);
    }
@@ -225,7 +225,7 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
   }
  }
  save(label+'.json',rows);
- if(duplicate)save('repeats.json',repeats);
+ if(repeatControl)save('repeats.json',repeats);
  if(december&&['holdout','alternative-leads','without-core','featured'].includes(label)){
   for(const name of names){
    const byFoe={},leads={};let used=0,megaTarget=0,signature=0;
@@ -238,11 +238,15 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
     megaTarget+=Number(r.events.some(l=>l.startsWith('|-mega|'+r.side)&&l.includes('|'+anchor+'|')));
     signature+=Number(r.events.some(l=>l.startsWith('|move|'+r.side)&&l.includes(solar?'|Heat Wave|':'|Aurora Veil|')));
    }
-   log('detail',{label,name,byFoe,leads,used,megaTarget,signature});
+   log('detail',{label,name,byFoe,leads,used,megaTarget,signatureTeamUse:signature});
   }
  }
- const stat={label,count,wins,duplicate,mega:rows.filter(r=>r.mega).length,commander:rows.filter(r=>r.commander).length};
- summary.push(stat);log('stage',stat);
+ // Retain the legacy report flag for old receipt consumers; logs explicitly separate replay from scoring.
+ const stat={label,count,wins,duplicate:repeatControl,scoredGames:rows.length,controlRepeatGames:repeats.length,
+  nativeGames:rows.length+repeats.length,mega:rows.filter(r=>r.mega).length,commander:rows.filter(r=>r.commander).length};
+ summary.push(stat);
+ const {duplicate:legacyReplayFlag,...stageLog}=stat;
+ log('stage',stageLog);
  return [...names].sort((a,b)=>wins[b]-wins[a]);
 }
 if(december){
