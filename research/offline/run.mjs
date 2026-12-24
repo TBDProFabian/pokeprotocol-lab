@@ -14,7 +14,7 @@ import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs
 import {defenseGaps,admission,usageOf,review,split,hash} from './core.mjs';
 const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const mode=process.argv[2],date=process.argv[3];
-assert(['discovery','commander','froslass'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
+assert(['discovery','commander','froslass','charizard'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
 const out='reports/offline/'+mode+'/';
 fs.mkdirSync(out,{recursive:true});
 const save=(file,x)=>fs.writeFileSync(out+file,JSON.stringify(x)+'\n',{flag:'wx'});
@@ -29,12 +29,9 @@ const base=s=>index.get(key(s.species)).baseSpecies,move=m=>dex.getMove(m);
 const stone=s=>data.items.find(i=>i.id===key(s.item))?.megaStone?.[s.species];
 const boss=mode==='commander',track=boss?'directed-commander':'discovery-competitive';
 const records=json(root+'reviews.json');
-const paste=read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt');
-const pre=review(paste,records,date);
-const target=pre?.threats??[];
-log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
+const solar=mode==='charizard',anchor=solar?'Charizard':'Froslass';
 const archive=json(root+'sheets.json');
-const december=mode==='froslass'&&date==='2026-12-24'&&!process.argv[4];
+const december=(solar||mode==='froslass')&&date==='2026-12-24'&&!process.argv[4];
 if(december)archive.push(...json(root+'dec24.json'));
 const panel=december?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
 assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
@@ -61,20 +58,25 @@ if(panel.length){
 const featured=inputs.find(f=>f.id===54&&f.valid);assert(featured);
 save('field.json',{field,sample,sourceHash:hash(JSON.stringify(raw))});
 log('ingest',{raw:raw.length,excluded:field.excluded,train:field.train.length,select:field.select.length,test:field.test.length});
+const paste=solar?exportTeam(field.train.find(f=>f.id===48).team):read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt');
+const pre=review(paste,records,date);
+const target=pre?.threats??[];
+log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
 const all={},ids=new Set(),quarantine={};
 const control=importTeam(paste);
 function enter(name,sets,parent=null){
- if(!sets.some(stone)||new Set(sets.map(base)).size!==6)return false;
- if(mode==='froslass'&&!sets.some(s=>s.species==='Froslass'&&stone(s)))return false;
- if(december&&sets.filter(stone).length!==1)return false;
+ const reject=reason=>{quarantine[reason]=(quarantine[reason]??0)+1;return false};
+ if(!sets.some(stone)||new Set(sets.map(base)).size!==6)return reject('missing mega or duplicate species');
+ if((solar||mode==='froslass')&&!sets.some(s=>s.species===anchor&&stone(s)&&(!solar||key(s.item)==='charizarditey')))return reject('target Mega missing');
+ if((solar||mode==='froslass')&&sets.filter(stone).length!==1)return reject('multiple Megas');
  const status=admission(track,sets,sample.usage,validateTeam,base,move);
- if(!validateTeam(sets).ok||sets.some(s=>!researchSpread(s.evs)))return false;
+ if(!validateTeam(sets).ok||sets.some(s=>!researchSpread(s.evs)))return reject('legality or spread');
  if(!status.eligible&&name!=='control'){
   const reason=status.reason||'usage or coherence';
   quarantine[reason]=(quarantine[reason]||0)+1;
   return false;
  }
- const k=buildId(sets);if(ids.has(k))return false;
+ const k=buildId(sets);if(ids.has(k))return reject('duplicate build');
  const text=exportTeam(sets);
  const again=importTeam(text);
  const normalized=t=>t.map(s=>[s.species,key(s.item),key(s.ability),s.nature,s.moves.map(key),s.evs]);
@@ -83,7 +85,7 @@ function enter(name,sets,parent=null){
  return true;
 }
 assert(enter('control',control));
-if(!boss)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
+if(!boss&&!solar)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
 const random=rng(hash32((december?'queen-dec24-v2:':'offline-md-1:')+mode));
 const pick=xs=>xs[Math.floor(random()*xs.length)];
 const pool=field.train.flatMap(f=>f.team).filter(s=>!december||!stone(s));
@@ -92,7 +94,7 @@ const partners=pool.filter(s=>[...gaps].some(type=>index.get(key(s.species)).typ
 const threats=new Set(target.map(t=>key(t.replace(/^Mega /,'').replace('-Male',''))));
 const pressure=field.train.filter(f=>f.team.some(s=>threats.has(key(base(s)))));
 const training=pressure.concat(field.train.filter(f=>!pressure.includes(f)));
-const pin=s=>boss?['Dondozo','Tatsugiri'].includes(base(s)):mode==='froslass'&&s.species==='Froslass';
+const pin=s=>boss?['Dondozo','Tatsugiri'].includes(base(s)):(solar||mode==='froslass')&&s.species===anchor;
 function breed(parent,name,fresh){
  for(let n=0;n<600;n++){
   const sets=structuredClone(all[parent].sets);
@@ -120,10 +122,13 @@ if(december){
  for(let i=0;i<3;i++){
   const variant=structuredClone(all['fresh_'+i].sets);
   const f=variant.find(pin);
-  f.evs={hp:0,atk:0,def:8,spa:26,spd:0,spe:32};
+  f.evs=solar?{hp:8,atk:0,def:0,spa:26,spd:0,spe:32}:{hp:0,atk:0,def:8,spa:26,spd:0,spe:32};
   assert(enter('bulk_'+i,variant,'fresh_'+i));
  }
- for(const [label,source] of [['shuca',read(root+'m6.txt')],['leftovers',paste]]){
+ if(solar){
+  for(let i=0;i<4;i++)breed('control','near_'+i,false);
+  log('reference',paste);
+ }else for(const [label,source] of [['shuca',read(root+'m6.txt')],['leftovers',paste]]){
   const v=importTeam(source);
   const eleki=v.find(s=>s.species==='Regieleki');
   eleki.moves=['Thunderbolt','Volt Switch','Electroweb','Protect'];
@@ -202,17 +207,17 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
  save(label+'.json',rows);
  if(december&&['holdout','alternative-leads','without-core','featured'].includes(label)){
   for(const name of names){
-   const byFoe={},leads={};let used=0,megaFroslass=0,veil=0;
+   const byFoe={},leads={};let used=0,megaTarget=0,signature=0;
    for(const r of rows.filter(r=>r.name===name)){
     const sets=all[name].sets;
     const tally=byFoe[r.foe]??=[0,0];tally[Number(!r.win)]++;
     const key=r.own.slice(0,2).map(i=>sets[i].species).sort().join('+');
     const ld=leads[key]??=[0,0];ld[Number(!r.win)]++;
-    used+=Number(r.own.some(i=>sets[i].species==='Froslass'));
-    megaFroslass+=Number(r.events.some(l=>l.startsWith('|-mega|'+r.side)&&l.includes('Froslass')));
-    veil+=Number(r.events.some(l=>l.startsWith('|move|'+r.side)&&l.includes('|Aurora Veil|')));
+    used+=Number(r.own.some(i=>sets[i].species===anchor));
+    megaTarget+=Number(r.events.some(l=>l.startsWith('|-mega|'+r.side)&&l.includes('|'+anchor+'|')));
+    signature+=Number(r.events.some(l=>l.startsWith('|move|'+r.side)&&l.includes(solar?'|Heat Wave|':'|Aurora Veil|')));
    }
-   log('detail',{label,name,byFoe,leads,used,megaFroslass,veil});
+   log('detail',{label,name,byFoe,leads,used,megaTarget,signature});
   }
  }
  const stat={label,count,wins,duplicate,mega:rows.filter(r=>r.mega).length,commander:rows.filter(r=>r.commander).length};
@@ -257,4 +262,4 @@ const candidateReview=review(all[pickName].text,records,date);
 save('report.json',{mode,date,pre,post,candidateReview,all,summary,total,frozen,quarantine});
 fs.writeFileSync(out+'selected.txt',selected.text,{flag:'wx'});
 fs.writeFileSync(out+'challenger.txt',all[pickName].text,{flag:'wx'});
-log('finish',{mode,total,decision:'pending independent verification'});
+log('finish',{mode,total,quarantine,decision:'pending independent verification'});
