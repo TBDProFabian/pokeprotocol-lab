@@ -59,3 +59,24 @@ export function split(inputs,base){
 export function defenseGaps(record){
  return new Set(record ? record.defense.split(' and ').map(s=>s.trim()).filter(Boolean) : []);
 }
+
+// Allocate once, before screening. All arms and stress interventions reuse the same plan.
+export function seedPlan(mode,trainCount,seedFrom){
+ const schedule={},owners=new Map(),collisions=[];
+ for(const [phase,count] of Object.entries({screen:trainCount,offspring:trainCount,selection:160,holdout:200,featured:20})){
+  for(let i=0;i<count;i++){
+   const label=['master-md-v1',mode,phase,i].join('|');
+   for(let retry=0;;retry++){
+    assert(retry<128,'native seed space exhausted: '+label);
+    const seed=retry?label+'|retry-'+retry:label;
+    const token=seedFrom(seed).join();
+    if(owners.has(token)){
+     collisions.push({seed,prior:owners.get(token),token});
+     continue;
+    }
+    owners.set(token,seed);schedule[label]={seed,token};break;
+   }
+  }
+ }
+ return {schedule,collisions};
+}
