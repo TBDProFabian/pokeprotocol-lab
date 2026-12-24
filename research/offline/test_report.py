@@ -116,15 +116,26 @@ class ExternalEvidenceTests(TestCase):
 
     def test_fresh_field(self):
         from .verify import fresh_field
-        known=[dict(event='archive',url='old'),dict(event='diagnostic',url='diagnostic-url')]
-        row=dict(day=25,event='new',url='new-url')
-        self.assertTrue(fresh_field([row],known,'2026-12-25'))
-        for change in (dict(day=24),dict(day=26),dict(event='diagnostic'),
-                       dict(url='diagnostic-url'),dict(event='archive')):
-            self.assertFalse(fresh_field([dict(row,**change)],known,'2026-12-25'))
-        self.assertFalse(fresh_field([],known,'2026-12-25'))
-        self.assertFalse(fresh_field([row],known,'2027-01-25'))
-
+        source=lambda n:'https://champforge.app/en/tournaments/'+str(n)
+        base={c:c for c in 'abcdefghijklmnopqrst'}
+        row=lambda id,day,event,six:dict(id=id,day=day,event=event,url=source(id),
+                                        valid=True,team=[dict(species=c) for c in six])
+        known=[row(1,10,'archive','abcdef'),row(2,24,'diagnostic','ghijkl')]
+        panel=row(3,8,'new','mnopqr')
+        check=lambda p: fresh_field(p,known,'2026-12-24',base)
+        self.assertTrue(check([panel]))
+        self.assertTrue(check([dict(panel,day=24)]))
+        for change in (dict(day=1),dict(day=25),dict(event='diagnostic'),
+                       dict(url=source(2)),dict(event='archive'),dict(id=1),
+                       dict(valid=False),dict(team=known[0]['team'])):
+            self.assertFalse(check([dict(panel,**change)]))
+        self.assertFalse(check([]))
+        self.assertFalse(check([panel,dict(panel,id=4,url=source(4))]))
+        self.assertFalse(fresh_field([panel],known,'2027-01-25',base))
+        base['ninetalesalola']='ninetales'
+        alias=dict(known[0],rows=[['Alolan Ninetales'],*[[c] for c in 'bcdef']]); alias.pop('team')
+        canonical=dict(panel,team=[dict(species='Ninetales-Alola'),*[dict(species=c) for c in 'bcdef']])
+        self.assertFalse(fresh_field([canonical],[alias],'2026-12-24',base))
 
     def test_registered_froslass_freeze(self):
         from .verify import check_registered_freeze

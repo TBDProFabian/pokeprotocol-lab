@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {seedPlan,defenseGaps,admission,review,split,usageOf} from './core.mjs';
+import {seedPlan,defenseGaps,admission,review,split,independentPanel,usageOf} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const records=JSON.parse(read('research/offline/reviews.json'));
 test('external evidence attached to exact paste and format',()=>{
@@ -45,4 +45,18 @@ test('preflight resolves native collisions deterministically without changing ot
  assert.equal(plan.schedule['master-md-v1|charizard|holdout|4'].seed,'master-md-v1|charizard|holdout|4|retry-1');
  assert.equal(new Set(Object.values(plan.schedule).map(x=>x.token)).size,504);
  assert.throws(()=>seedPlan('charizard',62,()=>[0]),/exhausted/);
+});
+
+test('weekly archive accepts older unseen opponents without changing training folds',()=>{
+ const row=(id,day,event,team)=>({id,day,event,team:[...team],valid:true,url:'https://champforge.app/en/tournaments/'+id});
+ const prior=[row(1,8,'old','abcdef'),row(2,21,'select','ghijkl'),row(3,22,'test','mnopqr')];
+ const ancient=row(4,4,'unseen','stuvwx');
+ const base=x=>x;
+ assert.deepEqual(independentPanel([ancient],prior,base,'2026-12-24'),[ancient]);
+ const stored=split(prior,base);
+ assert.deepEqual(stored.train,[prior[0]]);
+ for(const change of [{day:1},{day:25},{event:'old'},{url:prior[1].url},{id:1},{valid:false},{team:prior[2].team}]){
+  assert.throws(()=>independentPanel([{...ancient,...change}],prior,base,'2026-12-24'));
+ }
+ assert.throws(()=>independentPanel([ancient,{...ancient,id:9,url:row(9,4,'unseen','stuvwx').url}],prior,base,'2026-12-24'));
 });

@@ -11,7 +11,7 @@ import {fingerprint} from '../../arena/roster.mjs';
 import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {coherenceAdvisories,key} from '../shared/discovery_usage_gate.ts';
 import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs';
-import {seedPlan,defenseGaps,admission,usageOf,review,split,hash} from './core.mjs';
+import {seedPlan,defenseGaps,admission,usageOf,review,split,independentPanel,hash} from './core.mjs';
 const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const mode=process.argv[2],date=process.argv[3];
 assert(['discovery','commander','froslass','charizard'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
@@ -38,35 +38,37 @@ const december=diagnostic||!!registered;
 if(diagnostic)archive.push(...json(root+'dec24.json'));
 const panel=diagnostic?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
 assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
-assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>(diagnostic?22:24)&&f.day<=Number(date.slice(-2))));
+assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>=(diagnostic?23:2)&&f.day<=Number(date.slice(-2))));
 const raw=archive.concat(panel);
-const inputs=raw.map(({rows,...meta})=>{
+const parseSheet=({rows,...meta})=>{
  const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
  for(const s of team)s.evs=unitOf(dex,s,true).set.evs;
  const validation=validateTeam(team),signed=!!fingerprint(team);
  if(!signed||!validation.ok)log('invalid-sheet',{id:meta.id,signed,problems:validation.problems});
  return {...meta,team,valid:signed&&validation.ok};
-});
+};
+const inputs=raw.map(parseSheet);
 // Keep earlier diagnostic rosters ahead of the new panel, even on the same date.
 const past=inputs.slice(0,archive.length);
 const keySix=f=>f.team.map(base).sort().join('|');
-const prior=new Set(past.filter(f=>f.valid).map(keySix));
+let field;
 if(process.argv[4]){
- // Include the diagnostic panels in prior exposure, even when running an unrelated new panel.
- for(const path of ['dec24.json','dec24-final.json'])for(const f of json(root+path)){
-  prior.add(f.rows.map(([species])=>base({species})).sort().join('|'));
-  assert(!panel.some(p=>p.event===f.event||p.url===f.url),'reused diagnostic event');
+ // Freeze training and selection from the weekly archive. A pre-existing unexposed event
+ // can be a validation event regardless of its day; no panel row enters the search.
+ const known=past.concat(...['dec24.json','dec24-final.json'].map(path=>json(root+path).map(parseSheet)));
+ field=split(past,base);
+ field.test=independentPanel(inputs.slice(archive.length),known,base,date);
+}else{
+ const prior=new Set(past.filter(f=>f.valid).map(keySix));
+ const unseen=inputs.slice(archive.length).filter(f=>!prior.has(keySix(f)));
+ field=split([...past,...unseen],base);
+ for(const f of inputs.slice(archive.length))if(!unseen.includes(f))field.excluded.push([f.id,'prior roster']);
+ if(panel.length){
+  field.test=field.test.filter(f=>panel.some(p=>p.id===f.id));
+  assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size>=5);
  }
 }
-const unseen=inputs.slice(archive.length).filter(f=>!prior.has(keySix(f)));
-const field=split([...past,...unseen],base),sample=usageOf(field.train);
-for(const f of inputs.slice(archive.length))if(!unseen.includes(f))field.excluded.push([f.id,'prior roster']);
-if(panel.length){
- field.test=field.test.filter(f=>panel.some(p=>p.id===f.id));
- if(diagnostic)assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size>=5);
- else
- assert(field.test.length===panel.length&&panel.length<=100,'incomplete, repeated or oversized fresh field');
-}
+const sample=usageOf(field.train);
 const featured=inputs.find(f=>f.id===54&&f.valid);assert(featured);
 save('field.json',{field,sample,sourceHash:hash(JSON.stringify(raw))});
 log('ingest',{raw:raw.length,excluded:field.excluded,train:field.train.length,select:field.select.length,test:field.test.length});

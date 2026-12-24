@@ -58,7 +58,7 @@ def decide(*, eligible, external, independent, missing, stats, stress_delta,
     if not external: gaps.append('exact external review')
     if missing: gaps.append('priority opponents')
     construction='FAILED' if eligible is False else 'MISSING' if not external or eligible is not True else 'PASS'
-    if not independent: gaps.append('fresh field')
+    if not independent: gaps.append('independent opponent field')
     if not interventions: gaps.append('effective stress tests')
     if endurance_delta is None: gaps.append('Commander endurance')
     if len(stats['events'])<RULES['minEvents'] or stats['opponents']<RULES['minOpponents']:

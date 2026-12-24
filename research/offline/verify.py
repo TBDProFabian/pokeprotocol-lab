@@ -1,6 +1,7 @@
 """Recompute the offline report from native receipts. No network or live inputs."""
 from collections import Counter, defaultdict
 from datetime import date
+import re
 import json
 from pathlib import Path
 import sys
@@ -84,15 +85,41 @@ def reviewed(record, digest, refs, as_of):
     except (KeyError, TypeError, ValueError):
         return False
 
-def fresh_field(opponents, known, as_of):
-    """December freeze: reject prior events, prior sources and future sheets."""
+def fresh_field(opponents, known, as_of, base_species):
+    """Weekly snapshot: age does not bar an unseen M-D event; no source/roster reuse."""
     try:
         cutoff = date.fromisoformat(as_of)
-        events, urls = {a['event'] for a in known}, {a['url'] for a in known}
-        return bool(opponents) and (cutoff.year, cutoff.month) == (2026, 12) and all(
-            type(f['day']) is int and 24 < f['day'] <= cutoff.day
-            and f['event'] not in events and f['url'] not in urls
-            for f in opponents)
+        if not opponents or len(opponents)>100 or (cutoff.year,cutoff.month)!=(2026,12):
+            return False
+        def normalize(species):
+            k=re.sub(r'[^a-z0-9]', '', species.lower())
+            for prefix,suffix in (('alolan','alola'),('hisuian','hisui'),
+                                  ('galarian','galar'),('paldean','paldea')):
+                if k.startswith(prefix) and k[len(prefix):]+suffix in base_species:
+                    return k[len(prefix):]+suffix
+            return k
+        def roster(f, strict=False):
+            species=([row['species'] for row in f['team']] if 'team' in f
+                     else [row[0] for row in f['rows']])
+            keys=[normalize(x) for x in species]
+            if strict and (len(keys)!=6 or any(k not in base_species for k in keys)):
+                raise ValueError('invalid roster species')
+            return tuple(sorted(base_species.get(k,k) for k in keys))
+        events, urls, ids = ({a['event'] for a in known}, {a['url'] for a in known},
+                             {a['id'] for a in known})
+        used={roster(a) for a in known}
+        for f in opponents:
+            if (type(f['day']) is not int or not 2<=f['day']<=cutoff.day
+                or not isinstance(f['event'],str) or not f['event'] or f['event'] in events
+                or type(f['id']) is not int or f['id'] in ids or f['url'] in urls
+                or not re.fullmatch(r'https://(?:champforge\.app/en/tournaments/\w+|hoohbattletower\.com/tournaments/M-D/online/\d+#rank-[1-8])',f['url'])
+                or f.get('valid') is not True):
+                return False
+            k=roster(f,True)
+            if len(set(k))!=6 or k in used:
+                return False
+            ids.add(f['id']);urls.add(f['url']);used.add(k)
+        return True
     except (KeyError, TypeError, ValueError):
         return False
 
@@ -125,7 +152,9 @@ def verify(directory):
     archive=[row for filename in ('sheets.json','dec24.json','dec24-final.json')
              for row in json.loads(Path(__file__).with_name(filename).read_text())]
     known=archive+field['train']+field['select']
-    independent=fresh_field(field['test'],known,report['date'])
+    dex=json.loads(Path('data/md/dex.json').read_text())
+    base_species={s['id']:s['baseSpecies'] for s in dex['species']}
+    independent=fresh_field(field['test'],known,report['date'],base_species)
     if report['mode']=='froslass' and (independent or report.get('registeredFreeze') is not None):
         registered=json.loads(Path(__file__).with_name('froslass-freeze-20261224.json').read_text())
         check_registered_freeze(frozen,registered)
@@ -193,7 +222,7 @@ def verify(directory):
                 evidence[label][name]=dict(attribution(x for r in sub for x in r['events']),
                     openingPairs=Counter('+'.join(sorted(report['all'][name]['sets'][i]['species'] for i in r['own'][:2])) for r in sub))
     require(report['total']==dict(games=games,attempts=attempts),'totals mismatch')
-    items={item['name']:item.get('megaStone') or {} for item in json.loads(Path('data/md/dex.json').read_text())['items']}
+    items={item['name']:item.get('megaStone') or {} for item in dex['items']}
     routes={name:[i for i,s in enumerate(entry['sets']) if s['species'] in items.get(s['item'],{})] for name,entry in report['all'].items()}
     require(all(routes.values()),'missing Mega route')
     require(set(evidence['offspring']['wins'])==set(routes),'offspring omitted')
