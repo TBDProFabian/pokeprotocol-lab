@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {admission,review,verdict,split,usageOf} from './core.mjs';
+const read=p=>fs.readFileSync(p,'utf8');
+const records=JSON.parse(read('research/offline/reviews.json'));
+test('external evidence attached to exact paste and format',()=>{
+ const s=read('arena/chimera-control.txt');
+ assert.equal(review(s,records,'2026-12-24').mitigated,12);
+ assert.equal(review(read('research/offline/m6.txt'),records,'2026-12-24').mitigated,14);
+ assert.equal(review(s+'x',records,'2026-12-24'),null);
+ assert.throws(()=>review(s,records,'2027-01-10'));
+ assert.throws(()=>review(s,[{...records[0],format:'M-C'}],'2026-12-24'));
+});
+test('omitted and nonboolean gates cannot pass',()=>{
+ const flags=Object.fromEntries(verdict({}).missing.map(k=>[k,true]));
+ for(const k of Object.keys(flags))for(const value of [false,null,undefined,'yes'])assert.equal(verdict({...flags,[k]:value}).status,'PROVISIONAL');
+ assert.equal(verdict(flags).status,'READY FOR REVIEW');
+});
+test('date split, duplicate teams and contamination',()=>{
+ const a=[20,21,22,22].map((day,i)=>({id:i,url:'https://champforge.app/en/tournaments/'+i,event:String(i),day,valid:true,team:[Math.min(2,i)]}));
+ assert.equal(split(a,x=>x).excluded.length,1);
+ assert.throws(()=>split([...a,a[0]],x=>x));
+ a[1].event=a[0].event;assert.throws(()=>split(a,x=>x));
+});
+test('measured 1% threshold and missing usage',()=>{
+ const row={moves:['Tackle'],nature:'Bold',ability:'Pressure'};
+ const field=Array.from({length:100},(_,i)=>({team:[{...row,species:i?'A':'B'}]}));
+ assert.equal(usageOf(field).usage.species.b,'active');
+ assert.equal(usageOf([...field,field[2]]).usage.species.b,'low');
+ assert.equal(usageOf(field).usage.species.c,undefined);
+});
+test('Commander gate and point limits',()=>{
+ const sets=['Dondozo','Tatsugiri','C','D','E','F'].map(species=>({species,ability:'Commander',evs:{hp:2,atk:32,def:0,spa:0,spd:0,spe:32}}));
+ const ok=()=>admission('directed-commander',sets,{},()=>({ok:true}),s=>s.species).eligible;
+ assert(ok());sets[1].ability='Storm Drain';assert(!ok());sets[1].ability='Commander';sets[0].evs.hp++;assert(!ok());
+});
