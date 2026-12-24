@@ -35,7 +35,8 @@ const target=pre?.threats??[];
 log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
 const archive=json(root+'sheets.json');
 const december=mode==='froslass'&&date==='2026-12-24'&&!process.argv[4];
-const panel=december?json(root+'dec24.json'):process.argv[4]?json(process.argv[4]):[];
+if(december)archive.push(...json(root+'dec24.json'));
+const panel=december?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
 assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
 assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>(december?22:24)&&f.day<=Number(date.slice(-2))));
 const raw=archive.concat(panel);
@@ -44,10 +45,16 @@ const inputs=raw.map(({rows,...meta})=>{
  for(const s of team)s.evs=unitOf(dex,s,true).set.evs;
  return {...meta,team,valid:!!fingerprint(team)&&validateTeam(team).ok};
 });
-const field=split(inputs,base),sample=usageOf(field.train);
+// Keep earlier diagnostic rosters ahead of the new panel, even on the same date.
+const past=inputs.slice(0,archive.length);
+const keySix=f=>f.team.map(base).sort().join('|');
+const prior=new Set(past.filter(f=>f.valid).map(keySix));
+const unseen=inputs.slice(archive.length).filter(f=>!prior.has(keySix(f)));
+const field=split([...past,...unseen],base),sample=usageOf(field.train);
+for(const f of inputs.slice(archive.length))if(!unseen.includes(f))field.excluded.push([f.id,'prior roster']);
 if(panel.length){
  field.test=field.test.filter(f=>panel.some(p=>p.id===f.id));
- if(december)assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size===2);
+ if(december)assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size>=5);
  else
  assert(field.test.length===panel.length&&panel.length<=100,'incomplete, repeated or oversized fresh field');
 }
