@@ -1,0 +1,179 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {loadDex} from '../../champions-lab/src/engine/load.ts';
+import {importTeam,exportTeam,validateTeam} from '../../champions-lab/src/engine/sets.ts';
+import {playBattle,seedFrom} from '../../champions-lab/src/engine/battle.ts';
+import {unitOf} from '../../champions-lab/src/engine/policy/preview.ts';
+import {makePlayer} from '../../champions-lab/src/engine/players.ts';
+import {hash32,rng} from '../../champions-lab/src/engine/stats.ts';
+import {fingerprint} from '../../arena/roster.mjs';
+import {tracePlayers,audit} from '../shared/native-evidence.mjs';
+import {coherenceAdvisories,key} from '../shared/discovery_usage_gate.ts';
+import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs';
+import {admission,usageOf,review,split,hash,verdict} from './core.mjs';
+const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
+const mode=process.argv[2],date=process.argv[3];
+assert(['discovery','commander','froslass'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
+const out='reports/offline/'+mode+'/';
+fs.mkdirSync(out,{recursive:true});
+const save=(file,x)=>fs.writeFileSync(out+file,JSON.stringify(x)+'\n',{flag:'wx'});
+const log=(stage,x)=>console.log('OFFLINE',stage,JSON.stringify(x));
+const cert=json('reports/md/migration-certification.json');
+assert(cert.passed&&cert.format===FORMAT);
+assert.equal(json('data/md/discovery-mode.json').mode,'competitive');
+process.env.POKEPROTOCOL_BATTLE_EVIDENCE='1';
+const dex=loadDex(),data=json('data/md/dex.json');
+const index=new Map(data.species.map(s=>[s.id,s]));
+const base=s=>index.get(key(s.species)).baseSpecies,move=m=>dex.getMove(m);
+const stone=s=>data.items.find(i=>i.id===key(s.item))?.megaStone?.[s.species];
+const boss=mode==='commander',track=boss?'directed-commander':'discovery-competitive';
+const records=json(root+'reviews.json');
+const paste=read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt');
+const pre=review(paste,records,date);
+const target=pre?.threats??[];
+log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
+const raw=json(root+'sheets.json');
+const inputs=raw.map(({rows,...meta})=>{
+ const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
+ for(const s of team)s.evs=unitOf(dex,s,true).set.evs;
+ return {...meta,team,valid:!!fingerprint(team)&&validateTeam(team).ok};
+});
+const field=split(inputs,base),sample=usageOf(field.train);
+const featured=inputs.find(f=>f.id===54&&f.valid);assert(featured);
+save('field.json',{field,sample,sourceHash:hash(read(root+'sheets.json'))});
+log('ingest',{raw:raw.length,excluded:field.excluded,train:field.train.length,select:field.select.length,test:field.test.length});
+const all={},ids=new Set(),quarantine={};
+const control=importTeam(paste);
+function enter(name,sets,parent=null){
+ if(!sets.some(stone)||new Set(sets.map(base)).size!==6)return false;
+ if(mode==='froslass'&&!sets.some(s=>s.species==='Froslass'&&stone(s)))return false;
+ const status=admission(track,sets,sample.usage,validateTeam,base,move);
+ if(!validateTeam(sets).ok||sets.some(s=>!researchSpread(s.evs)))return false;
+ if(!status.eligible&&name!=='control'){
+  const reason=status.reason||'usage or coherence';
+  quarantine[reason]=(quarantine[reason]||0)+1;
+  return false;
+ }
+ const k=buildId(sets);if(ids.has(k))return false;
+ const text=exportTeam(sets);
+ const again=importTeam(text);
+ const normalized=t=>t.map(s=>[s.species,key(s.item),key(s.ability),s.nature,s.moves.map(key),s.evs]);
+ assert.deepEqual(normalized(again),normalized(sets));
+ ids.add(k);all[name]={sets,parent,status,advice:coherenceAdvisories(sets,move,base),text};
+ return true;
+}
+assert(enter('control',control));
+if(!boss)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
+const random=rng(hash32('offline-md-1:'+mode));
+const pick=xs=>xs[Math.floor(random()*xs.length)];
+const pool=field.train.flatMap(f=>f.team);
+const threats=new Set(target.map(t=>key(t.replace(/^Mega /,'').replace('-Male',''))));
+const pressure=field.train.filter(f=>f.team.some(s=>threats.has(key(base(s)))));
+const training=pressure.concat(field.train.filter(f=>!pressure.includes(f)));
+const pin=s=>boss?['Dondozo','Tatsugiri'].includes(base(s)):mode==='froslass'&&s.species==='Froslass';
+function breed(parent,name,fresh){
+ for(let n=0;n<600;n++){
+  const sets=structuredClone(all[parent].sets);
+  const free=sets.map((s,i)=>pin(s)?-1:i).filter(i=>i>=0);
+  if(fresh){
+   for(const i of free)sets[i]=structuredClone(pick(pool));
+  }else{
+   const i=pick(free);
+   if(n%2===0)sets[i]=structuredClone(pick(pool));
+   else{
+    const s=pick(sets),stats=Object.keys(s.evs);
+    const a=pick(stats.filter(k=>s.evs[k]>0)),b=pick(stats.filter(k=>s.evs[k]<32&&k!==a));
+    const amount=Math.min(s.evs[a],32-s.evs[b],pick([2,4,8]));
+    s.evs[a]-=amount;s.evs[b]+=amount;
+   }
+  }
+  if(enter(name,sets,parent))return;
+ }
+ throw Error('generation exhausted '+name);
+}
+for(let i=0;i<6;i++)breed('control','g1_'+i,i<3);
+log('generate',{entries:Object.keys(all),quarantine,targetedRosters:pressure.length});
+const dump=(id,sets)=>({id,sets:sets.map(s=>({...s,moves:s.moves.map(m=>move(m).name)}))});
+function coverage(label,foes){
+ save(label+'-teams.json',Object.entries(all).map(([n,x])=>dump(n,x.sets)));
+ save(label+'-opponents.json',foes.map(f=>dump(f.id,f.team)));
+ execFileSync('python',['-m','research.shared.coverage_audit','--dex','data/md/dex.json','--teams',out+label+'-teams.json','--field',out+label+'-opponents.json','--output',out+label+'-coverage.json'],{stdio:['ignore','ignore','inherit']});
+ const rows=json(out+label+'-coverage.json').teams;
+ for(const r of rows){
+  assert.equal(r.modes.length,1+all[r.id].sets.filter(stone).length);
+  for(const m of r.modes)assert.equal(m.selections.length,m.mega===null?15:10);
+ }
+ log('coverage',{label,teams:rows.length});
+}
+coverage('generation',training);
+const seeds=new Set(),summary=[],total={games:0,attempts:0};
+function play(name,foe,seed,flip,style){
+ const team=all[name].sets;
+ const us=makePlayer({type:'heuristic'},dex,hash32(seed+'us'));
+ const them=makePlayer({type:'heuristic'},dex,hash32(seed+'them'));
+ function alter(agent,fn){
+  const first=agent.player.preview.bind(agent.player);
+  agent.player.preview=info=>{
+   const s=first(info);assert.match(s,/^team [1-6]{4}$/);
+   const next=fn([...s.slice(5)].map(Number));
+   assert(next.length===4&&new Set(next).size===4);
+   return 'team '+next.join('');
+  };
+ }
+ if(style==='reserve')alter(them,([a,b,c,d])=>[c,d,a,b]);
+ if(style==='omit')alter(us,four=>{
+  const banned=team.map((s,i)=>boss?pin(s):['Rillaboom','Sneasler'].includes(s.species)).map((b,i)=>b?i+1:0);
+  return [...new Set([...four,1,2,3,4,5,6])].filter(n=>!banned.includes(n)).slice(0,4);
+ });
+ const agents=flip?[them,us]:[us,them],side=flip?'p2':'p1',other=flip?'p1':'p2';
+ const trace=tracePlayers(agents.map(a=>a.player));
+ const result=playBattle({p1:flip?foe.team:team,p2:flip?team:foe.team,seed,keepLog:true,maxTurns:180,
+  players:trace.players,assume:agents.map(a=>a.assume)});
+ const evidence=audit(result,trace.decisions);
+ assert(evidence.valid&&result.seed===seed,JSON.stringify({name,seed,evidence}));
+ total.games++;total.attempts+=evidence.attempts;
+ const events=result.log.filter(l=>/^\|(turn|move|switch|drag|faint|-damage|-heal|-mega|-activate|win)\|/.test(l));
+ assert(events.some(l=>l.startsWith('|move|')));
+ return {name,seed,side,style,foe:foe.id,win:result.winner===side,
+  own:result[side].brought,opp:result[other].brought,events,evidence,
+  mega:events.some(l=>l.startsWith('|-mega|'+side)),commander:events.some(l=>l.startsWith('|-activate|'+side)&&l.includes('Commander'))};
+}
+function stage(label,names,opponents,count,style='native',duplicate=false){
+ const rows=[],wins=Object.fromEntries(names.map(k=>[k,0]));
+ for(let i=0;i<count;i++){
+  const foe=opponents[Math.floor(i/2)%opponents.length],flip=i%2===1;
+  const seed=['master-md-v1',mode,label,i].join('|'),token=seedFrom(seed).join();
+  assert(!seeds.has(token));seeds.add(token);
+  for(const name of names){
+   const r=play(name,foe,seed,flip,style);
+   if(duplicate&&name==='control')assert.deepEqual(play(name,foe,seed,flip,style),r);
+   rows.push(r);wins[name]+=Number(r.win);
+  }
+ }
+ save(label+'.json',rows);
+ const stat={label,count,wins,duplicate,mega:rows.filter(r=>r.mega).length,commander:rows.filter(r=>r.commander).length};
+ summary.push(stat);log('stage',stat);
+ return [...names].sort((a,b)=>wins[b]-wins[a]);
+}
+const first=stage('screen',Object.keys(all),training,2*training.length);
+for(let i=0;i<4;i++)breed(first[i%2],'g2_'+i,false);
+coverage('evolution',training);
+const second=stage('offspring',Object.keys(all),training,2*training.length);
+const final=['control',...new Set([...first.slice(0,2),...second.slice(0,2)].filter(n=>n!=='control'))];
+const rank=stage('selection',final,field.select,160);
+const pickName=rank.find(k=>k!=='control');
+const frozen={selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
+save('freeze.json',frozen);log('freeze',frozen);
+const pair=['control',pickName];
+stage('holdout',pair,field.test,200,'native',true);
+stage('alternative-leads',pair,field.test,field.test.length*2,'reserve');
+stage('without-core',pair,field.test,field.test.length*2,'omit');
+stage('featured',pair,[featured],20);
+coverage('validation',field.test);
+const selected=all[frozen.selected],post=review(selected.text,records,date);
+const gates=verdict({pre:!!pre,post:!!post,replay:false,independent:false,usageOK:selected.status.eligible,
+ paired:false,stress:summary.length===7,standard:false});
+save('report.json',{mode,date,pre,post,all,summary,total,frozen,gates,quarantine});
+fs.writeFileSync(out+'selected.txt',selected.text,{flag:'wx'});
+log('finish',{mode,total,gates});
