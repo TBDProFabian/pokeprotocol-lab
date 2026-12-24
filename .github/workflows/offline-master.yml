@@ -28,6 +28,9 @@ jobs:
       - uses: ./.github/actions/md-offline
       - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
       - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
+      - name: Archived Regigigas Doodle stress (supplemental only)
+        if: matrix.mode == 'froslass'
+        run: node research/offline/froslass-regigigas.mjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
