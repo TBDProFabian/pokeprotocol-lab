@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [froslass, discovery, commander]
+        mode: [charizard, froslass, discovery, commander]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
