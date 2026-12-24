@@ -11,7 +11,7 @@ import {fingerprint} from '../../arena/roster.mjs';
 import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {coherenceAdvisories,key} from '../shared/discovery_usage_gate.ts';
 import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs';
-import {defenseGaps,admission,usageOf,review,split,hash,verdict} from './core.mjs';
+import {defenseGaps,admission,usageOf,review,split,hash} from './core.mjs';
 const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const mode=process.argv[2],date=process.argv[3];
 assert(['discovery','commander','froslass'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
@@ -33,15 +33,23 @@ const paste=read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt'
 const pre=review(paste,records,date);
 const target=pre?.threats??[];
 log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
-const raw=json(root+'sheets.json');
+const archive=json(root+'sheets.json');
+const panel=process.argv[4]?json(process.argv[4]):[];
+assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
+assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>24&&f.day<=Number(date.slice(-2))));
+const raw=archive.concat(panel);
 const inputs=raw.map(({rows,...meta})=>{
  const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
  for(const s of team)s.evs=unitOf(dex,s,true).set.evs;
  return {...meta,team,valid:!!fingerprint(team)&&validateTeam(team).ok};
 });
 const field=split(inputs,base),sample=usageOf(field.train);
+if(panel.length){
+ field.test=field.test.filter(f=>f.day>24);
+ assert(field.test.length===panel.length&&panel.length<=100,'incomplete, repeated or oversized fresh field');
+}
 const featured=inputs.find(f=>f.id===54&&f.valid);assert(featured);
-save('field.json',{field,sample,sourceHash:hash(read(root+'sheets.json'))});
+save('field.json',{field,sample,sourceHash:hash(JSON.stringify(raw))});
 log('ingest',{raw:raw.length,excluded:field.excluded,train:field.train.length,select:field.select.length,test:field.test.length});
 const all={},ids=new Set(),quarantine={};
 const control=importTeam(paste);
@@ -146,7 +154,8 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
  const rows=[],wins=Object.fromEntries(names.map(k=>[k,0]));
  for(let i=0;i<count;i++){
   const foe=opponents[Math.floor(i/2)%opponents.length],flip=i%2===1;
-  const seed=['master-md-v1',mode,label,i].join('|'),token=seedFrom(seed).join();
+  const matched=style==='reserve'||style==='omit';
+  const seed=['master-md-v1',mode,matched?'holdout':label,i].join('|'),token=style+':'+seedFrom(seed).join();
   assert(!seeds.has(token));seeds.add(token);
   for(const name of names){
    const r=play(name,foe,seed,flip,style);
@@ -167,7 +176,8 @@ const second=stage('offspring',Object.keys(all),training,2*training.length);
 const final=['control',...new Set([...first.slice(0,2),...second.slice(0,2)].filter(n=>n!=='control'))];
 const rank=stage('selection',final,field.select,160);
 const pickName=rank.find(k=>k!=='control');
-const frozen={selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
+const frozen={policy:'heuristic',format:FORMAT,controlHash:hash(paste),candidateHash:hash(all[pickName].text),
+ selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
 save('freeze.json',frozen);log('freeze',frozen);
 const pair=['control',pickName];
 stage('holdout',pair,field.test,200,'native',true);
@@ -177,8 +187,8 @@ stage('featured',pair,[featured],20);
 coverage('validation',field.test);
 const selected=all[frozen.selected],post=frozen.selected==='control'?pre:review(selected.text,records,date);
 log('selected',selected.sets.map(s=>[s.species,s.item]));
-const gates=verdict({pre:!!pre,post:!!post,replay:false,independent:false,usageOK:selected.status.eligible,
- paired:false,stress:summary.length===7,standard:false});
-save('report.json',{mode,date,pre,post,all,summary,total,frozen,gates,quarantine});
+const candidateReview=review(all[pickName].text,records,date);
+save('report.json',{mode,date,pre,post,candidateReview,all,summary,total,frozen,quarantine});
 fs.writeFileSync(out+'selected.txt',selected.text,{flag:'wx'});
-log('finish',{mode,total,gates});
+fs.writeFileSync(out+'challenger.txt',all[pickName].text,{flag:'wx'});
+log('finish',{mode,total,decision:'pending independent verification'});
