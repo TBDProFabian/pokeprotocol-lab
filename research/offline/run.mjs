@@ -34,9 +34,10 @@ const pre=review(paste,records,date);
 const target=pre?.threats??[];
 log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
 const archive=json(root+'sheets.json');
-const panel=process.argv[4]?json(process.argv[4]):[];
+const december=mode==='froslass'&&date==='2026-12-24'&&!process.argv[4];
+const panel=december?json(root+'dec24.json'):process.argv[4]?json(process.argv[4]):[];
 assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
-assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>24&&f.day<=Number(date.slice(-2))));
+assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>(december?22:24)&&f.day<=Number(date.slice(-2))));
 const raw=archive.concat(panel);
 const inputs=raw.map(({rows,...meta})=>{
  const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
@@ -45,7 +46,9 @@ const inputs=raw.map(({rows,...meta})=>{
 });
 const field=split(inputs,base),sample=usageOf(field.train);
 if(panel.length){
- field.test=field.test.filter(f=>f.day>24);
+ field.test=field.test.filter(f=>panel.some(p=>p.id===f.id));
+ if(december)assert(field.test.length>=10&&new Set(field.test.map(f=>f.event)).size===2);
+ else
  assert(field.test.length===panel.length&&panel.length<=100,'incomplete, repeated or oversized fresh field');
 }
 const featured=inputs.find(f=>f.id===54&&f.valid);assert(featured);
@@ -73,7 +76,7 @@ function enter(name,sets,parent=null){
 }
 assert(enter('control',control));
 if(!boss)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
-const random=rng(hash32('offline-md-1:'+mode));
+const random=rng(hash32((december?'queen-dec24-v2:':'offline-md-1:')+mode));
 const pick=xs=>xs[Math.floor(random()*xs.length)];
 const pool=field.train.flatMap(f=>f.team);
 const gaps=defenseGaps(pre);
@@ -104,6 +107,16 @@ function breed(parent,name,fresh){
  throw Error('generation exhausted '+name);
 }
 for(let i=0;i<6;i++)breed(i<3?'control':'g1_'+(i-3),'g1_'+i,i<3);
+if(december){
+ for(let i=0;i<5;i++)breed('control','fresh_'+i,true);
+ for(let i=0;i<3;i++){
+  const variant=structuredClone(all['fresh_'+i].sets);
+  const f=variant.find(pin);
+  f.evs={hp:0,atk:0,def:8,spa:26,spd:0,spe:32};
+  assert(enter('bulk_'+i,variant,'fresh_'+i));
+ }
+ log('admission',{control:all.control.status.eligible,reviewed:!!all.reviewed});
+}
 log('generate',{entries:Object.keys(all),quarantine,targetedRosters:pressure.length});
 const dump=(id,sets)=>({id,sets:sets.map(s=>({...s,moves:s.moves.map(m=>move(m).name)}))});
 function coverage(label,foes){
@@ -166,13 +179,28 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
   }
  }
  save(label+'.json',rows);
+ if(december&&['holdout','alternative-leads','without-core','featured'].includes(label)){
+  for(const name of names){
+   const byFoe={},leads={};let used=0,megaFroslass=0,veil=0;
+   for(const r of rows.filter(r=>r.name===name)){
+    const sets=all[name].sets;
+    const tally=byFoe[r.foe]??=[0,0];tally[Number(!r.win)]++;
+    const key=r.own.slice(0,2).map(i=>sets[i].species).sort().join('+');
+    const ld=leads[key]??=[0,0];ld[Number(!r.win)]++;
+    used+=Number(r.own.some(i=>sets[i].species==='Froslass'));
+    megaFroslass+=Number(r.events.some(l=>l.startsWith('|-mega|'+r.side)&&l.includes('Froslass')));
+    veil+=Number(r.events.some(l=>l.startsWith('|move|'+r.side)&&l.includes('|Aurora Veil|')));
+   }
+   log('detail',{label,name,byFoe,leads,used,megaFroslass,veil});
+  }
+ }
  const stat={label,count,wins,duplicate,mega:rows.filter(r=>r.mega).length,commander:rows.filter(r=>r.commander).length};
  summary.push(stat);log('stage',stat);
  return [...names].sort((a,b)=>wins[b]-wins[a]);
 }
 const first=stage('screen',Object.keys(all),training,2*training.length);
 const parents=first.filter(n=>all[n].status.eligible);assert(parents.length>=2);
-for(let i=0;i<4;i++)breed(parents[i%2],'g2_'+i,false);
+for(let i=0;i<(december?8:4);i++)breed(parents[i%(december?3:2)],'g2_'+i,false);
 coverage('evolution',training);
 const second=stage('offspring',Object.keys(all),training,2*training.length);
 const final=['control',...new Set([...first.slice(0,2),...second.slice(0,2)].filter(n=>n!=='control'))];
@@ -180,6 +208,7 @@ const rank=stage('selection',final,field.select,160);
 const pickName=rank.find(k=>k!=='control');
 const frozen={policy:'heuristic',format:FORMAT,controlHash:hash(paste),candidateHash:hash(all[pickName].text),
  selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
+if(december)log('candidate',all[pickName].text);
 save('freeze.json',frozen);log('freeze',frozen);
 const pair=['control',pickName];
 stage('holdout',pair,field.test,200,'native',true);
@@ -187,6 +216,13 @@ stage('alternative-leads',pair,field.test,field.test.length*2,'reserve');
 stage('without-core',pair,field.test,field.test.length*2,'omit');
 stage('featured',pair,[featured],20);
 coverage('validation',field.test);
+if(december){
+ const audit=json(out+'validation-coverage.json');
+ log('priority',audit.missingPriority);
+ for(const t of audit.teams.filter(t=>pair.includes(t.id))){
+  for(const m of t.modes)log('risks',{name:t.id,mega:m.mega,moves:Object.keys(m.flaggedMoves)});
+ }
+}
 const selected=all[frozen.selected],post=frozen.selected==='control'?pre:review(selected.text,records,date);
 log('selected',selected.sets.map(s=>[s.species,s.item]));
 const candidateReview=review(all[pickName].text,records,date);
