@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {defenseGaps,admission,review,split,usageOf} from './core.mjs';
+import {seedPlan,defenseGaps,admission,review,split,usageOf} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const records=JSON.parse(read('research/offline/reviews.json'));
 test('external evidence attached to exact paste and format',()=>{
@@ -33,4 +33,13 @@ test('Commander gate and point limits',()=>{
 test('no type lookup when external evidence is absent',()=>{
  assert.deepEqual([...defenseGaps(null)],[]);
  assert.deepEqual([...defenseGaps(records[0])],['Ground','Ghost']);
+});
+test('preflight resolves native collisions deterministically without changing other seeds',()=>{
+ const native=s=>[s.endsWith('|holdout|4')?'master-md-v1|charizard|screen|0':s];
+ const plan=seedPlan('charizard',62,native);
+ assert.deepEqual(plan,seedPlan('charizard',62,native));
+ assert.equal(plan.collisions.length,1);
+ assert.equal(plan.schedule['master-md-v1|charizard|holdout|4'].seed,'master-md-v1|charizard|holdout|4|retry-1');
+ assert.equal(new Set(Object.values(plan.schedule).map(x=>x.token)).size,504);
+ assert.throws(()=>seedPlan('charizard',62,()=>[0]),/exhausted/);
 });
