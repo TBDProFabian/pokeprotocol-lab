@@ -66,7 +66,7 @@ def verify(directory):
     baseline=[]
     changes={}
     drops=[]
-    require(report['mode'] in ('froslass','commander','discovery'),'unknown track')
+    require(report['mode'] in ('froslass','commander','discovery','charizard'),'unknown track')
     evidence={}
     games=attempts=0
     for s in report['summary']:
@@ -137,14 +137,15 @@ def verify(directory):
         independent=independent,missing=doc['missingPriority'],stats=stats,stress_delta=min(drops),
         interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
         selected=frozen['selected']==candidate,endurance_delta=delta)
-    if report['mode']=='froslass':
+    if report['mode'] in ('froslass','charizard'):
+        target='Charizard' if report['mode']=='charizard' else 'Froslass'
         subset=[r for r in baseline if r['name']==candidate]
-        counts=dict(brought=sum(any(team['sets'][i]['species']=='Froslass' for i in r['own']) for r in subset),
-                    evolved=sum(any(l.startswith('|-mega|'+r['side']) and 'Froslass' in l for l in r['events']) for r in subset))
-        evidence['froslass']=counts
+        counts=dict(brought=sum(any(team['sets'][i]['species']==target for i in r['own']) for r in subset),
+                    evolved=sum(any(l.startswith('|-mega|'+r['side']) and '|'+target+'|' in l for l in r['events']) for r in subset))
+        evidence[report['mode']]=counts
         require(counts['evolved']<=counts['brought'],'Mega participation mismatch')
         if not counts['evolved']:
-            evidence['gates']['gaps'].append('no Mega Froslass deployment')
+            evidence['gates']['gaps'].append('no target Mega deployment')
             evidence['gates'].update(competitive='MISSING',promotion='RETAIN CONTROL')
     evidence['total']=report['total']
     return evidence
