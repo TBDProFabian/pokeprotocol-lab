@@ -40,12 +40,21 @@ const raw=archive.concat(panel);
 const inputs=raw.map(({rows,...meta})=>{
  const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
  for(const s of team)s.evs=unitOf(dex,s,true).set.evs;
- return {...meta,team,valid:!!fingerprint(team)&&validateTeam(team).ok};
+ const validation=validateTeam(team),signed=!!fingerprint(team);
+ if(!signed||!validation.ok)log('invalid-sheet',{id:meta.id,signed,problems:validation.problems});
+ return {...meta,team,valid:signed&&validation.ok};
 });
 // Keep earlier diagnostic rosters ahead of the new panel, even on the same date.
 const past=inputs.slice(0,archive.length);
 const keySix=f=>f.team.map(base).sort().join('|');
 const prior=new Set(past.filter(f=>f.valid).map(keySix));
+if(process.argv[4]){
+ // Include the diagnostic panels in prior exposure, even when running an unrelated new panel.
+ for(const path of ['dec24.json','dec24-final.json'])for(const f of json(root+path)){
+  prior.add(f.rows.map(([species])=>base({species})).sort().join('|'));
+  assert(!panel.some(p=>p.event===f.event||p.url===f.url),'reused diagnostic event');
+ }
+}
 const unseen=inputs.slice(archive.length).filter(f=>!prior.has(keySix(f)));
 const field=split([...past,...unseen],base),sample=usageOf(field.train);
 for(const f of inputs.slice(archive.length))if(!unseen.includes(f))field.excluded.push([f.id,'prior roster']);
@@ -62,6 +71,7 @@ const paste=solar?exportTeam(field.train.find(f=>f.id===48).team):read(boss?'are
 const pre=review(paste,records,date);
 const target=pre?.threats??[];
 log('preflight',{mode,date,format:FORMAT,control:hash(paste),source:pre?.source??'MISSING - diagnostic only',target});
+fs.writeFileSync(out+'control.txt',paste,{flag:'wx'});
 const all={},ids=new Set(),quarantine={};
 const control=importTeam(paste);
 function enter(name,sets,parent=null){
@@ -94,6 +104,7 @@ const partners=pool.filter(s=>[...gaps].some(type=>index.get(key(s.species)).typ
 const threats=new Set(target.map(t=>key(t.replace(/^Mega /,'').replace('-Male',''))));
 const pressure=field.train.filter(f=>f.team.some(s=>threats.has(key(base(s)))));
 const training=pressure.concat(field.train.filter(f=>!pressure.includes(f)));
+save('training-order.json',training.map(f=>f.id));
 const pin=s=>boss?['Dondozo','Tatsugiri'].includes(base(s)):(solar||mode==='froslass')&&s.species===anchor;
 function breed(parent,name,fresh){
  for(let n=0;n<600;n++){
@@ -192,7 +203,7 @@ function play(name,foe,seed,flip,style){
   mega:events.some(l=>l.startsWith('|-mega|'+side)),commander:events.some(l=>l.startsWith('|-activate|'+side)&&l.includes('Commander'))};
 }
 function stage(label,names,opponents,count,style='native',duplicate=false){
- const rows=[],wins=Object.fromEntries(names.map(k=>[k,0]));
+ const rows=[],repeats=[],wins=Object.fromEntries(names.map(k=>[k,0]));
  for(let i=0;i<count;i++){
   const foe=opponents[Math.floor(i/2)%opponents.length],flip=i%2===1;
   const matched=style==='reserve'||style==='omit';
@@ -200,11 +211,15 @@ function stage(label,names,opponents,count,style='native',duplicate=false){
   assert(!seeds.has(token));seeds.add(token);
   for(const name of names){
    const r=play(name,foe,seed,flip,style);
-   if(duplicate&&name==='control')assert.deepEqual(play(name,foe,seed,flip,style),r);
+   if(duplicate&&name==='control'){
+    const check=play(name,foe,seed,flip,style);
+    assert.deepEqual(check,r);repeats.push(check);
+   }
    rows.push(r);wins[name]+=Number(r.win);
   }
  }
  save(label+'.json',rows);
+ if(duplicate)save('repeats.json',repeats);
  if(december&&['holdout','alternative-leads','without-core','featured'].includes(label)){
   for(const name of names){
    const byFoe={},leads={};let used=0,megaTarget=0,signature=0;
