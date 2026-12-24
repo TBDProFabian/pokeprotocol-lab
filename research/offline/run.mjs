@@ -134,7 +134,9 @@ function play(name,foe,seed,flip,style){
  }
  if(style==='reserve')alter(them,([a,b,c,d])=>[c,d,a,b]);
  if(style==='omit')alter(us,four=>{
-  const banned=team.map((s,i)=>boss?pin(s):['Rillaboom','Sneasler'].includes(s.species)).map((b,i)=>b?i+1:0);
+  // Commander removes its defining pair. Other teams lose their natural opening duo.
+  const banned=boss?team.map((s,i)=>pin(s)?i+1:0).filter(Boolean):four.slice(0,2);
+  assert.equal(banned.length,2);
   return [...new Set([...four,1,2,3,4,5,6])].filter(n=>!banned.includes(n)).slice(0,4);
  });
  const agents=flip?[them,us]:[us,them],side=flip?'p2':'p1',other=flip?'p1':'p2';
