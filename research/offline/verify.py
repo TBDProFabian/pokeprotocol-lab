@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import sys
+from hashlib import sha256
+from .decision import comparison, decide, stress, endurance, RULES
 
 STAGES = ['screen','offspring','selection','holdout','alternative-leads','without-core','featured']
 
@@ -49,7 +51,21 @@ def verify(directory):
     require(report['frozen']==frozen,'frozen roster differs')
     require((directory/'selected.txt').read_text()==report['all'][frozen['selected']]['text'],'paste mismatch')
     require([r['label'] for r in report['summary']]==STAGES,'missing or reordered stages')
-    require(report['gates']['status']=='PROVISIONAL','this snapshot is a reused field')
+    candidate=frozen['challenger']
+    team=report['all'][candidate]
+    require(frozen['policy']=='heuristic' and candidate!='control','wrong comparison')
+    require((directory/'challenger.txt').read_text()==team['text'] and
+            sha256(team['text'].strip().encode()).hexdigest()==frozen['candidateHash'],'challenger mismatch')
+    refs=json.loads(Path(__file__).with_name('reviews.json').read_text())
+    def reviewed(record, digest):
+        return bool(record and record in refs and record['sha']==digest)
+    external=reviewed(report['pre'],frozen['controlHash']) and reviewed(report['candidateReview'],frozen['candidateHash'])
+    archive=json.loads(Path(__file__).with_name('sheets.json').read_text())
+    known=archive+field['train']+field['select']
+    independent=all(f['day']>24 and all(f['event']!=a['event'] and f['url']!=a['url'] for a in known) for f in field['test'])
+    baseline=[]
+    changes={}
+    drops=[]
     require(report['mode'] in ('froslass','commander','discovery'),'unknown track')
     evidence={}
     games=attempts=0
@@ -61,6 +77,12 @@ def verify(directory):
         require(s['count']==expected and s['duplicate']==(label=='holdout'),'incorrect schedule')
         fold='train' if label in ('screen','offspring') else 'select' if label=='selection' else 'test'
         allowed={f['id'] for f in field[fold]} if label!='featured' else {54}
+        if label in STAGES[3:]:
+            require(set(s['wins'])=={'control',candidate},'wrong comparison arms')
+        if label=='selection':
+            require(set(s['wins'])==set(frozen['final']),'selection arms')
+            ranking=sorted(frozen['final'], key=lambda x:-s['wins'][x])
+            require(ranking[0]==frozen['selected'] and next(n for n in ranking if n!='control')==candidate,'selection changed')
         counts=Counter()
         wins=Counter()
         unique=set()
@@ -68,6 +90,12 @@ def verify(directory):
             k=(r['name'],r['seed'])
             require(k not in unique and r['foe'] in allowed,'duplicate or leakage')
             unique.add(k)
+            if label in STAGES[3:]:
+                i=counts[r['name']]
+                phase='featured' if label=='featured' else 'holdout'
+                require(r['seed']=='|'.join(['master-md-v1',report['mode'],phase,str(i)]) and
+                        r['side']==('p2' if i%2 else 'p1') and
+                        (label=='featured' or r['foe']==field['test'][i//2%len(field['test'])]['id']),'schedule mismatch')
             ev=r['evidence']
             require(ev['valid'] and ev['attempts']>0 and not any(ev[x] for x in ('rejected','recovered','defaults','fallbacks')), 'invalid battle')
             require(type(r['win']) is bool and len(set(r['own']))==len(set(r['opp']))==4,'invalid selection')
@@ -81,6 +109,13 @@ def verify(directory):
         evidence[label]={'wins':dict(wins),'count':s['count']}
         if label in STAGES[3:]:
             evidence[label]['pairs']=paired(rows,frozen['challenger'])
+            if label=='holdout':
+                baseline=rows
+                stats=comparison(evidence[label]['pairs'],field['test'])
+                evidence['comparison']=stats
+            elif label in ('alternative-leads','without-core'):
+                changes[label]=stress(baseline,rows,label)
+                drops.append((wins[candidate]-wins['control'])/s['count'])
             for name in wins:
                 sub=[r for r in rows if r['name']==name]
                 evidence[label][name]=dict(attribution(x for r in sub for x in r['events']),
@@ -90,12 +125,30 @@ def verify(directory):
         doc=load(phase+'-coverage')
         require(doc['teams'] and all(t['modes'] and len(t['modes'][0]['selections'])==15 for t in doc['teams']),'incomplete coverage')
     evidence['missingPriority']=doc['missingPriority']
-    evidence['gates']=report['gates']
+    evidence['interventions']=changes
+    evidence['rules']=RULES
+    evidence['frozen']=frozen
+    delta=0
+    if report['mode']=='commander':
+        measures=evidence['endurance']=endurance(baseline)
+        a,b=(measures[n]['observedTurns'] for n in (candidate,'control'))
+        delta=None if None in (a,b) else a-b
+    evidence['gates']=decide(eligible=team['status'].get('eligible'),external=external,
+        independent=independent,missing=doc['missingPriority'],stats=stats,stress_delta=min(drops),
+        interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
+        selected=frozen['selected']==candidate,endurance_delta=delta)
     evidence['total']=report['total']
     return evidence
 
 if __name__=='__main__':
     folder=Path(sys.argv[1])
-    results=verify(folder)
+    audit=folder/'audit.json'
+    audit.unlink(missing_ok=True)
+    try:
+        results=verify(folder)
+    except Exception:
+        audit.write_text(json.dumps(dict(gates=dict(technical='FAILED',promotion='BLOCKED'))))
+        raise
+    print('OFFLINE COMPARISON',results['comparison'],results['interventions'],results.get('endurance'))
     (folder/'audit.json').write_text(json.dumps(results,indent=2))
     print('INDEPENDENT RECEIPT CHECK',results['total'],results['gates'])
