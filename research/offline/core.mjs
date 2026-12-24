@@ -41,7 +41,8 @@ export function split(inputs,base){
  const ids=new Set(),used=new Set(),sources=new Set(),events=new Map(),result={train:[],select:[],test:[],excluded:[]};
  for(const f of inputs){
   assert(Number.isInteger(f.id)&&!ids.has(f.id));ids.add(f.id);
-  assert(!sources.has(f.url)&&/^https:\/\/champforge\.app\/en\/tournaments\/\w+$/.test(f.url),'missing or duplicate source');
+  assert(!sources.has(f.url)&&(/^https:\/\/champforge\.app\/en\/tournaments\/\w+$/.test(f.url)||
+    /^https:\/\/hoohbattletower\.com\/tournaments\/M-D\/online\/\d+#rank-[1-8]$/.test(f.url)),'missing or duplicate source');
   sources.add(f.url);
   assert(Number.isInteger(f.day)&&f.day>=1&&f.day<=31&&f.event);
   const fold=f.day<=20?'train':f.day===21?'select':'test';
