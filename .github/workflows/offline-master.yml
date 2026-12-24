@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
@@ -28,7 +28,7 @@ jobs:
       - uses: ./.github/actions/md-offline
       - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
       - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: offline-${{ matrix.mode }}
