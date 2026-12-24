@@ -137,6 +137,15 @@ def verify(directory):
         independent=independent,missing=doc['missingPriority'],stats=stats,stress_delta=min(drops),
         interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
         selected=frozen['selected']==candidate,endurance_delta=delta)
+    if report['mode']=='froslass':
+        subset=[r for r in baseline if r['name']==candidate]
+        counts=dict(brought=sum(any(team['sets'][i]['species']=='Froslass' for i in r['own']) for r in subset),
+                    evolved=sum(any(l.startswith('|-mega|'+r['side']) and 'Froslass' in l for l in r['events']) for r in subset))
+        evidence['froslass']=counts
+        require(counts['evolved']<=counts['brought'],'Mega participation mismatch')
+        if not counts['evolved']:
+            evidence['gates']['gaps'].append('no Mega Froslass deployment')
+            evidence['gates'].update(competitive='MISSING',promotion='RETAIN CONTROL')
     evidence['total']=report['total']
     return evidence
 
