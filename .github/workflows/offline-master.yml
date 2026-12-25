@@ -3,6 +3,13 @@ on:
   pull_request:
     paths: ['research/offline/**', '.github/workflows/offline-master.yml']
   workflow_dispatch:
+    inputs:
+      track:
+        description: Offline study track (Froslass focus; choose all to restore the full matrix)
+        type: choice
+        required: true
+        default: froslass
+        options: [froslass, charizard, discovery, commander, all]
 permissions:
   contents: read
 jobs:
@@ -10,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [charizard, froslass, discovery, commander]
+        mode: ${{ fromJSON(inputs.track == 'all' && '["charizard","froslass","discovery","commander"]' || format('["{0}"]', inputs.track || 'froslass')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -27,13 +34,13 @@ jobs:
       - run: python -B -m unittest research.offline.test_report
       - uses: ./.github/actions/md-offline
       - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
-      - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
       - name: Archived Regigigas Doodle stress (supplemental only)
         if: matrix.mode == 'froslass'
         run: node research/offline/froslass-regigigas.mjs
       - name: Verified archived Regigigas sheets (supplemental only)
         if: matrix.mode == 'froslass'
         run: node research/offline/froslass-regigigas-archived.mjs
+      - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

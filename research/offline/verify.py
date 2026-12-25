@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 from hashlib import sha256
 from .decision import comparison, decide, stress, endurance, RULES
+from .certification import benchmark_win_rate, qualify
+from .supplemental import archived_benchmark, archived_priority, synthetic_priority
 
 STAGES = ['screen','offspring','selection','holdout','alternative-leads','without-core','featured']
 
@@ -253,6 +255,7 @@ def verify(directory):
     evidence['rules']=RULES
     evidence['frozen']=frozen
     delta=0
+    target_deployed=True
     if report['mode']=='commander':
         measures=evidence['endurance']=endurance(baseline)
         a,b=(measures[n]['observedTurns'] for n in (candidate,'control'))
@@ -275,9 +278,44 @@ def verify(directory):
                     evolved=sum(any(l.startswith('|-mega|'+r['side']) and '|'+target+'|' in l for l in r['events']) for r in subset))
         evidence[report['mode']]=counts
         require(counts['evolved']<=counts['brought'],'Mega participation mismatch')
-        if not counts['evolved']:
+        target_deployed=counts['evolved']>0
+        if not target_deployed:
             evidence['gates']['gaps'].append('no target Mega deployment')
             evidence['gates'].update(competitive='MISSING',promotion='RETAIN CONTROL')
+    # Team benchmark qualification does not assert competitive superiority or generalization.
+    # Supplemental archived teams resolve threat coverage for certification only; never pool
+    # their rows into the independent field or the promotion comparison.
+    covered=set()
+    supplemental_drops=[]
+    if report['mode']=='froslass':
+        arch=archived_priority(directory,frozen,base_species)
+        synth=synthetic_priority(directory,frozen)
+        evidence['supplementalPriority']=dict(archived=arch,synthetic=synth)
+        covered.update(arch['covered'])
+        supplemental_drops.extend(arch['stressDrops']+synth['stressDrops'])
+    certification_missing=sorted(set(doc['missingPriority'])-covered)
+    scope=('independent field' if independent else
+           'archived benchmark' if archived_benchmark(field,archive,base_species,report['date']) else 'unverified')
+    benchmark=benchmark_win_rate(baseline,field['test'],candidate)
+    certificate=qualify(eligible=team['status'].get('eligible'),external=external,
+        benchmark_scope=scope,missing=certification_missing,stats=stats,
+        win_rate=benchmark['winRate'],stress_delta=min(drops+supplemental_drops),
+        interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
+        target_deployed=target_deployed,endurance_delta=delta)
+    certificate.update(candidateHash=frozen['candidateHash'],format=frozen['format'],
+        controlHash=frozen['controlHash'],policy=frozen['policy'],asOf=report['date'],
+        benchmark=benchmark,missingPriority=certification_missing,
+        mainFieldWasIndependent=independent,verifiedSupplementalPriority=sorted(covered),
+        minStressDelta=min(drops+supplemental_drops),
+        nextAction='STOP REQUIRED OPTIMIZATION' if certificate['status']=='PASS' else 'ADDRESS REPORTED GAPS; NO AUTOMATIC RETRY',
+        claim='Offline benchmark qualification only; not a claim of independent superiority or live authorization.')
+    evidence['certificate']=certificate
+    gates=evidence['gates']
+    gates.update(certification=certificate['status'],certificationScope=scope,
+                 certificationGaps=certificate['gaps'],optimization=gates['competitive'])
+    # Retain the prior superiority rule and require qualification too. No live promotion.
+    if certificate['status']!='PASS':
+        gates['promotion']='RETAIN CONTROL'
     evidence['total']=report['total']
     evidence['execution']=dict(scoredGames=scored_games,controlRepeatGames=control_repeat_games,nativeGames=games)
     return evidence
@@ -289,8 +327,10 @@ if __name__=='__main__':
     try:
         results=verify(folder)
     except Exception:
-        audit.write_text(json.dumps(dict(gates=dict(technical='FAILED',promotion='BLOCKED'))))
+        audit.write_text(json.dumps(dict(gates=dict(technical='FAILED',certification='BLOCKED',promotion='BLOCKED'))))
         raise
     print('OFFLINE COMPARISON',results['comparison'],results['interventions'],results.get('endurance'))
     (folder/'audit.json').write_text(json.dumps(results,indent=2))
     print('INDEPENDENT RECEIPT CHECK',results['total'],results['gates'])
+    print('OFFLINE CERTIFICATE',json.dumps(results['certificate'],sort_keys=True))
+

@@ -1,4 +1,5 @@
-// Supplemental stress diagnostic ONLY. Never used for selection, field independence, or certification.
+// Supplemental synthetic stress diagnostic. Informs stress limits only, never selection,
+// tournament coverage, field independence, or a standalone qualification decision.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {loadDex} from '../../champions-lab/src/engine/load.ts';
@@ -76,7 +77,7 @@ for(const style of ['natural','forced-doodle-opening']){
  }
 }
 assert.equal(rows.length,192);
-const report={scope:'synthetic-only supplementary stress; not tournament evidence or a certification gate pass',
+const report={scope:'synthetic-only supplementary stress; not tournament evidence or standalone certification',
  fixture:'directed/md/commander-structural/search.ts:stress-regigigas-doodle',
  registered,foe,byStyle,rows};
 fs.writeFileSync(out+'regigigas-stress.json',JSON.stringify(report)+'\n',{flag:'wx'});

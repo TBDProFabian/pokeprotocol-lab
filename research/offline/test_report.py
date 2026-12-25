@@ -165,3 +165,96 @@ class ExternalEvidenceTests(TestCase):
                        dict(policy='adaptive')):
             with self.assertRaises(ValueError):
                 check_registered_freeze(dict(frozen,**change),registered)
+
+
+class QualificationTests(TestCase):
+    def setUp(self):
+        self.stats=dict(events={str(i):0.0 for i in range(5)},opponents=20,gain=0.0,
+                        interval95=[-.03,.03])
+        self.inputs=dict(eligible=True,external=True,benchmark_scope='archived benchmark',
+                         missing=[],stats=self.stats,win_rate=.60,stress_delta=-.10,interventions=True)
+
+    def test_plateau_certifies_without_promotion(self):
+        from .certification import qualify
+        self.assertEqual(qualify(**self.inputs)['status'],'PASS')
+        result=decide(eligible=True,external=True,independent=False,missing=[],
+                      stats=self.stats,stress_delta=-.10,interventions=True,selected=True)
+        self.assertEqual(result['promotion'],'RETAIN CONTROL')
+        self.assertFalse(qualify(**self.inputs)['liveAuthorization'])
+        self.assertEqual(qualify(**dict(self.inputs,benchmark_scope='independent field'))['status'],'PASS')
+
+    def test_certification_rejects_weak_or_uncertain(self):
+        from .certification import qualify
+        for updates,status in [
+            (dict(win_rate=.49),'FAILED'),
+            (dict(stats=dict(self.stats,interval95=[-.08,.01])),'INCONCLUSIVE'),
+            (dict(stats=dict(self.stats,interval95=[-.09,-.06])),'FAILED'),
+            (dict(stress_delta=-.16),'FAILED'),
+            (dict(stats=dict(self.stats,events=dict(self.stats['events'],x=-.16))),'FAILED'),
+            (dict(endurance_delta=-1),'FAILED'),
+            (dict(target_deployed=False),'MISSING'),
+            (dict(eligible=False),'FAILED'),
+            (dict(external=False),'MISSING'),
+            (dict(benchmark_scope='unverified'),'MISSING'),
+            (dict(missing=['Regigigas']),'MISSING'),
+            (dict(interventions=False),'MISSING'),
+            (dict(stats=dict(self.stats,opponents=19)),'MISSING'),
+            (dict(stats=dict(self.stats,events={'a':0})),'MISSING'),
+        ]:
+            with self.subTest(updates=updates):
+                self.assertEqual(qualify(**dict(self.inputs,**updates))['status'],status)
+
+    def test_benchmark_win_rate_weights_events_not_repetitions(self):
+        from .certification import benchmark_win_rate
+        field=[dict(id=1,event='one'),dict(id=2,event='one'),dict(id=3,event='two')]
+        rows=[dict(name='new',foe=1,win=True)]*100+[dict(name='new',foe=2,win=False),
+                 dict(name='new',foe=3,win=True)]
+        self.assertEqual(benchmark_win_rate(rows,field,'new')['winRate'],.75)
+        with self.assertRaises(ValueError):
+            benchmark_win_rate(rows[:-1],field,'new')
+
+    def test_historical_benchmark_exact_source(self):
+        from .supplemental import archived_benchmark
+        from copy import deepcopy
+        six=list('abcdef')
+        base={c:c for c in 'abcdefghijklmnopqr'}
+        source=dict(id=1,day=4,event='old',url='https://hoohbattletower.com/tournaments/M-D/online/1#rank-1',
+                    rows=[[c,'Item','Ability','Nature',['M1','M2','M3','M4']] for c in six])
+        field=dict(train=[],select=[],test=[dict(id=source['id'],day=source['day'],
+                   event=source['event'],url=source['url'],valid=True,
+                   team=[dict(species=r[0],item=r[1],ability=r[2],nature=r[3],moves=r[4].copy())
+                         for r in source['rows']])])
+        self.assertTrue(archived_benchmark(field,[source],base,'2026-12-24'))
+        for fieldname,value in [('url','https://hoohbattletower.com/tournaments/M-D/online/2#rank-1'),
+                                ('event','fake'),('valid',False),('day',25)]:
+            bad=deepcopy(field);bad['test'][0][fieldname]=value
+            self.assertFalse(archived_benchmark(bad,[source],base,'2026-12-24'))
+        bad=deepcopy(field);bad['test'][0]['team'][0]['moves'][0]='Wrong'
+        self.assertFalse(archived_benchmark(bad,[source],base,'2026-12-24'))
+        bad=deepcopy(field);bad['train']=deepcopy(bad['test'])
+        self.assertFalse(archived_benchmark(bad,[source],base,'2026-12-24'))
+
+    def test_supplemental_receipts_reject_forged_or_incomplete_evidence(self):
+        from .supplemental import validate_rows
+        from copy import deepcopy
+        styles=('natural','forced')
+        rows=[]
+        for style in styles:
+            for i in range(2):
+                side='p2' if i%2 else 'p1';other='p1' if side=='p2' else 'p2'
+                for arm in ('control','candidate'):
+                    rows.append(dict(style=style,arm=arm,seed=f'fixture|{style}|{i}',token=f'{style}-{i}',
+                        side=side,win=True,selected=[1,2,3,4],opposing=[0,2,3,4],
+                        evidence=dict(valid=True,attempts=2,rejected=0,recovered=0,defaults=0,fallbacks=0),
+                        events=[f'|move|{other}a: Test|Skill Swap|{other}b: Other',f'|win|{side}'],
+                        regigigasBrought=True,skillSwapUsed=True,froslassMega=False))
+        check=lambda rr:validate_rows(rr,styles,2,('fixture',),[0,2],'Skill Swap')
+        self.assertEqual(check(rows)['forced']['candidate']['wins'],2)
+        for bad in (rows[:-1],rows+[rows[0]]):
+            with self.assertRaises(ValueError): check(bad)
+        for k,v in [('side','p2'),('win',False),('token','forged'),
+                    ('opposing',[1,2,3,4]),('skillSwapUsed',False)]:
+            bad=deepcopy(rows);bad[-4 if k=='opposing' else 0][k]=v
+            with self.assertRaises(ValueError): check(bad)
+        bad=deepcopy(rows);bad[0]['evidence']['fallbacks']=1
+        with self.assertRaises(ValueError): check(bad)
