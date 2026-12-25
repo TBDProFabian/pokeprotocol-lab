@@ -285,3 +285,48 @@ class CommanderExtensionTests(TestCase):
         rows[1]['commanderActivated']=False
         with self.assertRaises(ValueError):
             validate_rows(rows,('natural',),1,('cmd',),[0,1],'Skill Swap',mode='commander')
+
+class SelectedIncumbentTests(TestCase):
+    def test_exact_replay_and_absolute_gate(self):
+        from .verify import incumbent_comparison
+        from .certification import qualify, benchmark_win_rate
+        opponents=[dict(id=i,event=str(i//4)) for i in range(20)]
+        rows=[dict(name='control',foe=i,side='p1',seed=str(i),win=i%4!=0) for i in range(20)]
+        challenger=[dict(r,name='new',win=False) for r in rows]
+        baseline=rows+challenger
+        stats=incumbent_comparison(baseline,[dict(r) for r in rows],opponents)
+        self.assertEqual(stats['interval95'],[0,0])
+        self.assertEqual(stats['opponents'],20)
+        rate=benchmark_win_rate(baseline,opponents,'control')['winRate']
+        self.assertEqual(rate,.75)
+        args=dict(eligible=True,external=True,benchmark_scope='archived benchmark',
+            missing=[],stats=stats,win_rate=rate,stress_delta=0,interventions=True,
+            target_deployed=True,endurance_delta=0)
+        self.assertEqual(qualify(**args)['status'],'PASS')
+        for change,status in [(dict(win_rate=.49),'FAILED'),(dict(external=False),'MISSING'),
+                              (dict(eligible=False),'FAILED'),(dict(interventions=False),'MISSING'),
+                              (dict(missing=['Regigigas']),'MISSING'),(dict(endurance_delta=None),'MISSING'),
+                              (dict(target_deployed=False),'MISSING')]:
+            self.assertEqual(qualify(**dict(args,**change))['status'],status)
+        for bad in (rows[:-1], [dict(rows[0],win=not rows[0]['win'])]+rows[1:],challenger):
+            with self.assertRaises(ValueError):
+                incumbent_comparison(baseline,bad,opponents)
+
+    def test_report_measured_failures_even_with_missing_evidence(self):
+        from .certification import qualify
+        stats=dict(events={'a':-.31,'b':0,'c':0,'d':0,'e':0},
+                   opponents=43,gain=-.06,interval95=[-.16,.04])
+        result=qualify(eligible=True,external=False,benchmark_scope='archived benchmark',
+                       missing=[],stats=stats,win_rate=.52,stress_delta=-.151,
+                       interventions=True,endurance_delta=-.97)
+        self.assertEqual(result['status'],'MISSING')
+        self.assertEqual(result['gaps'],['exact external review'])
+        self.assertEqual(result['failures'],['event regression','stress regression','Commander endurance regression'])
+        self.assertTrue(result['uncertainties'])
+
+    def test_control_paste_cosmetic_normalization_only(self):
+        from .verify import mechanical_paste
+        self.assertEqual(mechanical_paste('Dondozo @ Leftovers\nShiny: Yes\n- Wave Crash\n'),
+                         mechanical_paste('Dondozo @ Leftovers  \n\n- Wave Crash  \n'))
+        self.assertNotEqual(mechanical_paste('Dondozo @ Leftovers\n- Wave Crash'),
+                            mechanical_paste('Dondozo @ Sitrus Berry\n- Wave Crash'))

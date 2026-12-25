@@ -52,3 +52,18 @@ workflow's `track` selector can select a different track or `all` later. Other
 tracks remain available but are not rerun during this focus. Commander uses the existing
 expanded December 24 historical benchmark and receives the same archived Regigigas supplements;
 its own core and endurance requirements remain unchanged.
+
+## Retained incumbent qualification
+
+When selection retains the incumbent, the primary certificate describes that exact
+incumbent, not an unsuccessful challenger. Its existing deterministic repeated
+holdout receipts must match the original scored control rows exactly. Relative
+non-inferiority is an unchanged-roster comparison, explicitly labeled as such;
+the zero relative differences are not evidence of superiority or independent
+generalization. Actual stress outcomes are retained, and the same absolute win-rate,
+panel, exact roster/legality, review, provenance, effective intervention, Mega
+deployment, Commander endurance measurement and priority coverage requirements apply.
+The challenger receives its own qualification record (including measured failures
+even when an external review is missing). Promotion still requires the challenger
+to be selected and to pass the original independent superiority requirements.
+No live authorization is granted. 

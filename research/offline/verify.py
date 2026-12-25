@@ -49,6 +49,19 @@ def paired(rows, challenger):
         groups[opponent][pair[challenger]-pair['control']] += 1
     return {i:dict(gain=c[1],loss=c[-1],same=c[0]) for i,c in groups.items()}
 
+def incumbent_comparison(baseline, repeats, opponents):
+    """A retained control is compared only to its exact deterministic replay.
+    This tests reproducibility, not superiority or independent equivalence."""
+    control=[r for r in baseline if r['name']=='control']
+    require(bool(control) and repeats==control,'incumbent repeat mismatch')
+    pairs=paired(control+[dict(r,name='incumbent-repeat') for r in repeats],'incumbent-repeat')
+    return comparison(pairs,opponents)
+
+def mechanical_paste(text):
+    """Ignore only whitespace and explicit shiny presentation metadata."""
+    return [line.strip() for line in text.splitlines()
+            if line.strip() and line.strip() not in ('Shiny: Yes','Shiny: No')]
+
 def check_four(slots):
     require(len(slots)==4 and all(type(i) is int and 0<=i<6 for i in slots)
             and len(set(slots))==4,'invalid bring-four')
@@ -158,7 +171,9 @@ def verify(directory):
     require(report['frozen']==frozen,'frozen roster differs')
     require((directory/'selected.txt').read_text()==report['all'][frozen['selected']]['text'],'paste mismatch')
     require([r['label'] for r in report['summary']]==STAGES,'missing or reordered stages')
-    require(sha256((directory/'control.txt').read_text().strip().encode()).hexdigest()==frozen['controlHash'],'control mismatch')
+    control_text=(directory/'control.txt').read_text()
+    require(mechanical_paste(control_text)==mechanical_paste(report['all']['control']['text']) and
+            sha256(control_text.strip().encode()).hexdigest()==frozen['controlHash'],'control mismatch')
     training=load('training-order')
     require(Counter(training)==Counter(f['id'] for f in field['train']),'training field mismatch')
     plan=load('seeds')['schedule']
@@ -173,8 +188,8 @@ def verify(directory):
     require((directory/'challenger.txt').read_text()==team['text'] and
             sha256(team['text'].strip().encode()).hexdigest()==frozen['candidateHash'],'challenger mismatch')
     refs=json.loads(Path(__file__).with_name('reviews.json').read_text())
-    external=(reviewed(report['pre'],frozen['controlHash'],refs,report['date']) and
-              reviewed(report['candidateReview'],frozen['candidateHash'],refs,report['date']))
+    control_external=reviewed(report['pre'],frozen['controlHash'],refs,report['date'])
+    external=(control_external and reviewed(report['candidateReview'],frozen['candidateHash'],refs,report['date']))
     archive=[row for filename in ('sheets.json','dec24.json','dec24-final.json')
              for row in json.loads(Path(__file__).with_name(filename).read_text())]
     historical=json.loads(Path('research/dec17/field.json').read_text())
@@ -262,10 +277,13 @@ def verify(directory):
     evidence['frozen']=frozen
     delta=0
     target_deployed=True
+    control_target_deployed=True
+    control_endurance_delta=0
     if report['mode']=='commander':
         measures=evidence['endurance']=endurance(baseline)
         a,b=(measures[n]['observedTurns'] for n in (candidate,'control'))
         delta=None if None in (a,b) else a-b
+        control_endurance_delta=None if b is None else 0
     evidence['gates']=decide(eligible=team['status'].get('eligible'),external=external,
         independent=independent,missing=doc['missingPriority'],stats=stats,stress_delta=min(drops),
         interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
@@ -285,6 +303,8 @@ def verify(directory):
         evidence[report['mode']]=counts
         require(counts['evolved']<=counts['brought'],'Mega participation mismatch')
         target_deployed=counts['evolved']>0
+        control_target_deployed=any(l.startswith('|-mega|'+r['side']) and '|'+target+'|' in l
+                                    for r in baseline if r['name']=='control' for l in r['events'])
         if not target_deployed:
             evidence['gates']['gaps'].append('no target Mega deployment')
             evidence['gates'].update(competitive='MISSING',promotion='RETAIN CONTROL')
@@ -302,25 +322,47 @@ def verify(directory):
     certification_missing=sorted(set(doc['missingPriority'])-covered)
     scope=('independent field' if independent else
            'archived benchmark' if archived_benchmark(field,archive,base_species,report['date']) else 'unverified')
-    benchmark=benchmark_win_rate(baseline,field['test'],candidate)
-    certificate=qualify(eligible=team['status'].get('eligible'),external=external,
-        benchmark_scope=scope,missing=certification_missing,stats=stats,
-        win_rate=benchmark['winRate'],stress_delta=min(drops+supplemental_drops),
-        interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
-        target_deployed=target_deployed,endurance_delta=delta)
-    certificate.update(candidateHash=frozen['candidateHash'],format=frozen['format'],
-        controlHash=frozen['controlHash'],policy=frozen['policy'],asOf=report['date'],
-        benchmark=benchmark,missingPriority=certification_missing,
-        mainFieldWasIndependent=independent,verifiedSupplementalPriority=sorted(covered),
-        minStressDelta=min(drops+supplemental_drops),
-        nextAction='STOP REQUIRED OPTIMIZATION' if certificate['status']=='PASS' else 'ADDRESS REPORTED GAPS; NO AUTOMATIC RETRY',
-        claim='Offline benchmark qualification only; not a claim of independent superiority or live authorization.')
+    def build_certificate(name, exact_review, relative, stress_delta, deployed, endurance_delta, comparison_kind):
+        benchmark=benchmark_win_rate(baseline,field['test'],name)
+        digest=frozen['controlHash'] if name=='control' else frozen['candidateHash']
+        cert=qualify(eligible=report['all'][name]['status'].get('eligible'),external=exact_review,
+            benchmark_scope=scope,missing=certification_missing,stats=relative,
+            win_rate=benchmark['winRate'],stress_delta=stress_delta,
+            interventions=all(v['changed']>0 for arms in changes.values() for v in arms.values()),
+            target_deployed=deployed,endurance_delta=endurance_delta)
+        cert.update(candidateHash=digest,qualifiedHash=digest,qualifiedTeam=name,
+            challengerHash=frozen['candidateHash'],format=frozen['format'],
+            controlHash=frozen['controlHash'],policy=frozen['policy'],asOf=report['date'],
+            benchmark=benchmark,missingPriority=certification_missing,
+            mainFieldWasIndependent=independent,verifiedSupplementalPriority=sorted(covered),
+            minStressDelta=stress_delta,relativeComparison=comparison_kind,
+            nextAction='STOP REQUIRED OPTIMIZATION' if cert['status']=='PASS' else 'ADDRESS REPORTED GAPS; NO AUTOMATIC RETRY',
+            claim='Offline benchmark qualification only; not a claim of independent superiority or live authorization.')
+        return cert
+
+    challenger_certificate=build_certificate(candidate,external,stats,min(drops+supplemental_drops),
+                                           target_deployed,delta,'challenger versus incumbent')
+    evidence['challengerCertificate']=challenger_certificate
+    if frozen['selected']=='control':
+        # No replacement means no relative regression from the incumbent. Require the
+        # exact matched replay and all actual legality, review, coverage, intervention,
+        # activation, endurance and absolute win-rate evidence, never candidate evidence.
+        relative=incumbent_comparison(baseline,load('repeats'),field['test'])
+        certificate=build_certificate('control',control_external,relative,0,control_target_deployed,
+            control_endurance_delta,'unchanged incumbent versus exact deterministic replay; not independent')
+        certificate['renderedPasteHash']=sha256(report['all']['control']['text'].strip().encode()).hexdigest()
+        certificate['relativeStressComparison']='unchanged roster; no replacement regression; actual stress outcomes retained'
+        certificate['stressOutcomes']={label:dict(wins=evidence[label]['wins']['control'],
+            games=evidence[label]['count']) for label in ('alternative-leads','without-core')}
+        certificate['endurance']=evidence.get('endurance',{}).get('control')
+    else:
+        certificate=challenger_certificate
     evidence['certificate']=certificate
     gates=evidence['gates']
     gates.update(certification=certificate['status'],certificationScope=scope,
                  certificationGaps=certificate['gaps'],optimization=gates['competitive'])
-    # Retain the prior superiority rule and require qualification too. No live promotion.
-    if certificate['status']!='PASS':
+    # Retain the prior superiority rule and require challenger qualification too.
+    if challenger_certificate['status']!='PASS' or frozen['selected']=='control':
         gates['promotion']='RETAIN CONTROL'
     evidence['total']=report['total']
     evidence['execution']=dict(scoredGames=scored_games,controlRepeatGames=control_repeat_games,nativeGames=games)

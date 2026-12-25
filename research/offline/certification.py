@@ -43,21 +43,26 @@ def qualify(*, eligible, external, benchmark_scope, missing, stats, win_rate,
     if len(stats['events'])<rules['minEvents'] or stats['opponents']<rules['minOpponents']:
         gaps.append('panel size')
     if win_rate is None: gaps.append('benchmark win rate')
+    # Report known measured failures even when a separate evidence gap blocks qualification.
+    failures=[]
+    low,high=stats['interval95']
+    if eligible is False: failures.append('team eligibility')
+    if win_rate is not None and win_rate<rules['minBenchmarkWinRate']: failures.append('benchmark win rate')
+    if stats['events'] and min(stats['events'].values())<-rules['maxEventDrop']: failures.append('event regression')
+    if stress_delta<-rules['maxStressDrop']: failures.append('stress regression')
+    if endurance_delta is not None and endurance_delta<0: failures.append('Commander endurance regression')
+    if high < -rules['nonInferiorityMargin']: failures.append('relative interval below margin')
+    uncertainties=['relative interval crosses non-inferiority margin'] if low<=-rules['nonInferiorityMargin'] else []
     if eligible is False:
         status='FAILED'
     elif gaps:
         status='MISSING'
+    elif failures:
+        status='FAILED'
+    elif uncertainties:
+        status='INCONCLUSIVE'
     else:
-        drops=(min(stats['events'].values()), stress_delta)
-        low,high=stats['interval95']
-        if (win_rate<rules['minBenchmarkWinRate'] or drops[0]<-rules['maxEventDrop']
-            or drops[1]<-rules['maxStressDrop'] or endurance_delta<0
-            or high < -rules['nonInferiorityMargin']):
-            status='FAILED'
-        elif low<=-rules['nonInferiorityMargin']:
-            status='INCONCLUSIVE'
-        else:
-            status='PASS'
-    return dict(status=status,scope=benchmark_scope,gaps=gaps,
-                benchmarkWinRate=win_rate,relativeInterval95=stats['interval95'],
+        status='PASS'
+    return dict(status=status,scope=benchmark_scope,gaps=gaps,failures=failures,
+                uncertainties=uncertainties,benchmarkWinRate=win_rate,relativeInterval95=stats['interval95'],
                 rules=rules,liveAuthorization=False)
