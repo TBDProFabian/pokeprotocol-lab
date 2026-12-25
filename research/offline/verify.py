@@ -81,7 +81,13 @@ def reviewed(record, digest, refs, as_of):
                 and record['format'] == 'M-D Doubles' and bool(record['version'])
                 and record['checked'] == 20 and isinstance(threats, list)
                 and len(set(threats)) == len(threats)
-                and len(threats) + record['mitigated'] == record['checked']
+                and type(record['mitigated']) is int and record['mitigated']>=0
+                and type(record.get('neutral',0)) is int and record.get('neutral',0)>=0
+                and record.get('unavailable',0)==0
+                and len(threats) + record['mitigated'] + record.get('neutral',0) == record['checked']
+                and (not record.get('neutral',0) or
+                     (isinstance(record.get('neutralNames'),list) and len(record['neutralNames'])==record['neutral']
+                      and len(set(threats+record['neutralNames']))==len(threats)+record['neutral']))
                 and all(isinstance(record[k], str) and len(record[k].strip()) > 5
                         for k in ('defense','offense','speed','partner','damage')))
     except (KeyError, TypeError, ValueError):
@@ -287,9 +293,9 @@ def verify(directory):
     # their rows into the independent field or the promotion comparison.
     covered=set()
     supplemental_drops=[]
-    if report['mode']=='froslass':
-        arch=archived_priority(directory,frozen,base_species)
-        synth=synthetic_priority(directory,frozen)
+    if report['mode'] in ('froslass','commander'):
+        arch=archived_priority(directory,frozen,base_species,report['mode'])
+        synth=synthetic_priority(directory,frozen,report['mode'])
         evidence['supplementalPriority']=dict(archived=arch,synthetic=synth)
         covered.update(arch['covered'])
         supplemental_drops.extend(arch['stressDrops']+synth['stressDrops'])

@@ -258,3 +258,30 @@ class QualificationTests(TestCase):
             with self.assertRaises(ValueError): check(bad)
         bad=deepcopy(rows);bad[0]['evidence']['fallbacks']=1
         with self.assertRaises(ValueError): check(bad)
+
+class CommanderExtensionTests(TestCase):
+    def test_neutral_external_review_counts(self):
+        from .verify import reviewed
+        r=dict(sha='hash',date='2026-12-24',format='M-D Doubles',source='https://pokesynergy.app/',
+               version='M-9',checked=20,threats=['Heatran'],mitigated=18,neutral=1,
+               neutralNames=['Primarina'],unavailable=0,defense='Ground weakness',
+               offense='Fairy coverage',speed='Speed plan',partner='Partner fit',damage='Damage ranges')
+        self.assertTrue(reviewed(r,'hash',[r],'2026-12-24'))
+        for change in (dict(neutral=0),dict(mitigated=19),dict(neutralNames=['Heatran']),dict(unavailable=1)):
+            bad=dict(r,**change)
+            self.assertFalse(reviewed(bad,'hash',[bad],'2026-12-24'))
+
+    def test_commander_supplement_activation(self):
+        from .supplemental import validate_rows
+        rows=[]
+        for arm in ('control','candidate'):
+            rows.append(dict(style='natural',arm=arm,seed='cmd|natural|0',token='seed',side='p1',win=True,
+                             selected=[0,1,2,3],opposing=[0,1,2,3],
+                             evidence=dict(valid=True,attempts=2,rejected=0,recovered=0,defaults=0,fallbacks=0),
+                             events=['|-activate|p1a: Dondozo|ability: Commander','|move|p2a: Starmie|Skill Swap|p2b: Regigigas','|win|p1'],
+                             regigigasBrought=True,skillSwapUsed=True,froslassMega=False,commanderActivated=True))
+        result=validate_rows(rows,('natural',),1,('cmd',),[0,1],'Skill Swap',mode='commander')
+        self.assertEqual(result['natural']['candidate']['commander'],1)
+        rows[1]['commanderActivated']=False
+        with self.assertRaises(ValueError):
+            validate_rows(rows,('natural',),1,('cmd',),[0,1],'Skill Swap',mode='commander')

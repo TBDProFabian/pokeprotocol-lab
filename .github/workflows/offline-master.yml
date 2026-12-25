@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       track:
-        description: Offline study track (Froslass focus; choose all to restore the full matrix)
+        description: Offline study track (Commander focus; choose all to run the full matrix)
         type: choice
         required: true
-        default: froslass
+        default: commander
         options: [froslass, charizard, discovery, commander, all]
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.track == 'all' && '["charizard","froslass","discovery","commander"]' || format('["{0}"]', inputs.track || 'froslass')) }}
+        mode: ${{ fromJSON(inputs.track == 'all' && '["charizard","froslass","discovery","commander"]' || format('["{0}"]', inputs.track || 'commander')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -35,11 +35,11 @@ jobs:
       - uses: ./.github/actions/md-offline
       - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
       - name: Archived Regigigas Doodle stress (supplemental only)
-        if: matrix.mode == 'froslass'
-        run: node research/offline/froslass-regigigas.mjs
+        if: matrix.mode == 'froslass' || matrix.mode == 'commander'
+        run: node research/offline/froslass-regigigas.mjs ${{ matrix.mode }}
       - name: Verified archived Regigigas sheets (supplemental only)
-        if: matrix.mode == 'froslass'
-        run: node research/offline/froslass-regigigas-archived.mjs
+        if: matrix.mode == 'froslass' || matrix.mode == 'commander'
+        run: node research/offline/froslass-regigigas-archived.mjs ${{ matrix.mode }}
       - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
       - uses: actions/upload-artifact@v7.0.2
         if: always()

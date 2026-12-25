@@ -14,9 +14,10 @@ import {publicSpeciesName} from '../md/persistent-evolution/tournament-source.mj
 import {researchSpread} from '../md/persistent-evolution/core.mjs';
 import {hash} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
-const out='reports/offline/froslass/';
-const registered=json('research/offline/froslass-freeze-20261224.json').frozen;
-assert.deepEqual(json(out+'freeze.json'),registered);
+const mode=process.argv[2]??'froslass';assert(['froslass','commander'].includes(mode));
+const out='reports/offline/'+mode+'/';
+const registered=json(out+'freeze.json');
+if(mode==='froslass')assert.deepEqual(registered,json('research/offline/froslass-freeze-20261224.json').frozen);
 const control=read(out+'control.txt'),candidate=read(out+'challenger.txt');
 assert.equal(hash(control),registered.controlHash);assert.equal(hash(candidate),registered.candidateHash);
 const cert=json('reports/md/migration-certification.json');assert(cert.passed&&cert.format===registered.format);
@@ -48,7 +49,7 @@ for(const fixture of archive.fixtures){
  const opening=['Starmie','Regigigas'].map(species=>opponent.findIndex(x=>x.species===species));
  assert(opening.every(i=>i>=0));
  for(const style of ['natural','forced-skill-swap-opening'])for(let i=0;i<24;i++){
-  const seed=['archived-regigigas-v1',fixture.eventId,style,i].join('|'),token=seedFrom(seed).join(),flip=i%2===1;
+  const seed=[mode==='froslass'?'archived-regigigas-v1':'commander-archived-regigigas-v1',fixture.eventId,style,i].join('|'),token=seedFrom(seed).join(),flip=i%2===1;
   assert(!tokens.has(token));tokens.add(token);
   for(const [arm,team] of Object.entries(teams)){
    const own=makePlayer({type:'heuristic'},dex,hash32(seed+'us')),
@@ -72,7 +73,8 @@ for(const fixture of archive.fixtures){
    test.rows.push({style,arm,seed,token,side,win:result.winner===side,selected,opposing,evidence,events,
     regigigasBrought:opposing.includes(opening[1]),
     skillSwapUsed:events.some(l=>l.startsWith('|move|'+other)&&l.includes('|Skill Swap|')),
-    froslassMega:events.some(l=>l.startsWith('|-mega|'+side)&&l.includes('|Froslass|'))});
+    froslassMega:events.some(l=>l.startsWith('|-mega|'+side)&&l.includes('|Froslass|')),
+    ...(mode==='commander'?{commanderActivated:events.some(l=>l.startsWith('|-activate|'+side)&&l.includes('Commander'))}:{})});
   }
  }
  assert.equal(test.rows.length,96);
@@ -82,7 +84,8 @@ for(const fixture of archive.fixtures){
    const rr=test.rows.filter(r=>r.style===style&&r.arm===arm);assert.equal(rr.length,24);
    test.summary[style][arm]={games:rr.length,wins:rr.filter(r=>r.win).length,
     regigigasBrought:rr.filter(r=>r.regigigasBrought).length,skillSwapUsed:rr.filter(r=>r.skillSwapUsed).length,
-    froslassMega:rr.filter(r=>r.froslassMega).length,decisions:rr.reduce((sum,r)=>sum+r.evidence.attempts,0)};
+    froslassMega:rr.filter(r=>r.froslassMega).length,
+    ...(mode==='commander'?{commander:rr.filter(r=>r.commanderActivated).length}:{}),decisions:rr.reduce((sum,r)=>sum+r.evidence.attempts,0)};
   }
  }
  console.log('ARCHIVED REGIGIGAS',fixture.eventId,JSON.stringify(test.summary));

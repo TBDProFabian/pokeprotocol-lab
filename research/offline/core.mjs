@@ -14,7 +14,11 @@ export function review(paste,records,date){
  const age=(asOf-Date.parse(r.date))/86400000;
  assert(r.source==='https://pokesynergy.app/'&&r.format==='M-D Doubles'&&r.version&&
    Number.isInteger(age)&&age>=0&&age<=7&&r.checked===20&&
-   new Set(r.threats).size===r.threats.length&&r.threats.length+r.mitigated===r.checked&&
+   new Set(r.threats).size===r.threats.length&&Number.isInteger(r.mitigated)&&r.mitigated>=0&&
+   Number.isInteger(r.neutral??0)&&(r.neutral??0)>=0&&(r.unavailable??0)===0&&
+   r.threats.length+r.mitigated+(r.neutral??0)===r.checked&&
+   ((r.neutral??0)===0||(Array.isArray(r.neutralNames)&&r.neutralNames.length===r.neutral&&
+    new Set([...r.threats,...r.neutralNames]).size===r.threats.length+r.neutral))&&
    ['defense','offense','speed','partner','damage'].every(k=>typeof r[k]==='string'&&r[k].trim().length>5),
    'invalid or stale external review');
  return r;

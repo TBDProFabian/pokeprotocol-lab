@@ -10,9 +10,10 @@ import {hash32} from '../../champions-lab/src/engine/stats.ts';
 import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {hash} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
-const out='reports/offline/froslass/';
-const registered=json('research/offline/froslass-freeze-20261224.json').frozen;
-assert.deepEqual(json(out+'freeze.json'),registered);
+const mode=process.argv[2]??'froslass';assert(['froslass','commander'].includes(mode));
+const out='reports/offline/'+mode+'/';
+const registered=json(out+'freeze.json');
+if(mode==='froslass')assert.deepEqual(registered,json('research/offline/froslass-freeze-20261224.json').frozen);
 const control=read(out+'control.txt'),candidate=read(out+'challenger.txt');
 assert.equal(hash(control),registered.controlHash);
 assert.equal(hash(candidate),registered.candidateHash);
@@ -37,7 +38,7 @@ for(const t of [foe,...Object.values(teams)]){
 process.env.POKEPROTOCOL_BATTLE_EVIDENCE='1';
 const rows=[],tokens=new Set();
 for(const style of ['natural','forced-doodle-opening'])for(let i=0;i<48;i++){
- const seed=['froslass-regigigas-stress-v1',style,i].join('|'),token=seedFrom(seed).join(),flip=i%2===1;
+ const seed=[mode+'-regigigas-stress-v1',style,i].join('|'),token=seedFrom(seed).join(),flip=i%2===1;
  assert(!tokens.has(token));tokens.add(token);
  for(const [arm,team] of Object.entries(teams)){
   const own=makePlayer({type:'heuristic'},dex,hash32(seed+'us'));
@@ -61,7 +62,8 @@ for(const style of ['natural','forced-doodle-opening'])for(let i=0;i<48;i++){
   const hasDoodle=events.some(l=>l.startsWith('|move|'+other)&&l.includes('|Doodle|'));
   const activated=events.some(l=>l.startsWith('|-mega|'+side)&&l.includes('|Froslass|'));
   rows.push({style,arm,seed,token,side,win:result.winner===side,selected,opposing,
-   hasDoodle,activated,evidence,events});
+   hasDoodle,activated,evidence,events,
+   ...(mode==='commander'?{commanderActivated:events.some(l=>l.startsWith('|-activate|'+side)&&l.includes('Commander'))}:{})});
  }
 }
 const byStyle={};
@@ -73,6 +75,7 @@ for(const style of ['natural','forced-doodle-opening']){
    regigigasBrought:rr.filter(r=>r.opposing.includes(0)).length,
    regigigasLed:rr.filter(r=>r.opposing.slice(0,2).includes(0)).length,
    doodleUsed:rr.filter(r=>r.hasDoodle).length,froslassMega:rr.filter(r=>r.activated).length,
+   ...(mode==='commander'?{commander:rr.filter(r=>r.commanderActivated).length}:{}),
    decisions:rr.reduce((sum,r)=>sum+r.evidence.attempts,0)};
  }
 }

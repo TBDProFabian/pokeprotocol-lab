@@ -60,7 +60,7 @@ def archived_benchmark(field, archive, base_species, as_of):
 def four(slots):
     return len(slots)==4 and all(type(i) is int and 0<=i<6 for i in slots) and len(set(slots))==4
 
-def validate_rows(rows, styles, count, seed_prefix, opening, move, synthetic=False):
+def validate_rows(rows, styles, count, seed_prefix, opening, move, synthetic=False, mode='froslass'):
     """Schedules, mirrored seats, unique native tokens, valid choices, actual forced leads,
     outcome logs and recomputed per-style scores, not supplied summaries."""
     index={}
@@ -108,6 +108,10 @@ def validate_rows(rows, styles, count, seed_prefix, opening, move, synthetic=Fal
                 else:
                     require(r['skillSwapUsed'] is used and r['froslassMega'] is mega and r['regigigasBrought'] is brought,
                             'supplement move evidence')
+                if mode=='commander':
+                    activated=any(l.startswith('|-activate|'+side) and 'Commander' in l for l in events)
+                    require(r['commanderActivated'] is activated,'supplement Commander activation mismatch')
+                    tally['commander']+=activated
                 wins+=r['win']
                 tally['regigigasBrought']+=brought
                 tally['doodleUsed' if synthetic else 'skillSwapUsed']+=used
@@ -116,7 +120,7 @@ def validate_rows(rows, styles, count, seed_prefix, opening, move, synthetic=Fal
             summary[style][arm]=dict(games=count,wins=wins,**tally)
     return summary
 
-def archived_priority(directory, frozen, base_species):
+def archived_priority(directory, frozen, base_species, mode='froslass'):
     """A completed archival Regigigas test can cover the threat for benchmark certification.
     It is not pooled into primary comparison, independent field, or promotion evidence."""
     path=directory/'regigigas-archived.json'
@@ -141,7 +145,7 @@ def archived_priority(directory, frozen, base_species):
                 'supplement inferred spread invalid')
         opening=[next(i for i,s in enumerate(sets) if s['species']==n) for n in ('Starmie','Regigigas')]
         summary=validate_rows(case['rows'],('natural','forced-skill-swap-opening'),24,
-                              ('archived-regigigas-v1',fixture['eventId']),opening,'Skill Swap')
+                              (('archived-regigigas-v1' if mode=='froslass' else 'commander-archived-regigigas-v1'),fixture['eventId']),opening,'Skill Swap',mode=mode)
         require(summary==case['summary'],'supplement archived score mismatch')
         by_case[fixture['eventId']]=summary
     if len(by_case)!=2:
@@ -158,7 +162,7 @@ def archived_priority(directory, frozen, base_species):
                 styleDrops=dict(zip(styles,style_drops)),eventDrops=event_drops,events=by_case,
                 notes=[] if exercised else ['Skill Swap not exercised in both arms'])
 
-def synthetic_priority(directory,frozen):
+def synthetic_priority(directory,frozen,mode='froslass'):
     path=directory/'regigigas-stress.json'
     if not path.exists():
         return dict(stressDrops=[],notes=['synthetic Regigigas stress receipt missing'])
@@ -168,7 +172,7 @@ def synthetic_priority(directory,frozen):
     require([s['species'] for s in doc['foe'][:3]]==['Regigigas','Whimsicott','Grafaiai'],
             'supplement synthetic roster mismatch')
     styles=('natural','forced-doodle-opening')
-    summary=validate_rows(doc['rows'],styles,48,('froslass-regigigas-stress-v1',),[0,2],'Doodle',True)
+    summary=validate_rows(doc['rows'],styles,48,(mode+'-regigigas-stress-v1',),[0,2],'Doodle',True,mode)
     require(summary==doc['byStyle'],'supplement synthetic score mismatch')
     return dict(stressDrops=[(summary[s]['candidate']['wins']-summary[s]['control']['wins'])/48 for s in styles],
                 summary=summary,notes=[])

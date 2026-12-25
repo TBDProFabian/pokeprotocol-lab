@@ -47,6 +47,8 @@ certificate does not imply ladder win rate or generalization beyond tested polic
 
 ## Workflow focus
 
-PR verification currently defaults to Froslass only, as requested. The manual
+PR verification now defaults to Commander only, as requested after Froslass qualification. The manual
 workflow's `track` selector can select a different track or `all` later. Other
-tracks remain available but are not rerun during this focus.
+tracks remain available but are not rerun during this focus. Commander uses the existing
+expanded December 24 historical benchmark and receives the same archived Regigigas supplements;
+its own core and endurance requirements remain unchanged.

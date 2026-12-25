@@ -90,3 +90,11 @@ test('recover only the explicit form in the archived top-half Regigigas sheets',
  }
  assert.throws(()=>publicSpeciesName({name:'Indeedee ♀',id:'indeedee'}),/conflicting/);
 });
+
+test('Commander review retains neutral separately from mitigated and threats',()=>{
+ const s=read('arena/commander-20261217.txt'),r=review(s,records,'2026-12-24');
+ assert.equal(r.threats.length,10);assert.equal(r.neutral,1);assert.equal(r.mitigated,9);
+ assert.deepEqual(r.neutralNames,['Primarina']);
+ for(const change of [{neutral:0},{mitigated:10},{neutralNames:['Rillaboom']},{unavailable:1}])
+  assert.throws(()=>review(s,[{...r,...change}],'2026-12-24'));
+});

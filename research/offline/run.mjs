@@ -41,10 +41,13 @@ const diagnostic=(solar||mode==='froslass')&&date==='2026-12-24'&&!process.argv[
 // Preserve the December Froslass search recipe for a genuinely new panel; do not retrain on it.
 const registered=mode==='froslass'&&(diagnostic||process.argv[4])?json(root+'froslass-freeze-20261224.json'):null;
 const december=diagnostic||!!registered;
-if(diagnostic)archive.push(...json(root+'dec24.json'));
-const panel=diagnostic?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
+// Commander uses the same existing expanded tournament benchmark without inheriting
+// the Froslass/Charizard-specific Mega generation recipe.
+const benchmarkPanel=diagnostic||(boss&&date==='2026-12-24'&&!process.argv[4]);
+if(benchmarkPanel)archive.push(...json(root+'dec24.json'));
+const panel=benchmarkPanel?json(root+'dec24-final.json'):process.argv[4]?json(process.argv[4]):[];
 assert(Array.isArray(panel)&&(!process.argv[4]||panel.length));
-assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>=(diagnostic?23:2)&&f.day<=Number(date.slice(-2))));
+assert(panel.every(f=>date.startsWith('2026-12-')&&f.day>=(benchmarkPanel?23:2)&&f.day<=Number(date.slice(-2))));
 const raw=archive.concat(panel);
 const parseSheet=({rows,...meta})=>{
  const team=importTeam(rows.map(([s,i,a,n,m])=>s+' @ '+i+'\nAbility: '+a+'\nLevel: 50\n'+n+' Nature\n- '+m.join('\n- ')).join('\n\n'));
@@ -277,7 +280,7 @@ const pickName=rank.find(k=>k!=='control');
 const frozen={policy:'heuristic',format:FORMAT,controlHash:hash(paste),candidateHash:hash(all[pickName].text),
  selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
 if(registered)assert.deepEqual(frozen,registered.frozen,'registered Froslass freeze changed; do not open holdout');
-if(december){
+if(december||boss){
  log('candidate',all[pickName].text);
  log('candidate-review',hash(all[pickName].text));
 }
@@ -288,7 +291,7 @@ stage('alternative-leads',pair,field.test,field.test.length*2,'reserve');
 stage('without-core',pair,field.test,field.test.length*2,'omit');
 stage('featured',pair,[featured],20);
 coverage('validation',field.test);
-if(december){
+if(december||boss){
  const audit=json(out+'validation-coverage.json');
  log('priority',audit.missingPriority);
  for(const t of audit.teams.filter(t=>pair.includes(t.id))){
