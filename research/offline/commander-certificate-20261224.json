@@ -1,0 +1,309 @@
+{
+  "sourceRun": 51705539210,
+  "sourceJob": 159836949500,
+  "sourceCommit": "284238adcc2c3e97e04a354f78ddf62bb558a08e",
+  "artifactId": 17817361184,
+  "artifactSha256": "7a2b79206b2996fdd09e05e6bdef32cf8d0fd8f0459027d53dc932a679fc3631",
+  "certificate": {
+    "status": "PASS",
+    "scope": "archived benchmark",
+    "gaps": [],
+    "failures": [],
+    "uncertainties": [],
+    "benchmarkWinRate": 0.57890625,
+    "relativeInterval95": [
+      0,
+      0
+    ],
+    "rules": {
+      "minEvents": 5,
+      "minOpponents": 20,
+      "minBenchmarkWinRate": 0.5,
+      "nonInferiorityMargin": 0.05,
+      "maxEventDrop": 0.15,
+      "maxStressDrop": 0.15
+    },
+    "liveAuthorization": false,
+    "candidateHash": "c9e52be4ad5cc32bd66216ecec40e2815e44922ff46fc9d88ad0d1d13aba46e7",
+    "qualifiedHash": "c9e52be4ad5cc32bd66216ecec40e2815e44922ff46fc9d88ad0d1d13aba46e7",
+    "qualifiedTeam": "control",
+    "challengerHash": "90c6b3ab5530feaec42dc99c9aa7188ed4b3d6aede3bf28d7f2f926d0fe53dcf",
+    "format": "gen9championsvgc2026regmd",
+    "controlHash": "c9e52be4ad5cc32bd66216ecec40e2815e44922ff46fc9d88ad0d1d13aba46e7",
+    "policy": "heuristic",
+    "asOf": "2026-12-24",
+    "benchmark": {
+      "winRate": 0.57890625,
+      "events": {
+        "HT2892": 0.5833333333333334,
+        "HT2875": 0.43333333333333335,
+        "HT2849": 0.3333333333333333,
+        "HT2850": 0.6666666666666666,
+        "HT2851": 0.625,
+        "HT2873": 0.75,
+        "HT2891": 0.7083333333333334,
+        "HT2874": 0.53125
+      }
+    },
+    "missingPriority": [],
+    "mainFieldWasIndependent": false,
+    "verifiedSupplementalPriority": [
+      "Regigigas"
+    ],
+    "minStressDelta": 0,
+    "relativeComparison": "unchanged incumbent versus exact deterministic replay; not independent",
+    "nextAction": "STOP REQUIRED OPTIMIZATION",
+    "claim": "Offline benchmark qualification only; not a claim of independent superiority or live authorization.",
+    "renderedPasteHash": "548f0c1ffed6a1f9b59670cbb3ac7ddef554c4e9413adcc92768d8ca80a4aae2",
+    "relativeStressComparison": "unchanged roster; no replacement regression; actual stress outcomes retained",
+    "stressOutcomes": {
+      "alternative-leads": {
+        "wins": 55,
+        "games": 86
+      },
+      "without-core": {
+        "wins": 34,
+        "games": 86
+      }
+    },
+    "endurance": {
+      "activations": 193,
+      "observedTurns": 7.844559585492228
+    }
+  },
+  "challengerCertificate": {
+    "status": "MISSING",
+    "scope": "archived benchmark",
+    "gaps": [
+      "exact external review"
+    ],
+    "failures": [
+      "event regression",
+      "stress regression",
+      "Commander endurance regression"
+    ],
+    "uncertainties": [
+      "relative interval crosses non-inferiority margin"
+    ],
+    "benchmarkWinRate": 0.5211805555555555,
+    "relativeInterval95": [
+      -0.15885416666666666,
+      0.03993055555555555
+    ],
+    "rules": {
+      "minEvents": 5,
+      "minOpponents": 20,
+      "minBenchmarkWinRate": 0.5,
+      "nonInferiorityMargin": 0.05,
+      "maxEventDrop": 0.15,
+      "maxStressDrop": 0.15
+    },
+    "liveAuthorization": false,
+    "candidateHash": "90c6b3ab5530feaec42dc99c9aa7188ed4b3d6aede3bf28d7f2f926d0fe53dcf",
+    "qualifiedHash": "90c6b3ab5530feaec42dc99c9aa7188ed4b3d6aede3bf28d7f2f926d0fe53dcf",
+    "qualifiedTeam": "g1_1",
+    "challengerHash": "90c6b3ab5530feaec42dc99c9aa7188ed4b3d6aede3bf28d7f2f926d0fe53dcf",
+    "format": "gen9championsvgc2026regmd",
+    "controlHash": "c9e52be4ad5cc32bd66216ecec40e2815e44922ff46fc9d88ad0d1d13aba46e7",
+    "policy": "heuristic",
+    "asOf": "2026-12-24",
+    "benchmark": {
+      "winRate": 0.5211805555555555,
+      "events": {
+        "HT2892": 0.41666666666666663,
+        "HT2875": 0.6,
+        "HT2849": 0.3194444444444444,
+        "HT2850": 0.5833333333333334,
+        "HT2851": 0.75,
+        "HT2873": 0.4375,
+        "HT2891": 0.625,
+        "HT2874": 0.4375
+      }
+    },
+    "missingPriority": [],
+    "mainFieldWasIndependent": false,
+    "verifiedSupplementalPriority": [
+      "Regigigas"
+    ],
+    "minStressDelta": -0.1511627906976744,
+    "relativeComparison": "challenger versus incumbent",
+    "nextAction": "ADDRESS REPORTED GAPS; NO AUTOMATIC RETRY",
+    "claim": "Offline benchmark qualification only; not a claim of independent superiority or live authorization."
+  },
+  "execution": {
+    "scoredGames": 2380,
+    "controlRepeatGames": 200,
+    "nativeGames": 2580
+  },
+  "total": {
+    "games": 2580,
+    "attempts": 73956
+  },
+  "promotion": "RETAIN CONTROL",
+  "verifiedSupplemental": {
+    "archived": {
+      "covered": [
+        "Regigigas"
+      ],
+      "stressDrops": [
+        0.062499999999999986,
+        0.04166666666666667,
+        0.22916666666666666,
+        -0.125
+      ],
+      "styleDrops": {
+        "natural": 0.062499999999999986,
+        "forced-skill-swap-opening": 0.04166666666666667
+      },
+      "eventDrops": {
+        "6b17385210f9412be58b825a": 0.22916666666666666,
+        "6b0f44e5ada8eea1c94d71f9": -0.125
+      },
+      "events": {
+        "6b17385210f9412be58b825a": {
+          "natural": {
+            "control": {
+              "games": 24,
+              "wins": 6,
+              "commander": 24,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 0,
+              "froslassMega": 0,
+              "decisions": 907
+            },
+            "candidate": {
+              "games": 24,
+              "wins": 14,
+              "commander": 21,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 2,
+              "froslassMega": 0,
+              "decisions": 865
+            }
+          },
+          "forced-skill-swap-opening": {
+            "control": {
+              "games": 24,
+              "wins": 16,
+              "commander": 24,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 1,
+              "froslassMega": 0,
+              "decisions": 928
+            },
+            "candidate": {
+              "games": 24,
+              "wins": 19,
+              "commander": 22,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 1,
+              "froslassMega": 0,
+              "decisions": 878
+            }
+          }
+        },
+        "6b0f44e5ada8eea1c94d71f9": {
+          "natural": {
+            "control": {
+              "games": 24,
+              "wins": 22,
+              "commander": 24,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 0,
+              "froslassMega": 0,
+              "decisions": 705
+            },
+            "candidate": {
+              "games": 24,
+              "wins": 17,
+              "commander": 24,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 1,
+              "froslassMega": 0,
+              "decisions": 539
+            }
+          },
+          "forced-skill-swap-opening": {
+            "control": {
+              "games": 24,
+              "wins": 21,
+              "commander": 24,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 0,
+              "froslassMega": 0,
+              "decisions": 656
+            },
+            "candidate": {
+              "games": 24,
+              "wins": 20,
+              "commander": 24,
+              "regigigasBrought": 24,
+              "skillSwapUsed": 0,
+              "froslassMega": 0,
+              "decisions": 577
+            }
+          }
+        }
+      },
+      "notes": []
+    },
+    "synthetic": {
+      "stressDrops": [
+        0.16666666666666666,
+        0
+      ],
+      "summary": {
+        "natural": {
+          "control": {
+            "games": 48,
+            "wins": 27,
+            "regigigasLed": 0,
+            "commander": 48,
+            "regigigasBrought": 48,
+            "doodleUsed": 0,
+            "froslassMega": 0,
+            "decisions": 1511
+          },
+          "candidate": {
+            "games": 48,
+            "wins": 35,
+            "regigigasLed": 0,
+            "commander": 48,
+            "regigigasBrought": 48,
+            "doodleUsed": 0,
+            "froslassMega": 0,
+            "decisions": 1287
+          }
+        },
+        "forced-doodle-opening": {
+          "control": {
+            "games": 48,
+            "wins": 45,
+            "regigigasLed": 48,
+            "commander": 48,
+            "regigigasBrought": 48,
+            "doodleUsed": 5,
+            "froslassMega": 0,
+            "decisions": 1515
+          },
+          "candidate": {
+            "games": 48,
+            "wins": 45,
+            "regigigasLed": 48,
+            "commander": 48,
+            "regigigasBrought": 48,
+            "doodleUsed": 8,
+            "froslassMega": 0,
+            "decisions": 1538
+          }
+        }
+      },
+      "notes": []
+    }
+  },
+  "tests": {
+    "python": 24,
+    "node": 10
+  },
+  "verification": "Deterministic receipt replay; no new battles; Froslass existing receipt regression replay PASS."
+}

@@ -1,0 +1,198 @@
+{
+  "scope": "previously archived completed M-D tournament sheets; supplemental, not independent; no exact Stat Points in source",
+  "archiveCommit": "bb12201842d053e4656adfcde81deda93a8fcfb1",
+  "archiveSha256": "ca6ff0c864715a8780378bfd0dd4d45a09c9f1790efc0a3c2725e694bdf5558a",
+  "priorRejection": "Indeedee can't learn Follow Me.",
+  "fixtures": [
+    {
+      "eventId": "6b17385210f9412be58b825a",
+      "event": "HeroicTitan\u2019s VGC Battle Arena",
+      "date": "2026-12-09",
+      "placing": 15,
+      "topHalfCutoff": 27,
+      "source": "https://play.limitlesstcg.com/tournament/6b17385210f9412be58b825a/standings",
+      "rawStandingsSha256": "3427ed9d58842c6cc8d14838f7ece4efa8c484d4f0c333325136f72a4f84bbf6",
+      "decklist": [
+        {
+          "id": "starmie",
+          "name": "Starmie",
+          "item": "Starminite",
+          "ability": "Analytic",
+          "attacks": [
+            "Liquidation",
+            "Expanding Force",
+            "Power Gem",
+            "Skill Swap"
+          ],
+          "nature": "Naive",
+          "tera": null
+        },
+        {
+          "id": "aggron",
+          "name": "Aggron",
+          "item": "Aggronite",
+          "ability": "Sturdy",
+          "attacks": [
+            "Heavy Slam",
+            "Body Press",
+            "Iron Defense",
+            "Protect"
+          ],
+          "nature": "Careful",
+          "tera": null
+        },
+        {
+          "id": "regigigas",
+          "name": "Regigigas",
+          "item": "Sitrus Berry",
+          "ability": "Slow Start",
+          "attacks": [
+            "Facade",
+            "High Horsepower",
+            "Wide Guard",
+            "Protect"
+          ],
+          "nature": "Impish",
+          "tera": null
+        },
+        {
+          "id": "sinistcha",
+          "name": "Sinistcha",
+          "item": "Rocky Helmet",
+          "ability": "Hospitality",
+          "attacks": [
+            "Matcha Gotcha",
+            "Strength Sap",
+            "Rage Powder",
+            "Trick Room"
+          ],
+          "nature": "Calm",
+          "tera": null
+        },
+        {
+          "id": "indeedee-f",
+          "name": "Indeedee \u2640",
+          "item": "Psychic Seed",
+          "ability": "Psychic Surge",
+          "attacks": [
+            "Psychic",
+            "Follow Me",
+            "Helping Hand",
+            "Trick Room"
+          ],
+          "nature": "Bold",
+          "tera": null
+        },
+        {
+          "id": "incineroar",
+          "name": "Incineroar",
+          "item": "Mirror Herb",
+          "ability": "Intimidate",
+          "attacks": [
+            "Fake Out",
+            "Flare Blitz",
+            "Darkest Lariat",
+            "Parting Shot"
+          ],
+          "nature": "Adamant",
+          "tera": null
+        }
+      ]
+    },
+    {
+      "eventId": "6b0f44e5ada8eea1c94d71f9",
+      "event": "Raichu Rivalry",
+      "date": "2026-12-06",
+      "placing": 2,
+      "topHalfCutoff": 11,
+      "source": "https://play.limitlesstcg.com/tournament/6b0f44e5ada8eea1c94d71f9/standings",
+      "rawStandingsSha256": "840c81c16e1385a5b2d406493467c04f40b75ed10ad9f86d1543699d815c3c3f",
+      "decklist": [
+        {
+          "id": "sneasler",
+          "name": "Sneasler",
+          "item": "Psychic Seed",
+          "ability": "Unburden",
+          "attacks": [
+            "Dire Claw",
+            "Rock Slide",
+            "Close Combat",
+            "Acrobatics"
+          ],
+          "nature": "Adamant",
+          "tera": null
+        },
+        {
+          "id": "starmie",
+          "name": "Starmie",
+          "item": "Starminite",
+          "ability": "Natural Cure",
+          "attacks": [
+            "Expanding Force",
+            "Skill Swap",
+            "Power Gem",
+            "Liquidation"
+          ],
+          "nature": "Naive",
+          "tera": null
+        },
+        {
+          "id": "regigigas",
+          "name": "Regigigas",
+          "item": "Sitrus Berry",
+          "ability": "Slow Start",
+          "attacks": [
+            "Wide Guard",
+            "Body Slam",
+            "Thunder Wave",
+            "Knock Off"
+          ],
+          "nature": "Impish",
+          "tera": null
+        },
+        {
+          "id": "indeedee-f",
+          "name": "Indeedee \u2640",
+          "item": "Rocky Helmet",
+          "ability": "Psychic Surge",
+          "attacks": [
+            "Follow Me",
+            "Psychic",
+            "Helping Hand",
+            "Trick Room"
+          ],
+          "nature": "Bold",
+          "tera": null
+        },
+        {
+          "id": "scovillain",
+          "name": "Scovillain",
+          "item": "Scovillainite",
+          "ability": "Moody",
+          "attacks": [
+            "Protect",
+            "Overheat",
+            "Rage Powder",
+            "Leech Seed"
+          ],
+          "nature": "Bold",
+          "tera": null
+        },
+        {
+          "id": "annihilape",
+          "name": "Annihilape",
+          "item": "Choice Scarf",
+          "ability": "Defiant",
+          "attacks": [
+            "Phantom Force",
+            "Storm Throw",
+            "Ice Punch",
+            "Rock Slide"
+          ],
+          "nature": "Adamant",
+          "tera": null
+        }
+      ]
+    }
+  ]
+}

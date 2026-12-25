@@ -1,0 +1,106 @@
+[
+  {
+    "sha": "4996252871217ede7da551b7e8b3740406be0e5a07bfd77d60a2a4ba14ae6a8b",
+    "date": "2026-12-23",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-22",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/103",
+    "checked": 20,
+    "threats": [
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Kingambit",
+      "Mega Salamence",
+      "Gholdengo"
+    ],
+    "mitigated": 12,
+    "defense": "Ground and Ghost",
+    "offense": "One Fairy answer",
+    "speed": "Heatran 141, Rillaboom 105",
+    "partner": "Excluded M-C scores from recommendations. Local fit checks required.",
+    "damage": "Adamant AV Rillaboom High Horsepower into Heatran 132.5–156.6%"
+  },
+  {
+    "sha": "660315cf1c0f860952736fe55f2c7ee447bd59625fd8d65a04a125e0a6f1d8e2",
+    "date": "2026-12-23",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-22",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/103",
+    "checked": 20,
+    "threats": [
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Kingambit"
+    ],
+    "mitigated": 14,
+    "defense": "Ground and Ghost",
+    "offense": "Two Fairy answers",
+    "speed": "Heatran 99, Rillaboom 107",
+    "partner": "Excluded M-C scores from recommendations. Local fit checks required.",
+    "damage": "Adamant AV Rillaboom High Horsepower into Heatran 60.5–71.4%"
+  },
+  {
+    "sha": "85bcba054a597f4527a02fad7b97b57f45a646fda6c3c938c302a93eab007816",
+    "date": "2026-12-24",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-22",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/105",
+    "checked": 20,
+    "threats": [
+      "Rillaboom",
+      "Heatran",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Gholdengo"
+    ],
+    "mitigated": 13,
+    "defense": "Ground and Ghost",
+    "offense": "All 18 mono-types have super-effective coverage; two team members cover Fairy. Ground hits three and only Rillaboom resists; no Ghost resistance.",
+    "speed": "Mega Froslass 189; Heatran 99; Regieleki 252; Scarf Regidrago 217; Rillaboom 107; Sneasler 140, 280 after Unburden. Electroweb is the only move-based speed control.",
+    "partner": "Analysis displays M-C tournament priors; excluded from M-D partner ratings. Current-build support shows Fake Out, weather, speed control and pivot; no redirection. Rillaboom activates Sneasler Grassy Seed/Unburden; Sneasler and Heatran supply Fairy coverage.",
+    "damage": "M-D Doubles, Optimal on, Speed and Edge Cases off: AV Rillaboom first-use High Horsepower into Shuca Heatran 66%, Wood Hammer into Mega Froslass 93%, into Regieleki 166%. Regigigas Leftovers card (outside top 20) Mitigated: Sneasler Close Combat 106%, Regidrago Dragon Energy 56%; no full roster simulation implied. Counts recorded only after calculation settled; 7 threat, 0 neutral, 13 mitigated, 0 unavailable."
+  },
+  {
+    "sha": "c9e52be4ad5cc32bd66216ecec40e2815e44922ff46fc9d88ad0d1d13aba46e7",
+    "date": "2026-12-24",
+    "format": "M-D Doubles",
+    "source": "https://pokesynergy.app/",
+    "version": "M-9 data 2026-12-24",
+    "reference": "https://github.com/TBDProFabian/pokeprotocol-lab/pull/105",
+    "checked": 20,
+    "threats": [
+      "Rillaboom",
+      "Regidrago",
+      "Basculegion-Male",
+      "Garchomp",
+      "Mega Charizard Y",
+      "Farigiraf",
+      "Kingambit",
+      "Mega Staraptor",
+      "Mega Salamence",
+      "Gholdengo"
+    ],
+    "mitigated": 9,
+    "neutral": 1,
+    "neutralNames": [
+      "Primarina"
+    ],
+    "unavailable": 0,
+    "defense": "Dark and Ghost",
+    "offense": "Super-effective coverage against all 18 mono-types; Normal and Water each only one answer, Fairy two. Ice and Ground each hit two slots, including Gliscor 4x Ice and Glimmora 4x Ground.",
+    "speed": "Dondozo 70, Mega Tatsugiri Droopy 158, Rillaboom 105, Scarf Gholdengo 223, Glimmora 151, Gliscor 161. Icy Wind and Tailwind; unboosted values as displayed, no Commander boost assumed.",
+    "partner": "Full six selected; Rillaboom Fake Out/Grassy Terrain, Gliscor Tailwind, Tatsugiri Icy Wind, no redirection. Analysis explicitly uses M-C tournament priors for partner/Meta Team scores, excluded from M-D benchmark. Basculegion threat: Rillaboom predicted KO turn 1, Gholdengo/Glimmora/Gliscor threatened. Kingambit: Dondozo Body Press response. Preserve Commander pair.",
+    "damage": "M-D Doubles, Optimal on, Speed/Edge Cases/Tailwind off: AV Rillaboom Wood Hammer Dondozo 108% and Mega Tatsugiri 117%, High Horsepower Gholdengo 81%, Glimmora 173%; Dondozo unboosted Body Press 20%. These are isolated first-use damage estimates, not Commander-state outcomes. After threat computation: 10 threats, 1 neutral (Primarina), 9 mitigated, 0 unavailable."
+  }
+]
