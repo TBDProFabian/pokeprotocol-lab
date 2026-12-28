@@ -37,3 +37,12 @@ class WeeklyRefreshTests(unittest.TestCase):
             self.assertEqual(s["archiveEvidence"]["excludedEvents"][0]["id"],"custom")
             self.assertEqual(len(s["archiveEvidence"]["listedEvents"]),3)
             self.assertEqual(s["asOf"],"2026-12-29")
+
+    def test_organizer_specific_restrictions(self):
+        from weekly_refresh import additional_restriction
+        for details in ("NOT M-D!!! CUSTOM FORMAT", "Special Format: Only Pokemon that are mostly Green, Red, & White will be allowed",
+                        "Only the Pokémon listed at the bottom are allowed", "Closed Team Sheet (CTS) format",
+                        "They may switch between different teams each game", "Banned Moves: OHKO moves are prohibited."):
+            self.assertIsNotNone(additional_restriction(details),details)
+        self.assertIsNone(additional_restriction("Custom format Nintendo Switch [Champions] VGC 2026 Reg M-D Open Team Sheet"))
+        self.assertIsNone(additional_restriction("Players must use their registered team throughout the tournament. Banned Moves: none."))

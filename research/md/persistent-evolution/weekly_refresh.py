@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from collect_limitless import HOST, fetch
-from limitless_archive import archive_to_snapshot, EVENT_ID
+from limitless_archive import archive_to_snapshot, EVENT_ID, VisibleText
 
 CENTRAL = ZoneInfo("America/Chicago")
 COMPLETED = HOST + "/tournaments/completed?game=VGC"
@@ -30,6 +30,24 @@ class CompletedLinks(HTMLParser):
         if url.netloc and url.netloc!="play.limitlesstcg.com": return
         m=re.fullmatch(r"/tournament/([A-Za-z0-9_-]{1,80})(?:/(?:standings|details))?/?",url.path)
         if m: self.events.add(m[1])
+
+def additional_restriction(details):
+    """Catch explicit nonstandard tournament constraints, not generic Custom format labels."""
+    page=VisibleText()
+    page.feed(details)
+    text=" ".join(" ".join(page.chunks).split())
+    rules=(
+        (r"\b(?:not|no)\s+(?:reg(?:ulation)?\s+)?m[-–/]d\b","explicitly not standard M-D"),
+        (r"\bspecial\s+format\s*:\s*only\s+(?:the\s+)?pok[eé]mon\b|"
+         r"\bonly\s+the\s+pok[eé]mon\s+listed\b|\blegal\s+list\s+of\s+pok[eé]mon\b",
+         "organizer-restricted species pool"),
+        (r"\bclosed\s+team\s*sheet\b|\bswitch\s+between\s+different\s+teams\b|\bteam\s+flexibility\b",
+         "closed or changeable team format"),
+        (r"\bbanned\s+moves\s*:\s*(?!none\b)\S","organizer-specific move restriction"),
+    )
+    for pattern,reason in rules:
+        if re.search(pattern,text,re.I): return reason
+    return None
 
 def window(anchor=None, weekend=False, now=None):
     today=(now or datetime.now(timezone.utc)).astimezone(CENTRAL).date()
@@ -89,6 +107,20 @@ def collect_week(root, start, end, download=fetch):
     # Archive adapter uses UTC dates; the extra day admits the last Central evening.
     as_of=(end+timedelta(days=1)).isoformat()
     snapshot=archive_to_snapshot(raw,HOST+"/api",as_of)
+    # Prior generic format rules are necessary but not sufficient for a standard,
+    # locked open-sheet competitive sample. Keep these normalized rows in quarantine
+    # for later research, and never feed them into the native standard importer.
+    admitted=[]; quarantined=[]
+    for entry in snapshot["events"]:
+        ident=entry["event"]["id"]
+        restriction=additional_restriction((raw/ident/"details.html").read_text(encoding="utf-8"))
+        if restriction:
+            snapshot["archiveEvidence"]["excludedEvents"].append({"id":ident,"reason":restriction})
+            quarantined.append(entry)
+        else:
+            admitted.append(entry)
+    snapshot["events"]=admitted
+    snapshot["quarantinedEvents"]=quarantined
     snapshot["archiveEvidence"]["weeklyWindow"]={"start":str(start),"endExclusive":str(end),"timezone":"America/Chicago"}
     snapshot["archiveEvidence"]["collectorReceipts"]=receipts
     snapshot["archiveEvidence"]["completedListingIds"]=[e["id"] for e in items if e["id"] in completed.events]
