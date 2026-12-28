@@ -1,0 +1,107 @@
+name: Refresh M-D tournament database
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/md-weekly-refresh.yml'
+      - 'research/md/persistent-evolution/weekly_refresh.py'
+      - 'tests/test_weekly_refresh.py'
+  workflow_dispatch:
+    inputs:
+      weekend:
+        description: Collect Friday through Sunday only (default collects eight days with overlap)
+        type: boolean
+        default: true
+  schedule:
+    # Sunday 9:17 PM CST / 10:17 PM CDT.
+    - cron: '17 3 * * 1'
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: >-
+      (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'POKEPROTOCOL REFRESH'))) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    concurrency:
+      group: md-weekly-research-refresh
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -s tests -p 'test_weekly_refresh.py'
+      - name: Fetch exact public tournament receipts
+        env:
+          WEEKEND: ${{ github.event_name == 'pull_request' || inputs.weekend }}
+        run: |
+          args=()
+          if [ "$WEEKEND" = "true" ]; then args+=(--weekend); fi
+          python -B research/md/persistent-evolution/weekly_refresh.py reports/md-weekly "${args[@]}"
+      - uses: ./.github/actions/md-offline
+      - name: Validate top-half open sheets in pinned M-D engine
+        run: |
+          set -euo pipefail
+          cp research/md/persistent-evolution/{core.mjs,tournament-source.mjs,import-tournaments.ts} champions-lab/scripts/
+          read -r as_of train dev < <(python -c 'import json; p=json.load(open("reports/md-weekly/plan.json")); print(p["asOf"],p["trainingBefore"],p["developmentBefore"])')
+          cd champions-lab
+          node scripts/import-tournaments.ts ../reports/md-weekly/snapshot.json ../reports/md-weekly/field.json "$as_of" "$train" "$dev"
+          cd ..
+          python -B research/md/persistent-evolution/weekly_refresh.py reports/md-weekly --summarize
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: md-weekly-${{ github.run_id }}
+          path: reports/md-weekly/
+          if-no-files-found: warn
+          retention-days: 90
+  publish:
+    needs: collect
+    if: github.event_name != 'pull_request' && needs.collect.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: md-weekly-${{ github.run_id }}
+          path: weekly-receipt
+      - name: Publish only verified M-D snapshot
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,hashlib,os,pathlib,shutil
+          source=pathlib.Path("weekly-receipt")
+          summary=json.loads((source/"summary.json").read_text())
+          assert summary["regulation"]=="M-D" and summary["uniqueValidatedBuilds"]>0
+          for name,digest in summary["sha256"].items():
+              assert hashlib.sha256((source/name).read_bytes()).hexdigest()==digest
+          window=summary["window"]
+          root=pathlib.Path("data/md/observed")
+          dest=root/"weekly"/(window["start"]+"_to_"+window["endExclusive"]+"-"+os.environ["RUN_ID"])
+          dest.mkdir(parents=True,exist_ok=False)
+          for name in ("snapshot.json","field.json","plan.json","summary.json"):
+              shutil.copyfile(source/name,dest/name)
+          report={"runId":os.environ["RUN_ID"],"directory":dest.as_posix(),"summary":summary}
+          (root/"latest.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/md/observed
+          git commit -m "Refresh verified observed M-D tournament archive"
+          git push origin HEAD:main
