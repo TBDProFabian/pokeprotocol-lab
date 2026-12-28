@@ -1,0 +1,5 @@
+# Observed Regulation M-D weekly database
+
+The Sunday-night M-D intake is separate from the archived M-C database and from frozen certification panels. `latest.json` points to the last successfully validated snapshot. Each version retains the source-normalized sheets, archived proof hashes, split plan and native-validated field. Missing Stat Points are explicitly inferred, and absent/invalid sheets and excluded custom or wrong-regulation events are recorded. The raw public source receipts are retained in the originating Actions artifact for 90 days. No live battle, automatic team replacement, or certification update is authorized by intake.
+
+The manual weekend window covers Friday through Sunday by America/Chicago time; weekly scheduled collection uses an eight-day overlap to recover late-published events. No mixing with previous regulations or synthetic results. Current research/certification benchmarks remain frozen; new studies may explicitly select this version and preserve their own historical snapshots.
