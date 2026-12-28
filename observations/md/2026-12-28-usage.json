@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": 1,
+  "regulation": "M-D",
+  "dataClass": "source-published cumulative online usage; not native-certified field",
+  "sourceUrl": "https://hoohbattletower.com/usage/M-D/online",
+  "asOf": "2026-12-28",
+  "reportedTeams": 10747,
+  "reportedEvents": 228,
+  "previousAsOf": "2026-12-21",
+  "previousReportedTeams": 8008,
+  "previousReportedEvents": 178,
+  "observedSpeciesSlots": 64480,
+  "expectedSlotsIfComplete": 64482,
+  "notes": "Cumulative M-D-labelled source aggregate, not weekend-only. May include custom or mislabeled events; two slots fewer than six per team. No claims of native legality or uncontaminated M-D usage; do not replace measured eligibility gates automatically.",
+  "rows": [
+    {
+      "rank": 1,
+      "species": "Rillaboom",
+      "publishedUsage": "55.4%",
+      "teams": 5952
+    },
+    {
+      "rank": 2,
+      "species": "Sneasler",
+      "publishedUsage": "41.8%",
+      "teams": 4489
+    },
+    {
+      "rank": 3,
+      "species": "Heatran",
+      "publishedUsage": "31.1%",
+      "teams": 3345
+    },
+    {
+      "rank": 4,
+      "species": "Basculegion",
+      "publishedUsage": "23.3%",
+      "teams": 2500
+    },
+    {
+      "rank": 5,
+      "species": "Raichu",
+      "publishedUsage": "23.2%",
+      "teams": 2493
+    },
+    {
+      "rank": 6,
+      "species": "Primarina",
+      "publishedUsage": "22.8%",
+      "teams": 2453
+    },
+    {
+      "rank": 7,
+      "species": "Whimsicott",
+      "publishedUsage": "21.3%",
+      "teams": 2290
+    },
+    {
+      "rank": 8,
+      "species": "Incineroar",
+      "publishedUsage": "20.9%",
+      "teams": 2244
+    },
+    {
+      "rank": 9,
+      "species": "Regidrago",
+      "publishedUsage": "18.7%",
+      "teams": 2010
+    },
+    {
+      "rank": 10,
+      "species": "Garchomp",
+      "publishedUsage": "17.4%",
+      "teams": 1866
+    },
+    {
+      "rank": 11,
+      "species": "Kingambit",
+      "publishedUsage": "16.8%",
+      "teams": 1804
+    },
+    {
+      "rank": 12,
+      "species": "Charizard",
+      "publishedUsage": "15.0%",
+      "teams": 1608
+    },
+    {
+      "rank": 13,
+      "species": "Froslass",
+      "publishedUsage": "14.5%",
+      "teams": 1560
+    },
+    {
+      "rank": 14,
+      "species": "Regieleki",
+      "publishedUsage": "14.5%",
+      "teams": 1559
+    },
+    {
+      "rank": 15,
+      "species": "Farigiraf",
+      "publishedUsage": "14.1%",
+      "teams": 1515
+    },
+    {
+      "rank": 16,
+      "species": "Floette-Eternal",
+      "publishedUsage": "12.8%",
+      "teams": 1376
+    },
+    {
+      "rank": 17,
+      "species": "Gholdengo",
+      "publishedUsage": "11.7%",
+      "teams": 1256
+    },
+    {
+      "rank": 18,
+      "species": "Salamence",
+      "publishedUsage": "11.6%",
+      "teams": 1251
+    },
+    {
+      "rank": 19,
+      "species": "Staraptor",
+      "publishedUsage": "11.2%",
+      "teams": 1203
+    },
+    {
+      "rank": 20,
+      "species": "Indeedee-F",
+      "publishedUsage": "10.0%",
+      "teams": 1072
+    },
+    {
+      "rank": 21,
+      "species": "Archaludon",
+      "publishedUsage": "7.6%",
+      "teams": 813
+    },
+    {
+      "rank": 22,
+      "species": "Pelipper",
+      "publishedUsage": "7.1%",
+      "teams": 761
+    },
+    {
+      "rank": 23,
+      "species": "Sinistcha",
+      "publishedUsage": "6.9%",
+      "teams": 737
+    },
+    {
+      "rank": 24,
+      "species": "Tyranitar",
+      "publishedUsage": "6.8%",
+      "teams": 726
+    },
+    {
+      "rank": 25,
+      "species": "Alolan Ninetales",
+      "publishedUsage": "6.5%",
+      "teams": 698
+    },
+    {
+      "rank": 26,
+      "species": "Excadrill",
+      "publishedUsage": "5.8%",
+      "teams": 621
+    },
+    {
+      "rank": 27,
+      "species": "Metagross",
+      "publishedUsage": "5.5%",
+      "teams": 589
+    },
+    {
+      "rank": 28,
+      "species": "Latias",
+      "publishedUsage": "5.2%",
+      "teams": 560
+    },
+    {
+      "rank": 29,
+      "species": "Milotic",
+      "publishedUsage": "5.1%",
+      "teams": 550
+    },
+    {
+      "rank": 30,
+      "species": "Tatsugiri",
+      "publishedUsage": "4.5%",
+      "teams": 487
+    },
+    {
+      "rank": 31,
+      "species": "Dondozo",
+      "publishedUsage": "4.5%",
+      "teams": 481
+    },
+    {
+      "rank": 32,
+      "species": "Gengar",
+      "publishedUsage": "4.5%",
+      "teams": 479
+    },
+    {
+      "rank": 33,
+      "species": "Golisopod",
+      "publishedUsage": "4.4%",
+      "teams": 472
+    },
+    {
+      "rank": 34,
+      "species": "Glimmora",
+      "publishedUsage": "4.3%",
+      "teams": 464
+    },
+    {
+      "rank": 35,
+      "species": "Sylveon",
+      "publishedUsage": "4.2%",
+      "teams": 450
+    },
+    {
+      "rank": 36,
+      "species": "Camerupt",
+      "publishedUsage": "4.0%",
+      "teams": 426
+    },
+    {
+      "rank": 37,
+      "species": "Dragapult",
+      "publishedUsage": "3.9%",
+      "teams": 421
+    },
+    {
+      "rank": 38,
+      "species": "Grimmsnarl",
+      "publishedUsage": "3.7%",
+      "teams": 399
+    },
+    {
+      "rank": 39,
+      "species": "Latios",
+      "publishedUsage": "3.4%",
+      "teams": 368
+    },
+    {
+      "rank": 40,
+      "species": "Volcarona",
+      "publishedUsage": "3.3%",
+      "teams": 353
+    },
+    {
+      "rank": 41,
+      "species": "Venusaur",
+      "publishedUsage": "3.2%",
+      "teams": 348
+    },
+    {
+      "rank": 42,
+      "species": "Gardevoir",
+      "publishedUsage": "3.1%",
+      "teams": 337
+    },
+    {
+      "rank": 43,
+      "species": "Delphox",
+      "publishedUsage": "2.9%",
+      "teams": 312
+    },
+    {
+      "rank": 44,
+      "species": "Armarouge",
+      "publishedUsage": "2.3%",
+      "teams": 243
+    },
+    {
+      "rank": 45,
+      "species": "Dragonite",
+      "publishedUsage": "2.2%",
+      "teams": 238
+    },
+    {
+      "rank": 46,
+      "species": "Talonflame",
+      "publishedUsage": "2.2%",
+      "teams": 238
+    },
+    {
+      "rank": 47,
+      "species": "Swampert",
+      "publishedUsage": "2.1%",
+      "teams": 226
+    },
+    {
+      "rank": 48,
+      "species": "Terrakion",
+      "publishedUsage": "2.0%",
+      "teams": 216
+    },
+    {
+      "rank": 49,
+      "species": "Annihilape",
+      "publishedUsage": "2.0%",
+      "teams": 211
+    },
+    {
+      "rank": 50,
+      "species": "Torkoal",
+      "publishedUsage": "1.8%",
+      "teams": 193
+    },
+    {
+      "rank": 51,
+      "species": "Scovillain",
+      "publishedUsage": "1.7%",
+      "teams": 185
+    },
+    {
+      "rank": 52,
+      "species": "Zangoose",
+      "publishedUsage": "1.6%",
+      "teams": 172
+    },
+    {
+      "rank": 53,
+      "species": "Hisuian Arcanine",
+      "publishedUsage": "1.6%",
+      "teams": 170
+    },
+    {
+      "rank": 54,
+      "species": "Meganium",
+      "publishedUsage": "1.6%",
+      "teams": 169
+    },
+    {
+      "rank": 55,
+      "species": "Flamigo",
+      "publishedUsage": "1.5%",
+      "teams": 166
+    },
+    {
+      "rank": 56,
+      "species": "Politoed",
+      "publishedUsage": "1.4%",
+      "teams": 154
+    },
+    {
+      "rank": 57,
+      "species": "Tatsugiri-Droopy",
+      "publishedUsage": "1.4%",
+      "teams": 147
+    },
+    {
+      "rank": 58,
+      "species": "Regice",
+      "publishedUsage": "1.4%",
+      "teams": 146
+    },
+    {
+      "rank": 59,
+      "species": "Basculegion-F",
+      "publishedUsage": "1.3%",
+      "teams": 145
+    },
+    {
+      "rank": 60,
+      "species": "Blaziken",
+      "publishedUsage": "1.3%",
+      "teams": 142
+    },
+    {
+      "rank": 61,
+      "species": "Mamoswine",
+      "publishedUsage": "1.2%",
+      "teams": 126
+    },
+    {
+      "rank": 62,
+      "species": "Cobalion",
+      "publishedUsage": "1.2%",
+      "teams": 124
+    },
+    {
+      "rank": 63,
+      "species": "Registeel",
+      "publishedUsage": "1.2%",
+      "teams": 124
+    },
+    {
+      "rank": 64,
+      "species": "Maushold",
+      "publishedUsage": "1.1%",
+      "teams": 119
+    },
+    {
+      "rank": 65,
+      "species": "Aerodactyl",
+      "publishedUsage": "1.1%",
+      "teams": 114
+    },
+    {
+      "rank": 66,
+      "species": "Indeedee",
+      "publishedUsage": "1.1%",
+      "teams": 114
+    },
+    {
+      "rank": 67,
+      "species": "Sableye",
+      "publishedUsage": "1.1%",
+      "teams": 114
+    },
+    {
+      "rank": 68,
+      "species": "Kangaskhan",
+      "publishedUsage": "0.9%",
+      "teams": 102
+    },
+    {
+      "rank": 69,
+      "species": "Meowscarada",
+      "publishedUsage": "0.9%",
+      "teams": 97
+    },
+    {
+      "rank": 70,
+      "species": "Kommo-o",
+      "publishedUsage": "0.9%",
+      "teams": 96
+    },
+    {
+      "rank": 71,
+      "species": "Sceptile",
+      "publishedUsage": "0.9%",
+      "teams": 96
+    },
+    {
+      "rank": 72,
+      "species": "Mawile",
+      "publishedUsage": "0.9%",
+      "teams": 95
+    },
+    {
+      "rank": 73,
+      "species": "Toxapex",
+      "publishedUsage": "0.9%",
+      "teams": 92
+    },
+    {
+      "rank": 74,
+      "species": "Scrafty",
+      "publishedUsage": "0.8%",
+      "teams": 91
+    },
+    {
+      "rank": 75,
+      "species": "Tsareena",
+      "publishedUsage": "0.8%",
+      "teams": 91
+    },
+    {
+      "rank": 76,
+      "species": "Greninja",
+      "publishedUsage": "0.8%",
+      "teams": 90
+    },
+    {
+      "rank": 77,
+      "species": "Hatterene",
+      "publishedUsage": "0.8%",
+      "teams": 89
+    },
+    {
+      "rank": 78,
+      "species": "Blastoise",
+      "publishedUsage": "0.8%",
+      "teams": 83
+    },
+    {
+      "rank": 79,
+      "species": "Regirock",
+      "publishedUsage": "0.7%",
+      "teams": 79
+    },
+    {
+      "rank": 80,
+      "species": "Hisuian Typhlosion",
+      "publishedUsage": "0.7%",
+      "teams": 77
+    },
+    {
+      "rank": 81,
+      "species": "Vivillon-Fancy",
+      "publishedUsage": "0.7%",
+      "teams": 77
+    },
+    {
+      "rank": 82,
+      "species": "Lucario",
+      "publishedUsage": "0.7%",
+      "teams": 75
+    },
+    {
+      "rank": 83,
+      "species": "Clefable",
+      "publishedUsage": "0.7%",
+      "teams": 72
+    },
+    {
+      "rank": 84,
+      "species": "Baxcalibur",
+      "publishedUsage": "0.6%",
+      "teams": 67
+    },
+    {
+      "rank": 85,
+      "species": "Hydreigon",
+      "publishedUsage": "0.6%",
+      "teams": 65
+    },
+    {
+      "rank": 86,
+      "species": "Corviknight",
+      "publishedUsage": "0.6%",
+      "teams": 64
+    },
+    {
+      "rank": 87,
+      "species": "Golurk",
+      "publishedUsage": "0.6%",
+      "teams": 64
+    },
+    {
+      "rank": 88,
+      "species": "Regigigas",
+      "publishedUsage": "0.6%",
+      "teams": 64
+    },
+    {
+      "rank": 89,
+      "species": "Hisuian Zoroark",
+      "publishedUsage": "0.6%",
+      "teams": 64
+    },
+    {
+      "rank": 90,
+      "species": "Chandelure",
+      "publishedUsage": "0.6%",
+      "teams": 63
+    },
+    {
+      "rank": 91,
+      "species": "Gallade",
+      "publishedUsage": "0.6%",
+      "teams": 63
+    },
+    {
+      "rank": 92,
+      "species": "Pawmot",
+      "publishedUsage": "0.6%",
+      "teams": 60
+    },
+    {
+      "rank": 93,
+      "species": "Tatsugiri-Stretchy",
+      "publishedUsage": "0.6%",
+      "teams": 60
+    },
+    {
+      "rank": 94,
+      "species": "Gyarados",
+      "publishedUsage": "0.5%",
+      "teams": 58
+    },
+    {
+      "rank": 95,
+      "species": "Palafin",
+      "publishedUsage": "0.5%",
+      "teams": 57
+    },
+    {
+      "rank": 96,
+      "species": "Scizor",
+      "publishedUsage": "0.5%",
+      "teams": 57
+    },
+    {
+      "rank": 97,
+      "species": "Conkeldurr",
+      "publishedUsage": "0.5%",
+      "teams": 55
+    },
+    {
+      "rank": 98,
+      "species": "Snorlax",
+      "publishedUsage": "0.5%",
+      "teams": 55
+    },
+    {
+      "rank": 99,
+      "species": "Gliscor",
+      "publishedUsage": "0.5%",
+      "teams": 54
+    },
+    {
+      "rank": 100,
+      "species": "Lopunny",
+      "publishedUsage": "0.5%",
+      "teams": 52
+    },
+    {
+      "rank": 101,
+      "species": "Porygon-Z",
+      "publishedUsage": "0.5%",
+      "teams": 52
+    },
+    {
+      "rank": 102,
+      "species": "Hawlucha",
+      "publishedUsage": "0.5%",
+      "teams": 50
+    },
+    {
+      "rank": 103,
+      "species": "Mimikyu",
+      "publishedUsage": "0.5%",
+      "teams": 49
+    },
+    {
+      "rank": 104,
+      "species": "Rotom-Wash",
+      "publishedUsage": "0.5%",
+      "teams": 49
+    },
+    {
+      "rank": 105,
+      "species": "Starmie",
+      "publishedUsage": "0.4%",
+      "teams": 48
+    },
+    {
+      "rank": 106,
+      "species": "Jolteon",
+      "publishedUsage": "0.4%",
+      "teams": 46
+    },
+    {
+      "rank": 107,
+      "species": "Ceruledge",
+      "publishedUsage": "0.4%",
+      "teams": 42
+    },
+    {
+      "rank": 108,
+      "species": "Tinkaton",
+      "publishedUsage": "0.4%",
+      "teams": 42
+    },
+    {
+      "rank": 109,
+      "species": "Aegislash",
+      "publishedUsage": "0.4%",
+      "teams": 41
+    },
+    {
+      "rank": 110,
+      "species": "Absol",
+      "publishedUsage": "0.4%",
+      "teams": 40
+    },
+    {
+      "rank": 111,
+      "species": "Lycanroc-Dusk",
+      "publishedUsage": "0.4%",
+      "teams": 39
+    },
+    {
+      "rank": 112,
+      "species": "Rotom-Heat",
+      "publishedUsage": "0.4%",
+      "teams": 39
+    },
+    {
+      "rank": 113,
+      "species": "Weavile",
+      "publishedUsage": "0.4%",
+      "teams": 38
+    },
+    {
+      "rank": 114,
+      "species": "Overqwil",
+      "publishedUsage": "0.3%",
+      "teams": 36
+    },
+    {
+      "rank": 115,
+      "species": "Cinderace",
+      "publishedUsage": "0.3%",
+      "teams": 35
+    },
+    {
+      "rank": 116,
+      "species": "Rhyperior",
+      "publishedUsage": "0.3%",
+      "teams": 35
+    },
+    {
+      "rank": 117,
+      "species": "Crabominable",
+      "publishedUsage": "0.3%",
+      "teams": 34
+    },
+    {
+      "rank": 118,
+      "species": "Hippowdon",
+      "publishedUsage": "0.3%",
+      "teams": 34
+    },
+    {
+      "rank": 119,
+      "species": "Pyroar",
+      "publishedUsage": "0.3%",
+      "teams": 34
+    },
+    {
+      "rank": 120,
+      "species": "Arcanine",
+      "publishedUsage": "0.3%",
+      "teams": 33
+    },
+    {
+      "rank": 121,
+      "species": "Virizion",
+      "publishedUsage": "0.3%",
+      "teams": 33
+    },
+    {
+      "rank": 122,
+      "species": "Klefki",
+      "publishedUsage": "0.3%",
+      "teams": 32
+    },
+    {
+      "rank": 123,
+      "species": "Espathra",
+      "publishedUsage": "0.3%",
+      "teams": 31
+    },
+    {
+      "rank": 124,
+      "species": "Mudsdale",
+      "publishedUsage": "0.3%",
+      "teams": 31
+    },
+    {
+      "rank": 125,
+      "species": "Altaria",
+      "publishedUsage": "0.3%",
+      "teams": 30
+    },
+    {
+      "rank": 126,
+      "species": "Araquanid",
+      "publishedUsage": "0.3%",
+      "teams": 30
+    },
+    {
+      "rank": 127,
+      "species": "Azumarill",
+      "publishedUsage": "0.3%",
+      "teams": 29
+    },
+    {
+      "rank": 128,
+      "species": "Drampa",
+      "publishedUsage": "0.3%",
+      "teams": 29
+    },
+    {
+      "rank": 129,
+      "species": "Abomasnow",
+      "publishedUsage": "0.2%",
+      "teams": 26
+    },
+    {
+      "rank": 130,
+      "species": "Chesnaught",
+      "publishedUsage": "0.2%",
+      "teams": 25
+    },
+    {
+      "rank": 131,
+      "species": "Emboar",
+      "publishedUsage": "0.2%",
+      "teams": 25
+    },
+    {
+      "rank": 132,
+      "species": "Grafaiai",
+      "publishedUsage": "0.2%",
+      "teams": 24
+    },
+    {
+      "rank": 133,
+      "species": "Beedrill",
+      "publishedUsage": "0.2%",
+      "teams": 23
+    },
+    {
+      "rank": 134,
+      "species": "Hisuian Samurott",
+      "publishedUsage": "0.2%",
+      "teams": 23
+    },
+    {
+      "rank": 135,
+      "species": "Krookodile",
+      "publishedUsage": "0.2%",
+      "teams": 22
+    },
+    {
+      "rank": 136,
+      "species": "Malamar",
+      "publishedUsage": "0.2%",
+      "teams": 22
+    },
+    {
+      "rank": 137,
+      "species": "Ninetales",
+      "publishedUsage": "0.2%",
+      "teams": 22
+    },
+    {
+      "rank": 138,
+      "species": "Steelix",
+      "publishedUsage": "0.2%",
+      "teams": 22
+    },
+    {
+      "rank": 139,
+      "species": "Alakazam",
+      "publishedUsage": "0.2%",
+      "teams": 21
+    },
+    {
+      "rank": 140,
+      "species": "Aggron",
+      "publishedUsage": "0.2%",
+      "teams": 20
+    },
+    {
+      "rank": 141,
+      "species": "Houndstone",
+      "publishedUsage": "0.2%",
+      "teams": 20
+    },
+    {
+      "rank": 142,
+      "species": "Kleavor",
+      "publishedUsage": "0.2%",
+      "teams": 20
+    },
+    {
+      "rank": 143,
+      "species": "Hisuian Goodra",
+      "publishedUsage": "0.2%",
+      "teams": 19
+    },
+    {
+      "rank": 144,
+      "species": "Oranguru",
+      "publishedUsage": "0.2%",
+      "teams": 19
+    },
+    {
+      "rank": 145,
+      "species": "Vaporeon",
+      "publishedUsage": "0.2%",
+      "teams": 19
+    },
+    {
+      "rank": 146,
+      "species": "Audino",
+      "publishedUsage": "0.2%",
+      "teams": 18
+    },
+    {
+      "rank": 147,
+      "species": "Aurorus",
+      "publishedUsage": "0.2%",
+      "teams": 18
+    },
+    {
+      "rank": 148,
+      "species": "Vileplume",
+      "publishedUsage": "0.2%",
+      "teams": 18
+    },
+    {
+      "rank": 149,
+      "species": "Glaceon",
+      "publishedUsage": "0.2%",
+      "teams": 17
+    },
+    {
+      "rank": 150,
+      "species": "Inteleon",
+      "publishedUsage": "0.2%",
+      "teams": 17
+    },
+    {
+      "rank": 151,
+      "species": "Mr. Mime",
+      "publishedUsage": "0.2%",
+      "teams": 17
+    },
+    {
+      "rank": 152,
+      "species": "Pikachu",
+      "publishedUsage": "0.2%",
+      "teams": 17
+    },
+    {
+      "rank": 153,
+      "species": "Vanilluxe",
+      "publishedUsage": "0.2%",
+      "teams": 17
+    },
+    {
+      "rank": 154,
+      "species": "Skarmory",
+      "publishedUsage": "0.1%",
+      "teams": 16
+    },
+    {
+      "rank": 155,
+      "species": "Victreebel",
+      "publishedUsage": "0.1%",
+      "teams": 16
+    },
+    {
+      "rank": 156,
+      "species": "Bellibolt",
+      "publishedUsage": "0.1%",
+      "teams": 15
+    },
+    {
+      "rank": 157,
+      "species": "Mr. Rime",
+      "publishedUsage": "0.1%",
+      "teams": 14
+    },
+    {
+      "rank": 158,
+      "species": "Pidgeot",
+      "publishedUsage": "0.1%",
+      "teams": 14
+    },
+    {
+      "rank": 159,
+      "species": "Serperior",
+      "publishedUsage": "0.1%",
+      "teams": 14
+    },
+    {
+      "rank": 160,
+      "species": "Spiritomb",
+      "publishedUsage": "0.1%",
+      "teams": 14
+    },
+    {
+      "rank": 161,
+      "species": "Umbreon",
+      "publishedUsage": "0.1%",
+      "teams": 14
+    },
+    {
+      "rank": 162,
+      "species": "Hisuian Decidueye",
+      "publishedUsage": "0.1%",
+      "teams": 13
+    },
+    {
+      "rank": 163,
+      "species": "Ditto",
+      "publishedUsage": "0.1%",
+      "teams": 13
+    },
+    {
+      "rank": 164,
+      "species": "Emolga",
+      "publishedUsage": "0.1%",
+      "teams": 13
+    },
+    {
+      "rank": 165,
+      "species": "Flygon",
+      "publishedUsage": "0.1%",
+      "teams": 13
+    },
+    {
+      "rank": 166,
+      "species": "Pincurchin",
+      "publishedUsage": "0.1%",
+      "teams": 13
+    },
+    {
+      "rank": 167,
+      "species": "Skeledirge",
+      "publishedUsage": "0.1%",
+      "teams": 13
+    },
+    {
+      "rank": 168,
+      "species": "Alcremie",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 169,
+      "species": "Ariados",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 170,
+      "species": "Glalie",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 171,
+      "species": "Grapploct",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 172,
+      "species": "Hydrapple",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 173,
+      "species": "Leafeon",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 174,
+      "species": "Meowstic",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 175,
+      "species": "Sirfetch’d",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 176,
+      "species": "Torterra",
+      "publishedUsage": "0.1%",
+      "teams": 12
+    },
+    {
+      "rank": 177,
+      "species": "Chimecho",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 178,
+      "species": "Cryogonal",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 179,
+      "species": "Dragalge",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 180,
+      "species": "Eelektross",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 181,
+      "species": "Empoleon",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 182,
+      "species": "Infernape",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 183,
+      "species": "Medicham",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 184,
+      "species": "Alolan Persian",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 185,
+      "species": "Reuniclus",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 186,
+      "species": "Paldean Tauros Aqua",
+      "publishedUsage": "0.1%",
+      "teams": 11
+    },
+    {
+      "rank": 187,
+      "species": "Aromatisse",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 188,
+      "species": "Grumpig",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 189,
+      "species": "Houndoom",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 190,
+      "species": "Manectric",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 191,
+      "species": "Galarian Slowking",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 192,
+      "species": "Squawkabilly",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 193,
+      "species": "Wyrdeer",
+      "publishedUsage": "0.1%",
+      "teams": 10
+    },
+    {
+      "rank": 194,
+      "species": "Ampharos",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 195,
+      "species": "Arboliva",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 196,
+      "species": "Heliolisk",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 197,
+      "species": "Kecleon",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 198,
+      "species": "Rotom-Frost",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 199,
+      "species": "Scolipede",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 200,
+      "species": "Slowking",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 201,
+      "species": "Toucannon",
+      "publishedUsage": "0.1%",
+      "teams": 9
+    },
+    {
+      "rank": 202,
+      "species": "Cofagrigus",
+      "publishedUsage": "0.1%",
+      "teams": 8
+    },
+    {
+      "rank": 203,
+      "species": "Feraligatr",
+      "publishedUsage": "0.1%",
+      "teams": 8
+    },
+    {
+      "rank": 204,
+      "species": "Garganacl",
+      "publishedUsage": "0.1%",
+      "teams": 8
+    },
+    {
+      "rank": 205,
+      "species": "Morpeko",
+      "publishedUsage": "0.1%",
+      "teams": 8
+    },
+    {
+      "rank": 206,
+      "species": "Paldean Tauros Blaze",
+      "publishedUsage": "0.1%",
+      "teams": 8
+    },
+    {
+      "rank": 207,
+      "species": "Rotom-Mow",
+      "publishedUsage": "0.1%",
+      "teams": 7
+    },
+    {
+      "rank": 208,
+      "species": "Runerigus",
+      "publishedUsage": "0.1%",
+      "teams": 7
+    },
+    {
+      "rank": 209,
+      "species": "Toxtricity",
+      "publishedUsage": "0.1%",
+      "teams": 7
+    },
+    {
+      "rank": 210,
+      "species": "Beartic",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 211,
+      "species": "Flareon",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 212,
+      "species": "Meowstic-F",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 213,
+      "species": "Noivern",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 214,
+      "species": "Slowbro",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 215,
+      "species": "Toxtricity-Low-Key",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 216,
+      "species": "Zoroark",
+      "publishedUsage": "0.1%",
+      "teams": 6
+    },
+    {
+      "rank": 217,
+      "species": "Banette",
+      "publishedUsage": "<0.1%",
+      "teams": 5
+    },
+    {
+      "rank": 218,
+      "species": "Barbaracle",
+      "publishedUsage": "<0.1%",
+      "teams": 5
+    },
+    {
+      "rank": 219,
+      "species": "Espeon",
+      "publishedUsage": "<0.1%",
+      "teams": 5
+    },
+    {
+      "rank": 220,
+      "species": "Heracross",
+      "publishedUsage": "<0.1%",
+      "teams": 5
+    },
+    {
+      "rank": 221,
+      "species": "Quaquaval",
+      "publishedUsage": "<0.1%",
+      "teams": 5
+    },
+    {
+      "rank": 222,
+      "species": "Typhlosion",
+      "publishedUsage": "<0.1%",
+      "teams": 5
+    },
+    {
+      "rank": 223,
+      "species": "Clawitzer",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 224,
+      "species": "Diggersby",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 225,
+      "species": "Florges",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 226,
+      "species": "Liepard",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 227,
+      "species": "Lycanroc",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 228,
+      "species": "Pinsir",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 229,
+      "species": "Galarian Slowbro",
+      "publishedUsage": "<0.1%",
+      "teams": 4
+    },
+    {
+      "rank": 230,
+      "species": "Castform",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 231,
+      "species": "Falinks",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 232,
+      "species": "Goodra",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 233,
+      "species": "Machamp",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 234,
+      "species": "Orthworm",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 235,
+      "species": "Perrserker",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 236,
+      "species": "Rampardos",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 237,
+      "species": "Salazzle",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 238,
+      "species": "Sharpedo",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 239,
+      "species": "Trevenant",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 240,
+      "species": "Wigglytuff",
+      "publishedUsage": "<0.1%",
+      "teams": 3
+    },
+    {
+      "rank": 241,
+      "species": "Arbok",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 242,
+      "species": "Passimian",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 243,
+      "species": "Alolan Raichu",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 244,
+      "species": "Rotom-Fan",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 245,
+      "species": "Sandaconda",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 246,
+      "species": "Simipour",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 247,
+      "species": "Galarian Stunfisk",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 248,
+      "species": "Thievul",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 249,
+      "species": "Toxicroak",
+      "publishedUsage": "<0.1%",
+      "teams": 2
+    },
+    {
+      "rank": 250,
+      "species": "Appletun",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 251,
+      "species": "Hisuian Avalugg",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 252,
+      "species": "Bastiodon",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 253,
+      "species": "Decidueye",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 254,
+      "species": "Farfetch’d",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 255,
+      "species": "Forretress",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 256,
+      "species": "Garbodor",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 257,
+      "species": "Gogoat",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 258,
+      "species": "Gourgeist",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 259,
+      "species": "Luxray",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 260,
+      "species": "Mabosstiff",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 261,
+      "species": "Musharna",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 262,
+      "species": "Pangoro",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 263,
+      "species": "Polteageist",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 264,
+      "species": "Qwilfish",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 265,
+      "species": "Rotom",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 266,
+      "species": "Seviper",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 267,
+      "species": "Slurpuff",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 268,
+      "species": "Stunfisk",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 269,
+      "species": "Tauros",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 270,
+      "species": "Paldean Tauros Combat",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 271,
+      "species": "Tyrantrum",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    },
+    {
+      "rank": 272,
+      "species": "Watchog",
+      "publishedUsage": "<0.1%",
+      "teams": 1
+    }
+  ]
+}

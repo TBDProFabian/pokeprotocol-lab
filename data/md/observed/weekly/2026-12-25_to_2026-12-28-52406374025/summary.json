@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "regulation": "M-D",
+  "scope": "observed native-validated public top-half sheets; inferred missing Stat Points tagged",
+  "window": {
+    "asOf": "2026-12-29",
+    "trainingBefore": "2026-12-26",
+    "developmentBefore": "2026-12-27",
+    "start": "2026-12-25",
+    "endExclusive": "2026-12-28",
+    "listedEvents": 22
+  },
+  "source": "https://play.limitlesstcg.com/api",
+  "listedEvents": 22,
+  "standardCompletedEvents": 12,
+  "standardParticipants": 635,
+  "publishedTopHalfRows": 262,
+  "validatedOccurrences": 141,
+  "uniqueValidatedBuilds": 137,
+  "splits": {
+    "training": 48,
+    "development": 16,
+    "holdout": 73
+  },
+  "crossSplitDuplicates": 29,
+  "rejections": 92,
+  "eventLedger": [
+    {
+      "eventId": "6b28f9d3688eccc4e903ef48",
+      "date": "2026-12-28",
+      "name": "Sketch Academy Sunday Regulation M-D Tournament",
+      "players": 82,
+      "cutoff": 41,
+      "completion": "source marked finished",
+      "standingsRows": 82,
+      "eligibleRows": 25,
+      "missingTopHalfPositions": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "eventId": "6b21f646d3a8bbad6366ae18",
+      "date": "2026-12-27",
+      "name": "Xperience Play-Monthly Champions $500 Tournament#2",
+      "players": 31,
+      "cutoff": 16,
+      "completion": "source marked finished",
+      "standingsRows": 31,
+      "eligibleRows": 16,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b1f0a51d3a8bbad63669195",
+      "date": "2026-12-27",
+      "name": "VGC Argentina - Online #2 Circuito Nacional 2027",
+      "players": 71,
+      "cutoff": 36,
+      "completion": "source marked finished",
+      "standingsRows": 71,
+      "eligibleRows": 36,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b28e1c1688eccc4e903ef0a",
+      "date": "2026-12-27",
+      "name": "Sunday Showdown #11 (Weekly Series - S2)",
+      "players": 85,
+      "cutoff": 43,
+      "completion": "source marked finished",
+      "standingsRows": 85,
+      "eligibleRows": 43,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b3080b205a20e299439bcbd",
+      "date": "2026-12-27",
+      "name": "Outlanders Trainers' Camp: Encampment #5",
+      "players": 18,
+      "cutoff": 9,
+      "completion": "source marked finished",
+      "standingsRows": 18,
+      "eligibleRows": 9,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b3052d91778cf2281e83bd9",
+      "date": "2026-12-27",
+      "name": "🏆 Pokes Gratis LATAM Cup #0 | VGC Champions",
+      "players": 26,
+      "cutoff": 13,
+      "completion": "source marked finished",
+      "standingsRows": 26,
+      "eligibleRows": 13,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b045d5dada8eea1c94d0d80",
+      "date": "2026-12-27",
+      "name": "Cusca Champions Weekly ⚡ M-D #24 (PCVGC)",
+      "players": 14,
+      "cutoff": 7,
+      "completion": "source marked finished",
+      "standingsRows": 14,
+      "eligibleRows": 7,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b2eef3505a20e299439aa40",
+      "date": "2026-12-26",
+      "name": "ApexVGC REG M-D TOUR -4",
+      "players": 25,
+      "cutoff": 13,
+      "completion": "source marked finished",
+      "standingsRows": 25,
+      "eligibleRows": 12,
+      "missingTopHalfPositions": [
+        8
+      ]
+    },
+    {
+      "eventId": "6b2fa84205a20e299439ae14",
+      "date": "2026-12-26",
+      "name": "Snow Fest Neko",
+      "players": 8,
+      "cutoff": 4,
+      "completion": "source marked finished",
+      "standingsRows": 8,
+      "eligibleRows": 4,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b286bf8d5f70d6bd1a1d5ff",
+      "date": "2026-12-26",
+      "name": "Ao Làng LewLewVGC #3",
+      "players": 43,
+      "cutoff": 22,
+      "completion": "source marked finished",
+      "standingsRows": 43,
+      "eligibleRows": 22,
+      "missingTopHalfPositions": []
+    },
+    {
+      "eventId": "6b2622ded5f70d6bd1a1c064",
+      "date": "2026-12-25",
+      "name": "Friday Fight Night 87! $50 Prize & Team Report M-D",
+      "players": 176,
+      "cutoff": 88,
+      "completion": "source marked finished",
+      "standingsRows": 176,
+      "eligibleRows": 47,
+      "missingTopHalfPositions": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "eventId": "6b2a9fceef9304f9b97ab8fb",
+      "date": "2026-12-25",
+      "name": "XMAS EDITION: OPEN CHAMPIONS LEAGUE - PRIZE",
+      "players": 56,
+      "cutoff": 28,
+      "completion": "source marked finished",
+      "standingsRows": 56,
+      "eligibleRows": 28,
+      "missingTopHalfPositions": []
+    }
+  ],
+  "excludedEvents": [
+    {
+      "id": "6b239381d3a8bbad6366bba2",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b2021770b0fde77631dddf9",
+      "reason": "out of scope or unfinished"
+    },
+    {
+      "id": "6b2b7020ef9304f9b97ac293",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b2c14ccef9304f9b97ac7b8",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b18d3fb13afd1a6745472c7",
+      "reason": "no affirmative M-D rules"
+    },
+    {
+      "id": "6b27907d688eccc4e903e0c5",
+      "reason": "conflicting regulation or custom battle rules"
+    },
+    {
+      "id": "6b201074d3a8bbad6366980b",
+      "reason": "explicitly not standard M-D"
+    },
+    {
+      "id": "6b051320ada8eea1c94d1967",
+      "reason": "organizer-restricted species pool"
+    },
+    {
+      "id": "6b0ce0d0ada8eea1c94d5d7d",
+      "reason": "organizer-specific move restriction"
+    },
+    {
+      "id": "6b23f3530b0fde77631dfee2",
+      "reason": "closed or changeable team format"
+    }
+  ],
+  "containsInferredSpreads": true,
+  "sourceDigest": "2919689f4e7f48a8a5a12b08ad8f8074066f2458343ad2420073d30ed9663f27",
+  "sha256": {
+    "snapshot.json": "e2d2dab052c35b6cf260a2a52091d12d7223646087c3a7cf6d5679c890693168",
+    "field.json": "b53e7e752cfeabccabac69eed625eb69595660faf252cf2adf1c378b561305c1",
+    "plan.json": "e7b986cfd49db229a8c9e0f4ca801a25d39dbb765e6796d021da19f8e6dd063f"
+  }
+}
