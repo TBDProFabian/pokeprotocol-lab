@@ -1,0 +1,33 @@
+# Tactical intent memory: external research and first archive audit
+2026-12-29. Research only. No live authorization, production policy change, or third-party code/checkpoint installation.
+
+## External research inventory (reviewed 2026-12-29)
+- [Nolelle/pokemon-vgc-ai](https://github.com/Nolelle/pokemon-vgc-ai), [architecture](https://github.com/Nolelle/pokemon-vgc-ai/blob/main/docs/rust_rl_and_search.md): native Champions M-D, neural policy/value network with move-rulebook, speed and combat features, preview and two-turn lookahead. README reports 39/60 live wins, but this is author-reported and closed-sheet ladder, not a direct comparison. The checkpoint is named in the README but not confirmed downloadable; no license identified on repository page. Study ideas only; do not copy implementation or load unverified weights.
+- [bernhardtwo/vgc-coach](https://github.com/bernhardtwo/vgc-coach): reconstruct observed board, compute damage/speed/type facts, record revealed vs assumed inputs, distinguish decision-time observations from hindsight, detect patterns across replays. Local Ollama is optional to our design; deterministic facts are the interesting part. No license identified on repository page; do not copy source.
+- [LeapLabTHU/ExpeL](https://github.com/LeapLabTHU/ExpeL), [paper](https://arxiv.org/abs/2308.10144): Apache-2.0 experiential learning architecture (collect, extract, retrieve, evaluate). Apply the principle to native paired counterfactuals; require mechanics and provenance rather than unverified language-model explanations.
+- [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), [paper](https://arxiv.org/abs/2409.07429): Apache-2.0 abstraction of reusable subroutines. Later implement conditional tactical recipes, not fixed scripted moves. Domain results are web navigation, not Pokemon.
+- [cameronangliss/vgc-bench](https://github.com/cameronangliss/vgc-bench), [checkpoints](https://huggingface.co/cameronangliss/vgc-bench-models): MIT code, behavior cloning from human logs, policy populations, cross-play, generalization testing. Public checkpoint collection includes older Regulation F/G tournament matchups; M-D compatibility unverified. Do not deserialize external weights before verifying provenance and license and isolating runtime.
+- [sethkarten/pokechamp](https://github.com/sethkarten/pokechamp), [paper](https://proceedings.mlr.press/v267/karten25a.html): action sampling, opponent modeling, value estimation via LLM and minimax; repo includes doubles code, paper results not proof of Champions M-D performance. Useful independent challenger architecture, not a replacement for native mechanics.
+- [git-disl/PokeLLMon](https://github.com/git-disl/PokeLLMon): text feedback and consistency checks during battle; idea only.
+- [spedr/pikapro-engine](https://github.com/spedr/pikapro-engine), [v0.3.0](https://docs.rs/crate/pikapro/0.3.0): MIT Rust simulator, public M-D support, legal choices, batched RL and Python bindings. Author's speed claims are not our measured throughput. Primary candidate for separately pinned, sandboxed cross-simulator parity and performance trial. Nolelle reports using a patched version, so upstream M-D support does not establish parity with our exact current rules.
+- [dcabatin/Ninjask](https://github.com/dcabatin/Ninjask): MIT Rust simulator with M-C parity and rapid branch copying; M-D coverage not verified. Secondary candidate.
+- [pkmnbotguy December search study](https://gist.github.com/pkmnbotguy/eea603c55794baa673077ab1d0bb75b0): self-reported independent lesson: deeper search can exploit inaccurate evaluator and opponent assumptions; paired evaluations matter. No publicly verified weights from this report.
+None of these repositories were installed, run, or assumed compatible. No live connections.
+
+## First original prototype
+Use verified model from run 52604597497 (325 labeled comparisons, 274 unique native state/action alternatives). Inspect training only, not the previously frozen validation outcomes. Deduplicate repeated P/S alternatives, include only a single changed move with stable partner action, no switch/mega/ambiguous target attribution. Record specific actor and before/after move, partner intent and target health/relation; compare with strict public context and category-level intent keys. One family vote, previous evidence thresholds. Evaluate leave-one-family-out retrospective comparisons only; not a win-rate trial, not an advisor, no use of future results in keys. Current public archive does NOT include actual estimated KO range or predicted action-order margins; abstract keys are hypotheses, not tactical guarantees.
+
+Run:
+```
+node research/decision-memory-expansion/verify-receipt.mjs research/decision-memory-expansion/receipts/52604597497
+node --test research/tactical-intent-memory/test.mjs
+node research/tactical-intent-memory/audit.mjs
+```
+
+132 eligible isolated comparisons (6 rescues, 15 regressions); 142 exclusions. Actor-transition keys produce 76 groups, 18 recurring across families and six with at least 3 family supports. No key passes the positive threshold. Context-specific and category-context keys each produce 110 groups, none multi-family. No held-out-family recommendation. This improves descriptive recurrence over the prior exact signatures only in the loose, non-actionable diagnostic. Do not lower evidence bar or claim improvement in battle win rate.
+
+## Next work
+1. Add deterministic decision-time facts from the existing simulator/evaluator: individual legal action, exact or assumption-labeled damage interval and KO threshold, speed/priority order ranges, Tailwind/Trick Room timers, switching risk, revealed/fallback labels. Do not infer from later actual damage. Retain actual raw decision, partner's action, and future outcome separately.
+2. At eligible public states, test isolated slot modifications while keeping partner action fixed. Compare the counterfactual on multiple seeds; aggregate by source family/event, preserve failures. Create semantic hypotheses with preconditions, known exceptions and provenance. Where insufficient facts, abstain.
+3. Freeze fresh roster-disjoint validation and precommit nonregression, actual interventions, lead conversion, no unsupported choices, no validation refitting. Existing production policy remains control.
+4. Independently evaluate whether Pikapro 0.3.0 can exactly replay the pinned native M-D reference, including new items, Mega, Commander, turn order, random rolls, state visibility and legal action masks. Benchmark inference and replays only after parity. Do not replace the current engine without certification. If feasible, use it as a research-only accelerated sampler.
