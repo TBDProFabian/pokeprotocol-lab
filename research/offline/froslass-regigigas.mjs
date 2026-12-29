@@ -10,7 +10,7 @@ import {hash32} from '../../champions-lab/src/engine/stats.ts';
 import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {hash} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
-const mode=process.argv[2]??'froslass';assert(['froslass','commander'].includes(mode));
+const mode=process.argv[2]??'froslass';assert(['froslass','commander'].includes(mode)||mode==='discovery'&&process.env.POKEPROTOCOL_WEEKEND_CHALLENGER==='1');
 const out='reports/offline/'+mode+'/';
 const registered=json(out+'freeze.json');
 if(mode==='froslass')assert.deepEqual(registered,json('research/offline/froslass-freeze-20261224.json').frozen);
@@ -85,3 +85,4 @@ const report={scope:'synthetic-only supplementary stress; not tournament evidenc
  registered,foe,byStyle,rows};
 fs.writeFileSync(out+'regigigas-stress.json',JSON.stringify(report)+'\n',{flag:'wx'});
 console.log('REGIGIGAS STRESS',JSON.stringify(byStyle));
+
