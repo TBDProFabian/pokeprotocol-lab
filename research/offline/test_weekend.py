@@ -5,6 +5,12 @@ from .weekend import weekend_benchmark, PATH
 from .supplemental import species_key
 
 class WeekendArchiveTest(unittest.TestCase):
+    def test_joint_patch_unique_anchor(self):
+        from .weekend_patch_joint import transform,OLD,NEW
+        self.assertEqual(transform('prefix\n'+OLD+'\nsuffix'),'prefix\n'+NEW+'\nsuffix')
+        with self.assertRaises(ValueError): transform(OLD+OLD)
+        with self.assertRaises(ValueError): transform('no anchor')
+
     def test_exact_panel_and_altered_row(self):
         doc=json.loads(PATH.read_text())
         dex=json.loads(Path('data/md/dex.json').read_text())

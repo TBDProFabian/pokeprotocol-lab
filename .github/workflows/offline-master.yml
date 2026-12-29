@@ -71,6 +71,12 @@ jobs:
       - run: python -B -m unittest research.offline.test_report
       - uses: ./.github/actions/md-offline
       - run: python -B -m unittest research.offline.test_weekend
+      - name: Install isolated joint-pruning repair
+        run: python -B research/offline/weekend_patch_joint.py
+      - name: Recheck native policy evidence after repair
+        run: |
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
       - name: Discovery dual-Mega qualification
         run: node research/offline/run.mjs discovery 2026-12-28
       - name: Synthetic Regigigas Doodle stress (supplemental only)

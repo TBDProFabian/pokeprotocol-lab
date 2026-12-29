@@ -199,6 +199,9 @@ def verify(directory):
     base_species={s['id']:s['baseSpecies'] for s in dex['species']}
     weekend=report.get('weekendBenchmark') is not None
     if weekend:
+        repair=load('joint-repair')
+        require(repair['repair']=='joint-pruning-v1' and repair['before']!=repair['after'],'missing legal joint repair')
+        require(sha256(Path('champions-lab/src/engine/policy/heuristic.ts').read_bytes()).hexdigest()==repair['after'],'heuristic repair binding')
         require(report['mode']=='discovery' and report['weekendBenchmark']==WEEKEND_DIGEST and
                 load('field')['sourceHash']==WEEKEND_DIGEST and
                 weekend_benchmark(field,report['date'],base_species),'weekend archive provenance mismatch')
@@ -329,6 +332,7 @@ def verify(directory):
                     for species in sorted(required)}
         modes=mega_counts(candidate)
         evidence['weekendMegaModes']={'candidate':modes,'control':mega_counts('control')}
+        evidence['jointRepair']=repair
         target_deployed=all(modes.values())
         control_target_deployed=evidence['weekendMegaModes']['control']['Froslass']>0
     # Supplemental archived teams resolve threat coverage for certification only; never pool
