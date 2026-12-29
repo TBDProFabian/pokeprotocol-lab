@@ -1,0 +1,35 @@
+{
+  "schema": "pokeprotocol.strategic-memory.receipt.v1",
+  "run": 52596169717,
+  "artifactId": 18175763323,
+  "artifactSha256": "1076e0a918c18a8e9781dda8f418847a1c2de4411941c984de0f8d7648b846dd",
+  "sourceHead": "808dcbc795402f94f83846439a5df82f7b914a3f",
+  "trainingNativeGames": 800,
+  "validationNativeGames": 102,
+  "nativeAttempts": 17805,
+  "trainingScope": "previously exposed matchups; allowed for model fitting",
+  "validationScope": "frozen synthetic novel-roster stress; not fit and not independent real tournament evidence",
+  "promoted": false,
+  "liveAuthorization": false,
+  "originalMembers": {
+    "model": "0a90950d9365c560f6b5dfad131a985a7f46935d3d934163b35105a8d63c6f92",
+    "panel": "b253ffc88f40505086a54ec61631a043d091b726b72e6e5bfbfb01af2e8d0d06",
+    "gate": "6b487ab1dc6c337d18fe5cb4eddf5e744cdb174efdbc95ac3b743e3e17901a70",
+    "selection": "08611849e0b36f5a461225fcc3cc6fcc537b3a12b83b8f11cde2b4ffb10623b5",
+    "training": "6ea2891fa8885fdf2631617bee67ff34e4284bae180648309165339d5b7d2264",
+    "validation": "fa663ed8879b69e718c8ba434d89cac818d645d49ca83578c1e67f08c801c52e",
+    "training-replays": "31e8cf75de323f94c3890d221bb8e123a7a755ece992fa5daebc29a6a4ff2bda",
+    "validation-replays": "5d6bd0211258902b0d37c631fa3ce5fe1c40b3719e74df5309be3e74379531df"
+  },
+  "retainedMembers": {
+    "training-02.json": "a5fb09d9020800fbb19d0776af08e213d9ded2a632254d5312f4da4671d8af15",
+    "training-01.json": "76a60b0a8b3ec66e1a41fea8899783d6d3d50a6e05c84143fe0f97b7b1ebcff4",
+    "panel.json": "b253ffc88f40505086a54ec61631a043d091b726b72e6e5bfbfb01af2e8d0d06",
+    "training-00.json": "a03731b45337149ceb505b87357420efdd61517e7fcbefcb365c32a919b5963e",
+    "model.json": "0a90950d9365c560f6b5dfad131a985a7f46935d3d934163b35105a8d63c6f92",
+    "training-03.json": "95b28deb7162a31e636d33d9c26a719244123b9c9ab174cb847bce2425678b9f",
+    "selection.json": "08611849e0b36f5a461225fcc3cc6fcc537b3a12b83b8f11cde2b4ffb10623b5",
+    "validation-compact.json": "e6ba420331ff811a7174c2aa468a329dd279153e5d5165e7da80100942b1561d",
+    "gate.json": "6b487ab1dc6c337d18fe5cb4eddf5e744cdb174efdbc95ac3b743e3e17901a70"
+  }
+}
