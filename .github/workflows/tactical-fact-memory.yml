@@ -1,0 +1,64 @@
+name: Tactical fact memory native research
+on:
+  push:
+    branches: ['research/tactical-fact-memory-20261229']
+    paths: ['.github/workflows/tactical-fact-memory.yml']
+permissions:
+  contents: read
+jobs:
+  fact-memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Existing tests, tactical fact contracts and prior retained memory verification
+        run: |
+          node --test research/tactical-fact-memory/test.mjs research/tactical-intent-memory/test.mjs research/decision-memory-expansion/test.mjs research/decision-memory/test.mjs research/strategic-memory/test-advisor.mjs research/preview-v2/test-turn-one.mjs research/offline/test.mjs research/shared/test-native-evidence.mjs
+          python -B -m unittest research.offline.test_report
+          node research/decision-memory/verify-receipt.mjs research/decision-memory/receipts/52598424520
+          node research/decision-memory-expansion/verify-receipt.mjs research/decision-memory-expansion/receipts/52604597497
+          node research/tactical-intent-memory/audit.mjs /tmp/tactical-audit-check.json
+          cmp research/tactical-intent-memory/audit.json /tmp/tactical-audit-check.json
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Restore exact V1 preview and native turn sources
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Freeze 100 fresh synthetic validation rosters and 200 seeds
+        run: node research/tactical-fact-memory/run.mjs freeze
+      - name: Reproduce 880 historical training seeds and capture matched single-slot decisions
+        run: node research/tactical-fact-memory/run.mjs train
+      - name: Evaluate frozen fact-conditioned memory on 200 fresh seeds
+        run: node research/tactical-fact-memory/run.mjs validate
+      - name: Bind gate and inspect
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('reports/tactical-fact-memory/gate.json'))
+          t=json.load(open('reports/tactical-fact-memory/training-summary.json'))
+          assert t['baselineReproduced']==880
+          assert r['summaries']['all']['games']==200 and r['summaries']['near-validation']['games']==136 and r['summaries']['diffuse-validation']['games']==64
+          assert r['productionPolicyChanged'] is False and r['liveAuthorization'] is False
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: tactical-fact-memory-${{ github.run_id }}
+          path: reports/tactical-fact-memory/
+          if-no-files-found: warn
+          retention-days: 90
