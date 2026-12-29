@@ -1,0 +1,46 @@
+name: Discovery Mega Salamence exploration
+on:
+  push:
+    branches: ['research/salamence-discovery-20261228']
+    paths: ['research/discovery/salamence.mjs', '.github/workflows/salamence-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  exploration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      LAB_LOG_INVALID: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
+      - run: python -B -m unittest research.offline.test_report research.offline.test_weekend
+      - uses: ./.github/actions/md-offline
+      - name: Isolated native joint-pruning repair
+        run: python -B research/offline/weekend_patch_joint.py
+      - name: Verify native migration after repair
+        run: |
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Discovery matched offline exploration
+        run: node research/discovery/salamence.mjs
+      - name: Synthetic Regigigas Doodle stress (supplemental)
+        run: node research/offline/froslass-regigigas.mjs discovery
+      - name: Archived Regigigas sheets (supplemental)
+        run: node research/offline/froslass-regigigas-archived.mjs discovery
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: salamence-discovery-${{ github.run_id }}
+          path: reports/offline/discovery/
+          if-no-files-found: warn
+          retention-days: 14
