@@ -1,0 +1,16 @@
+# Preview V2 — bounded joint opening review, Dec 29
+Research branch only. The previous full Discovery rerun used V1 against V1 and had 134/200 challenger wins (source Actions run 52444059469). The immutable compact reference below contains 200 simulated holdout games, not real player data. Exact artifact SHA-256, field digest, policy digest, team hash, selections, outcomes, per-opening scores, actual Mega events, and T1/T2 KO margins are retained. Prior launch gate was 132/200 against production opponents; it is a different comparison.
+
+## Changes
+- Predict opposing pairs from the visible roster and route mixture; preserve nonzero probability for less likely pairs. Evaluate all legal four/Mega routes, with a small threshold for overriding the sampled route; no forced Froslass quota.
+- Bounded joint action evaluation, explicit action opportunity cost, speed/order, lethal denial, Protect, Fake Out, conditional priority, Sash, spread and friendly damage, setup and several support moves. Three deterministic roll/accuracy scenarios, not an oracle. Mega route is a prediction at preview; actual Mega evolution remains legal native turn choice.
+- Turn policy adds setup denial and conditional-priority readiness; the native engine still determines attacks and outcomes. Approximate opponent actions, speed assumptions, weather conflicts, redirection and support are limitations; this is not an exhaustive turn search.
+- Compare candidate to exactly the prior opposing selection and seed on all 200 games with fresh native runs; independently check eight old controls. Preserve gate requiring nonregression and no event drop > 15 points. No new certification or live authorization. Only if gate passes, stage candidate in the ephemeral runner and rerun the full symmetric Discovery protocol with existing certificate rules.
+- V2 variants are diagnostic: this panel is exposed and cannot establish independent generalization. Never fit a memory policy on it and call its rerun independent. The actual independent panel must be unexposed and roster/event-disjoint.
+
+## Retention
+The previous workflow uploaded evidence for 14 days. A retained versioned summary is now in Git as `reference-memory.json`; the next run will output `memory.json`, rich comparisons, raw replays, and incremental receipts. Retain compact verified memory in Git independently of temporary artifacts. No live/private laptop data is read or copied. The offline public-sheet ID is valid only with its exact field digest. Query exact compatible team, policy and field:
+```
+node research/preview-v2/memory-query.mjs research/preview-v2/reference-memory.json <teamHash> <fieldDigest> <foeId> <policySha256>
+```
+This supports exact sample counts; unseen or incompatible versions remain neutral. It does **not** yet change choices based on results. Missing for actual learning: validated action/opponent context across runs, deduplication by native seed + policy + team + field, evidence with paired alternatives, an explicit independent training split and a guarded recommendation policy. Live OTS memory remains separately private and opt-in for offline training. Never promote an inferred better opening merely from one lost game.
