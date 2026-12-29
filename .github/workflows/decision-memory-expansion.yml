@@ -1,0 +1,60 @@
+name: Expand decision memory by source family
+on:
+  push:
+    branches: ['research/decision-memory-expansion-20261229']
+    paths: ['.github/workflows/decision-memory-expansion.yml']
+permissions:
+  contents: read
+jobs:
+  family-memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Existing test suites, family tests and retained-memory integrity
+        run: |
+          node --test research/decision-memory-expansion/test.mjs research/decision-memory/test.mjs research/strategic-memory/test-advisor.mjs research/preview-v2/test-turn-one.mjs research/offline/test.mjs research/shared/test-native-evidence.mjs
+          python -B -m unittest research.offline.test_report
+          node research/decision-memory/verify-receipt.mjs research/decision-memory/receipts/52598424520
+          node research/strategic-memory/verify-receipt.mjs research/strategic-memory/receipts/52596169717
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Restore exact V1 and native turn sources
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Freeze disjoint synthetic rosters and unique seed plan
+        run: node research/decision-memory-expansion/run.mjs freeze
+      - name: Expand one-decision evidence across 680 new native seeds
+        run: node research/decision-memory-expansion/run.mjs train
+      - name: Frozen-model validation on 368 novel synthetic seeds
+        run: node research/decision-memory-expansion/run.mjs validate
+      - name: Inspect and bind gate
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('reports/decision-memory-expansion/gate.json'))
+          assert r['summaries']['all']['games']==368
+          assert r['summaries']['near-validation']['games']==272 and r['summaries']['diffuse-validation']['games']==96
+          assert r['liveAuthorization'] is False and r['productionPolicyChanged'] is False
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: decision-memory-expansion-${{ github.run_id }}
+          path: reports/decision-memory-expansion/
+          if-no-files-found: warn
+          retention-days: 90
