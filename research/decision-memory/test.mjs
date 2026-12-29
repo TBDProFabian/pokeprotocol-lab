@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {eligible,publicState,actionSignature,alternatives} from './decision.mjs';
+import {fit,recommend} from './learner.mjs';
+const mon=(species,position,hpPct=100)=>({species,position,slot:position,hpPct,active:true,fainted:false,types:['Normal'],boosts:{},volatiles:[],status:'',item:'',ability:'',moveActions:1,protectStreak:0,lastMove:''});
+const side=(mons,aliveCount)=>({mons,aliveCount,unrevealed:0,conditions:{},megaUsed:false});
+const view={turn:3,me:side([mon('Salamence',0),mon('Sneasler',1)],4),opp:side([mon('Gholdengo',0),mon('Incineroar',1)],3),field:{weather:'',terrain:'',trickRoom:0,gravity:0},request:{active:[{},{}]}};
+const enc=j=>j.map(a=>a.id).join(',');
+const j=(a,b)=>[{kind:'move',slot:0,id:a,moveIndex:0,target:1,mega:false},{kind:'move',slot:1,id:b,moveIndex:1,target:2,mega:false}];
+const ranks=[{joint:j('tailwind','protect'),eval:{score:.6,offense:.1,defense:.2,support:.5}},{joint:j('hypervoice','closecombat'),eval:{score:.58,offense:.7,defense:.2,support:0}}];
+const dec={state:publicState(view),alternatives:alternatives(view,ranks,'tailwind,protect',enc)};
+test('eligible only on post-opening favorable public states',()=>{assert(eligible(view));assert(!eligible({...view,turn:2}));assert(!eligible({...view,request:{forceSwitch:[true,false]}}));});
+test('joint pressure trades off setup but preserves legal enumeration',()=>{assert.equal(dec.alternatives.P.choice,'hypervoice,closecombat');assert.equal(dec.alternatives.base.choice,'tailwind,protect');});
+test('semantic choice independent of native move index and private inputs',()=>{const a=j('hypervoice','closecombat'),b=structuredClone(a);b[0].moveIndex=3;assert.deepEqual(actionSignature(view,a),actionSignature(view,b));const w=structuredClone(view);w.opp.mons[0].evs={hp:32};w.opp.mons[0].name='nick';assert.deepEqual(publicState(view),publicState(w));});
+const identity={team:'one',policy:'two'};
+const row=(i)=>({kind:'exposed-training',nativeToken:'t'+i,roster:'r'+i,event:'e'+i%2,decision:dec,battles:Object.fromEntries(['A','P','S'].map(a=>[a,{win:a==='P',evidence:{valid:true,rejected:0,recovered:0,defaults:0,fallbacks:0}}]))});
+test('learn concrete successful alternatives across distinct rosters',()=>{const m=fit([row(0),row(1),row(2)],identity);assert.equal(recommend(m,identity,dec).arm,'P');assert.equal(recommend(m,{team:'other'},dec).arm,'A');});
+test('abstain on incompatible or sparse action evidence; reject held-out rows',()=>{const m=fit([row(0)],identity);assert.equal(recommend(m,identity,dec).arm,'A');assert.throws(()=>fit([row(0),row(0)],identity));assert.throws(()=>fit([{...row(0),kind:'novel'}],identity));});
