@@ -1,0 +1,94 @@
+name: Strategic memory and isolated opening validation
+on:
+  push:
+    branches: ['research/strategic-memory-20261229']
+    paths: ['.github/workflows/strategic-memory-rerun.yml']
+permissions:
+  contents: read
+jobs:
+  strategic-memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Memory, joint preview and existing protocol tests
+        run: |
+          node --test research/strategic-memory/test-advisor.mjs research/preview-v2/test-turn-one.mjs research/offline/test.mjs research/shared/test-native-evidence.mjs
+          python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Restore exact prior joint repair and candidate sources
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Freeze novel synthetic roster and native seed panel
+        run: node research/strategic-memory/run.mjs freeze
+      - name: Evaluate four isolated arms on all 200 previous matchups
+        run: node research/strategic-memory/run.mjs train
+      - name: Validate frozen arm and strategic memory on novel rosters
+        run: node research/strategic-memory/run.mjs validate
+      - name: Check fixed-arm gate before full offline rerun
+        id: gate
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open('reports/strategic-memory/gate.json'))
+          assert r['fixed']['games']==96 and r['memory']['games']==96 and r['liveAuthorization'] is False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('passed='+str(r['passed']).lower(),file=f)
+          print(json.dumps(r,indent=2))
+          PY
+      - name: Stage fixed arm offline only
+        if: steps.gate.outputs.passed == 'true'
+        run: python -B research/strategic-memory/stage.py
+      - name: Recheck native policy certification
+        if: steps.gate.outputs.passed == 'true'
+        run: |
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Full Discovery protocol from the original weekend seed
+        if: steps.gate.outputs.passed == 'true'
+        run: node research/offline/run.mjs discovery 2026-12-28
+      - name: Supplemental Regigigas stress
+        if: steps.gate.outputs.passed == 'true'
+        run: |
+          node research/offline/froslass-regigigas.mjs discovery
+          node research/offline/froslass-regigigas-archived.mjs discovery
+      - name: Verify existing certification requirements
+        if: steps.gate.outputs.passed == 'true'
+        run: python -B -m research.offline.verify reports/offline/discovery
+      - name: Bind protocol report to the experimental fixed arm
+        if: steps.gate.outputs.passed == 'true'
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('reports/offline/discovery')
+          r=json.load(open(p/'preview-policy.json'))
+          sha=lambda q:hashlib.sha256(Path(q).read_bytes()).hexdigest()
+          assert sha('champions-lab/src/engine/policy/preview.ts')==r['previewCandidateSha256']
+          assert sha('champions-lab/src/engine/policy/heuristic.ts')==r['turnCandidateSha256']
+          r.update(auditSha256=sha(p/'audit.json'),reportSha256=sha(p/'report.json'),liveAuthorization=False,productionPolicyChanged=False)
+          (p/'rerun-provenance.json').write_text(json.dumps(r,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: strategic-memory-${{ github.run_id }}
+          path: |
+            reports/strategic-memory/
+            reports/offline/discovery/
+            reports/preview-v2/source.json
+          if-no-files-found: warn
+          retention-days: 90
