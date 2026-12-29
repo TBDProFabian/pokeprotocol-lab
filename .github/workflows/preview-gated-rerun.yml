@@ -1,0 +1,73 @@
+name: Discovery full rerun after lead policy gate
+on:
+  push:
+    branches: ['research/preview-gated-rerun-20261228']
+    paths: ['.github/workflows/preview-gated-rerun.yml']
+permissions:
+  contents: read
+jobs:
+  gated-rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      POKEPROTOCOL_PREVIEW_GATE_ALL: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
+      - run: python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Bind archived native joint-pruning repair
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -c "import json; r=json.load(open('reports/offline/discovery/joint-repair.json')); assert r['after']=='fc61bc81e63ec8a8652055c45a8ed4939c5eb1548e6e34c5dbeccfd7bf11c4a9'"
+      - name: Compile separate candidate preview source
+        run: python -B research/preview-audit/install_candidate.py
+      - name: Evaluate every changed selection against all 200 original outcomes
+        run: node research/preview-audit/review-all.mjs
+      - name: Gate full rerun on non-regression and native evidence
+        run: python -B research/preview-audit/stage-policy.py
+      - name: Recheck native policy after experimental source swap
+        run: |
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Run full Discovery protocol from unchanged weekend seed
+        run: node research/offline/run.mjs discovery 2026-12-28
+      - name: Synthetic Regigigas Doodle stress (supplemental only)
+        run: node research/offline/froslass-regigigas.mjs discovery
+      - name: Verified archived Regigigas sheets (supplemental only)
+        run: node research/offline/froslass-regigigas-archived.mjs discovery
+      - name: Verify full protocol and unchanged certificate requirements
+        run: python -B -m research.offline.verify reports/offline/discovery
+      - name: Bind full receipt to experimental preview implementation
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('reports/offline/discovery')
+          r=json.loads((p/'preview-policy.json').read_text())
+          assert hashlib.sha256(Path('champions-lab/src/engine/policy/preview.ts').read_bytes()).hexdigest()==r['previewCandidateSha256']
+          r.update(auditSha256=hashlib.sha256((p/'audit.json').read_bytes()).hexdigest(),
+                   reportSha256=hashlib.sha256((p/'report.json').read_bytes()).hexdigest(),
+                   liveAuthorization=False,productionPolicyChanged=False)
+          (p/'rerun-provenance.json').write_text(json.dumps(r,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: preview-gated-rerun-${{ github.run_id }}
+          path: |
+            reports/preview-audit/
+            reports/offline/discovery/
+          if-no-files-found: warn
+          retention-days: 14
