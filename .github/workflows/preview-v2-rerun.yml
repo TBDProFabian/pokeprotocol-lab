@@ -1,0 +1,76 @@
+name: Joint preview V2 gated offline rerun
+on:
+  push:
+    branches: ['research/preview-v2-rerun-20261229']
+    paths: ['.github/workflows/preview-v2-rerun.yml','research/preview-v2/**']
+permissions:
+  contents: read
+jobs:
+  v2-gated-rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Preview model tests and existing protocol tests
+        run: |
+          node --test research/preview-v2/test-turn-one.mjs research/offline/test.mjs research/shared/test-native-evidence.mjs
+          python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Preserve archived native joint-pruning repair
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -c "import json; r=json.load(open('reports/offline/discovery/joint-repair.json')); assert r['after']=='fc61bc81e63ec8a8652055c45a8ed4939c5eb1548e6e34c5dbeccfd7bf11c4a9'"
+      - name: Generate original V1 and independent V2 candidate sources
+        run: |
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Native controlled replay of all 200 previous V1 battles
+        run: node research/preview-v2/review.mjs
+      - name: Require nonregression before symmetric offline protocol
+        run: python -B research/preview-v2/stage.py
+      - name: Recheck existing native policy certification
+        run: |
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Run complete Discovery protocol from unchanged seed and field
+        run: node research/offline/run.mjs discovery 2026-12-28
+      - name: Supplemental Regigigas stress (not certification)
+        run: |
+          node research/offline/froslass-regigigas.mjs discovery
+          node research/offline/froslass-regigigas-archived.mjs discovery
+      - name: Verify protocol and unchanged certification requirements
+        run: python -B -m research.offline.verify reports/offline/discovery
+      - name: Bind full report to ephemeral V2 policy
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('reports/offline/discovery')
+          r=json.loads((p/'preview-policy.json').read_text())
+          digest=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
+          assert digest('champions-lab/src/engine/policy/preview.ts')==r['previewCandidateSha256']
+          assert digest('champions-lab/src/engine/policy/heuristic.ts')==r['turnCandidateSha256']
+          r.update(auditSha256=digest(p/'audit.json'),reportSha256=digest(p/'report.json'),liveAuthorization=False,productionPolicyChanged=False)
+          (p/'rerun-provenance.json').write_text(json.dumps(r,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: preview-v2-rerun-${{ github.run_id }}
+          path: |
+            reports/preview-v2/
+            reports/offline/discovery/
+          if-no-files-found: warn
+          retention-days: 90
