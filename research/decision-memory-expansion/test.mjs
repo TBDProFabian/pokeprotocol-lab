@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {fit,recommend} from './learner.mjs';
+const mon=(s)=>({species:s,types:['Normal'],hp:4,status:'',boosts:[]});
+const side=(s)=>({alive:4,active:[mon(s),mon(s+'2')],conditions:[]});
+const choice=(x)=>({choice:x,signature:[['actor','move',x,'field',false]],eval:{score:1}});
+const dec={state:{own:side('a'),opp:side('b'),field:{trickRoom:0,weather:'',terrain:''}},alternatives:{base:choice('base'),P:choice('P'),S:choice('base')}};
+const identity={format:'test'};
+const row=(i,f='f'+i,e='e'+i%2,win=true)=>({kind:'exposed-training',family:f,nativeToken:'t'+i,roster:'roster'+i,event:e,decision:dec,battles:Object.fromEntries(['A','P','S'].map(a=>[a,{win:a==='P'?win:!win,evidence:{valid:true,rejected:0,recovered:0,defaults:0,fallbacks:0}}]))});
+test('independent source families and genuine events qualify',()=>{const m=fit([row(0),row(1),row(2)],identity);assert.equal(recommend(m,identity,dec).arm,'P');});
+test('many siblings from same family cannot qualify',()=>{const m=fit(Array.from({length:8},(_,i)=>row(i,'same')),identity);const rec=recommend(m,identity,dec);assert.equal(rec.arm,'A');assert.equal(rec.ranked[0].support,1);});
+test('positive families must occur in at least two events',()=>{const m=fit([row(0,'f0','e0'),row(1,'f1','e0'),row(2,'f2','e1',false)],identity);assert.equal(recommend(m,identity,dec).arm,'A');});
+test('deduplicate, reject validation rows, mismatched identity and unsupported actions',()=>{assert.throws(()=>fit([row(0),row(0)],identity));assert.throws(()=>fit([{...row(0),kind:'new-synthetic-validation'}],identity));const m=fit([row(0),row(1),row(2)],identity);assert.equal(recommend(m,{format:'other'},dec).arm,'A');const d={...dec,alternatives:{...dec.alternatives,P:choice('new')}};assert.equal(recommend(m,identity,d).arm,'A');});
