@@ -6,7 +6,7 @@ import {FORMAT_ID,PINS} from '../src/engine/pins.ts';
 import {normalizeSet,validateTeam} from '../src/engine/sets.ts';
 import {ruleSpread} from '../src/engine/priors.ts';
 import {FORMAT,digest,buildId,executableId,compositionId,researchSpread,splitTournamentRows} from './core.mjs';
-import {collectTournaments,completionEvidence,mdEvent,observedProvenance,topHalf,LIMITLESS} from './tournament-source.mjs';
+import {collectTournaments,completionEvidence,mdEvent,observedProvenance,topHalf,publicSpeciesName,LIMITLESS} from './tournament-source.mjs';
 
 const [input,output,asOf,trainingBefore,developmentBefore] = process.argv.slice(2);
 const date = value => /^\d{4}-\d\d-\d\d$/.test(value) && new Date(value).toISOString().slice(0,10) === value;
@@ -49,7 +49,7 @@ for (const {event,standings} of snapshot.events) {
       assert(Array.isArray(row.decklist) && row.decklist.length===6,'missing six-slot open team sheet');
       const inferredSlots=[];
       const sets=row.decklist.map((m,i)=>{
-        const species=sd.species.get(m.species ?? m.name ?? m.id);
+        const species=sd.species.get(publicSpeciesName(m));
         const nature=sd.natures.get(m.nature);
         const ability=sd.abilities.get(m.ability);
         const moves=m.attacks ?? m.moves;

@@ -1,0 +1,50 @@
+name: Offline lab verification
+on:
+  pull_request:
+    paths: ['research/offline/**', '.github/workflows/offline-master.yml']
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Offline study track (Commander focus; choose all to run the full matrix)
+        type: choice
+        required: true
+        default: commander
+        options: [froslass, charizard, discovery, commander, all]
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(inputs.track == 'all' && '["charizard","froslass","discovery","commander"]' || format('["{0}"]', inputs.track || 'commander')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
+      - run: python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: node research/offline/run.mjs ${{ matrix.mode }} 2026-12-24
+      - name: Archived Regigigas Doodle stress (supplemental only)
+        if: matrix.mode == 'froslass' || matrix.mode == 'commander'
+        run: node research/offline/froslass-regigigas.mjs ${{ matrix.mode }}
+      - name: Verified archived Regigigas sheets (supplemental only)
+        if: matrix.mode == 'froslass' || matrix.mode == 'commander'
+        run: node research/offline/froslass-regigigas-archived.mjs ${{ matrix.mode }}
+      - run: python -B -m research.offline.verify reports/offline/${{ matrix.mode }}
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: offline-${{ matrix.mode }}
+          path: reports/offline/
+          if-no-files-found: warn
+          retention-days: 14

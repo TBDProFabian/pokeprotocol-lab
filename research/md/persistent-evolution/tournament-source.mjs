@@ -3,6 +3,21 @@ import {FORMAT} from './core.mjs';
 
 export const LIMITLESS = 'https://play.limitlesstcg.com/api';
 const START = Date.parse('2026-12-02T02:00:00Z');
+// Limitless can publish gendered display names (e.g. Indeedee ♀) alongside explicit form ids.
+// Showdown's punctuation normalization erases those symbols, so never pass them through as names.
+export function publicSpeciesName(record) {
+  const name=record.species ?? record.name ?? record.id;
+  if(typeof name==='string' && /[♀♂]/u.test(name)){
+    const id=String(record.id??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const stem=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const female=name.includes('♀');
+    assert(!(female&&name.includes('♂')) &&
+      (female?id===stem+'f':id===stem+'m'||id===stem), 'conflicting or missing gendered species id');
+    return record.id;
+  }
+  return name;
+}
+
 export const validEventId = id => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(id);
 
 export function mdEvent(event, asOf) {
