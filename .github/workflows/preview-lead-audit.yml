@@ -1,0 +1,39 @@
+name: Preview lead logic targeted audit
+on:
+  push:
+    branches: ['research/preview-lead-audit-20261228']
+    paths: ['.github/workflows/preview-lead-audit.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LAB_LOG_INVALID: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Apply exactly the archived joint-pruning repair
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -c "import json; r=json.load(open('reports/offline/discovery/joint-repair.json')); assert r['after']=='fc61bc81e63ec8a8652055c45a8ed4939c5eb1548e6e34c5dbeccfd7bf11c4a9'"
+      - name: Build the isolated candidate preview module
+        run: python -B research/preview-audit/install_candidate.py
+      - name: Verify archived selections and targeted matched replays
+        run: node research/preview-audit/review.mjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: preview-lead-audit-${{ github.run_id }}
+          path: reports/preview-audit/
+          if-no-files-found: warn
+          retention-days: 14
