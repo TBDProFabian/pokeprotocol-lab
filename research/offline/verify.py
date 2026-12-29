@@ -9,6 +9,7 @@ from hashlib import sha256
 from .decision import comparison, decide, stress, endurance, RULES
 from .certification import benchmark_win_rate, qualify
 from .supplemental import archived_benchmark, archived_priority, synthetic_priority
+from .weekend import weekend_benchmark, DIGEST as WEEKEND_DIGEST
 
 STAGES = ['screen','offspring','selection','holdout','alternative-leads','without-core','featured']
 
@@ -196,7 +197,15 @@ def verify(directory):
     known=archive+field['train']+field['select']+prior_exposure(historical)
     dex=json.loads(Path('data/md/dex.json').read_text())
     base_species={s['id']:s['baseSpecies'] for s in dex['species']}
-    independent=fresh_field(field['test'],known,report['date'],base_species)
+    weekend=report.get('weekendBenchmark') is not None
+    if weekend:
+        repair=load('joint-repair')
+        require(repair['repair']=='joint-pruning-v1' and repair['before']!=repair['after'],'missing legal joint repair')
+        require(sha256(Path('champions-lab/src/engine/policy/heuristic.ts').read_bytes()).hexdigest()==repair['after'],'heuristic repair binding')
+        require(report['mode']=='discovery' and report['weekendBenchmark']==WEEKEND_DIGEST and
+                load('field')['sourceHash']==WEEKEND_DIGEST and
+                weekend_benchmark(field,report['date'],base_species),'weekend archive provenance mismatch')
+    independent=not weekend and fresh_field(field['test'],known,report['date'],base_species)
     if report['mode']=='froslass' and (independent or report.get('registeredFreeze') is not None):
         registered=json.loads(Path(__file__).with_name('froslass-freeze-20261224.json').read_text())
         check_registered_freeze(frozen,registered)
@@ -309,11 +318,28 @@ def verify(directory):
             evidence['gates']['gaps'].append('no target Mega deployment')
             evidence['gates'].update(competitive='MISSING',promotion='RETAIN CONTROL')
     # Team benchmark qualification does not assert competitive superiority or generalization.
+    if weekend:
+        # Both alternate Mega routes are part of this particular registered six.
+        # Do not qualify the proposed dual-mode roster if one route is never used.
+        required={'Froslass','Salamence'}
+        for name in routes:
+            sets=report['all'][name]['sets']
+            actual={sets[i]['species'] for i in routes[name]}
+            require(actual==({'Froslass'} if name=='control' else required),'weekend Mega routes changed')
+        def mega_counts(name):
+            rows=[r for r in baseline if r['name']==name]
+            return {species:sum(any(l.startswith('|-mega|'+r['side']) and '|'+species+'|' in l for l in r['events']) for r in rows)
+                    for species in sorted(required)}
+        modes=mega_counts(candidate)
+        evidence['weekendMegaModes']={'candidate':modes,'control':mega_counts('control')}
+        evidence['jointRepair']=repair
+        target_deployed=all(modes.values())
+        control_target_deployed=evidence['weekendMegaModes']['control']['Froslass']>0
     # Supplemental archived teams resolve threat coverage for certification only; never pool
     # their rows into the independent field or the promotion comparison.
     covered=set()
     supplemental_drops=[]
-    if report['mode'] in ('froslass','commander'):
+    if report['mode'] in ('froslass','commander') or weekend:
         arch=archived_priority(directory,frozen,base_species,report['mode'])
         synth=synthetic_priority(directory,frozen,report['mode'])
         evidence['supplementalPriority']=dict(archived=arch,synthetic=synth)
@@ -321,7 +347,7 @@ def verify(directory):
         supplemental_drops.extend(arch['stressDrops']+synth['stressDrops'])
     certification_missing=sorted(set(doc['missingPriority'])-covered)
     scope=('independent field' if independent else
-           'archived benchmark' if archived_benchmark(field,archive,base_species,report['date']) else 'unverified')
+           'archived benchmark' if weekend or archived_benchmark(field,archive,base_species,report['date']) else 'unverified')
     def build_certificate(name, exact_review, relative, stress_delta, deployed, endurance_delta, comparison_kind):
         benchmark=benchmark_win_rate(baseline,field['test'],name)
         digest=frozen['controlHash'] if name=='control' else frozen['candidateHash']

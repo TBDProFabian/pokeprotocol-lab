@@ -12,8 +12,11 @@ import {tracePlayers,audit} from '../shared/native-evidence.mjs';
 import {coherenceAdvisories,key} from '../shared/discovery_usage_gate.ts';
 import {buildId,FORMAT,researchSpread} from '../md/persistent-evolution/core.mjs';
 import {seedPlan,defenseGaps,admission,usageOf,review,split,independentPanel,priorExposure,hash} from './core.mjs';
+import {weekendField,WEEKEND_DIGEST} from './weekend.mjs';
 const root='research/offline/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const mode=process.argv[2],date=process.argv[3];
+const weekend=process.env.POKEPROTOCOL_WEEKEND_CHALLENGER==='1';
+if(weekend)assert(mode==='discovery'&&date==='2026-12-28'&&!process.argv[4]);
 assert(['discovery','commander','froslass','charizard'].includes(mode)&&/^\d{4}-\d\d-\d\d$/.test(date));
 const out='reports/offline/'+mode+'/';
 fs.mkdirSync(out,{recursive:true});
@@ -61,7 +64,9 @@ const inputs=raw.map(parseSheet);
 const past=inputs.slice(0,archive.length);
 const keySix=f=>f.team.map(base).sort().join('|');
 let field;
-if(process.argv[4]){
+if(weekend){
+ field=weekendField(validateTeam,base);
+}else if(process.argv[4]){
  // Freeze training and selection from the weekly archive. A pre-existing unexposed event
  // can be a validation event regardless of its day; no panel row enters the search.
  const known=past.concat(...['dec24.json','dec24-final.json'].map(path=>json(root+path).map(parseSheet)),
@@ -80,9 +85,9 @@ if(process.argv[4]){
 }
 const sample=usageOf(field.train);
 const featured=inputs.find(f=>f.id===54&&f.valid);assert(featured);
-save('field.json',{field,sample,sourceHash:hash(JSON.stringify(raw))});
+save('field.json',{field,sample,sourceHash:weekend?WEEKEND_DIGEST:hash(JSON.stringify(raw))});
 log('ingest',{raw:raw.length,excluded:field.excluded,train:field.train.length,select:field.select.length,test:field.test.length});
-const paste=solar?exportTeam(field.train.find(f=>f.id===48).team):read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt');
+const paste=weekend?read(root+'weekend-control.txt'):solar?exportTeam(field.train.find(f=>f.id===48).team):read(boss?'arena/commander-20261217.txt':'arena/chimera-control.txt');
 const pre=review(paste,records,date);
 const generationPre=registered?.preflight??pre;
 const target=generationPre?.threats??[];
@@ -111,7 +116,7 @@ function enter(name,sets,parent=null){
  return true;
 }
 assert(enter('control',control));
-if(!boss&&!solar)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
+if(!weekend&&!boss&&!solar)enter('reviewed',importTeam(read(root+'m6.txt')),'control');
 const random=rng(hash32((december?'queen-dec24-v2:':'offline-md-1:')+mode));
 const pick=xs=>xs[Math.floor(random()*xs.length)];
 const pool=field.train.flatMap(f=>f.team).filter(s=>!december||!stone(s));
@@ -125,6 +130,14 @@ const pin=s=>boss?['Dondozo','Tatsugiri'].includes(base(s)):(solar||mode==='fros
 function breed(parent,name,fresh){
  for(let n=0;n<600;n++){
   const sets=structuredClone(all[parent].sets);
+  if(weekend){
+    const s=pick(sets),stats=Object.keys(s.evs);
+    const a=pick(stats.filter(k=>s.evs[k]>0)),b=pick(stats.filter(k=>s.evs[k]<32&&k!==a));
+    const amount=Math.min(s.evs[a],32-s.evs[b],pick([2,4,8]));
+    s.evs[a]-=amount;s.evs[b]+=amount;
+    if(enter(name,sets,parent))return;
+    continue;
+   }
   const free=sets.map((s,i)=>pin(s)?-1:i).filter(i=>i>=0);
   if(fresh){
    for(const i of free)sets[i]=structuredClone(pick(pool));
@@ -143,7 +156,21 @@ function breed(parent,name,fresh){
  }
  throw Error('generation exhausted '+name);
 }
-for(let i=0;i<6;i++)breed(i<3?'control':'g1_'+(i-3),'g1_'+i,i<3);
+if(weekend){
+ const seed=importTeam(read(root+'weekend-seed.txt'));
+ assert(enter('weekend_seed',seed,'control'),'weekend candidate failed admission');
+ const choices=[
+ ['iron_head',1,s=>{s.moves=s.moves.map(m=>key(m)==='swordsdance'?'Iron Head':m)}],
+ ['chople',1,s=>{s.item='Chople Berry'}],
+ ['dire_claw',2,s=>{s.moves=s.moves.map(m=>key(m)==='gunkshot'?'Dire Claw':m)}],
+ ['froslass_bulk',0,s=>{s.evs={hp:0,atk:0,def:8,spa:26,spd:0,spe:32}}],
+ ['primarina_seed',4,s=>{s.item='Grassy Seed'}],
+ ['mence_modest',5,s=>{s.nature='Modest'}],
+ ];
+ for(const [label,i,mutate] of choices){
+  const v=structuredClone(seed);mutate(v[i]);assert(enter(label,v,'weekend_seed'),'targeted variant admission '+label);
+ }
+}else for(let i=0;i<6;i++)breed(i<3?'control':'g1_'+(i-3),'g1_'+i,i<3);
 if(december){
  for(let i=0;i<5;i++)breed('control','fresh_'+i,true);
  for(let i=0;i<3;i++){
@@ -213,6 +240,7 @@ function play(name,foe,seed,flip,style){
  const result=playBattle({p1:flip?foe.team:team,p2:flip?team:foe.team,seed,keepLog:true,maxTurns:180,
   players:trace.players,assume:agents.map(a=>a.assume)});
  const evidence=audit(result,trace.decisions);
+ if(!evidence.valid&&weekend)log('native-failure',{name,seed,foe:foe.id,side,trace:trace.decisions,evidence:result.evidence,tail:result.log.slice(-65)});
  assert(evidence.valid&&result.seed===seed,JSON.stringify({name,seed,evidence}));
  total.games++;total.attempts+=evidence.attempts;
  const events=result.log.filter(l=>/^\|(turn|move|switch|drag|faint|-damage|-heal|-mega|-activate|win)\|/.test(l));
@@ -269,18 +297,27 @@ if(december){
  const audit=json(out+'generation-coverage.json');
  for(const t of audit.teams)log('training-risk',{name:t.id,exposed:Object.keys(t.modes[1].flaggedMoves).length});
 }
+if(weekend){
+ const probeSeed=plan.schedule['master-md-v1|discovery|offspring|47'].seed;
+ const probeFoe=training[23];
+ assert.equal(probeFoe.id,1023,'diagnostic fixture moved');
+ log('reproduce',{name:'control',foe:probeFoe.id,seed:probeSeed});
+ play('control',probeFoe,probeSeed,true,'native');
+ log('reproduce-pass',{seed:probeSeed,foe:probeFoe.id});
+ total.games=0;total.attempts=0;
+}
 const first=stage('screen',Object.keys(all),training,2*training.length);
-const parents=first.filter(n=>all[n].status.eligible);assert(parents.length>=2);
+const parents=first.filter(n=>all[n].status.eligible&&(!weekend||n!=='control'));assert(parents.length>=2);
 for(let i=0;i<(december?8:4);i++)breed(parents[i%(december?3:2)],'g2_'+i,false);
 coverage('evolution',training);
 const second=stage('offspring',Object.keys(all),training,2*training.length);
-const final=['control',...new Set([...first.slice(0,2),...second.slice(0,2)].filter(n=>n!=='control'))];
+const final=['control',...new Set([...(weekend?['weekend_seed']:[]),...first.slice(0,2),...second.slice(0,2)].filter(n=>n!=='control'))];
 const rank=stage('selection',final,field.select,160);
 const pickName=rank.find(k=>k!=='control');
 const frozen={policy:'heuristic',format:FORMAT,controlHash:hash(paste),candidateHash:hash(all[pickName].text),
  selected:rank[0],challenger:pickName,final,build:buildId(all[rank[0]].sets)};
 if(registered)assert.deepEqual(frozen,registered.frozen,'registered Froslass freeze changed; do not open holdout');
-if(december||boss){
+if(december||boss||weekend){
  log('candidate',all[pickName].text);
  log('candidate-review',hash(all[pickName].text));
 }
@@ -291,7 +328,7 @@ stage('alternative-leads',pair,field.test,field.test.length*2,'reserve');
 stage('without-core',pair,field.test,field.test.length*2,'omit');
 stage('featured',pair,[featured],20);
 coverage('validation',field.test);
-if(december||boss){
+if(december||boss||weekend){
  const audit=json(out+'validation-coverage.json');
  log('priority',audit.missingPriority);
  for(const t of audit.teams.filter(t=>pair.includes(t.id))){
@@ -301,7 +338,8 @@ if(december||boss){
 const selected=all[frozen.selected],post=frozen.selected==='control'?pre:review(selected.text,records,date);
 log('selected',selected.sets.map(s=>[s.species,s.item]));
 const candidateReview=review(all[pickName].text,records,date);
-save('report.json',{mode,date,pre,post,candidateReview,all,summary,total,frozen,quarantine,registeredFreeze:registered?.date??null});
+save('report.json',{mode,date,pre,post,candidateReview,all,summary,total,frozen,quarantine,registeredFreeze:registered?.date??null,...(weekend?{weekendBenchmark:WEEKEND_DIGEST}:{})});
 fs.writeFileSync(out+'selected.txt',selected.text,{flag:'wx'});
 fs.writeFileSync(out+'challenger.txt',all[pickName].text,{flag:'wx'});
 log('finish',{mode,total,quarantine,decision:'pending independent verification'});
+

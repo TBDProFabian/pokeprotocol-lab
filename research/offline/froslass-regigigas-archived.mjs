@@ -14,7 +14,7 @@ import {publicSpeciesName} from '../md/persistent-evolution/tournament-source.mj
 import {researchSpread} from '../md/persistent-evolution/core.mjs';
 import {hash} from './core.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
-const mode=process.argv[2]??'froslass';assert(['froslass','commander'].includes(mode));
+const mode=process.argv[2]??'froslass';assert(['froslass','commander'].includes(mode)||mode==='discovery'&&process.env.POKEPROTOCOL_WEEKEND_CHALLENGER==='1');
 const out='reports/offline/'+mode+'/';
 const registered=json(out+'freeze.json');
 if(mode==='froslass')assert.deepEqual(registered,json('research/offline/froslass-freeze-20261224.json').frozen);
@@ -49,7 +49,7 @@ for(const fixture of archive.fixtures){
  const opening=['Starmie','Regigigas'].map(species=>opponent.findIndex(x=>x.species===species));
  assert(opening.every(i=>i>=0));
  for(const style of ['natural','forced-skill-swap-opening'])for(let i=0;i<24;i++){
-  const seed=[mode==='froslass'?'archived-regigigas-v1':'commander-archived-regigigas-v1',fixture.eventId,style,i].join('|'),token=seedFrom(seed).join(),flip=i%2===1;
+  const seed=[mode==='froslass'?'archived-regigigas-v1':mode+'-archived-regigigas-v1',fixture.eventId,style,i].join('|'),token=seedFrom(seed).join(),flip=i%2===1;
   assert(!tokens.has(token));tokens.add(token);
   for(const [arm,team] of Object.entries(teams)){
    const own=makePlayer({type:'heuristic'},dex,hash32(seed+'us')),
@@ -92,3 +92,4 @@ for(const fixture of archive.fixtures){
 }
 fs.writeFileSync(out+'regigigas-archived.json',JSON.stringify({scope:archive.scope,archiveSha:archive.archiveSha256,
  registered,cases})+'\n',{flag:'wx'});
+

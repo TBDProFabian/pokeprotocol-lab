@@ -145,7 +145,7 @@ def archived_priority(directory, frozen, base_species, mode='froslass'):
                 'supplement inferred spread invalid')
         opening=[next(i for i,s in enumerate(sets) if s['species']==n) for n in ('Starmie','Regigigas')]
         summary=validate_rows(case['rows'],('natural','forced-skill-swap-opening'),24,
-                              (('archived-regigigas-v1' if mode=='froslass' else 'commander-archived-regigigas-v1'),fixture['eventId']),opening,'Skill Swap',mode=mode)
+                              (('archived-regigigas-v1' if mode=='froslass' else mode+'-archived-regigigas-v1'),fixture['eventId']),opening,'Skill Swap',mode=mode)
         require(summary==case['summary'],'supplement archived score mismatch')
         by_case[fixture['eventId']]=summary
     if len(by_case)!=2:

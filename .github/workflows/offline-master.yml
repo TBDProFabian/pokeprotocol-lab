@@ -14,6 +14,7 @@ permissions:
   contents: read
 jobs:
   study:
+    if: github.head_ref != 'research/weekend-dual-mega-20261228'
     strategy:
       fail-fast: false
       matrix:
@@ -48,3 +49,46 @@ jobs:
           path: reports/offline/
           if-no-files-found: warn
           retention-days: 14
+
+  weekend-study:
+    if: github.head_ref == 'research/weekend-dual-mega-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      LAB_LOG_INVALID: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: node --test research/offline/test.mjs research/shared/test-native-evidence.mjs
+      - run: python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Install isolated joint-pruning repair
+        run: python -B research/offline/weekend_patch_joint.py
+      - name: Recheck native policy evidence after repair
+        run: |
+          python scripts/migration_gate.py run data/md/migration-contract.json reports/md battle
+          python scripts/migration_gate.py promote data/md/migration-contract.json reports/md
+      - name: Discovery dual-Mega qualification
+        run: node research/offline/run.mjs discovery 2026-12-28
+      - name: Synthetic Regigigas Doodle stress (supplemental only)
+        run: node research/offline/froslass-regigigas.mjs discovery
+      - name: Verified archived Regigigas sheets (supplemental only)
+        run: node research/offline/froslass-regigigas-archived.mjs discovery
+      - run: python -B -m research.offline.verify reports/offline/discovery
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: weekend-dual-mega-${{ github.run_id }}
+          path: reports/offline/discovery/
+          if-no-files-found: warn
+          retention-days: 14
+
