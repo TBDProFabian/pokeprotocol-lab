@@ -240,6 +240,7 @@ function play(name,foe,seed,flip,style){
  const result=playBattle({p1:flip?foe.team:team,p2:flip?team:foe.team,seed,keepLog:true,maxTurns:180,
   players:trace.players,assume:agents.map(a=>a.assume)});
  const evidence=audit(result,trace.decisions);
+ if(!evidence.valid&&weekend)log('native-failure',{name,seed,foe:foe.id,side,trace:trace.decisions,evidence:result.evidence,tail:result.log.slice(-65)});
  assert(evidence.valid&&result.seed===seed,JSON.stringify({name,seed,evidence}));
  total.games++;total.attempts+=evidence.attempts;
  const events=result.log.filter(l=>/^\|(turn|move|switch|drag|faint|-damage|-heal|-mega|-activate|win)\|/.test(l));
@@ -295,6 +296,15 @@ function stage(label,names,opponents,count,style='native',repeatControl=false){
 if(december){
  const audit=json(out+'generation-coverage.json');
  for(const t of audit.teams)log('training-risk',{name:t.id,exposed:Object.keys(t.modes[1].flaggedMoves).length});
+}
+if(weekend){
+ const probeSeed=plan.schedule['master-md-v1|discovery|offspring|47'].seed;
+ const probeFoe=training[23];
+ assert.equal(probeFoe.id,1023,'diagnostic fixture moved');
+ log('reproduce',{name:'control',foe:probeFoe.id,seed:probeSeed});
+ play('control',probeFoe,probeSeed,true,'native');
+ log('reproduce-pass',{seed:probeSeed,foe:probeFoe.id});
+ total.games=0;total.attempts=0;
 }
 const first=stage('screen',Object.keys(all),training,2*training.length);
 const parents=first.filter(n=>all[n].status.eligible&&(!weekend||n!=='control'));assert(parents.length>=2);
