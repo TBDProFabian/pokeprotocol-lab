@@ -1,0 +1,1295 @@
+{
+  "schema": "pokeprotocol.intent-memory-audit.v1",
+  "scope": "training-only diagnostic; prior validation not read; no new native battles or policy changes",
+  "sourceRun": 52604597497,
+  "sourceModelSha256": "f8437c2794864337e1cc9fd1cdcf23b3f30e68e18c4789785c2a567a3a45f921",
+  "codeSha256": "b69671bbf5ff7493d8536b871dcf8b9e57d74f2d9d49703fe7c739b014bc5414",
+  "sourceEntries": 325,
+  "distinct": 274,
+  "eligible": 132,
+  "excluded": 142,
+  "eligibleOutcomes": {
+    "comparisons": 132,
+    "families": 47,
+    "events": 7,
+    "positiveEvents": 5,
+    "up": 5,
+    "down": 14,
+    "mean": -0.031053698074974673,
+    "rescued": 6,
+    "regressed": 15,
+    "qualifying": false,
+    "votes": [
+      {
+        "family": "source:1064",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": 0.25,
+        "n": 4
+      },
+      {
+        "family": "source:1066",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": -0.25,
+        "n": 8
+      },
+      {
+        "family": "source:1069",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": 0,
+        "n": 3
+      },
+      {
+        "family": "source:1071",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": -0.14285714285714285,
+        "n": 7
+      },
+      {
+        "family": "source:1072",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1078",
+        "event": "6b21f646d3a8bbad6366ae18",
+        "mean": 0,
+        "n": 3
+      },
+      {
+        "family": "source:1081",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": -0.3333333333333333,
+        "n": 3
+      },
+      {
+        "family": "source:1084",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 2
+      },
+      {
+        "family": "source:1085",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 4
+      },
+      {
+        "family": "source:1096",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 7
+      },
+      {
+        "family": "source:1097",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": -0.25,
+        "n": 4
+      },
+      {
+        "family": "source:1100",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 10
+      },
+      {
+        "family": "source:1101",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1104",
+        "event": "6b3052d91778cf2281e83bd9",
+        "mean": 0,
+        "n": 4
+      },
+      {
+        "family": "source:1105",
+        "event": "6b3052d91778cf2281e83bd9",
+        "mean": 0,
+        "n": 4
+      },
+      {
+        "family": "source:1107",
+        "event": "6b3080b205a20e299439bcbd",
+        "mean": 0,
+        "n": 4
+      },
+      {
+        "family": "source:1117",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": -0.2,
+        "n": 5
+      },
+      {
+        "family": "source:1120",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": -0.2,
+        "n": 5
+      },
+      {
+        "family": "source:1121",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": -0.25,
+        "n": 4
+      },
+      {
+        "family": "source:1056",
+        "event": "6b045d5dada8eea1c94d0d80",
+        "mean": 0,
+        "n": 3
+      },
+      {
+        "family": "source:1059",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": -0.25,
+        "n": 4
+      },
+      {
+        "family": "source:1057",
+        "event": "6b045d5dada8eea1c94d0d80",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1060",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": 0,
+        "n": 3
+      },
+      {
+        "family": "source:1070",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": 0,
+        "n": 2
+      },
+      {
+        "family": "source:1073",
+        "event": "6b1f0a51d3a8bbad63669195",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1075",
+        "event": "6b21f646d3a8bbad6366ae18",
+        "mean": -0.5,
+        "n": 2
+      },
+      {
+        "family": "source:1076",
+        "event": "6b21f646d3a8bbad6366ae18",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1079",
+        "event": "6b21f646d3a8bbad6366ae18",
+        "mean": 0.5,
+        "n": 4
+      },
+      {
+        "family": "source:1080",
+        "event": "6b21f646d3a8bbad6366ae18",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1082",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1086",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": -0.3333333333333333,
+        "n": 3
+      },
+      {
+        "family": "source:1088",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 2
+      },
+      {
+        "family": "source:1092",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 1,
+        "n": 1
+      },
+      {
+        "family": "source:1094",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1095",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": -1,
+        "n": 1
+      },
+      {
+        "family": "source:1098",
+        "event": "6b28e1c1688eccc4e903ef0a",
+        "mean": -0.5,
+        "n": 2
+      },
+      {
+        "family": "source:1102",
+        "event": "6b3052d91778cf2281e83bd9",
+        "mean": -0.5,
+        "n": 2
+      },
+      {
+        "family": "source:1103",
+        "event": "6b3052d91778cf2281e83bd9",
+        "mean": -0.5,
+        "n": 2
+      },
+      {
+        "family": "source:1106",
+        "event": "6b3052d91778cf2281e83bd9",
+        "mean": 0,
+        "n": 2
+      },
+      {
+        "family": "source:1108",
+        "event": "6b3080b205a20e299439bcbd",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1110",
+        "event": "6b3080b205a20e299439bcbd",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1111",
+        "event": "6b3080b205a20e299439bcbd",
+        "mean": 1,
+        "n": 1
+      },
+      {
+        "family": "source:1113",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": 0,
+        "n": 2
+      },
+      {
+        "family": "source:1114",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": 1,
+        "n": 1
+      },
+      {
+        "family": "source:1116",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1118",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": 0,
+        "n": 1
+      },
+      {
+        "family": "source:1119",
+        "event": "6b28f9d3688eccc4e903ef48",
+        "mean": 0,
+        "n": 2
+      }
+    ]
+  },
+  "modes": [
+    {
+      "mode": "transition",
+      "groups": 76,
+      "multiFamily": 18,
+      "threeOrMore": 6,
+      "qualifying": 0,
+      "retrospective": {
+        "assessed": 0,
+        "assessedFamilies": 0,
+        "rescued": 0,
+        "regressed": 0,
+        "unchanged": 0
+      },
+      "patterns": [
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "hypervoice",
+            false,
+            "protect",
+            false,
+            [
+              "field",
+              "field",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 9,
+          "families": 6,
+          "events": 4,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.16666666666666666,
+          "rescued": 0,
+          "regressed": 1,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1066",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 3
+            },
+            {
+              "family": "source:1056",
+              "event": "6b045d5dada8eea1c94d0d80",
+              "mean": 0,
+              "n": 2
+            },
+            {
+              "family": "source:1059",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": -1,
+              "n": 1
+            },
+            {
+              "family": "source:1060",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1086",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1107",
+              "event": "6b3080b205a20e299439bcbd",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "35744,36953,36550,37759",
+            "49075,49478,49881,50284",
+            "4578,4175,3772,3369",
+            "45560,46769,46366,47575",
+            "57288,58497,58094,59303",
+            "7958,7555,7152,9973",
+            "20170,19767,19364,18961",
+            "63764,64973,64570,62555",
+            "26170,25767,25364,24961"
+          ]
+        },
+        {
+          "key": [
+            "sneasler",
+            "closecombat",
+            "protect",
+            false,
+            "spread-damage",
+            false,
+            [
+              "half-or-more",
+              "field",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 5,
+          "families": 4,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1064",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1069",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1070",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 2
+            },
+            {
+              "family": "source:1100",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "9769,8560,8963,10978",
+            "28926,28523,28120,30941",
+            "21066,20663,20260,19857",
+            "15433,14224,14627,16642",
+            "31817,30608,31011,33026"
+          ]
+        },
+        {
+          "key": [
+            "sneasler",
+            "closecombat",
+            "protect",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "half-or-more",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "different-target",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 10,
+          "families": 3,
+          "events": 3,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1100",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 8
+            },
+            {
+              "family": "source:1060",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1110",
+              "event": "6b3080b205a20e299439bcbd",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "22670,22267,21864,24685",
+            "28625,27416,27819,29834",
+            "35516,36725,36322,34307",
+            "7173,5964,6367,5158",
+            "64280,65489,65086,759",
+            "8107,8510,8913,9316",
+            "17,64344,64747,1226",
+            "9148,10357,9954,7939",
+            "61679,62082,62485,59664",
+            "1851,2254,2657,3060"
+          ]
+        },
+        {
+          "key": [
+            "kingambit",
+            "suckerpunch",
+            "protect",
+            false,
+            "spread-damage",
+            false,
+            [
+              "half-or-more",
+              "field",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 4,
+          "families": 3,
+          "events": 3,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1071",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 2
+            },
+            {
+              "family": "source:1107",
+              "event": "6b3080b205a20e299439bcbd",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1094",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "16485,15276,15679,14470",
+            "22312,23521,23118,24327",
+            "44742,44339,43936,46757",
+            "49512,50721,50318,51527"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "hypervoice",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "field",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 3,
+          "families": 3,
+          "events": 3,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.3333333333333333,
+          "rescued": 0,
+          "regressed": 1,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1059",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1075",
+              "event": "6b21f646d3a8bbad6366ae18",
+              "mean": -1,
+              "n": 1
+            },
+            {
+              "family": "source:1106",
+              "event": "6b3052d91778cf2281e83bd9",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "62951,63354,63757,60936",
+            "28816,30025,29622,30831",
+            "5888,7097,6694,7903"
+          ]
+        },
+        {
+          "key": [
+            "kingambit",
+            "kowtowcleave",
+            "suckerpunch",
+            false,
+            "protect",
+            false,
+            [
+              "half-or-more",
+              "half-or-more",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 3,
+          "families": 3,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.3333333333333333,
+          "rescued": 0,
+          "regressed": 1,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1064",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1071",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": -1,
+              "n": 1
+            },
+            {
+              "family": "source:1084",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "23939,24342,24745,25148",
+            "43311,43714,44117,41296",
+            "7303,7706,8109,5288"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "hypervoice",
+            false,
+            "spread-damage",
+            false,
+            [
+              "field",
+              "field",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 6,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.1,
+          "rescued": 0,
+          "regressed": 1,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1120",
+              "event": "6b28f9d3688eccc4e903ef48",
+              "mean": -0.2,
+              "n": 5
+            },
+            {
+              "family": "source:1105",
+              "event": "6b3052d91778cf2281e83bd9",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "19779,20182,20585,20988",
+            "42932,44141,43738,41723",
+            "36487,36890,37293,34472",
+            "61934,61531,61128,63949",
+            "42984,44193,43790,44999",
+            "38907,39310,39713,40116"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "protect",
+            false,
+            "protect",
+            false,
+            [
+              "field",
+              "field",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 5,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.25,
+          "rescued": 0,
+          "regressed": 2,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1066",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": -0.5,
+              "n": 4
+            },
+            {
+              "family": "source:1107",
+              "event": "6b3080b205a20e299439bcbd",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "35744,36953,36550,37759",
+            "4578,4175,3772,3369",
+            "48165,46956,47359,46150",
+            "20170,19767,19364,18961",
+            "26170,25767,25364,24961"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "protect",
+            "hypervoice",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "field",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 3,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.25,
+          "rescued": 0,
+          "regressed": 1,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1081",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": -0.5,
+              "n": 2
+            },
+            {
+              "family": "source:1104",
+              "event": "6b3052d91778cf2281e83bd9",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "64972,645,242,63763",
+            "56478,56075,55672,58493",
+            "46833,45624,46027,48042"
+          ]
+        },
+        {
+          "key": [
+            "primarina",
+            "protect",
+            "hypervoice",
+            false,
+            "conditional-priority-damage",
+            false,
+            [
+              "field",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 3,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1117",
+              "event": "6b28f9d3688eccc4e903ef48",
+              "mean": 0,
+              "n": 2
+            },
+            {
+              "family": "source:1108",
+              "event": "6b3080b205a20e299439bcbd",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "40085,38876,39279,38070",
+            "1120,2329,1926,3135",
+            "42088,43297,42894,44103"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "dracometeor",
+            false,
+            "protect",
+            false,
+            [
+              "field",
+              "half-or-more",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 3,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 1,
+          "mean": -0.25,
+          "rescued": 0,
+          "regressed": 1,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1056",
+              "event": "6b045d5dada8eea1c94d0d80",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1098",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": -0.5,
+              "n": 2
+            }
+          ],
+          "tokens": [
+            "15973,14764,15167,13958",
+            "6040,7249,6846,8055",
+            "15403,15806,16209,16612"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "dracometeor",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "field",
+              "half-or-more",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "different-target"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1084",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1060",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "60629,59420,59823,58614",
+            "4402,3999,3596,3193"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "dracometeor",
+            "protect",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "half-or-more",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "same-target",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1078",
+              "event": "6b21f646d3a8bbad6366ae18",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1113",
+              "event": "6b28f9d3688eccc4e903ef48",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "46341,45132,45535,44326",
+            "46676,47885,47482,45467"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "protect",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "field",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1057",
+              "event": "6b045d5dada8eea1c94d0d80",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1113",
+              "event": "6b28f9d3688eccc4e903ef48",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "35036,36245,35842,33827",
+            "49781,48572,48975,47766"
+          ]
+        },
+        {
+          "key": [
+            "kingambit",
+            "suckerpunch",
+            "protect",
+            false,
+            "targeted-damage",
+            false,
+            [
+              "half-or-more",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "same-target",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1066",
+              "event": "6b1f0a51d3a8bbad63669195",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1106",
+              "event": "6b3052d91778cf2281e83bd9",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "56945,55736,56139,58154",
+            "42995,43398,43801,44204"
+          ]
+        },
+        {
+          "key": [
+            "salamencemega",
+            "tailwind",
+            "dracometeor",
+            false,
+            "conditional-priority-damage",
+            false,
+            [
+              "field",
+              "half-or-more",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "different-target"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1079",
+              "event": "6b21f646d3a8bbad6366ae18",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1102",
+              "event": "6b3052d91778cf2281e83bd9",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "27566,27163,26760,29581",
+            "60273,59064,59467,61482"
+          ]
+        },
+        {
+          "key": [
+            "primarina",
+            "hypervoice",
+            "protect",
+            false,
+            "spread-damage",
+            false,
+            [
+              "field",
+              "field",
+              "field"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1088",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1121",
+              "event": "6b28f9d3688eccc4e903ef48",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "55620,56829,56426,54411",
+            "10420,11629,11226,9211"
+          ]
+        },
+        {
+          "key": [
+            "primarina",
+            "calmmind",
+            "protect",
+            false,
+            "conditional-priority-damage",
+            false,
+            [
+              "field",
+              "field",
+              "half-or-more"
+            ],
+            [
+              "not-two-targeted-attacks",
+              "not-two-targeted-attacks"
+            ]
+          ],
+          "comparisons": 2,
+          "families": 2,
+          "events": 2,
+          "positiveEvents": 0,
+          "up": 0,
+          "down": 0,
+          "mean": 0,
+          "rescued": 0,
+          "regressed": 0,
+          "qualifying": false,
+          "votes": [
+            {
+              "family": "source:1096",
+              "event": "6b28e1c1688eccc4e903ef0a",
+              "mean": 0,
+              "n": 1
+            },
+            {
+              "family": "source:1104",
+              "event": "6b3052d91778cf2281e83bd9",
+              "mean": 0,
+              "n": 1
+            }
+          ],
+          "tokens": [
+            "1941,732,1135,65462",
+            "29162,28759,28356,27953"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "contextual",
+      "groups": 110,
+      "multiFamily": 0,
+      "threeOrMore": 0,
+      "qualifying": 0,
+      "retrospective": {
+        "assessed": 0,
+        "assessedFamilies": 0,
+        "rescued": 0,
+        "regressed": 0,
+        "unchanged": 0
+      },
+      "patterns": []
+    },
+    {
+      "mode": "intent",
+      "groups": 110,
+      "multiFamily": 0,
+      "threeOrMore": 0,
+      "qualifying": 0,
+      "retrospective": {
+        "assessed": 0,
+        "assessedFamilies": 0,
+        "rescued": 0,
+        "regressed": 0,
+        "unchanged": 0
+      },
+      "patterns": []
+    }
+  ],
+  "productionPolicyChanged": false,
+  "liveAuthorization": false
+}
