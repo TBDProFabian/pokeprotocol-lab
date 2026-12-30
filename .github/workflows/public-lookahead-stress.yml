@@ -1,0 +1,58 @@
+name: Public lookahead hidden-world sensitivity
+on:
+  push:
+    branches: ['research/public-lookahead-20261229']
+    paths: ['.github/workflows/public-lookahead-stress.yml']
+permissions:
+  contents: read
+jobs:
+  public-lookahead-stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Retained evidence and new contract tests
+        run: |
+          node --test research/recovery-consensus/test.mjs research/purpose-directed-decisions/test.mjs research/tactical-fact-memory/test.mjs research/tactical-intent-memory/test.mjs research/workflow-reflexion/test.mjs research/workflow-reflexion/test-graded.mjs research/shared/test-native-evidence.mjs
+          node research/tactical-fact-memory/verify-receipt.mjs research/tactical-fact-memory/receipts/52612274993
+          python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Restore exact V1 preview and native turn sources
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Verify original immutable evidence
+        run: node research/public-lookahead/verify.mjs research/public-lookahead/receipts/52669689294
+      - name: Cross all six hidden reserve pairs with both SP profiles
+        run: node research/public-lookahead-stress/run.mjs
+      - name: Verify sensitivity study
+        run: |
+          python - <<'PY_VERIFY'
+          import json
+          r=json.load(open('reports/public-lookahead-stress/gate.json'))
+          assert r['cases']==7 and r['nativeBaselineReplays']==7
+          assert r['pairedCells']<=504
+          assert r['productionPolicyChanged'] is False and r['liveAuthorization'] is False
+          print(json.dumps(r,indent=2))
+          PY_VERIFY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: public-lookahead-stress-${{ github.run_id }}
+          path: reports/public-lookahead-stress/
+          if-no-files-found: warn
+          retention-days: 90
