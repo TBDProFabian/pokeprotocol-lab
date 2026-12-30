@@ -20,3 +20,10 @@ The receipt uses the parent experiment's storage format. Lessons compare all con
 All 2,304 original cells matched the previous archive exactly. 576 additional cells covered one replacement per opening. Tailwind survived slot pruning in 4 of 9 eligible openings and made 0 original shortlists versus 9 trial shortlists. No Veil opening met the weather requirement. Three top alternatives changed before risk checks. All 12 additions missed the mean, positive-cell and per-world thresholds. Both shortlists chose the same single override and finished 6–6, with zero rescues and zero regressions. The performance gate failed. No promotion.
 
 Future test: select a partner by which concrete threats change move order and which ally can capitalize. Keep a no-change option if no actionable advantage is predicted. Evaluate against untouched opponents only after development.
+
+To restore the archived ZIP, concatenate archive parts in lexical order:
+
+    cat research/joint-plans/archive/*.b64.* | base64 --decode > /tmp/joint.zip
+    sha256sum /tmp/joint.zip
+
+Expected SHA-256 is e5ad98894a1a85712ea7bec401e25cafd317585ee3780e66e6c4be8168109371. Use ZIP=/tmp/joint.zip, ARTIFACT_ID=18261574554 and a new temporary directory path for DEST.
