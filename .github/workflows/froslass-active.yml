@@ -2,7 +2,7 @@ name: Froslass active offline benchmark
 on:
   push:
     branches: ['research/froslass-active-20261230']
-    paths: [".github/workflows/froslass-active.yml"]
+    paths: ['.github/workflows/froslass-active.yml', 'research/froslass-active/**']
 permissions:
   contents: read
 jobs:
@@ -30,6 +30,7 @@ jobs:
         env:
           LAB_LOG_INVALID: '1'
           NODE_OPTIONS: --max-old-space-size=6144
+          FROSLASS_STRICT: "1"
         run: node research/offline/froslass-active.mjs
       - run: python -B research/froslass-active/verify.py
       - uses: actions/upload-artifact@v7.0.2

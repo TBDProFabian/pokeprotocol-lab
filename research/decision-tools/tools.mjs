@@ -92,7 +92,7 @@ export function observe(d,mode='off'){
  if(mode!=='shadow')throw Error('unsupported mode');
  if(!d?.portfolio)return {status:'unavailable'};
  try{return {status:'ok',...inspect(d)};}
- catch{return {status:'invalid-evidence'};}
+ catch(error){if(process.env.FROSLASS_STRICT==='1')throw error;return {status:'invalid-evidence'};}
 }
 // Offline review only. Exclude the entire query family and exact root.
 // Prefer contrasting examples then larger downside. Never apply a stored move.

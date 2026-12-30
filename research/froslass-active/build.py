@@ -29,3 +29,8 @@ patch("const final=['control'", "save('memory.json',memory());\nconst final=['co
 patch("policy:'heuristic'","policy:'froslass-active-v1'")
 patch("log('finish',","save('active.json',{stats,certified:false,live:false});log('tools',stats);log('finish',")
 src.with_name('froslass-active.mjs').write_text(s)
+# Align summation order with the independent observer for six-decimal rounding.
+search=Path('research/joint-plans/search.mjs')
+s=search.read_text()
+patch('for(const enemy of enemies)for','for(const enemy of enemies.slice().sort())for')
+search.write_text(s)
