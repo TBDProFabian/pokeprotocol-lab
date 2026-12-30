@@ -1,0 +1,31 @@
+name: Workflow Reflexion offline reproducibility
+on:
+  push:
+    branches: ['research/workflow-reflexion-20261229']
+    paths: ['.github/workflows/workflow-reflexion.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify original native receipt and run bounded memory contract tests
+        run: |
+          node research/tactical-fact-memory/verify-receipt.mjs research/tactical-fact-memory/receipts/52612274993
+          node --test research/tactical-fact-memory/test.mjs research/tactical-intent-memory/test.mjs research/workflow-reflexion/test.mjs research/workflow-reflexion/test-graded.mjs
+      - name: Reproduce grouped exact and graded memory without new native battles
+        run: |
+          node research/workflow-reflexion/evaluate.mjs /tmp/wr-exact
+          node research/workflow-reflexion/evaluate-graded.mjs /tmp/wr-graded
+          node research/workflow-reflexion/review.mjs /tmp/wr-exact /tmp/wr-graded /tmp/wr-review.json
+          python research/workflow-reflexion/retain.py verify /tmp/wr-exact /tmp/wr-graded /tmp/wr-review.json research/workflow-reflexion/receipt
