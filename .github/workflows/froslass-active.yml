@@ -1,0 +1,40 @@
+name: Froslass active offline benchmark
+on:
+  push:
+    branches: ['research/froslass-active-20261230']
+    paths: [".github/workflows/froslass-active.yml"]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - run: bash research/decision-tools/check.sh
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Prepare engine and active policy
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/froslass-active/build.py
+          node research/decision-tools/native.mjs
+      - name: Generate, screen, evolve and evaluate
+        env:
+          LAB_LOG_INVALID: '1'
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node research/offline/froslass-active.mjs
+      - run: python -B research/froslass-active/verify.py
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: froslass-active-${{ github.run_id }}
+          path: reports/froslass-active/
+          retention-days: 90
