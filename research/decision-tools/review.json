@@ -1,0 +1,873 @@
+[
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "bb65d8544209265d672ad2490a4ef391a79210d1997de94defd1936c7c9050be",
+    "family": "source:1109",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.00390625,
+        0.005964621375094627,
+        0.9862228786249054,
+        0.00390625
+      ],
+      "iterations": 64,
+      "gap": 0.007062341087440027,
+      "converged": true,
+      "lower": -0.4605588593166067,
+      "choices": [
+        "move 1 1, move 1 mega",
+        "move 1 2, move 1 mega",
+        "switch 3, move 1 mega",
+        "switch 3, move 4 mega"
+      ],
+      "eligible": [
+        "switch 3, move 1 mega",
+        "move 1 2, move 1 mega",
+        "switch 3, move 4 mega"
+      ]
+    },
+    "candidate": {
+      "weights": [
+        0.00390625,
+        0.00835714015883961,
+        0.9838303598411604,
+        0.00390625
+      ],
+      "iterations": 64,
+      "gap": 0.007599765904459377,
+      "converged": true,
+      "lower": -0.4608922727759867,
+      "choices": [
+        "move 1 1, move 1 mega",
+        "move 1 2, move 1 mega",
+        "switch 3, move 1 mega",
+        "move 1 1, move 3 mega"
+      ],
+      "eligible": [
+        "switch 3, move 1 mega",
+        "move 1 2, move 1 mega"
+      ]
+    },
+    "lesson": {
+      "goals": [
+        "disrupt",
+        "tailwind"
+      ],
+      "mean": 0.023617,
+      "worst": -0.291967,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "00f08b8c2a7d0a4ca4b595402ed58bbaf5e114580b54b26cfaf8ff7da93538d1",
+        "lesson": {
+          "goals": [
+            "disrupt",
+            "tailwind"
+          ],
+          "mean": -1.01035,
+          "worst": -2.268024,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "80338523f5ebca3567507966e045307c32372aed8568240d6d3d6aef1a483f5b",
+    "family": "source:1066",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.5611071329043907,
+        0.43498661709560943,
+        0.001953125,
+        0.001953125
+      ],
+      "iterations": 128,
+      "gap": 0.008460991410224106,
+      "converged": true,
+      "lower": -0.5068656095799657,
+      "choices": [
+        "move 3 2, move 2 2 mega",
+        "move 2 2, move 1 mega",
+        "move 1 2, move 2 2 mega",
+        "move 1 2, move 2 2"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.299280950648266,
+        0.5093646495578461,
+        0.0009765625,
+        0.19037783729388785
+      ],
+      "iterations": 256,
+      "gap": 0.007149823409494993,
+      "converged": true,
+      "lower": -0.47489040979718083,
+      "choices": [
+        "move 3 2, move 2 2 mega",
+        "move 2 2, move 1 mega",
+        "move 1 2, move 2 2 mega",
+        "move 4, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "preserve",
+        "tailwind"
+      ],
+      "mean": -0.021376,
+      "worst": -1.396056,
+      "passed": false
+    },
+    "related": []
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "a71f48fbc76df7c5b8f1b37af047826898a8e50a6d9f582b8ea6b90107cf9804",
+    "family": "source:1078",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.2554573022956269,
+        0.7435661352043732,
+        0.00048828125,
+        0.00048828125
+      ],
+      "iterations": 512,
+      "gap": 0.007682090789524226,
+      "converged": true,
+      "lower": 0.074952467008578,
+      "choices": [
+        "move 4, switch 4",
+        "switch 3, switch 4",
+        "switch 3, move 4 mega",
+        "switch 3, move 4"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.3083783702537387,
+        0.6906450672462614,
+        0.00048828125,
+        0.00048828125
+      ],
+      "iterations": 512,
+      "gap": 0.0075552709985545335,
+      "converged": true,
+      "lower": 0.07570720159700008,
+      "choices": [
+        "move 4, switch 4",
+        "switch 3, switch 4",
+        "switch 3, move 4 mega",
+        "switch 3, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "pivot",
+        "tailwind"
+      ],
+      "mean": -0.84447,
+      "worst": -1.839619,
+      "passed": false
+    },
+    "related": []
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "65a01adcf4728e0a43995d69844c57cb6c67499f298f4cc1e8345dd6bde834c4",
+    "family": "source:1062",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.46877398040062473,
+        0.12314309929842726,
+        0.4075946390509481,
+        0.00048828125
+      ],
+      "iterations": 512,
+      "gap": 0.0089720640744968,
+      "converged": true,
+      "lower": 0.7164673280033821,
+      "choices": [
+        "move 1 1, move 4",
+        "move 1 1, move 4 mega",
+        "move 1 1, move 1 mega",
+        "move 1 1, switch 4"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.5193874649517044,
+        0.09038739341099676,
+        0.38973686038729877,
+        0.00048828125
+      ],
+      "iterations": 512,
+      "gap": 0.008572168125382196,
+      "converged": true,
+      "lower": 0.718392419430104,
+      "choices": [
+        "move 1 1, move 4",
+        "move 1 1, move 4 mega",
+        "move 1 1, move 1 mega",
+        "move 1 1, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "tailwind"
+      ],
+      "mean": -0.655566,
+      "worst": -2.666199,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "32d833b2fcd3dc8e704e60c0075c2bb6f979fc36196ed5983dfbbed6277caa0a",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -1.166397,
+          "worst": -3.737106,
+          "passed": false
+        }
+      },
+      {
+        "root": "31103e39b91b5abb1dc2c02818c6332494ba449a9b4a13df343738fd757ab24f",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.1246,
+          "worst": -1.808404,
+          "passed": false
+        }
+      },
+      {
+        "root": "b816de113544968972c7f2ef92f453de7f674de3c4173417a5ca8b56de1cecac",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": 0.051377,
+          "worst": -1.777667,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "00f08b8c2a7d0a4ca4b595402ed58bbaf5e114580b54b26cfaf8ff7da93538d1",
+    "family": "source:1063",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.9922137544368477,
+        0.003879995563152272,
+        0.001953125,
+        0.001953125
+      ],
+      "iterations": 128,
+      "gap": 0.005045740498628937,
+      "converged": true,
+      "lower": -0.0031715498710238182,
+      "choices": [
+        "move 1 2, move 2 2 mega",
+        "move 1 2, move 2 2",
+        "move 1 2, move 4 mega",
+        "move 1 2, move 4"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.9910807986058666,
+        0.005012951394133411,
+        0.001953125,
+        0.001953125
+      ],
+      "iterations": 128,
+      "gap": 0.0066480585061987965,
+      "converged": true,
+      "lower": -0.004572798815976928,
+      "choices": [
+        "move 1 2, move 2 2 mega",
+        "move 1 2, move 2 2",
+        "move 1 2, move 4 mega",
+        "move 1 2, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "disrupt",
+        "tailwind"
+      ],
+      "mean": -1.01035,
+      "worst": -2.268024,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "bb65d8544209265d672ad2490a4ef391a79210d1997de94defd1936c7c9050be",
+        "lesson": {
+          "goals": [
+            "disrupt",
+            "tailwind"
+          ],
+          "mean": 0.023617,
+          "worst": -0.291967,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "31103e39b91b5abb1dc2c02818c6332494ba449a9b4a13df343738fd757ab24f",
+    "family": "source:1097",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.00390625,
+        0.014165178343524001,
+        0.00390625,
+        0.9780223216564761
+      ],
+      "iterations": 64,
+      "gap": 0.009517157162334589,
+      "converged": true,
+      "lower": 0.39352316538001364,
+      "choices": [
+        "move 4 1, move 2 1 mega",
+        "move 4 1, move 1 mega",
+        "move 3 2, move 2 2 mega",
+        "switch 3, move 1 mega"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.006317258769974521,
+        0.9858702412300255,
+        0.00390625,
+        0.00390625
+      ],
+      "iterations": 64,
+      "gap": 0.00879923511685321,
+      "converged": true,
+      "lower": 0.22708980665666992,
+      "choices": [
+        "move 4 1, move 2 1 mega",
+        "move 4 1, move 1 mega",
+        "move 3 2, move 2 2 mega",
+        "move 4 1, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "tailwind"
+      ],
+      "mean": -0.1246,
+      "worst": -1.808404,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "32d833b2fcd3dc8e704e60c0075c2bb6f979fc36196ed5983dfbbed6277caa0a",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -1.166397,
+          "worst": -3.737106,
+          "passed": false
+        }
+      },
+      {
+        "root": "65a01adcf4728e0a43995d69844c57cb6c67499f298f4cc1e8345dd6bde834c4",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.655566,
+          "worst": -2.666199,
+          "passed": false
+        }
+      },
+      {
+        "root": "b816de113544968972c7f2ef92f453de7f674de3c4173417a5ca8b56de1cecac",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": 0.051377,
+          "worst": -1.777667,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "2be1ccbf66e4cb991104f208b4774233d46300a4f420402ad4d26fb81cbd6201",
+    "family": "source:1119",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.08228943922783946,
+        0.10937472395680513,
+        0.001953125,
+        0.8063827118153553
+      ],
+      "iterations": 128,
+      "gap": 0.00720074348868599,
+      "converged": true,
+      "lower": -0.18548686342366955,
+      "choices": [
+        "move 3 1, move 4 1",
+        "move 2 2, move 1 2",
+        "move 2 2, move 4 1",
+        "move 2 2, move 1 1"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.11917914404919809,
+        0.625412261396208,
+        0.255164453929593,
+        0.000244140625
+      ],
+      "iterations": 1024,
+      "gap": 0.005390739573638947,
+      "converged": true,
+      "lower": -0.2499545043772069,
+      "choices": [
+        "move 3 1, move 4 1",
+        "move 2 2, move 1 2",
+        "move 2 2, move 4 1",
+        "move 4, move 4 1"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "preserve"
+      ],
+      "mean": -0.184838,
+      "worst": -2.442936,
+      "passed": false
+    },
+    "related": []
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "b816de113544968972c7f2ef92f453de7f674de3c4173417a5ca8b56de1cecac",
+    "family": "source:1104",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.46325626775834905,
+        0.5324310495409603,
+        0.0033361202006907693,
+        0.0009765625
+      ],
+      "iterations": 256,
+      "gap": 0.009059457994473163,
+      "converged": true,
+      "lower": 0.6347547796242933,
+      "choices": [
+        "move 2 2, move 2 1 mega",
+        "move 2 2, move 4 mega",
+        "move 2 2, move 4",
+        "move 2 2, move 2 1"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.001953125,
+        0.32230347506637924,
+        0.004081536766896405,
+        0.6716618631667244
+      ],
+      "iterations": 128,
+      "gap": 0.009843364687783018,
+      "converged": true,
+      "lower": 0.6704388313750643,
+      "choices": [
+        "move 2 2, move 2 1 mega",
+        "move 2 2, move 4 mega",
+        "move 2 2, move 4",
+        "move 2 2, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "tailwind"
+      ],
+      "mean": 0.051377,
+      "worst": -1.777667,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "32d833b2fcd3dc8e704e60c0075c2bb6f979fc36196ed5983dfbbed6277caa0a",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -1.166397,
+          "worst": -3.737106,
+          "passed": false
+        }
+      },
+      {
+        "root": "65a01adcf4728e0a43995d69844c57cb6c67499f298f4cc1e8345dd6bde834c4",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.655566,
+          "worst": -2.666199,
+          "passed": false
+        }
+      },
+      {
+        "root": "31103e39b91b5abb1dc2c02818c6332494ba449a9b4a13df343738fd757ab24f",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.1246,
+          "worst": -1.808404,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "32d833b2fcd3dc8e704e60c0075c2bb6f979fc36196ed5983dfbbed6277caa0a",
+    "family": "source:1060",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.33939789633456585,
+        0.6586489786654341,
+        0.0009765625,
+        0.0009765625
+      ],
+      "iterations": 256,
+      "gap": 0.008546752406418334,
+      "converged": true,
+      "lower": 0.2353834904651932,
+      "choices": [
+        "move 3 1, move 2 1 mega",
+        "move 3 1, move 2 1",
+        "move 1 2, move 4 mega",
+        "move 1 2, move 4"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.31594892292676563,
+        0.6820979520732343,
+        0.0009765625,
+        0.0009765625
+      ],
+      "iterations": 256,
+      "gap": 0.007741266858385859,
+      "converged": true,
+      "lower": 0.2330327934436843,
+      "choices": [
+        "move 3 1, move 2 1 mega",
+        "move 3 1, move 2 1",
+        "move 1 2, move 4 mega",
+        "move 1 2, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "tailwind"
+      ],
+      "mean": -1.166397,
+      "worst": -3.737106,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "65a01adcf4728e0a43995d69844c57cb6c67499f298f4cc1e8345dd6bde834c4",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.655566,
+          "worst": -2.666199,
+          "passed": false
+        }
+      },
+      {
+        "root": "31103e39b91b5abb1dc2c02818c6332494ba449a9b4a13df343738fd757ab24f",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.1246,
+          "worst": -1.808404,
+          "passed": false
+        }
+      },
+      {
+        "root": "b816de113544968972c7f2ef92f453de7f674de3c4173417a5ca8b56de1cecac",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": 0.051377,
+          "worst": -1.777667,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "a16c66c029fa74d998dbec857b1faefcc43602feb7363f5c5b3c1fac2721bc59",
+    "family": "source:1118",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.4915594974832151,
+        0.001953125,
+        0.504534252516785,
+        0.001953125
+      ],
+      "iterations": 128,
+      "gap": 0.005362281670369451,
+      "converged": true,
+      "lower": 0.14893175778934403,
+      "choices": [
+        "switch 4, move 2 1 mega",
+        "switch 4, move 2 1",
+        "move 2 2, move 2 1 mega",
+        "move 2 2, move 2 1"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.4155176317611539,
+        0.007886175252035488,
+        0.5726899429868104,
+        0.00390625
+      ],
+      "iterations": 64,
+      "gap": 0.009891146136198098,
+      "converged": true,
+      "lower": 0.14950911784614604,
+      "choices": [
+        "switch 4, move 2 1 mega",
+        "switch 4, move 2 1",
+        "move 2 2, move 2 1 mega",
+        "move 2 1, move 3 mega"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "tailwind"
+      ],
+      "mean": -0.421515,
+      "worst": -1.592469,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "32d833b2fcd3dc8e704e60c0075c2bb6f979fc36196ed5983dfbbed6277caa0a",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -1.166397,
+          "worst": -3.737106,
+          "passed": false
+        }
+      },
+      {
+        "root": "65a01adcf4728e0a43995d69844c57cb6c67499f298f4cc1e8345dd6bde834c4",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.655566,
+          "worst": -2.666199,
+          "passed": false
+        }
+      },
+      {
+        "root": "31103e39b91b5abb1dc2c02818c6332494ba449a9b4a13df343738fd757ab24f",
+        "lesson": {
+          "goals": [
+            "tailwind"
+          ],
+          "mean": -0.1246,
+          "worst": -1.808404,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "915615985b0aefafd185f0db2a5c1a2f22c81691e3f107c7b50ae2c4a8a3ebe8",
+    "family": "source:1085",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.7351113459915376,
+        0.001953125,
+        0.0974041108023755,
+        0.16553141820608674
+      ],
+      "iterations": 128,
+      "gap": 0.008952015908227418,
+      "converged": true,
+      "lower": 0.28859954912318153,
+      "choices": [
+        "move 4, move 1",
+        "move 2 1, move 1",
+        "move 4, move 3",
+        "move 1 2, move 3"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.8618924430286712,
+        0.0042476505789006466,
+        0.13190678139242792,
+        0.001953125
+      ],
+      "iterations": 128,
+      "gap": 0.007023204695851326,
+      "converged": true,
+      "lower": 0.28614059562115846,
+      "choices": [
+        "move 4, move 1",
+        "move 2 1, move 1",
+        "move 4, move 3",
+        "move 4, switch 3"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "pivot",
+        "preserve"
+      ],
+      "mean": -0.544989,
+      "worst": -2.167917,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "f3b327759631e32f85bb3cdff0dbcfde7b5b6c6d6c11e256323ff82ba1758409",
+        "lesson": {
+          "goals": [
+            "pivot",
+            "preserve"
+          ],
+          "mean": -0.333783,
+          "worst": -2.033381,
+          "passed": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "468b8c95854910eb72d17fbf6f8f4b568759e4544554640e503c64e764ce5397",
+    "root": "f3b327759631e32f85bb3cdff0dbcfde7b5b6c6d6c11e256323ff82ba1758409",
+    "family": "source:1106",
+    "status": "ok",
+    "control": {
+      "weights": [
+        0.00390625,
+        0.98828125,
+        0.00390625,
+        0.00390625
+      ],
+      "iterations": 64,
+      "gap": 0.005624944498697881,
+      "converged": true,
+      "lower": 0.6622977221679688,
+      "choices": [
+        "move 1 2, move 1 2",
+        "move 1 1, move 1 2",
+        "move 3 2, move 1 1",
+        "move 3 1, move 1 2"
+      ],
+      "eligible": []
+    },
+    "candidate": {
+      "weights": [
+        0.00548280725885324,
+        0.9867046927411467,
+        0.00390625,
+        0.00390625
+      ],
+      "iterations": 64,
+      "gap": 0.007630596472944173,
+      "converged": true,
+      "lower": 0.6602920701937225,
+      "choices": [
+        "move 1 2, move 1 2",
+        "move 1 1, move 1 2",
+        "move 3 2, move 1 1",
+        "move 4, switch 4"
+      ],
+      "eligible": []
+    },
+    "lesson": {
+      "goals": [
+        "pivot",
+        "preserve"
+      ],
+      "mean": -0.333783,
+      "worst": -2.033381,
+      "passed": false
+    },
+    "related": [
+      {
+        "root": "915615985b0aefafd185f0db2a5c1a2f22c81691e3f107c7b50ae2c4a8a3ebe8",
+        "lesson": {
+          "goals": [
+            "pivot",
+            "preserve"
+          ],
+          "mean": -0.544989,
+          "worst": -2.167917,
+          "passed": false
+        }
+      }
+    ]
+  }
+]

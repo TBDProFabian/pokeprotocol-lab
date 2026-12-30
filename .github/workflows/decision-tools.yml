@@ -1,0 +1,32 @@
+name: Offline decision tool regression
+on:
+  push:
+    branches: ['research/decision-tools-20261230']
+    paths: ['research/decision-tools/**', '.github/workflows/decision-tools.yml', 'research/joint-plans/**']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - run: bash research/decision-tools/check.sh
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Compare native decisions with shadow enabled and disabled
+        env:
+          LAB_LOG_INVALID: '1'
+          POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+          node research/decision-tools/native.mjs
