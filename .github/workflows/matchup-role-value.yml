@@ -1,0 +1,63 @@
+name: Matchup-role value controlled diagnostic
+on:
+  push:
+    branches: ['research/matchup-role-value-20261230']
+    paths: ['.github/workflows/matchup-role-value.yml']
+permissions:
+  contents: read
+jobs:
+  matchup-role-value:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Retained evidence and new contract tests
+        run: |
+          node --test research/matchup-role-value/test.mjs research/recovery-consensus/test.mjs research/purpose-directed-decisions/test.mjs research/tactical-fact-memory/test.mjs research/tactical-intent-memory/test.mjs research/workflow-reflexion/test.mjs research/workflow-reflexion/test-graded.mjs research/shared/test-native-evidence.mjs
+          node research/public-lookahead/verify.mjs research/public-lookahead/receipts/52669689294
+          node research/public-lookahead-stress/verify.mjs research/public-lookahead-stress/receipts/52670356699
+          node research/tactical-fact-memory/verify-receipt.mjs research/tactical-fact-memory/receipts/52612274993
+          python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Restore exact V1 preview and native turn sources
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Prove public integrity and role symmetry, then freeze 16 exposed seeds
+        run: |
+          node research/matchup-role-value/audit.mjs
+          node research/matchup-role-value/run.mjs freeze
+      - name: Compare material and matchup-role objectives on identical hypothetical branches
+        run: node research/matchup-role-value/run.mjs evaluate
+      - name: Verify bounded evaluation
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('reports/matchup-role-value/gate.json'))
+          for arm in ('B','C'):
+              assert r['summaries'][arm]['all']['games']==16 and r['summaries'][arm]['losses']['games']==8 and r['summaries'][arm]['wins']['games']==8
+          assert r['nativeGames']==16+r['summaries']['B']['all']['changed']+r['summaries']['C']['all']['changed']-r['comparison']['shared']
+          assert r['productionPolicyChanged'] is False and r['liveAuthorization'] is False
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: matchup-role-value-${{ github.run_id }}
+          path: reports/matchup-role-value/
+          if-no-files-found: warn
+          retention-days: 90
