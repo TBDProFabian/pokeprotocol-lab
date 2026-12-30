@@ -1,0 +1,377 @@
+[
+  {
+    "root": "bb65d8544209265d672ad2490a4ef391a79210d1997de94defd1936c7c9050be",
+    "lead": [
+      3,
+      5
+    ],
+    "added": {
+      "added": "move 1 1, move 3 mega",
+      "removed": "switch 3, move 4 mega",
+      "goals": [
+        "disrupt",
+        "tailwind"
+      ],
+      "rank": 2
+    },
+    "mean": 0.023617,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "root": "80338523f5ebca3567507966e045307c32372aed8568240d6d3d6aef1a483f5b",
+    "lead": [
+      2,
+      5
+    ],
+    "added": {
+      "added": "move 4, move 3 mega",
+      "removed": "move 1 2, move 2 2",
+      "goals": [
+        "preserve",
+        "tailwind"
+      ],
+      "rank": 14
+    },
+    "mean": -0.021376,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "root": "a71f48fbc76df7c5b8f1b37af047826898a8e50a6d9f582b8ea6b90107cf9804",
+    "lead": [
+      2,
+      5
+    ],
+    "added": {
+      "added": "switch 3, move 3 mega",
+      "removed": "switch 3, move 4",
+      "goals": [
+        "pivot",
+        "tailwind"
+      ],
+      "rank": 10
+    },
+    "mean": -0.84447,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "root": "65a01adcf4728e0a43995d69844c57cb6c67499f298f4cc1e8345dd6bde834c4",
+    "lead": [
+      2,
+      5
+    ],
+    "added": {
+      "added": "move 1 1, move 3 mega",
+      "removed": "move 1 1, switch 4",
+      "goals": [
+        "tailwind"
+      ],
+      "rank": 7
+    },
+    "mean": -0.655566,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "root": "00f08b8c2a7d0a4ca4b595402ed58bbaf5e114580b54b26cfaf8ff7da93538d1",
+    "lead": [
+      3,
+      5
+    ],
+    "added": {
+      "added": "move 1 2, move 3 mega",
+      "removed": "move 1 2, move 4",
+      "goals": [
+        "disrupt",
+        "tailwind"
+      ],
+      "rank": 9
+    },
+    "mean": -1.01035,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "root": "31103e39b91b5abb1dc2c02818c6332494ba449a9b4a13df343738fd757ab24f",
+    "lead": [
+      3,
+      5
+    ],
+    "added": {
+      "added": "move 4 1, move 3 mega",
+      "removed": "switch 3, move 1 mega",
+      "goals": [
+        "tailwind"
+      ],
+      "rank": 6
+    },
+    "mean": -0.1246,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "root": "2be1ccbf66e4cb991104f208b4774233d46300a4f420402ad4d26fb81cbd6201",
+    "lead": [
+      2,
+      3
+    ],
+    "added": {
+      "added": "move 4, move 4 1",
+      "removed": "move 2 2, move 1 1",
+      "goals": [
+        "preserve"
+      ],
+      "rank": 23
+    },
+    "mean": -0.184838,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "root": "b816de113544968972c7f2ef92f453de7f674de3c4173417a5ca8b56de1cecac",
+    "lead": [
+      2,
+      5
+    ],
+    "added": {
+      "added": "move 2 2, move 3 mega",
+      "removed": "move 2 2, move 2 1",
+      "goals": [
+        "tailwind"
+      ],
+      "rank": 6
+    },
+    "mean": 0.051377,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "root": "32d833b2fcd3dc8e704e60c0075c2bb6f979fc36196ed5983dfbbed6277caa0a",
+    "lead": [
+      2,
+      5
+    ],
+    "added": {
+      "added": "move 1 2, move 3 mega",
+      "removed": "move 1 2, move 4",
+      "goals": [
+        "tailwind"
+      ],
+      "rank": 18
+    },
+    "mean": -1.166397,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "root": "a16c66c029fa74d998dbec857b1faefcc43602feb7363f5c5b3c1fac2721bc59",
+    "lead": [
+      2,
+      5
+    ],
+    "added": {
+      "added": "move 2 1, move 3 mega",
+      "removed": "move 2 2, move 2 1",
+      "goals": [
+        "tailwind"
+      ],
+      "rank": 23
+    },
+    "mean": -0.421515,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "root": "915615985b0aefafd185f0db2a5c1a2f22c81691e3f107c7b50ae2c4a8a3ebe8",
+    "lead": [
+      2,
+      4
+    ],
+    "added": {
+      "added": "move 4, switch 3",
+      "removed": "move 1 2, move 3",
+      "goals": [
+        "preserve",
+        "pivot"
+      ],
+      "rank": 16
+    },
+    "mean": -0.544989,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "root": "f3b327759631e32f85bb3cdff0dbcfde7b5b6c6d6c11e256323ff82ba1758409",
+    "lead": [
+      2,
+      3
+    ],
+    "added": {
+      "added": "move 4, switch 4",
+      "removed": "move 3 1, move 1 2",
+      "goals": [
+        "preserve",
+        "pivot"
+      ],
+      "rank": 5
+    },
+    "mean": -0.333783,
+    "failed": [
+      "mean",
+      "positiveCells",
+      "lowerQuartile",
+      "worst",
+      "reserveOrSpread"
+    ],
+    "selected": false,
+    "top": false,
+    "status": "exposed diagnostic only",
+    "outcomes": [
+      true,
+      true,
+      true
+    ]
+  }
+]
