@@ -26,6 +26,13 @@ jobs:
           python -B research/offline/weekend_patch_joint.py
           python -B research/froslass-active/build.py
           node research/decision-tools/native.mjs
+      - name: Reproduce screen 77 before repair
+        run: REPLAY_77=before FROSLASS_STRICT=1 node research/offline/froslass-active.mjs
+      - name: Check repaired screen 77 without recovered choices
+        run: |
+          python research/froslass-active/imprison.py
+          REPLAY_77=after FROSLASS_STRICT=1 node research/offline/froslass-active.mjs
+          node research/decision-tools/native.mjs
       - name: Generate, screen, evolve and evaluate
         env:
           LAB_LOG_INVALID: '1'

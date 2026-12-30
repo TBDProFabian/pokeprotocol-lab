@@ -34,3 +34,25 @@ search=Path('research/joint-plans/search.mjs')
 s=search.read_text()
 patch('for(const enemy of enemies)for','for(const enemy of enemies.slice().sort())for')
 search.write_text(s)
+# Reproduce the exact failure in a separate process before scoring.
+src=src.with_name('froslass-active.mjs')
+s=src.read_text()
+patch("const out='reports/froslass-active/';","const probe=process.env.REPLAY_77;const out='reports/froslass-active/'+(probe?probe+'/':'');")
+patch('if(!evidence.valid&&weekend)',"""if(!evidence.valid){
+  save('failure.json',{name,seed,side,foe:foe.id,decisions:trace.decisions,evidence:result.evidence,events:result.log});
+  if(probe==='before'&&evidence.rejected===1&&evidence.recovered===1&&evidence.attempts===19){
+   log('reproduced',{rejected:result.evidence.events.filter(x=>x.accepted===false||x.kind==='rejected'),imprison:result.log.filter(x=>/imprison/i.test(x))});
+   process.exit(0);
+  }
+ }
+ if(!evidence.valid)""")
+patch('const first=stage(', """if(probe){
+ const foe=training[38];assert.equal(foe.id,1025);
+ const r=play('control',foe,plan.schedule['master-md-v1|froslass|screen|77'].seed,true,'native','screen');
+ assert.equal(probe,'after','Original failure did not reproduce');
+ save('validated.json',r);log('probe-pass',r.evidence);process.exit(0);
+}
+const first=stage(""")
+patch('   rows.push(r);',"""   fs.appendFileSync(out+'checkpoint.jsonl',JSON.stringify({label,i,...r})+'\\n');
+   rows.push(r);""")
+src.write_text(s)
