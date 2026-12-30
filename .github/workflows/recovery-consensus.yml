@@ -1,0 +1,58 @@
+name: Recovery consensus exposed diagnostic
+on:
+  push:
+    branches: ['research/purpose-directed-decisions-20261229']
+    paths: ['.github/workflows/recovery-consensus.yml']
+permissions:
+  contents: read
+jobs:
+  recovery-consensus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LAB_LOG_INVALID: '1'
+      POKEPROTOCOL_WEEKEND_CHALLENGER: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Retained evidence and new contract tests
+        run: |
+          node --test research/recovery-consensus/test.mjs research/purpose-directed-decisions/test.mjs research/tactical-fact-memory/test.mjs research/tactical-intent-memory/test.mjs research/workflow-reflexion/test.mjs research/workflow-reflexion/test-graded.mjs research/shared/test-native-evidence.mjs
+          node research/tactical-fact-memory/verify-receipt.mjs research/tactical-fact-memory/receipts/52612274993
+          python -B -m unittest research.offline.test_report
+      - uses: ./.github/actions/md-offline
+      - run: python -B -m unittest research.offline.test_weekend
+      - name: Restore exact V1 preview and native turn sources
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/preview-audit/install_candidate.py
+          python -B research/preview-v2/install.py
+      - name: Freeze 40 existing exposed diagnostic seeds
+        run: node research/recovery-consensus/run.mjs freeze
+      - name: Evaluate scenario consensus against exact archived baseline
+        run: node research/recovery-consensus/run.mjs evaluate
+      - name: Verify bounded evaluation
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('reports/recovery-consensus/gate.json'))
+          assert r['summaries']['all']['games']==40 and r['summaries']['losses']['games']==20 and r['summaries']['wins']['games']==20
+          assert r['nativeGames']==40+r['summaries']['all']['changed']
+          assert r['productionPolicyChanged'] is False and r['liveAuthorization'] is False
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: recovery-consensus-${{ github.run_id }}
+          path: reports/recovery-consensus/
+          if-no-files-found: warn
+          retention-days: 90
