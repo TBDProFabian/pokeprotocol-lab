@@ -37,7 +37,10 @@ function vote(foe,own){
  }
  return votes.size>=3&&[...votes.values()].reduce((s,v)=>s+v.reduce((a,b)=>a+b,0)/v.length,0)>1e-8;
 }
-for(const [k,foe] of fresh.entries())for(const flip of [false,true]){
+const excluded=fresh.map((f,k)=>f.team.some(s=>['Illusion','Imposter'].includes(s.ability)||s.moves.includes('Transform'))?k:-1).filter(k=>k>=0);
+assert.deepEqual(excluded,[7,68]);
+save('quarantine.json',{excluded,reason:'unsupported illusion/transform role state',total:fresh.length});
+for(const [k,foe] of fresh.entries())if(!excluded.includes(k))for(const flip of [false,true]){
  const seed='froslass-probe-1|'+k+'|'+Number(flip);
  const run=style=>play('g1_4',foe,seed,flip,style,'probe');
  const a=run('native'),use=vote(foe,a.own);
@@ -48,6 +51,7 @@ for(const [k,foe] of fresh.entries())for(const flip of [false,true]){
  const row={k,seed,own:a.own,opp:a.opp,use,active:a.win,trial:b.win,choice:a.opening.choice,trialChoice:b.opening.choice};
  fs.appendFileSync(out+'probe.jsonl',JSON.stringify(row)+'\n');
 }
+assert.equal(fs.readFileSync(out+'probe.jsonl','utf8').trim().split('\n').length,170);
 log('probe-complete',stats);
 """
 q.with_name('probe.mjs').write_text(s)
