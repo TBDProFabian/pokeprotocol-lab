@@ -32,6 +32,7 @@ jobs:
           python research/lead-review/build.py
           python research/lead-review/night.py
       - run: FROSLASS_STRICT=1 node research/offline/paired-review.mjs
+      - run: python research/lead-review/verify_weather.py reports/froslass-active
       - run: REPLAY_77=panel FROSLASS_STRICT=1 node research/offline/probe.mjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
