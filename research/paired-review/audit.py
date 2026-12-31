@@ -52,3 +52,27 @@ for test,index,baseline in [('swap',2,'base'),('veil',0,'active')]:
         print('Against active (swap still uses base policy)', Counter((r['active'],r[test]) for r,c in chosen))
         print('By context',Counter((c,int(r[test])-int(r['active'])) for r,c in chosen))
         print('By event',Counter((events[r['foe']],int(r[test])-int(r['active'])) for r,c in chosen))
+
+# Locate the first divergence in material, distinct from the move choice itself.
+from collections import Counter
+def material(game,side):
+    alive = [4,4]
+    turn = 0
+    result = {}
+    for line in game['events']:
+        if line.startswith('|turn|'):
+            turn=int(line.split('|')[2])
+        if line.startswith('|faint|'):
+            alive[int(line.split('|')[2][:2]!=side)]-=1
+        result[turn]=tuple(alive)
+    return result
+
+for outcome in (1,-1):
+    first=Counter()
+    for a,b in zip(games,pairs):
+        if int(b['on'])-int(b['off'])!=outcome:
+            continue
+        before,after=(material(x,a['side']) for x in (b,a))
+        diff=next((i for i in sorted(before.keys() & after.keys()) if before[i]!=after[i]),None)
+        first[diff]+=1
+    print('outcome',outcome,'first difference in remaining counts',first)
