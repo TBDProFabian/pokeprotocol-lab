@@ -28,6 +28,7 @@ jobs:
           node research/decision-tools/native.mjs
           python research/froslass-active/imprison.py
           python research/paired-review/build.py
+          python research/paired-review/holdout.py
       - run: FROSLASS_STRICT=1 node research/offline/paired-review.mjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
