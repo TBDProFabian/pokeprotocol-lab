@@ -16,12 +16,12 @@ for old,new in [('seed,keepLog:true','seed:battleSeed,keepLog:true'),
     s=s.replace(old,new)
 s+=r"""
 import {gunzipSync} from 'node:zlib';
-const records=JSON.parse(gunzipSync(Buffer.from(read('research/paired-review/holdout.b64'),'base64')));
-const selected=JSON.parse(read('research/paired-review/nominations.json'));
-assert.equal(new Set(selected).size,38);
+const frozenRecords=JSON.parse(gunzipSync(Buffer.from(read('research/paired-review/holdout.b64'),'base64')));
+const leadNominations=JSON.parse(read('research/paired-review/nominations.json'));
+assert.equal(new Set(leadNominations).size,38);
 let battleSeed,swap;
 const tokens=new Set();
-for(const record of records.filter(x=>x.name==='g1_4'&&selected.includes(x.seed))){
+for(const record of frozenRecords.filter(x=>x.name==='g1_4'&&leadNominations.includes(x.seed))){
  const {name,seed,side,foe,own,opp}=record;
  function run(flag){
   swap=flag;
