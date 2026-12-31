@@ -1,0 +1,34 @@
+name: Support dependency smoke test
+on:
+  push:
+    branches: ['research/lead-review-20261230']
+    paths: ['.github/workflows/dependency-check.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - run: bash research/decision-tools/check.sh
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Test opt-in preview and generation checks
+        run: |
+          python research/offline/weekend_patch_joint.py
+          python research/froslass-active/build.py
+          python research/froslass-active/imprison.py
+          python research/lead-review/install.py
+          node --test research/{lead-review,joint-plans,support-potential}/test.mjs
+          echo "assert(original.portfolio.stages.auroraveil.eligible>0);console.log(original.portfolio.stages);" >> research/decision-tools/native.mjs
+          node research/decision-tools/native.mjs
+          sed -i '/^const first=stage/i console.log(Object.keys(all),quarantine);process.exit(0);' research/offline/froslass-active.mjs
+          node research/offline/froslass-active.mjs
