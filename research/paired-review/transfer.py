@@ -3,7 +3,7 @@ from pathlib import Path
 p=Path('research/offline/paired-review.mjs')
 # The public lookahead cannot simulate a disguised replacement entering mid-search.
 # Decline the whole tree before expansion, even when Illusion is only on the bench.
-search=Path('research/public-lookahead/search.mjs')
+search=Path('research/joint-plans/search.mjs')
 code=search.read_text()
 needle='s.preview.length===6&&'
 assert code.count(needle)==1
