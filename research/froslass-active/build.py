@@ -33,6 +33,8 @@ src.with_name('froslass-active.mjs').write_text(s)
 search=Path('research/joint-plans/search.mjs')
 s=search.read_text()
 patch('for(const enemy of enemies)for','for(const enemy of enemies.slice().sort())for')
+# Bench replacements can enter any simulated branch. Check all public sets first.
+patch("s.preview.length===6&&", "s.preview.length===6&&s.preview.every(x=>!['illusion','imposter'].includes(String(x.ability).toLowerCase())&&!x.moves.some(m=>String(m).toLowerCase()==='transform'))&&")
 search.write_text(s)
 # Reproduce the exact failure in a separate process before scoring.
 src=src.with_name('froslass-active.mjs')
