@@ -1,0 +1,39 @@
+name: Froslass destination review
+on:
+  push:
+    branches: ['research/froslass-transfer-20270101']
+    paths: ['.github/workflows/froslass-destinations.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - run: bash research/decision-tools/check.sh
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/md-offline
+      - name: Prepare engine and active policy
+        run: |
+          python -B research/offline/weekend_patch_joint.py
+          python -B research/froslass-active/build.py
+          node research/decision-tools/native.mjs
+          python research/froslass-active/imprison.py
+          python research/paired-review/build.py
+          python research/paired-review/holdout.py
+          python research/paired-review/destinations.py
+          node --check research/offline/paired-review.mjs
+      - run: FROSLASS_STRICT=1 node research/offline/paired-review.mjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: destinations
+          path: reports/froslass-active/
