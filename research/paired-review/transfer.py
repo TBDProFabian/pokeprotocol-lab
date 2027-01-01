@@ -20,6 +20,7 @@ patch(' const agents=flip?', """ if(style==='transfer')alter(us,four=>{
  const agents=flip?""")
 s+=r"""
 let nomination,intervene;
+{
 const source=[...field.train,...field.select,...field.test];
 const blocked=new Set(source.map(keySix)),priorEvents=new Set(source.map(x=>x.event));
 const historical=[...past,...['dec24.json','dec24-final.json'].flatMap(f=>json(root+f).map(parseSheet))];
@@ -56,5 +57,6 @@ for(const [n,f] of pool.entries()){
 }
 assert.equal(rows.length,2*pool.length);
 log('transfer',{total,events:new Set(pool.map(f=>f.event)).size,rosters:pool.length,eligible:rows.filter(r=>r.context).length});
+}
 """
 p.write_text(s)
