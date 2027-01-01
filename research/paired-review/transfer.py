@@ -1,6 +1,13 @@
 """Offline fixed-context evaluation. No fitting on target outcomes."""
 from pathlib import Path
 p=Path('research/offline/paired-review.mjs')
+# The public lookahead cannot simulate a disguised replacement entering mid-search.
+# Decline the whole tree before expansion, even when Illusion is only on the bench.
+search=Path('research/public-lookahead/search.mjs')
+code=search.read_text()
+needle='s.preview.length===6&&'
+assert code.count(needle)==1
+search.write_text(code.replace(needle,needle+"s.preview.every(x=>!['illusion','imposter'].includes(String(x.ability).toLowerCase())&&!x.moves.some(m=>String(m).toLowerCase()==='transform'))&&"))
 s=p.read_text().split('const pairs=[];')[0]
 def patch(a,b):
     global s
@@ -50,7 +57,12 @@ for(const [n,f] of pool.entries()){
    [expected[i],expected[2]]=[expected[2],expected[i]];
    assert.deepEqual(b.own,expected);assert.deepEqual(a.opp,b.opp);
   }
-  const row={seed,n,event:f.event,flip,context,keep:a.win,trial:b.win,own:a.own};
+  const unsupported=f.team.some(m=>['illusion','imposter'].includes(String(m.ability).toLowerCase())||m.moves.some(t=>String(t).toLowerCase()==='transform'));
+  if(unsupported)for(const result of [a,b]){
+   assert.equal(result.opening.reason,'unsupported-opening');
+   assert.equal(result.opening.base,result.opening.choice);
+  }
+  const row={seed,n,unsupported,event:f.event,flip,context,keep:a.win,trial:b.win,own:a.own};
   rows.push(row);fs.appendFileSync(out+'transfer.jsonl',JSON.stringify(row)+'\n');
  }
  if(n%10===0)log('progress',{n,size:pool.length});

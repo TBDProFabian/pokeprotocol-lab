@@ -1,4 +1,4 @@
-name: Froslass transfer v2
+name: Froslass transfer v3
 on:
   push:
     branches: ['research/froslass-transfer-20270101']
