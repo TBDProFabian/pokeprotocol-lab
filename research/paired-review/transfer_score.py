@@ -41,9 +41,33 @@ def switch(path):
     for label in ['fight','reverse']:
         print(label,summarize([r for r in data[1:] if r['eligible']],'base',label))
 
+
+def closing(path):
+    rows=list(map(json.loads,(path/'closing.jsonl').read_text().splitlines()))
+    assert len(rows)==len({(x['name'],x['seed']) for x in rows})==400
+    contested=[r for r in rows if r['original'] and r['original']['other']]
+    assert json.loads((path/'closing-summary.json').read_text())['games']==400+len(contested)
+    for name in ['control','g1_4']:
+        eligible=[x for x in rows if x['name']==name and x['original']]
+        print(name,'all 2v1',summarize(eligible,'base','alternative'))
+        print(name,'alternate available',summarize([x for x in contested if x['name']==name],'base','alternative'))
+
+def destinations(path):
+    rows=list(map(json.loads,(path/'destinations.jsonl').read_text().splitlines()))
+    meta=json.loads((path/'destinations-summary.json').read_text())
+    assert meta['checked']==len(rows) and meta['originals']==400
+    print('reverse',summarize(rows,'base','reverse'))
+    def duration(events):
+        return sum(e.startswith('|turn|') for e in events)
+    print('duration changed',sum(duration(x['alternative'])!=duration(x['original']) for x in rows))
+
 for arg in sys.argv[1:]:
     folder=Path(arg)
     if (folder/'transfer-panel.json').exists():
         transfer(folder)
+    elif (folder/'closing-summary.json').exists():
+        closing(folder)
+    elif (folder/'destinations-summary.json').exists():
+        destinations(folder)
     else:
         switch(folder)

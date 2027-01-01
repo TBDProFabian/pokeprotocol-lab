@@ -1,4 +1,4 @@
-name: Froslass transfer v4
+name: Froslass transfer v5
 on:
   push:
     branches: ['research/froslass-transfer-20270101']
@@ -7,6 +7,12 @@ permissions:
   contents: read
 jobs:
   replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      TRANSFER_SHARD: ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -28,11 +34,12 @@ jobs:
           node research/decision-tools/native.mjs
           python research/froslass-active/imprison.py
           python research/paired-review/build.py
+          python research/paired-review/check_preview.py
           python research/paired-review/transfer.py
           node --check research/offline/paired-review.mjs
       - run: FROSLASS_STRICT=1 node research/offline/paired-review.mjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: transfer
+          name: transfer-${{ matrix.shard }}
           path: reports/froslass-active/

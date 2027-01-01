@@ -35,6 +35,21 @@ s=search.read_text()
 patch('for(const enemy of enemies)for','for(const enemy of enemies.slice().sort())for')
 # Bench replacements can enter any simulated branch. Check all public sets first.
 patch("s.preview.length===6&&", "s.preview.length===6&&s.preview.every(x=>!['illusion','imposter'].includes(String(x.ability).toLowerCase())&&!x.moves.some(m=>String(m).toLowerCase()==='transform'))&&")
+# Never score a tree whose public state differs from the actual opening.
+patch("if(stable(projection(buildView(b,p.side,assume)))!==stable(p))throw Error('public-root-mismatch '+plan.id);",
+"""const rebuilt=projection(buildView(b,p.side,assume));
+   if(stable(rebuilt)!==stable(p)){
+    const fields=[];
+    function diff(a,b,path){
+     if(stable(a)===stable(b))return;
+     if(a&&b&&typeof a==='object'&&typeof b==='object'){
+      for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],path+'.'+k);
+     }else fields.push({path,a,b});
+    }
+    diff(p,rebuilt,'root');
+    return {reason:'unsupported-opening',alternative:null,controlAlternative:null,root,declined:{plan:plan.id,fields}};
+   }""")
+patch("throw Error('sample root mismatch');","return {reason:'unsupported-opening',alternative:null,controlAlternative:null,root,declined:{plan:plan.id,sample:true}};")
 search.write_text(s)
 # Reproduce the exact failure in a separate process before scoring.
 src=src.with_name('froslass-active.mjs')

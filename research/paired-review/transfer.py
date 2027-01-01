@@ -33,7 +33,10 @@ assert(pool.length>0);
 assert.deepEqual(all.g1_4.sets.map(base).map(x=>x.toLowerCase()),['froslass','primarina','sneasler','kingambit','basculegion','archaludon']);
 const rows=[],uniqueSeeds=new Set();
 save('transfer-panel.json',pool.map(f=>({id:f.id,event:f.event,roster:keySix(f)})));
+const shard=Number(process.env.TRANSFER_SHARD);
+assert([0,1,2,3].includes(shard));
 for(const [n,f] of pool.entries()){
+ if(n%4!==shard)continue;
  for(const flip of [false,true]){
   const seed='transfer-v1|'+n+'|'+Number(flip);
   const token=seedFrom(seed).join();
@@ -55,12 +58,12 @@ for(const [n,f] of pool.entries()){
    assert.equal(result.opening.reason,'unsupported-opening');
    assert.equal(result.opening.base,result.opening.choice);
   }
-  const row={seed,n,unsupported,event:f.event,flip,context,keep:a.win,trial:b.win,own:a.own};
+  const row={seed,n,declines:[a.opening.declined,b.opening.declined],unsupported,event:f.event,flip,context,keep:a.win,trial:b.win,own:a.own};
   rows.push(row);fs.appendFileSync(out+'transfer.jsonl',JSON.stringify(row)+'\n');
  }
  if(n%10===0)log('progress',{n,size:pool.length});
 }
-assert.equal(rows.length,2*pool.length);
+assert.equal(rows.length,2*pool.filter((f,i)=>i%4===shard).length);
 log('transfer',{total,events:new Set(pool.map(f=>f.event)).size,rosters:pool.length,eligible:rows.filter(r=>r.context).length});
 }
 """

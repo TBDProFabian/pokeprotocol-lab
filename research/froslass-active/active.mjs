@@ -19,7 +19,7 @@ export function attach(player,dex,learn){
    assert.notEqual(a.status,'invalid-evidence');
    if(a.status==='unavailable'){
     assert.equal(d.reason,'unsupported-opening',JSON.stringify(d));
-    data={choice:base,reason:d.reason,lesson:null};
+    data={choice:base,reason:d.reason,lesson:null,declined:d.declined??null};
    }else{
     assert.equal(d.root,root);
     const c=a.candidate;
