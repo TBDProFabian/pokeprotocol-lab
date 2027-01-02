@@ -1,0 +1,860 @@
+[
+  {
+    "name": "rain",
+    "foe": 1057,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1057|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 4 mega, move 2 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1057,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1057|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 1 mega, move 2 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1061,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1061|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "switch 4, move 3 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1061,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1061|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "switch 4, move 3 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1067,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1067|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 2 1 mega, move 2 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1067,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1067|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 1 mega, move 2 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1073,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1073|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 4 mega, move 3 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1073,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1073|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        4,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 1 2 mega, move 3 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1078,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1078|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 1 mega, switch 4"
+  },
+  {
+    "name": "rain",
+    "foe": 1084,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1084|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 3 2 mega, move 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1084,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1084|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 3 2 mega, move 4 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1090,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1090|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 4, move 2 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1090,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1090|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 4 mega, move 2 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1101,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1101|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 3 2 mega, move 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1101,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1101|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 3 2 mega, move 3 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1107,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1107|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        4,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 1, move 4 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1107,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1107|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 1, move 4 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1112,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1112|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 1 mega, move 3 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1112,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1112|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "changed": false
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 1 mega, move 3 2"
+  },
+  {
+    "name": "rain",
+    "foe": 1118,
+    "flip": false,
+    "seed": "strategy-preview-v1|rain|1118|0",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        4
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        4
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 4 mega, move 4 1"
+  },
+  {
+    "name": "rain",
+    "foe": 1118,
+    "flip": true,
+    "seed": "strategy-preview-v1|rain|1118|1",
+    "advice": {
+      "strategy": "rain",
+      "reason": "preserve-four",
+      "original": [
+        2,
+        5,
+        1,
+        4
+      ],
+      "next": [
+        2,
+        5,
+        1,
+        4
+      ],
+      "changed": false
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 4 mega, move 4 1"
+  },
+  {
+    "name": "room",
+    "foe": 1059,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1059|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "next": [
+        2,
+        1,
+        5,
+        3
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 1 1 mega, switch 4"
+  },
+  {
+    "name": "room",
+    "foe": 1059,
+    "flip": true,
+    "seed": "strategy-preview-v1|room|1059|1",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "next": [
+        2,
+        1,
+        5,
+        3
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 mega, switch 4"
+  },
+  {
+    "name": "room",
+    "foe": 1065,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1065|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        3,
+        6,
+        2,
+        5
+      ],
+      "next": [
+        1,
+        6,
+        2,
+        3
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "switch 3, move 3"
+  },
+  {
+    "name": "room",
+    "foe": 1067,
+    "flip": true,
+    "seed": "strategy-preview-v1|room|1067|1",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        6,
+        3,
+        5
+      ],
+      "next": [
+        1,
+        6,
+        3,
+        2
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": true,
+    "choice": "switch 4, move 3"
+  },
+  {
+    "name": "room",
+    "foe": 1078,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1078|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        6,
+        3,
+        5
+      ],
+      "next": [
+        1,
+        6,
+        3,
+        2
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 mega, move 3"
+  },
+  {
+    "name": "room",
+    "foe": 1078,
+    "flip": true,
+    "seed": "strategy-preview-v1|room|1078|1",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        6,
+        3,
+        5
+      ],
+      "next": [
+        1,
+        6,
+        3,
+        2
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 3 mega, move 3"
+  },
+  {
+    "name": "room",
+    "foe": 1082,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1082|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "next": [
+        2,
+        1,
+        5,
+        3
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 1 2 mega, move 1 2"
+  },
+  {
+    "name": "room",
+    "foe": 1082,
+    "flip": true,
+    "seed": "strategy-preview-v1|room|1082|1",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "next": [
+        2,
+        1,
+        5,
+        3
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": false,
+    "choice": "move 1 1 mega, move 1 2"
+  },
+  {
+    "name": "room",
+    "foe": 1089,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1089|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        2,
+        6,
+        3,
+        5
+      ],
+      "next": [
+        1,
+        6,
+        3,
+        2
+      ],
+      "changed": true
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 2 2 mega, switch 4"
+  },
+  {
+    "name": "room",
+    "foe": 1111,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1111|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        3,
+        6,
+        2,
+        5
+      ],
+      "next": [
+        1,
+        6,
+        2,
+        3
+      ],
+      "changed": true
+    },
+    "keep": true,
+    "trial": true,
+    "choice": "move 4 2, move 3"
+  },
+  {
+    "name": "room",
+    "foe": 1119,
+    "flip": false,
+    "seed": "strategy-preview-v1|room|1119|0",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        5,
+        6,
+        2,
+        3
+      ],
+      "next": [
+        1,
+        6,
+        2,
+        5
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": true,
+    "choice": "move 2 2, move 3"
+  },
+  {
+    "name": "room",
+    "foe": 1119,
+    "flip": true,
+    "seed": "strategy-preview-v1|room|1119|1",
+    "advice": {
+      "strategy": "room",
+      "reason": "bring-setter",
+      "original": [
+        5,
+        6,
+        2,
+        3
+      ],
+      "next": [
+        1,
+        6,
+        2,
+        5
+      ],
+      "changed": true
+    },
+    "keep": false,
+    "trial": true,
+    "choice": "move 1 2, move 3"
+  }
+]
