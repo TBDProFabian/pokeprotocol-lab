@@ -1,3 +1,5 @@
+import * as contextBank from '../learning-pilot/context.mjs';
+let secondBank;
 let profile,rollSeed,decisions,skipAnalysis,lessonProbe,didProbe,applyDecision;
 forced=true;
 const panelRecords=holdoutRecords.filter(r=>r.name==='g1_4');
@@ -7,7 +9,7 @@ const writeRow=(path,row)=>fs.appendFileSync(out+path+'.jsonl',JSON.stringify(ro
 function runPolicy(row,mode,bank=[],target=null){
  profile=mode;record=row;decisions=[];lessonProbe=target;didProbe=false;skipAnalysis=!!target;
  applyDecision=d=>{
-  const decision=['A','B','C','D','noSolver'].includes(mode)?
+  const decision=['calibrated','riskOnly'].includes(mode)?contextBank.contextual(d,mode,secondBank):['A','B','C','D','noSolver'].includes(mode)?
    decide(d,mode==='noSolver'?'B':mode,bank):reassess(d,mode,bank);
   Object.assign(d,decision);return decision.pick;
  };
@@ -33,12 +35,27 @@ function runPolicy(row,mode,bank=[],target=null){
  const lessons=validate(reflect(samples.filter(r=>r.stage==='train')),samples.filter(r=>r.stage==='verify'));
  assert.deepEqual(lessons,saved.lessons);
  const bank=lessons.filter(x=>x.accepted);
- const modes=['A','B','C','D','offense','protection','noSolver','adaptive','combined','verifiedOnly'];
+ const contextual=contextBank.validate(contextBank.reflect(samples.filter(r=>r.stage==='train')),samples.filter(r=>r.stage==='verify'));
+ secondBank=contextual.filter(l=>l.accepted);
+ save('memory-v2.json',{scope:'g1_4',version:'context-v2',pilotSplit,lessons:contextual});
+ const modes=['A','calibrated','riskOnly','B','C','D','offense','protection','noSolver','adaptive','combined','verifiedOnly'];
  const k=Number(process.env.PILOT_SEED);
  assert([0,1,2].includes(k));
- const tokens=new Set();
+ const tokens=new Set(),schedule=new Map(),reserved=new Set();
+ const recordsForTest=panelRecords.filter(x=>pilotSplit.test.includes(x.foe));
+ for(const j of [0,1,2])for(const x of recordsForTest){
+  const raw=j?x.seed+'|later-turn-v1|'+j:x.seed;
+  let seed=raw,n=0;
+  while(reserved.has(seedFrom(seed).join())){
+   assert(j>0&&++n<100);seed=raw+'|replacement|'+n;
+  }
+  reserved.add(seedFrom(seed).join());
+  schedule.set(j+':'+x.seed,seed);
+ }
+ assert.equal(reserved.size,174);
+ save('schedule.json',[...schedule]);
  for(const row of panelRecords.filter(x=>pilotSplit.test.includes(x.foe))){
-  rollSeed=k?row.seed+'|later-turn-v1|'+k:row.seed;
+  rollSeed=schedule.get(k+':'+row.seed);
   const token=seedFrom(rollSeed).join();
   assert(!tokens.has(token));tokens.add(token);
   const results={};
@@ -55,7 +72,7 @@ function runPolicy(row,mode,bank=[],target=null){
   }
   writeRow('comparison',{seed:row.seed,foe:row.foe,k,token,results});
  }
- assert.equal(tokens.size,58);assert.equal(total.games,580);
+ assert.equal(tokens.size,58);assert.equal(total.games,696);
  assert.equal(read(directory+'memory-v1.json'),frozenText);
  save('summary.json',{total,k,modes});
 }

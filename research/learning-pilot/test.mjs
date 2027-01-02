@@ -37,3 +37,28 @@ test('negative lesson veto and rollback preserve original decisions',()=>{
  assert.equal(decide(r,'D',bank).pick,'guard');
  assert.equal(decide(r,'D',[]).pick,'hit');
 });
+
+import {reassess} from './memory.mjs';
+import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+test('persistent bank reproduces from training and verification records only',()=>{
+ const file=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
+ const raw=file('memory-v1.json');
+ assert.equal(createHash('sha256').update(raw.trim()).digest('hex'),'db93395ae207a33e764ae8b4311fe529f8d949355ea832e0886b9f943df4cd50');
+ const saved=JSON.parse(raw);
+ const rows=gunzipSync(Buffer.from(file('reflection.gz.b64'),'base64')).toString().trim().split('\n').map(JSON.parse);
+ assert.equal(rows.length,403);
+ for(const r of rows){
+  assert(['train','verify'].includes(r.stage));
+  assert(saved.pilotSplit[r.stage].includes(r.foe));
+  assert(!saved.pilotSplit.test.includes(r.foe));
+ }
+ assert.deepEqual(validate(reflect(rows.filter(r=>r.stage==='train')),rows.filter(r=>r.stage==='verify')),saved.lessons);
+});
+test('reassessment can preserve protection under threat and favor a trade while behind',()=>{
+ const r={...row,rank:1,defense:[-.4,0],offense:.4,confidence:.9};
+ assert.equal(reassess({...r,goal:'survive'},'adaptive',[]).pick,'guard');
+ assert.equal(reassess({...r,goal:'trade'},'adaptive',[]).pick,'hit');
+ assert.equal(reassess({...r,goal:'trade'},'verifiedOnly',[]).pick,'guard');
+});
