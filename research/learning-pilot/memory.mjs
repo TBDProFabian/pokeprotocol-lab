@@ -51,3 +51,20 @@ export function decide(r,mode,bank){
  return {pick:use?r.choice:r.base,reason:lesson?'memory':apply?'reasoning':'baseline',
    key:lesson?.key,changedByMemory:Boolean(lesson)&&use!==apply};
 }
+
+// Supplemental ablations. Keep the learned candidate fixed when scoring its context.
+export function reassess(row,mode,bank){
+ const baseline={pick:row.base,reason:'baseline'};
+ if(!row.kind)return baseline;
+ const d=row.defense;
+ // Control the emphasis on damage versus protecting a currently exposed ally.
+ const focus={pressure:.60,trade:.72,survive:.34,close:.65}[row.goal];
+ const weight=mode==='offense'?1:mode==='protection'?0:mode==='flat'? .54:focus;
+ const score=weight*row.offense+(1-weight)*Math.min(...d)-.045*row.rank;
+ const tactical=score>.025&&row.converged&&row.confidence>.55;
+ const lesson=['combined','verifiedOnly'].includes(mode)&&keys(row).map(k=>bank.find(l=>l.accepted&&l.key===k)).find(Boolean);
+ const use=mode==='verifiedOnly'?Boolean(tactical&&lesson&&lesson.direction>0):
+    lesson?lesson.direction>0&&row.converged&&row.margin>=-.14&&score>=-.14:tactical;
+ return {pick:use?row.choice:row.base,score,weight,reason:lesson?'memory':use?'reasoning':'baseline',
+  key:lesson?.key,changedByMemory:Boolean(lesson)&&use!==tactical};
+}

@@ -60,7 +60,7 @@ function contrast(a,b){
  }
  return 'reassign';
 }
-export function options(v,dex,base){
+export function options(v,dex,base,profile='normal'){
  const {m,phase,goal,feature}=prepare(v,dex);
  const ranked=new HeuristicPlayer(dex,{temperature:0}).rank(m,slotActions(v)).map(r=>encodeJoint(r.joint));
  const choices=[base];
@@ -76,6 +76,12 @@ export function options(v,dex,base){
   if(f.safe.length===1)value[1]=value[0];
   return {choice:choices[i],kind,phase,goal,value,offense,defense,rank:i};
  });
+ if(profile==='noSolver'){
+  const best=candidates.slice(1).sort((a,b)=>Math.min(...b.value)-Math.min(...a.value))[0];
+  if(!best)return {goal,phase,choice:base};
+  const margin=Math.min(...best.value);
+  return {...best,margin,prefer:margin>.025};
+ }
  const result=solve([candidates.map(x=>x.value)]);
  const best=candidates.slice(1).sort((a,b)=>result.weights[b.rank]-result.weights[a.rank]||
    Math.min(...b.value)-Math.min(...a.value)||a.rank-b.rank)[0];
