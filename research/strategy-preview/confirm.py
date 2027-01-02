@@ -6,6 +6,7 @@ def patch(old,new):
     global s
     assert s.count(old)==1
     s=s.replace(old,new)
+patch("if(style==='reserve')alter(them,([a,b,c,d])=>[c,d,a,b]);","assert(['keep','lead','rainBench'].includes(style));")
 patch('seed,keepLog:true','seed:trialSeed,keepLog:true')
 patch('result.seed===seed','result.seed===trialSeed')
 patch(' const agents=flip?',""" alter(us,four=>{
@@ -47,7 +48,7 @@ function weatherTest(team,four,arm){
    trialSeed=i?seed+'|stress-seed|'+i:seed;
    const token=seedFrom(trialSeed).join();assert(!seen.has(token));seen.add(token);
    const run=style=>play(name,f,seed,flip,style,'holdout');
-   const a=run('keep'),b=run('lead'),c=name==='rain'?run('reserve'):null;
+   const a=run('keep'),b=run('lead'),c=name==='rain'?run('rainBench'):null;
    if(!i){
     assert.equal(a.win,r.keep);assert.equal(a.opening.choice,r.choice);
     if(!c)assert.equal(b.win,r.trial);

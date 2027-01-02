@@ -1,4 +1,4 @@
-name: Offline strategy confirmation
+name: Matched strategy confirmation
 on:
   push:
     branches: ['research/strategy-preview-20270101']
