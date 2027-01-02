@@ -1,0 +1,51 @@
+events {'train': 3, 'verify': 1, 'test': 3} rosters {'train': 29, 'verify': 16, 'test': 23}
+probes Counter({'train': 219, 'verify': 184}) Counter({'reassign': 186, 'drop-guard': 96, 'drop-switch': 36, 'add-guard': 33, 'add-switch': 31, 'drop-support': 16, 'add-support': 5})
+lessons [('deferred', -1, True), ('drop-guard/deferred', -1, True), ('position/drop-guard/recommended', 1, True), ('position/drop-guard/deferred', -1, True), ('position/add-guard/deferred', 1, False), ('add-guard/deferred', 1, False)]
+{'total': {'games': 777, 'attempts': 15664}, 'version': 'public-froslass-v1', 'memoryHash': 'db93395ae207a33e764ae8b4311fe529f8d949355ea832e0886b9f943df4cd50', 'accepted': 4, 'counts': {'train': 78, 'verify': 64, 'test': 58}}
+A wins 31 turns 400 changes 0 games changed 0 recall 0 memory actions 0 goals {'survive': 180, 'trade': 99, 'close': 81, 'pressure': 40}
+A A rescues 0 regressions 0 different logs 0
+B wins 28 turns 351 changes 127 games changed 53 recall 0 memory actions 0 goals {'survive': 150, 'trade': 97, 'close': 68, 'pressure': 36}
+B A rescues 3 regressions 6 different logs 52
+C wins 30 turns 383 changes 12 games changed 11 recall 266 memory actions 12 goals {'survive': 163, 'trade': 101, 'close': 80, 'pressure': 39}
+C A rescues 1 regressions 2 different logs 11
+D wins 28 turns 351 changes 127 games changed 53 recall 235 memory actions 0 goals {'survive': 150, 'trade': 97, 'close': 68, 'pressure': 36}
+D A rescues 3 regressions 6 different logs 52
+D B rescues 0 regressions 0 different logs 0
+D C rescues 3 regressions 5 different logs 48
+verified v2 [('action/reassign', -1), ('action/drop-guard', -1), ('phase/position/reassign', -1), ('goal/survive/drop-switch', -1), ('phase/position/drop-switch', -1), ('action/drop-switch', -1)]
+pilot seeds 58
+A wins 31 rescues 0 losses 0 changed moves 0 positive/negative rosters 0 0
+calibrated wins 31 rescues 5 losses 5 changed moves 96 positive/negative rosters 4 4
+riskOnly wins 31 rescues 0 losses 0 changed moves 0 positive/negative rosters 0 0
+B wins 28 rescues 3 losses 6 changed moves 127 positive/negative rosters 3 5
+C wins 30 rescues 1 losses 2 changed moves 12 positive/negative rosters 1 2
+D wins 28 rescues 3 losses 6 changed moves 127 positive/negative rosters 3 5
+offense wins 29 rescues 4 losses 6 changed moves 134 positive/negative rosters 3 4
+protection wins 30 rescues 0 losses 1 changed moves 5 positive/negative rosters 0 1
+noSolver wins 28 rescues 3 losses 6 changed moves 127 positive/negative rosters 3 5
+adaptive wins 30 rescues 5 losses 6 changed moves 115 positive/negative rosters 3 4
+combined wins 30 rescues 5 losses 6 changed moves 108 positive/negative rosters 4 5
+verifiedOnly wins 32 rescues 1 losses 0 changed moves 8 positive/negative rosters 1 0
+B calibrated different logs 24
+B D different logs 0
+B adaptive different logs 19
+adaptive combined different logs 5
+adaptive verifiedOnly different logs 45
+additional seeds 116
+A wins 64 rescues 0 losses 0 changed moves 0 positive/negative rosters 0 0
+calibrated wins 67 rescues 12 losses 9 changed moves 199 positive/negative rosters 7 4
+riskOnly wins 64 rescues 0 losses 0 changed moves 0 positive/negative rosters 0 0
+B wins 62 rescues 10 losses 12 changed moves 255 positive/negative rosters 7 6
+C wins 62 rescues 1 losses 3 changed moves 26 positive/negative rosters 1 3
+D wins 62 rescues 10 losses 12 changed moves 255 positive/negative rosters 7 6
+offense wins 61 rescues 10 losses 13 changed moves 263 positive/negative rosters 6 7
+protection wins 66 rescues 2 losses 0 changed moves 10 positive/negative rosters 2 0
+noSolver wins 62 rescues 10 losses 12 changed moves 254 positive/negative rosters 7 6
+adaptive wins 61 rescues 10 losses 13 changed moves 238 positive/negative rosters 6 5
+combined wins 61 rescues 10 losses 13 changed moves 228 positive/negative rosters 6 5
+verifiedOnly wins 64 rescues 1 losses 1 changed moves 16 positive/negative rosters 1 1
+B calibrated different logs 44
+B D different logs 0
+B adaptive different logs 39
+adaptive combined different logs 10
+adaptive verifiedOnly different logs 94

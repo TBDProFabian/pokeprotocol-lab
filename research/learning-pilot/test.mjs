@@ -62,3 +62,24 @@ test('reassessment can preserve protection under threat and favor a trade while 
  assert.equal(reassess({...r,goal:'trade'},'adaptive',[]).pick,'hit');
  assert.equal(reassess({...r,goal:'trade'},'verifiedOnly',[]).pick,'guard');
 });
+
+import * as contextual from './context.mjs';
+test('context learning does not use recommender approval or absolute actions',()=>{
+ const a={...row,goal:'survive'};
+ const b={...a,prefer:true,choice:'another',base:'different'};
+ assert.deepEqual(contextual.keys(a),contextual.keys(b));
+});
+test('negative evidence can change reasoning and cannot promote an action',()=>{
+ const r={...row,prefer:true,goal:'survive',margin:.12,confidence:.9};
+ const rows=offset=>cases(5,false,offset).map(x=>({...x,goal:r.goal}));
+ const bank=contextual.validate(contextual.reflect(rows(0)),rows(20));
+ assert.equal(contextual.contextual(r,'calibrated',[]).pick,r.choice);
+ const veto=contextual.contextual(r,'calibrated',bank);
+ assert.equal(veto.pick,r.base);assert(veto.changedByMemory);
+ assert.equal(contextual.contextual(r,'riskOnly',bank).pick,r.base);
+});
+test('rejected new lessons stay inert',()=>{
+ const r={...row,goal:'pressure',confidence:.7,margin:.02};
+ const lesson={key:contextual.keys(r)[0],direction:1,accepted:false};
+ assert.equal(contextual.contextual(r,'calibrated',[lesson]).pick,r.base);
+});
