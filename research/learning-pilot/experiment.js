@@ -1,11 +1,11 @@
-let decisions,skipAnalysis,probe,didProbe,applyDecision;
+let decisions,skipAnalysis,lessonProbe,didProbe,applyDecision;
 forced=true;
 const panelRecords=holdoutRecords.filter(r=>r.name==='g1_4');
 const pilotSplit=partition(field.test);
 assert.equal(panelRecords.length,200);
 const writeRow=(path,row)=>fs.appendFileSync(out+path+'.jsonl',JSON.stringify(row)+'\n');
 function runPolicy(row,mode,bank=[],target=null){
- record=row;decisions=[];probe=target;didProbe=false;skipAnalysis=!!target;
+ record=row;decisions=[];lessonProbe=target;didProbe=false;skipAnalysis=!!target;
  applyDecision=d=>{
   const decision=decide(d,mode,bank);
   Object.assign(d,decision);return decision.pick;

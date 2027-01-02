@@ -30,6 +30,7 @@ jobs:
           python research/paired-review/build.py
           python research/paired-review/check_preview.py
           node research/strategy-preview/test.mjs
+          node --test research/learning-pilot/test.mjs
           python research/paired-review/holdout.py
           python research/learning-pilot/build.py
           node --check research/offline/paired-review.mjs

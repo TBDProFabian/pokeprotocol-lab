@@ -10,11 +10,11 @@ patch(' const trace=tracePlayers',""" const preserve=us.player.choose.bind(us.pl
  us.player.choose=(v,ctx)=>{
   const baseChoice=preserve(v,ctx);
   if(v.turn===1||v.request.forceSwitch||!v.request.active||v.request.wait)return baseChoice;
-  if(skipAnalysis&&v.turn!==probe?.turn)return baseChoice;
+  if(skipAnalysis&&v.turn!==lessonProbe?.turn)return baseChoice;
   const candidate=options(v,dex,baseChoice);
   const row={turn:v.turn,base:baseChoice,...candidate};
-  if(probe&&probe.turn===v.turn){
-   assert.equal(probe.base,baseChoice);assert.equal(probe.choice,row.choice);
+  if(lessonProbe&&lessonProbe.turn===v.turn){
+   assert.equal(lessonProbe.base,baseChoice);assert.equal(lessonProbe.choice,row.choice);
    didProbe=true;
    return row.choice;
   }
